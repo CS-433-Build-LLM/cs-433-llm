@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Runs before every commit once you have run, in your clone: git config core.hooksPath .githooks
+# CI runs the same checks on every push.
+set -e
+bash tools/check_fixed_files.sh --staged
+bash tools/check_hygiene.sh --staged

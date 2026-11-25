@@ -1,0 +1,21 @@
+# Cheap checks on every push to any branch (about 20 seconds): the fixed files are unchanged,
+# there are no large files or secrets, and every Python file compiles.
+name: checks
+on:
+  push:
+    branches: ["**"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - name: Fixed files are unchanged (README section 7)
+        run: bash tools/check_fixed_files.sh --commit HEAD
+      - name: No large files or secrets
+        run: bash tools/check_hygiene.sh --commit HEAD
+      - name: Python files compile
+        run: git ls-files -z '*.py' | xargs -0 python3 -m py_compile

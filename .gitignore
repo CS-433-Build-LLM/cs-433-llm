@@ -7,3 +7,26 @@ submission*/
 .env
 .DS_Store
 .pytest_cache/
+
+# --- team additions (see TEAM.md) ---
+# data, tokenizers and checkpoints live in $NANOCHAT_BASE_DIR, never in git
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.parquet
+*.arrow
+# logs and notebook state
+*.log
+nohup.out
+.ipynb_checkpoints/
+# secrets: tokens and keys stay out of the repository
+.env.*
+.secrets/
+*.pem
+*.key
+# editors and operating systems
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini

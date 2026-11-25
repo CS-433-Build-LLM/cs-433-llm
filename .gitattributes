@@ -1,0 +1,7 @@
+# LF line endings in the repository and in every checkout, Windows included: the scripts run on Linux
+# GPU machines, and normalizing line endings keeps the fixed files byte-identical wherever they are edited.
+* text=auto eol=lf
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
