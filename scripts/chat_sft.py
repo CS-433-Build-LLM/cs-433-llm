@@ -35,7 +35,7 @@ from scripts.evaluate import run_suite, summarize
 from tasks.eval_suite import load_suite, format_summary
 from tasks.registry import build_sft_mixture, mixture_sources
 from nanochat.datapipe import fingerprints
-from nanochat.sft_masks import token_strings, mask_calc_results, is_metamath_answer, show_masked
+from nanochat.sft_masks import token_strings, adjust_mask, is_metamath_answer, is_gsm8k_answer, show_masked, KINDS
 import random
 from dataclasses import asdict
 
@@ -76,7 +76,8 @@ parser.add_argument("--save-every", type=int, default=-1, help="save a checkpoin
 # Data mixture
 parser.add_argument("--mixture", type=str, default="gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1", help="SFT mixture over built SFT sources, see tasks/registry.py")
 # Loss masks and weights (the training data itself is unchanged)
-parser.add_argument("--calc-mask", type=int, default=0, help="1 = exclude the results of written-out calculations in MetaMathQA answers ('48 + 24 = 72': 72) from the training loss, see nanochat/sft_masks.py")
+parser.add_argument("--calc-mask", type=int, default=0, choices=[0, 1, 2, 3], help="exclude computed numbers in the math answers ('48 + 24 = 72': 72) from the training loss; the levels are described in nanochat/sft_masks.py (0 = off)")
+parser.add_argument("--open-mask", type=int, default=0, choices=[0, 1], help="1 = exclude the first sentence of MetaMathQA answers that start by naming an unknown ('Let's call the number x') from the training loss, see nanochat/sft_masks.py")
 parser.add_argument("--tool-weight", type=float, default=1.0, help="loss weight of the calculator-call token <|python_start|> (1 = plain mean)")
 args = parser.parse_args()
 user_config = vars(args).copy()
@@ -181,26 +182,29 @@ train_dataset, val_dataset, mixture_desc = build_sft_mixture(args.mixture)
 print0(f"Training mixture: {len(train_dataset):,} rows: {mixture_desc}")
 print0(f"Held-out val mixture (for val bpb): {len(val_dataset):,} rows")
 
-# calc-mask: report what it masks on the first training rows (it applies to the training split only)
-tok_strs = token_strings(tokenizer) if args.calc_mask else None
-if args.calc_mask:
+# Loss masks (--calc-mask, --open-mask): report what they do on the first training rows (they apply to the training split only)
+use_masks = args.calc_mask > 0 or args.open_mask > 0
+tok_strs = token_strings(tokenizer) if use_masks else None
+def mask_conversation(conversation, ids, mask):
+    return adjust_mask(conversation, ids, mask, tok_strs, level=args.calc_mask, open_mask=args.open_mask > 0)
+if use_masks:
     n_rows = min(2000, len(train_dataset))
-    n_mm = n_results = n_tokens = n_supervised = 0
+    totals = {"MetaMathQA": [0, 0] + [0] * (len(KINDS) + 1), "GSM8K": [0, 0] + [0] * (len(KINDS) + 1)} # rows, supervised tokens, counts
     shown = 0
     for i in range(n_rows):
         conversation = train_dataset[i]
+        source = "MetaMathQA" if is_metamath_answer(conversation) else "GSM8K" if is_gsm8k_answer(conversation) else None
+        if source is None:
+            continue
         ids, mask = tokenizer.render_conversation(conversation, max_tokens=args.max_seq_len + 1)
-        new_mask, results, tokens = mask_calc_results(conversation, ids, mask, tok_strs)
-        if is_metamath_answer(conversation):
-            n_mm += 1
-            n_supervised += sum(mask)
-        n_results += results
-        n_tokens += tokens
-        if results and shown < 2:
-            print0(f"calc-mask example (masked tokens in brackets): {show_masked(ids, mask, new_mask, tok_strs)}")
+        new_mask, counts = mask_conversation(conversation, ids, mask)
+        totals[source] = [a + b for a, b in zip(totals[source], [1, sum(mask)] + counts)]
+        if shown < 4 and source == "MetaMathQA" and counts[-1]:
+            print0(f"calc-mask example (masked text in brackets): {show_masked(ids, mask, new_mask, tok_strs)}")
             shown += 1
-    print0(f"calc-mask: in the first {n_rows} training rows, {n_mm} are MetaMathQA answers; {n_results} calculation results "
-           f"masked ({n_tokens} tokens, {100 * n_tokens / max(n_supervised, 1):.2f}% of their supervised tokens)")
+    for source, (rows, supervised, *counts, n_tokens) in totals.items():
+        print0(f"calc-mask level {args.calc_mask}, open-mask {args.open_mask}: in the first {n_rows} training rows, {rows} {source} answers; masked "
+               + ", ".join(f"{n} {kind}" for n, kind in zip(counts, KINDS)) + f" ({n_tokens} tokens, {100 * n_tokens / max(supervised, 1):.2f}% of their supervised tokens)")
 python_start_id = tokenizer.encode_special("<|python_start|>")
 if args.tool_weight != 1.0:
     print0(f"tool-weight: the loss on <|python_start|> (token {python_start_id}) is weighted x{args.tool_weight}")
@@ -250,8 +254,8 @@ def sft_data_generator_bos_bestfit(split, buffer_size=100):
             # truncate to the row capacity: a longer conversation would never fit in a row, and once the buffer
             # is full of such conversations every row would be pure padding (NaN loss, no progress)
             ids, mask = tokenizer.render_conversation(conversation, max_tokens=row_capacity)
-            if args.calc_mask and split == "train":
-                mask, _, _ = mask_calc_results(conversation, ids, mask, tok_strs)
+            if use_masks and split == "train":
+                mask, _ = mask_conversation(conversation, ids, mask)
             conv_buffer.append((ids, mask))
             cursor += ddp_world_size
             if cursor >= dataset_size:
