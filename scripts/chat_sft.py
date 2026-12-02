@@ -35,7 +35,7 @@ from scripts.evaluate import run_suite, summarize
 from tasks.eval_suite import load_suite, format_summary
 from tasks.registry import build_sft_mixture, mixture_sources
 from nanochat.datapipe import fingerprints
-from nanochat.sft_masks import token_strings, adjust_mask, is_metamath_answer, is_gsm8k_answer, show_masked, KINDS
+from nanochat.sft_masks import token_strings, adjust_mask, is_metamath_answer, is_gsm8k_answer, is_text_answer, show_masked, KINDS
 import random
 from dataclasses import asdict
 
@@ -189,19 +189,20 @@ def mask_conversation(conversation, ids, mask):
     return adjust_mask(conversation, ids, mask, tok_strs, level=args.calc_mask, open_mask=args.open_mask > 0)
 if use_masks:
     n_rows = min(2000, len(train_dataset))
-    totals = {"MetaMathQA": [0, 0] + [0] * (len(KINDS) + 1), "GSM8K": [0, 0] + [0] * (len(KINDS) + 1)} # rows, supervised tokens, counts
-    shown = 0
+    totals = {source: [0, 0] + [0] * (len(KINDS) + 1) for source in ("MetaMathQA", "GSM8K", "other text")} # rows, supervised tokens, counts
+    shown = {"MetaMathQA": 0, "GSM8K": 0, "other text": 0}
     for i in range(n_rows):
         conversation = train_dataset[i]
-        source = "MetaMathQA" if is_metamath_answer(conversation) else "GSM8K" if is_gsm8k_answer(conversation) else None
+        source = ("MetaMathQA" if is_metamath_answer(conversation) else "GSM8K" if is_gsm8k_answer(conversation)
+                  else "other text" if is_text_answer(conversation) else None)
         if source is None:
             continue
         ids, mask = tokenizer.render_conversation(conversation, max_tokens=args.max_seq_len + 1)
         new_mask, counts = mask_conversation(conversation, ids, mask)
         totals[source] = [a + b for a, b in zip(totals[source], [1, sum(mask)] + counts)]
-        if shown < 4 and source == "MetaMathQA" and counts[-1]:
+        if counts[-1] and shown[source] < {"MetaMathQA": 4, "GSM8K": 0, "other text": 4}[source]:
             print0(f"calc-mask example (masked text in brackets): {show_masked(ids, mask, new_mask, tok_strs)}")
-            shown += 1
+            shown[source] += 1
     for source, (rows, supervised, *counts, n_tokens) in totals.items():
         print0(f"calc-mask level {args.calc_mask}, open-mask {args.open_mask}: in the first {n_rows} training rows, {rows} {source} answers; masked "
                + ", ".join(f"{n} {kind}" for n, kind in zip(counts, KINDS)) + f" ({n_tokens} tokens, {100 * n_tokens / max(supervised, 1):.2f}% of their supervised tokens)")

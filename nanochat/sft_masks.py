@@ -8,9 +8,10 @@ the results left out of the loss, GSM8K's calculator calls are the only thing tr
 
 --calc-mask levels (each includes the one before):
   1  MetaMathQA: the result right after a calculation of numbers ("48 + 24 = 72": 72).
-  2  Also calculations with words between the numbers ("10 lilacs + 30 roses = 40 flowers": 40), the few GSM8K results
-     that come without a calculator call, and GSM8K's raw annotations, which some MetaMathQA answers contain as plain
-     text ("<<48+24=72>>72": all of it). At level 1 the model learned to write "<<48+24=" and then had no result.
+  2  Also calculations with words between the numbers ("10 lilacs + 30 roses = 40 flowers": 40), GSM8K's raw
+     annotations, which some MetaMathQA answers contain as plain text ("<<48+24=72>>72": all of it), and the results in
+     the other answers without code: GSM8K's few without a calculator call, and SmolTalk's. At level 1 the model
+     learned to write "<<48+24=" and then had no result.
   3  Also every other number of a MetaMathQA answer that is neither in the question nor earlier in the answer, unless
      it is part of a calculation ("which is equal to 72": 72, but "half of them, 10 / 2": the 2 still counts).
 --open-mask: the first sentence of the MetaMathQA answers that start by naming an unknown ("Let's call the number x"),
@@ -66,6 +67,12 @@ def is_gsm8k_answer(conversation):
     """GSM8K answers are lists of parts, with the calculator calls as parts of their own (tasks/gsm8k.py)."""
     last = conversation["messages"][-1]
     return last["role"] == "assistant" and isinstance(last["content"], list)
+
+
+def is_text_answer(conversation):
+    """Answers in plain text, without a code block: MetaMathQA's and SmolTalk's (not TinyGSM's, MBPP's, Magicoder's)."""
+    last = conversation["messages"][-1]
+    return last["role"] == "assistant" and isinstance(last["content"], str) and "```" not in last["content"]
 
 
 def is_calculation(left):
@@ -127,12 +134,12 @@ def token_strings(tokenizer):
 
 def adjust_mask(conversation, ids, mask, tok_strs, level=0, open_mask=False):
     """Return (mask, counts): the loss mask of a rendered conversation with the tokens chosen by level and open_mask
-    set to 0, and how many places of each of KINDS that was, then how many tokens. Conversations other than
-    MetaMathQA's and GSM8K's are returned unchanged. Only supervised tokens (mask 1) can be masked, so prompts and
-    calculator outputs are never touched."""
+    set to 0, and how many places of each of KINDS that was, then how many tokens. Answers with code are returned
+    unchanged. Only supervised tokens (mask 1) can be masked, so prompts and calculator outputs are never touched."""
     counts = [0] * (len(KINDS) + 1)
     metamath = is_metamath_answer(conversation)
-    if not (metamath or (level >= 2 and is_gsm8k_answer(conversation))) or 1 not in mask:
+    other = level >= 2 and (is_gsm8k_answer(conversation) or is_text_answer(conversation))
+    if not (metamath or other) or 1 not in mask:
         return mask, counts
     first = mask.index(1)
     pieces = [tok_strs[t] for t in ids[first:]]
