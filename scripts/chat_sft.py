@@ -35,6 +35,7 @@ from scripts.evaluate import run_suite, summarize
 from tasks.eval_suite import load_suite, format_summary
 from tasks.registry import build_sft_mixture, mixture_sources
 from nanochat.datapipe import fingerprints
+from nanochat.sft_masks import token_strings, mask_calc_results, is_metamath_answer, show_masked
 import random
 from dataclasses import asdict
 
@@ -74,6 +75,9 @@ parser.add_argument("--val-suite", type=str, default="data/val", help="validatio
 parser.add_argument("--save-every", type=int, default=-1, help="save a checkpoint every N steps (-1 = only at the end)")
 # Data mixture
 parser.add_argument("--mixture", type=str, default="gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1", help="SFT mixture over built SFT sources, see tasks/registry.py")
+# Loss masks and weights (the training data itself is unchanged)
+parser.add_argument("--calc-mask", type=int, default=0, help="1 = exclude the results of written-out calculations in MetaMathQA answers ('48 + 24 = 72': 72) from the training loss, see nanochat/sft_masks.py")
+parser.add_argument("--tool-weight", type=float, default=1.0, help="loss weight of the calculator-call token <|python_start|> (1 = plain mean)")
 args = parser.parse_args()
 user_config = vars(args).copy()
 # -----------------------------------------------------------------------------
@@ -177,6 +181,30 @@ train_dataset, val_dataset, mixture_desc = build_sft_mixture(args.mixture)
 print0(f"Training mixture: {len(train_dataset):,} rows: {mixture_desc}")
 print0(f"Held-out val mixture (for val bpb): {len(val_dataset):,} rows")
 
+# calc-mask: report what it masks on the first training rows (it applies to the training split only)
+tok_strs = token_strings(tokenizer) if args.calc_mask else None
+if args.calc_mask:
+    n_rows = min(2000, len(train_dataset))
+    n_mm = n_results = n_tokens = n_supervised = 0
+    shown = 0
+    for i in range(n_rows):
+        conversation = train_dataset[i]
+        ids, mask = tokenizer.render_conversation(conversation, max_tokens=args.max_seq_len + 1)
+        new_mask, results, tokens = mask_calc_results(conversation, ids, mask, tok_strs)
+        if is_metamath_answer(conversation):
+            n_mm += 1
+            n_supervised += sum(mask)
+        n_results += results
+        n_tokens += tokens
+        if results and shown < 2:
+            print0(f"calc-mask example (masked tokens in brackets): {show_masked(ids, mask, new_mask, tok_strs)}")
+            shown += 1
+    print0(f"calc-mask: in the first {n_rows} training rows, {n_mm} are MetaMathQA answers; {n_results} calculation results "
+           f"masked ({n_tokens} tokens, {100 * n_tokens / max(n_supervised, 1):.2f}% of their supervised tokens)")
+python_start_id = tokenizer.encode_special("<|python_start|>")
+if args.tool_weight != 1.0:
+    print0(f"tool-weight: the loss on <|python_start|> (token {python_start_id}) is weighted x{args.tool_weight}")
+
 # Validation-suite scoring (greedy decoding) for checkpoint selection
 val_items = []
 if args.val_every != -1:
@@ -222,6 +250,8 @@ def sft_data_generator_bos_bestfit(split, buffer_size=100):
             # truncate to the row capacity: a longer conversation would never fit in a row, and once the buffer
             # is full of such conversations every row would be pure padding (NaN loss, no progress)
             ids, mask = tokenizer.render_conversation(conversation, max_tokens=row_capacity)
+            if args.calc_mask and split == "train":
+                mask, _, _ = mask_calc_results(conversation, ids, mask, tok_strs)
             conv_buffer.append((ids, mask))
             cursor += ddp_world_size
             if cursor >= dataset_size:
@@ -424,7 +454,14 @@ while True:
     synchronize()
     t0 = time.time()
     for micro_step in range(grad_accum_steps):
-        loss = model(x, y)
+        if args.tool_weight != 1.0:
+            # mean over supervised tokens, with calculator-call targets counted tool_weight times
+            per_token = model(x, y, loss_reduction='none')
+            flat_y = y.reshape(-1)
+            weights = torch.where(flat_y == python_start_id, args.tool_weight, 1.0)
+            loss = (per_token * weights).sum() / (flat_y != -1).sum().clamp(min=1)
+        else:
+            loss = model(x, y)
         train_loss = loss.detach() # for logging
         loss = loss / grad_accum_steps # each .backward() is a grad sum => normalize loss here
         if scaler is not None:
