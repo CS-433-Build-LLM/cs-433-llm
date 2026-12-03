@@ -79,6 +79,7 @@ parser.add_argument("--mixture", type=str, default="gsm8k:4,mbpp:8,tinygsm:1,smo
 parser.add_argument("--calc-mask", type=int, default=0, choices=[0, 1, 2, 3], help="exclude computed numbers in the math answers ('48 + 24 = 72': 72) from the training loss; the levels are described in nanochat/sft_masks.py (0 = off)")
 parser.add_argument("--open-mask", type=int, default=0, choices=[0, 1], help="1 = exclude the first sentence of MetaMathQA answers that start by naming an unknown ('Let's call the number x') from the training loss, see nanochat/sft_masks.py")
 parser.add_argument("--tool-weight", type=float, default=1.0, help="loss weight of the calculator-call token <|python_start|> (1 = plain mean)")
+parser.add_argument("--stop-weight", type=float, default=1.0, help="loss weight of '####', the marker before the final answer (its first token; 1 = plain mean): above 1, the model stops calculating more readily")
 args = parser.parse_args()
 user_config = vars(args).copy()
 # -----------------------------------------------------------------------------
@@ -206,9 +207,15 @@ if use_masks:
     for source, (rows, supervised, *counts, n_tokens) in totals.items():
         print0(f"calc-mask level {args.calc_mask}, open-mask {args.open_mask}: in the first {n_rows} training rows, {rows} {source} answers; masked "
                + ", ".join(f"{n} {kind}" for n, kind in zip(counts, KINDS)) + f" ({n_tokens} tokens, {100 * n_tokens / max(supervised, 1):.2f}% of their supervised tokens)")
-python_start_id = tokenizer.encode_special("<|python_start|>")
-if args.tool_weight != 1.0:
-    print0(f"tool-weight: the loss on <|python_start|> (token {python_start_id}) is weighted x{args.tool_weight}")
+# Loss weights of single tokens (--tool-weight, --stop-weight); every other token counts once
+token_weights = None
+if args.tool_weight != 1.0 or args.stop_weight != 1.0:
+    python_start_id, stop_id = tokenizer.encode_special("<|python_start|>"), tokenizer.encode("####")[0]
+    token_weights = torch.ones(tokenizer.get_vocab_size(), device=device)
+    token_weights[python_start_id] = args.tool_weight
+    token_weights[stop_id] = args.stop_weight
+    print0(f"tool-weight: the loss on <|python_start|> (token {python_start_id}) is weighted x{args.tool_weight}, "
+           f"on {tokenizer.decode([stop_id])!r} (token {stop_id}, the start of '####') x{args.stop_weight}")
 
 # Validation-suite scoring (greedy decoding) for checkpoint selection
 val_items = []
@@ -459,11 +466,11 @@ while True:
     synchronize()
     t0 = time.time()
     for micro_step in range(grad_accum_steps):
-        if args.tool_weight != 1.0:
-            # mean over supervised tokens, with calculator-call targets counted tool_weight times
+        if token_weights is not None:
+            # mean over supervised tokens, with the weighted targets counted weight times (ignored targets, -1, have loss 0)
             per_token = model(x, y, loss_reduction='none')
             flat_y = y.reshape(-1)
-            weights = torch.where(flat_y == python_start_id, args.tool_weight, 1.0)
+            weights = token_weights[flat_y.clamp(min=0)]
             loss = (per_token * weights).sum() / (flat_y != -1).sum().clamp(min=1)
         else:
             loss = model(x, y)
