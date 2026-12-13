@@ -1,0 +1,15 @@
+{
+  "team": "CS-433 team",
+  "sources": [
+    {"name": "fineweb", "how_used": "Pretraining, weight 0.5 of the mixture (configs/mixtures/example_math_code.json): the first 4 shards of the FineWeb 10BT sample. The fixed tokenizer is trained on it."},
+    {"name": "finemath", "how_used": "Pretraining, weight 0.3: the first 5 shards of FineMath-4+."},
+    {"name": "codeparrot", "how_used": "Pretraining, weight 0.2: the first 4 shards of CodeParrot-clean."},
+    {"name": "gsm8k", "how_used": "Fine-tuning, 2 epochs, with its calculator tool calls (computed numbers are masked out of the loss, --calc-mask=2). RL: the fixed GSM8K problems of the course pipeline (prepare_data --rl), 6e7 math tokens."},
+    {"name": "mbpp", "how_used": "Fine-tuning, 8 epochs (the train, prompt and validation splits; never the test split)."},
+    {"name": "tinygsm_all", "how_used": "Fine-tuning, 2 epochs: the catalog's TinyGSM shard, Python solutions in the python_math format."},
+    {"name": "metamathqa", "how_used": "Fine-tuning, 2 epochs: the GSM8K-derived subset. Computed numbers, and the first sentence of answers that open by naming an unknown, are masked out of the loss (--calc-mask=2 --open-mask=1)."},
+    {"name": "tinygsm_change", "how_used": "Fine-tuning, 32 epochs: the TinyGSM problems selected by post_filters:tinygsm_change, short stories solved with one or two additions or subtractions that ask for the change ('... now has 212. How many did he buy?'), a problem type of python_math that the models often got wrong."},
+    {"name": "pyfunc", "how_used": "Fine-tuning, 4 epochs: the SmolTalk conversations selected by post_filters:python_function, one question that names Python and an answer whose first code block is a short top-level function (at most 25 lines, no class, no input()), the shape of mbpp_easy."}
+  ],
+  "notes": "All training data comes from the course catalog and is built by scripts/prepare_data.py: configs/data/final.json for pretraining and fine-tuning, --rl for the fixed RL problems. We only select: two fine-tuning sources are subsets chosen by rule-based filters (post_filters.py); no document is generated, rewritten or changed, and no model scores or selects data (C_data = 0). Pretraining mixes FineWeb, FineMath and CodeParrot 0.5 / 0.3 / 0.2. Fine-tuning weights are epochs over each source (gsm8k 2, mbpp 8, tinygsm_all 2, metamathqa 2, tinygsm_change 32, pyfunc 4); the loss masks change which tokens are trained on, not the data. The validation suite (data/val) is used only for evaluation and for choosing checkpoints, never for training. Decontamination against the validation suite is the pipeline's own; the removed counts are listed per source."
+}
