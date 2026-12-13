@@ -30,11 +30,14 @@ per problem; [results/tok1-tok1-c3-r1-6e7-step001134.json](results/tok1-tok1-c3-
 score is optimistic. What the recipe gives without that selection, computed from [results/](results/) by
 `python experiments/analysis/recipe_spread.py`:
 
-- RL alone, repeated from the same fine-tuned and averaged model: 57.75 ± 1.28 (mean ± standard deviation, 5 draws
-  with 6 × 10⁷ math tokens, the submitted one included) and 57.64 ± 0.94 (10 draws with 4 × 10⁷ tokens).
-- The whole recipe from fine-tuning on: **53.33 ± 3.55** over 17 fine-tuning runs, each scored by the mean of its RL
-  draws with 4 × 10⁷ tokens (which score like 6 × 10⁷ on the same model, above). All 17 start from the same pretrained
-  model; a run from scratch also draws a new pretraining.
+- RL alone, repeated from the same fine-tuned and averaged model once it had been chosen: 57.75 ± 1.28 (mean ±
+  standard deviation, 5 draws with 6 × 10⁷ math tokens, the submitted one included) and 57.44 ± 0.74 (9 draws with
+  4 × 10⁷ tokens; its first draw, 59.40, is left out, since that high score is why it was repeated).
+- The whole recipe from fine-tuning on: **53.61 ± 3.89** over 17 fine-tuning runs, each scored by its first RL draw
+  with 4 × 10⁷ tokens (which score like 6 × 10⁷ on the same model, above). The first draw is what one run of the
+  recipe gives. We drew again only from averages whose first draw was high, so scoring each run by the mean of its
+  draws (53.33 ± 3.55) pulls only high scores down. All 17 start from the same pretrained model; a run from scratch
+  also draws a new pretraining.
 
 ## The checkpoint
 
@@ -74,7 +77,7 @@ with GPUs (the model was trained on 4 NVIDIA L40S), and network access: `uv` ins
 In the original runs of these stages on 4 L40S, pretraining took 92 minutes, fine-tuning 26 and RL 55; with data,
 evaluation and packaging, expect 3 to 4 hours in all. Other GPU counts work (`NPROC` must divide 16 for RL; pretraining and
 fine-tuning use the same count, since fine-tuning continues the pretraining optimizer), but every count, like every
-repeat, changes the bf16 numerics: a rebuilt model is expected within the spread above (53.33 ± 3.55), not at 59.62.
+repeat, changes the bf16 numerics: a rebuilt model is expected within the spread above (53.61 ± 3.89), not at 59.62.
 
 What has been checked so far: `tests/test_runner.py` runs the runner with stand-in launchers and checks every command,
 its arguments and their order; the submitted model's ledger names exactly the sources of `configs/data/final.json`
@@ -121,7 +124,7 @@ command, and [results/](results/) holds the evaluation of every model they train
 5. Code and math data: the filtered sources above, and the epochs of GSM8K (2) and Python functions (4).
 6. RL: math tokens help, code tokens did not; 6 × 10⁷ tokens.
 7. Checkpoint averaging within one fine-tuning run [9, 10]: W1311 beats plain RL from the final fine-tuning step by
-   +1.16 points on average (standard error 0.39, better in 8 of 9 paired runs;
+   +1.69 points on average (standard error 0.54, better in 8 of 9 paired runs, first RL draws;
    `experiments/analysis/recipe_spread.py`).
 8. Final candidates: repeats of the recipe, from which we picked the best by hand on the validation suite.
 
