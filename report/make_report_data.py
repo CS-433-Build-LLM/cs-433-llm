@@ -406,7 +406,7 @@ def figure_progression(starts, ends, w_rows):
     ax.set_xlim(0, 62)
     ax.grid(axis="x", lw=0.3, color="0.85")
     fig.tight_layout(pad=0.3)
-    fig.savefig(os.path.join(FIGURES, "progression.pdf"))
+    fig.savefig(os.path.join(FIGURES, "progression.pdf"), metadata={"CreationDate": None})  # no date: the same bytes on every run
     plt.close(fig)
 
 
@@ -425,7 +425,7 @@ def figure_averaging(pairs, plain, recipe):
     ax.legend(loc="upper left", frameon=False)
     ax.grid(axis="y", lw=0.3, color="0.85")
     fig.tight_layout(pad=0.3)
-    fig.savefig(os.path.join(FIGURES, "averaging.pdf"))
+    fig.savefig(os.path.join(FIGURES, "averaging.pdf"), metadata={"CreationDate": None})  # no date: the same bytes on every run
     plt.close(fig)
 
 
@@ -447,7 +447,7 @@ def figure_spread(first, r4, r6, picked):
     ax.legend(loc="lower right", frameon=False)
     ax.grid(axis="y", lw=0.3, color="0.85")
     fig.tight_layout(pad=0.3)
-    fig.savefig(os.path.join(FIGURES, "spread.pdf"))
+    fig.savefig(os.path.join(FIGURES, "spread.pdf"), metadata={"CreationDate": None})  # no date: the same bytes on every run
     plt.close(fig)
 
 
