@@ -1,0 +1,16 @@
+{
+  "comment": "Every data source of the submitted model, under the names and specs it was trained with (the source names and specs are part of each fingerprint). Pretraining: FineWeb, FineMath and CodeParrot, mixed by configs/mixtures/example_math_code.json. Fine-tuning: GSM8K, MBPP, TinyGSM, MetaMathQA, and two subsets chosen by the selection filters of post_filters.py. The RL problems are fixed and built separately (python -m scripts.prepare_data --rl). Build: python -m scripts.prepare_data --config configs/data/final.json",
+  "pretrain": {
+    "fineweb": {"registry": "fineweb", "num_shards": 4},
+    "finemath": {"registry": "finemath", "num_shards": 5},
+    "codeparrot": {"registry": "codeparrot", "num_shards": 4}
+  },
+  "sft": {
+    "gsm8k": {"registry": "gsm8k"},
+    "mbpp": {"registry": "mbpp"},
+    "tinygsm_all": {"registry": "tinygsm"},
+    "metamathqa": {"registry": "metamathqa"},
+    "tinygsm_change": {"registry": "tinygsm", "filter": "post_filters:tinygsm_change"},
+    "pyfunc": {"registry": "smoltalk", "filter": "post_filters:python_function"}
+  }
+}

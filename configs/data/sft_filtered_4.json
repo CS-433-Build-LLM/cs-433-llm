@@ -1,0 +1,9 @@
+{
+  "comment": "The sources of calc4, chosen by selection filters of post_filters.py: metamathqa_plain (MetaMathQA without algebra, backward problems and raw calculator annotations: 125,739 answers), metamathqa_one (problems solved with exactly one calculation: 1,938), smoltalk_arith (SmolTalk conversations that start with plain arithmetic: about 50) and gsm8k_words (GSM8K answers with a calculator call right after an operation written in words: a few dozen). Build: python -m scripts.prepare_data --config configs/data/sft_filtered_4.json",
+  "sft": {
+    "metamathqa_plain": {"registry": "metamathqa", "filter": "post_filters:metamathqa_plain"},
+    "metamathqa_one": {"registry": "metamathqa", "filter": "post_filters:metamathqa_one"},
+    "smoltalk_arith": {"registry": "smoltalk", "filter": "post_filters:smoltalk_arith"},
+    "gsm8k_words": {"registry": "gsm8k", "filter": "post_filters:gsm8k_words"}
+  }
+}

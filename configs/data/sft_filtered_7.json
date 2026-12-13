@@ -1,0 +1,6 @@
+{
+  "comment": "Short Python functions for mbpp_easy, chosen by the selection filter post_filters:python_function (one question that names Python, an answer whose first code block is a short top-level function: at most 25 lines, no class, no input(), answer at most 2,000 characters). In SmolTalk (smol-smoltalk) the probe found 42,795 such conversations, 41,843 of them from StarCoder2 Self-OSS-Instruct and 950 from OpenHermes; code 1-3 lines 5,485, 4-6 11,979, 7-10 14,511, 11-25 10,820; answers ~180 tokens (median 709 characters). Magicoder's matches (11,932) are long project tasks unlike MBPP, so they are left out. The calculator masks never touch answers with a code block. Build: python -m scripts.prepare_data --config configs/data/sft_filtered_7.json",
+  "sft": {
+    "pyfunc": {"registry": "smoltalk", "filter": "post_filters:python_function"}
+  }
+}

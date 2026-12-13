@@ -1,0 +1,6 @@
+{
+  "comment": "MetaMathQA answers that end in a negative number, chosen by the selection filter post_filters:metamathqa_negative: 77 answers (probe7), rewordings of 3 problems (two average temperatures, one sum of consecutive odd integers). The arithmetic subset has 25 negative answers in 200 and the models get almost none right. Build: python -m scripts.prepare_data --config configs/data/sft_filtered_6.json",
+  "sft": {
+    "metamathqa_negative": {"registry": "metamathqa", "filter": "post_filters:metamathqa_negative"}
+  }
+}

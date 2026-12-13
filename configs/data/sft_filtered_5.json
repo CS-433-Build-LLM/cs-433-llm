@@ -1,0 +1,8 @@
+{
+  "comment": "TinyGSM by problem type, for the python_math subset, chosen by selection filters of post_filters.py: tinygsm_start and tinygsm_change (short plus/minus problems with two or three numbers that ask for the start or for the change, the types python_math fails on; about 0.02% of TinyGSM with the first, stricter version) and tinygsm_easy (short problems with exactly one operation, without floor division). Build: python -m scripts.prepare_data --config configs/data/sft_filtered_5.json",
+  "sft": {
+    "tinygsm_start": {"registry": "tinygsm", "filter": "post_filters:tinygsm_start"},
+    "tinygsm_change": {"registry": "tinygsm", "filter": "post_filters:tinygsm_change"},
+    "tinygsm_easy": {"registry": "tinygsm", "filter": "post_filters:tinygsm_easy", "max_docs": 100000}
+  }
+}

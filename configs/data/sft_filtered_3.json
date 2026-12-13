@@ -1,0 +1,7 @@
+{
+  "comment": "Problems solved with exactly one calculation, chosen by the selection filters gsm8k_one and metamathqa_one of post_filters.py: 'compute once, then stop', for the arithmetic subset. In calc1 the models often kept calculating after the calculator had given the right answer. Build: python -m scripts.prepare_data --config configs/data/sft_filtered_3.json",
+  "sft": {
+    "gsm8k_one": {"registry": "gsm8k", "filter": "post_filters:gsm8k_one"},
+    "metamathqa_one": {"registry": "metamathqa", "filter": "post_filters:metamathqa_one"}
+  }
+}

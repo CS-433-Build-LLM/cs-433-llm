@@ -1,0 +1,8 @@
+{
+  "comment": "Subsets of catalog post-training sources, chosen by the selection filters of post_filters.py, which mirror the published definitions of the evaluation subsets: gsm8k_short (at most 2 calculator calls, like gsm8k_easy), mbpp_short (reference solution of at most 3 lines, like mbpp_easy), metamathqa_short (forward problems with at most 2 equations). Build: python -m scripts.prepare_data --config configs/data/sft_filtered.json",
+  "sft": {
+    "gsm8k_short": {"registry": "gsm8k", "filter": "post_filters:gsm8k_short"},
+    "mbpp_short": {"registry": "mbpp", "filter": "post_filters:mbpp_short"},
+    "metamathqa_short": {"registry": "metamathqa", "filter": "post_filters:metamathqa_short"}
+  }
+}

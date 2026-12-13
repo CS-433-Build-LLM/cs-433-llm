@@ -1,0 +1,6 @@
+{
+  "comment": "MetaMathQA without its backward-reasoning kinds ('... what is the value of unknown variable x?', about a third of it), chosen by the selection filter metamathqa_forward of post_filters.py. Kept apart from sft_filtered.json, whose sources are built and locked. Build: python -m scripts.prepare_data --config configs/data/sft_filtered_2.json",
+  "sft": {
+    "metamathqa_fwd": {"registry": "metamathqa", "filter": "post_filters:metamathqa_forward"}
+  }
+}

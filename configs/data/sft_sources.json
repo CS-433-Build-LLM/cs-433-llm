@@ -1,0 +1,8 @@
+{
+  "comment": "Post-training catalog sources at full size, under names of their own so the baseline's tinygsm (21K) and smoltalk (46K) stay as they are. For the fine-tuning studies: a weight below 1 takes the first part of a source, e.g. tinygsm_all:0.15 for about 100K problems. Build: python -m scripts.prepare_data --config configs/data/sft_sources.json",
+  "sft": {
+    "tinygsm_all": {"registry": "tinygsm"},
+    "metamathqa": {"registry": "metamathqa"},
+    "magicoder": {"registry": "magicoder"}
+  }
+}
