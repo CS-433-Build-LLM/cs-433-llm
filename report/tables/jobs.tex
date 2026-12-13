@@ -1,0 +1,110 @@
+\begin{longtable}{@{}lrp{7.0cm}p{5.6cm}@{}}
+\caption{Every job, in the order of \texttt{experiments/README.md}. GPU-hours: elapsed time $\times$ 4 GPUs (results/jobs.tsv). RL: the last checkpoint of each finished run.}\label{tab:jobs} \\
+\toprule
+Job & GPU-h & Fine-tuned or base models: variant, mean$\pm$sd ($n$) & RL: start, tokens, mean$\pm$sd ($n$) \\
+\midrule
+\endfirsthead
+\toprule
+Job & GPU-h & Fine-tuned or base models: variant, mean$\pm$sd ($n$) & RL: start, tokens, mean$\pm$sd ($n$) \\
+\midrule
+\endhead
+\multicolumn{4}{@{}l}{\emph{Baseline and data}} \\
+baseline-d12 & 5 & d12\_baseline 5.3 (1) & -- \\
+sft-rerun-2 & 0 & sft-rerun-2 6.3 (1) & -- \\
+eval-baseline-again & 0 & eval-baseline-again 5.3 (1) & -- \\
+errors-baseline & 0 & -- & -- \\
+data-mathcode & 1 & -- & -- \\
+\multicolumn{4}{@{}l}{\emph{Fine-tuning data screens on d12}} \\
+study1 & 4 & tg300k 18.7$\pm$0.8 (2); mmqa100 18.7$\pm$0.1 (2); mmqa25 13.5$\pm$0.8 (2); tg100k 13.0$\pm$0.0 (2); nosmol 11.0$\pm$0.7 (2); gsm8k8 10.7$\pm$1.3 (2); magic 10.7$\pm$0.5 (2); mbpp16 10.6$\pm$0.1 (2); s0 10.3$\pm$1.2 (2) & -- \\
+errors-study1 & 0 & -- & -- \\
+study2 & 5 & tgall-mmqa2-nosmol 31.3$\pm$0.1 (2); bothall-nosmol 28.7$\pm$0.6 (2); bothall 27.7$\pm$1.2 (2); both-nosmol 25.0$\pm$0.7 (2); tg300k-nosmol 20.0$\pm$0.5 (2); mmqa100-nosmol 16.0$\pm$1.9 (2) & -- \\
+rl-pilot-1 & 4 & -- & from d12-mathcode (10.3) RL 17.3 (1) \\
+rl-s2best-1 & 3 & -- & from study2-tgall-mmqa2-nosmol-r2 (31.4) RL 31.0 (1) \\
+rl-s2best-math & 2 & -- & from study2-tgall-mmqa2-nosmol-r2 (31.4) RL 29.8 (1) \\
+study3 & 12 & tg2 32.9$\pm$0.3 (2); b256 32.5$\pm$0.2 (2); b128 30.4$\pm$0.3 (2); magic 29.7$\pm$0.8 (2); gsm16 28.5$\pm$1.5 (2); mmqa4 27.9$\pm$0.3 (2); gsm64 26.8$\pm$1.4 (2) & -- \\
+errors-study3 & 0 & -- & -- \\
+rl-s3best-1 & 3 & -- & from study3-tg2-r1 (33.1) RL 32.1 (1) \\
+study4 & 7 & allshort 30.9$\pm$1.6 (2); mshort64 29.7$\pm$2.1 (2); mmshort2 29.3$\pm$1.2 (2); gshort128 28.6$\pm$0.1 (2); gshort32 28.2$\pm$1.1 (2) & -- \\
+study5 & 5 & lr12 30.4$\pm$2.5 (2); lr16 29.2$\pm$1.5 (2); lr04 27.4$\pm$1.2 (2); noopt 27.1$\pm$0.3 (2) & -- \\
+study6 & 9 & tg2b256 36.3$\pm$0.9 (2); tg2 31.9$\pm$1.0 (2); tg3 30.7$\pm$0.2 (2); tg2fwd 29.3$\pm$0.9 (2) & -- \\
+study7 & 1 & g4m8lr02 31.4$\pm$0.1 (2); g4 29.1$\pm$0.5 (2); g4m8 28.6$\pm$0.2 (2); g16m8 26.8$\pm$2.4 (2) & -- \\
+study8 & 4 & tg2b256 34.9$\pm$0.8 (2); tg2 33.2$\pm$1.5 (2) & -- \\
+study9 & 1 & rsgmf 32.3$\pm$0.5 (2); rtgmf04 32.1$\pm$0.4 (2); rtg 31.7$\pm$0.3 (2); rtgmf 30.4$\pm$0.6 (2) & -- \\
+study10 & 10 & tg2b128 34.2$\pm$0.1 (2); b256lr12 34.1$\pm$0.6 (2); b256lr05 33.9$\pm$1.2 (2); tg2b256 33.8$\pm$0.6 (2) & -- \\
+study11 & 6 & tg3b256 33.4$\pm$1.3 (2); mm3b256 32.2$\pm$0.6 (2) & -- \\
+study12 & 2 & tg2b256 34.0$\pm$1.5 (2) & -- \\
+soup1 & 0 & d14-x4 35.9 (1); long-x2 35.9 (1); d12-x2 32.4$\pm$1.5 (2); d12-x4 32.2 (1); d16-x4 31.4 (1); d12-hp5 25.5 (1); fw-x2 11.1 (1) & -- \\
+evalsave1 & 2 & -- & -- \\
+\multicolumn{4}{@{}l}{\emph{Pretraining mixture, length and model size}} \\
+d12-mathcode & 3 & d12-mathcode 10.3 (1) & -- \\
+d12-mathcode-2x & 7 & d12-mathcode-2x 31.9 (1) & -- \\
+rl-d12x2-1 & 3 & -- & from d12-mathcode-2x (31.9) RL 31.9 (1) \\
+d12-half & 4 & tg2b256 32.8$\pm$1.8 (2) & -- \\
+d12-quarter & 3 & tg2b256 29.8$\pm$1.3 (2) & -- \\
+d12-math60 & 7 & tg2b256 31.4$\pm$1.0 (3) & -- \\
+d12-code40 & 7 & tg2b256 32.7$\pm$1.0 (3) & -- \\
+d12-control & 2 & tg2b256 32.3$\pm$1.6 (2) & -- \\
+d12-flr08 & 6 & tg2b256 32.4$\pm$1.0 (3) & -- \\
+d12x2-seeds & 5 & tg2b256 34.0$\pm$0.5 (4) & -- \\
+d14-mathcode & 10 & tg2b256 35.8$\pm$1.9 (2) & -- \\
+d14-seeds & 3 & tg2b256 35.2$\pm$1.4 (2) & -- \\
+d14-seeds2 & 7 & tg2b256 34.3$\pm$1.0 (4) & -- \\
+d16-mathcode & 10 & tg2b256 31.9$\pm$1.2 (2) & -- \\
+d16-seeds & 4 & tg2b256 35.3$\pm$0.6 (2) & -- \\
+d18-mathcode & 11 & tg2b256 34.1$\pm$1.2 (2) & -- \\
+d14b & 15 & m2openc 40.5$\pm$0.2 (2) & d14b-m2openc 4e7 46.8$\pm$0.4 (2) \\
+d14c & 15 & m2opencw1 39.2$\pm$1.6 (2) & d14c-m2opencw1 4e7 46.5$\pm$4.5 (2) \\
+\multicolumn{4}{@{}l}{\emph{Calculator loss masks and stopping}} \\
+calc1 & 20 & calcmaskw5 35.2$\pm$1.1 (3); calcmaskw20 34.4$\pm$3.1 (3); calcmask 33.2$\pm$0.9 (3) & -- \\
+rl-calc1 & 2 & -- & rl-calc1-w20 RL 41.9 (1) \\
+calc2 & 16 & m2open 40.9$\pm$1.1 (3); m2 37.7$\pm$1.7 (3); m3 37.3$\pm$1.7 (3) & -- \\
+calc4 & 20 & plain 39.7$\pm$3.1 (2); words 37.7$\pm$1.1 (2); combo3 37.3$\pm$2.8 (2); one 37.2$\pm$0.9 (2); comboa 36.6$\pm$1.9 (2); combo 35.5$\pm$1.3 (2) & -- \\
+calc5 & 10 & plain 41.1$\pm$2.2 (3); m2open 39.7$\pm$1.4 (3) & -- \\
+rl2 & 7 & -- & calc5-plain 2e7 44.7 (1); calc5-plain 4e7 46.8 (1); calc2-m2open 2e7 49.0 (1) \\
+stop1 & 15 & stop3 39.9$\pm$0.6 (3); stop8 38.6$\pm$1.4 (3); one 36.0$\pm$0.0 (3) & -- \\
+abl1 & 16 & mask 40.9$\pm$0.6 (3); w5 31.3$\pm$1.2 (3); none 30.6$\pm$2.1 (3) & abl1-none 2e7 30.8 (1) \\
+\multicolumn{4}{@{}l}{\emph{Code and math data, RL dose}} \\
+code1 & 16 & sce 36.2$\pm$1.8 (3); sc 35.2$\pm$0.7 (3); easy 33.8$\pm$0.3 (3) & -- \\
+code3 & 10 & m2openc 43.4$\pm$4.8 (3); plainc 40.2$\pm$2.7 (3) & -- \\
+code4 & 14 & m2openc 41.4$\pm$2.2 (3) & code4-m2openc 4e7 47.4$\pm$0.6 (3) \\
+rl4 & 8 & -- & calc5-m2open 2e7 46.2$\pm$0.7 (2); calc2-m2open 2e7 48.7 (1); calc5-plain 2e7 46.0$\pm$3.2 (2) \\
+rl5 & 14 & -- & calc2-m2open 4e7 52.1 (1); calc2-m2open 8e7 51.8 (1); calc5-plain 8e7 45.1 (1) \\
+rl6 & 5 & -- & code3-m2openc 2e7 49.7$\pm$2.9 (3) \\
+rl7 & 12 & -- & calc2-m2open 4e7 48.6 (1); calc5-m2open 4e7 47.2 (1); calc2-m2open 4e7 + code 53.0 (1) \\
+rl8 & 9 & -- & code3-m2openc 4e7 50.8$\pm$3.5 (3) \\
+rl9 & 16 & -- & code3-m2openc 4e7 + code 47.2$\pm$2.2 (2) \\
+code5 & 14 & m2opencw1 42.4$\pm$2.3 (3) & code5-m2opencw1 4e7 49.8$\pm$1.1 (3) \\
+neg1 & 13 & neg20 40.7$\pm$1.8 (2); neg60 40.5$\pm$1.6 (2) & neg1-neg20 4e7 46.9 (1); neg1-neg60 4e7 47.1 (1) \\
+code6 & 13 & pyf1 43.1$\pm$3.3 (2); pyf2 42.7$\pm$0.0 (2) & code6-pyf2 4e7 50.9 (1); code6-pyf1 4e7 53.9 (1) \\
+code7 & 10 & gp4 48.1$\pm$4.9 (2) & code7-gp4 4e7 54.2$\pm$3.0 (2) \\
+code8 & 14 & gp4 44.8$\pm$2.1 (3) & code8-gp4 4e7 53.8$\pm$0.8 (3) \\
+code9 & 15 & gp6 44.7$\pm$2.8 (3) & code9-gp6 4e7 52.3$\pm$1.8 (3) \\
+combo2 & 16 & gp2 43.6$\pm$0.0 (2); wise 38.7$\pm$1.9 (2) & combo2-gp2 4e7 51.7$\pm$1.5 (2); combo2-wise 4e7 54.4$\pm$1.8 (2) \\
+combo3 & 15 & wise 43.3$\pm$1.1 (2); p2 41.7$\pm$0.4 (2) & combo3-p2 4e7 50.9$\pm$0.6 (2); combo3-wise 4e7 52.0$\pm$3.4 (2) \\
+combo4 & 16 & wise 41.8$\pm$2.2 (2); p4 39.8$\pm$1.3 (2) & combo4-p4 4e7 49.1$\pm$1.4 (2); combo4-wise 4e7 51.4$\pm$1.0 (2) \\
+dose1 & 18 & gsm2 47.2$\pm$3.5 (2); gsm1 38.7$\pm$2.1 (2) & dose1-gsm1 4e7 23.3$\pm$0.3 (2); dose1-gsm2 4e7 49.5$\pm$1.0 (2) \\
+neg2 & 19 & gpn20 43.2$\pm$4.6 (2); gpn60 41.3$\pm$0.9 (2) & neg2-gpn20 4e7 50.6$\pm$4.4 (2); neg2-gpn60 4e7 50.7$\pm$1.0 (2) \\
+\multicolumn{4}{@{}l}{\emph{Candidates and checkpoint averaging}} \\
+cand1 & 14 & m2opencw1 40.3$\pm$1.8 (3) & cand1-m2opencw1 4e7 47.6$\pm$0.7 (3) \\
+cand2 & 14 & m2opencw1 41.4$\pm$2.8 (3) & cand2-m2opencw1 4e7 49.6$\pm$2.3 (3) \\
+cand3 & 14 & m2opencw1 41.6$\pm$1.7 (3) & cand3-m2opencw1 4e7 50.0$\pm$1.6 (3) \\
+soup2 & 1 & avg-cand2r2 53.6 (1); avg-rl8r3 53.6 (1); x2-code3r3 53.2 (1); avg-rl5 52.3 (1); x2-calc2r2 52.0 (1); x3-code3r1 51.0 (1); avg-code5r2 50.4 (1); x2-code3r1 49.4 (1); x2-calc2r1 49.3 (1); avg-cand1r1 48.6 (1); x2-code3r2 47.9 (1); avg-cand1r2 46.6 (1); x2-calc5r3 46.4 (1); avg-code4r3 46.2 (1) & -- \\
+wise1 & 18 & wise25 43.5$\pm$4.6 (2); wise 42.9$\pm$0.3 (2); m2opencw1 40.6$\pm$2.2 (2); half 36.3$\pm$1.1 (2) & wise1-m2opencw1 4e7 48.3$\pm$0.3 (2); wise1-wise 4e7 50.1$\pm$2.2 (2); wise1-half 4e7 19.4 (1) \\
+wise2 & 16 & wise 46.9$\pm$2.7 (2); m2opencw1 41.8$\pm$0.6 (2) & wise2-m2opencw1 4e7 48.0$\pm$2.5 (2); wise2-wise 4e7 50.4$\pm$4.5 (2) \\
+cand10 & 18 & gp4 43.9$\pm$2.1 (6) & cand10-gp4 4e7 53.4$\pm$1.7 (2) \\
+late1 & 6 & s1748 43.7$\pm$2.1 (4) & late1-s1748 4e7 53.9$\pm$1.6 (2) \\
+crl1 & 17 & -- & cand10-gp4 4e7 + code 50.9$\pm$2.5 (2); code7-gp4 4e7 + code 57.4 (1) \\
+cand13 & 12 & gp4 43.8$\pm$3.1 (6) & -- \\
+fin1 & 6 & -- & cand13-gp4 4e7 53.7$\pm$2.4 (2) \\
+mild1 & 4 & w1311 45.8$\pm$3.0 (4) & mild1-w1311 4e7 57.3 (1) \\
+mild2 & 23 & w1311 44.0$\pm$2.3 (5) & mild1-w1311 4e7 56.2$\pm$2.8 (3); mild2-w1311 4e7 54.6$\pm$2.3 (5) \\
+mild4 & 23 & w1311 42.4$\pm$2.3 (8) & mild4-w1311 4e7 51.5$\pm$4.3 (8) \\
+soup3 & 20 & t3 47.3$\pm$2.7 (3); t4 47.1$\pm$3.0 (3) & soup3-t3 4e7 57.1$\pm$1.0 (3); mild1-w1311 4e7 57.9 (1); soup3-t4 4e7 56.9$\pm$0.8 (3) \\
+rep1 & 17 & c3 44.4$\pm$0.0 (4); c8 43.6$\pm$0.0 (2) & rep1-c3 4e7 57.4$\pm$1.0 (4); rep1-c8 4e7 54.8$\pm$0.8 (2) \\
+rep2 & 18 & c1 49.8$\pm$0.0 (2); c3 44.4$\pm$0.0 (4) & rep2-c3 4e7 57.4$\pm$0.7 (4); rep2-c1 4e7 56.2$\pm$0.3 (2) \\
+tok1 & 21 & c3 44.4$\pm$0.0 (5) & tok1-c3 6e7 57.8$\pm$1.3 (5) \\
+cand15 & 16 & gp4 45.4$\pm$2.7 (8); w1311 43.8$\pm$3.8 (8) & -- \\
+fin2 & -- & -- & -- \\
+fin3 & -- & -- & -- \\
+\bottomrule
+\end{longtable}

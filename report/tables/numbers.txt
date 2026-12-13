@@ -1,0 +1,173 @@
+pickScore                       59.62   tok1-tok1-c3-r1-6e7-step001134
+pickArith                       82.00   tok1-tok1-c3-r1-6e7-step001134
+pickGsm                         65.31   tok1-tok1-c3-r1-6e7-step001134
+pickPymath                      78.00   tok1-tok1-c3-r1-6e7-step001134
+pickMbpp                        13.19   tok1-tok1-c3-r1-6e7-step001134
+pickMath                        73.65   tok1-tok1-c3-r1-6e7-step001134
+pickCode                        45.59   tok1-tok1-c3-r1-6e7-step001134
+baseScore                        5.27   d12_baseline
+baseArith                        1.00   d12_baseline
+baseGsm                          4.08   d12_baseline
+basePymath                      16.00   d12_baseline
+baseMbpp                         0.00   d12_baseline
+baseMath                         2.54   d12_baseline
+baseCode                         8.00   d12_baseline
+sharePre                         74.7   tok1-tok1-c3-r1-6e7-step001134
+shareSft                         19.9   tok1-tok1-c3-r1-6e7-step001134
+shareRl                           3.3   tok1-tok1-c3-r1-6e7-step001134
+shareTotal                       97.9   tok1-tok1-c3-r1-6e7-step001134
+baseShareTotal                   35.2   d12_baseline
+gpuHours                          861   results/jobs.tsv
+jobsRan                            91   results/jobs.tsv
+noiseSd                           1.8   pooled sd of repeats of a fine-tuning variant
+noiseGroups                       116   variants with repeats
+noiseRuns                         279   their runs
+recipeN                            17   recipe_spread.py
+recipeDraws                        30   recipe_spread.py
+recipeMean                      53.61   recipe_spread.py: first draws
+recipeSd                         3.89   recipe_spread.py: first draws
+recipeMin                       43.37   recipe_spread.py
+recipeMax                       59.40   recipe_spread.py
+recipeMeanOfDraws               53.33   recipe_spread.py --draws mean
+recipeSdOfDraws                  3.55   recipe_spread.py --draws mean
+avgN                                9   recipe_spread.py section 3
+avgGain                       $+1.69$   recipe_spread.py section 3
+avgSe                            0.54   recipe_spread.py section 3
+avgPos                              8   recipe_spread.py section 3
+avgGainMean                   $+1.16$   recipe_spread.py section 3, --draws mean
+avgSeMean                        0.39   recipe_spread.py section 3, --draws mean
+pickFirst                       59.40   first RL draw of the chosen average (job mild2)
+repFourN                            9   RL draws of the chosen average
+repFourMean                     57.44   RL draws of the chosen average
+repFourSd                        0.74   RL draws of the chosen average
+repSixN                             5   RL draws of the chosen average
+repSixMean                      57.75   RL draws of the chosen average
+repSixSd                         1.28   RL draws of the chosen average
+repSixMax                       59.62   RL draws of the chosen average at 6e7 (the submitted one)
+rlRuns                            139   finished RL runs (an error analysis and step results)
+rlGain                        $+7.75$   plain RL 4e7 first draw minus its G2+P4 start
+rlGainSe                         0.57   same
+ablation Pretraining data: FineWeb 33.99 $\pm$ 1.53 (n 2) -> + FineMath, CodeParrot 32.25 $\pm$ 1.62 (n 2)
+ablMixC                         33.99   study12-tg2b256-r\d+
+ablMixV                         32.25   d12-control-tg2b256-r\d+
+ablMixD                       $-1.74$   d12-control-tg2b256-r\d+ minus study12-tg2b256-r\d+
+ablation Pretraining tokens: 1$\times$ 32.25 $\pm$ 1.62 (n 2) -> 2$\times$ 33.95 $\pm$ 0.54 (n 4)
+ablTokC                         32.25   d12-control-tg2b256-r\d+
+ablTokV                         33.95   d12x2-seeds-tg2b256-r\d+
+ablTokD                       $+1.70$   d12x2-seeds-tg2b256-r\d+ minus d12-control-tg2b256-r\d+
+ablation Model size: d12, 2$\times$ tokens 33.95 $\pm$ 0.54 (n 4) -> d14 34.89 $\pm$ 1.28 (n 8)
+ablSizeAC                       33.95   d12x2-seeds-tg2b256-r\d+
+ablSizeAV                       34.89   d14-(mathcode|seeds|seeds2)-tg2b256-r\d+
+ablSizeAD                     $+0.94$   d14-(mathcode|seeds|seeds2)-tg2b256-r\d+ minus d12x2-seeds-tg2b256-r\d+
+ablation (size): d14 34.89 $\pm$ 1.28 (n 8) -> d16 33.63 $\pm$ 2.09 (n 4)
+ablSizeBC                       34.89   d14-(mathcode|seeds|seeds2)-tg2b256-r\d+
+ablSizeBV                       33.63   d16-(mathcode|seeds)-tg2b256-r\d+
+ablSizeBD                     $-1.26$   d16-(mathcode|seeds)-tg2b256-r\d+ minus d14-(mathcode|seeds|seeds2)-tg2b256-r\d+
+ablation (size): d14 34.89 $\pm$ 1.28 (n 8) -> d18 34.15 $\pm$ 1.19 (n 2)
+ablSizeCC                       34.89   d14-(mathcode|seeds|seeds2)-tg2b256-r\d+
+ablSizeCV                       34.15   d18-mathcode-tg2b256-r\d+
+ablSizeCD                     $-0.74$   d18-mathcode-tg2b256-r\d+ minus d14-(mathcode|seeds|seeds2)-tg2b256-r\d+
+ablation Calculator loss mask: none 30.63 $\pm$ 2.07 (n 3) -> mask 40.89 $\pm$ 0.62 (n 3)
+ablMaskC                        30.63   abl1-none-r\d+
+ablMaskV                        40.89   abl1-mask-r\d+
+ablMaskD                     $+10.26$   abl1-mask-r\d+ minus abl1-none-r\d+
+ablation Tool-call loss weight: 1 30.63 $\pm$ 2.07 (n 3) -> 5 31.28 $\pm$ 1.23 (n 3)
+ablWeightC                      30.63   abl1-none-r\d+
+ablWeightV                      31.28   abl1-w5-r\d+
+ablWeightD                    $+0.66$   abl1-w5-r\d+ minus abl1-none-r\d+
+ablation GSM8K epochs: 1 38.70 $\pm$ 2.14 (n 2) -> 2 47.21 $\pm$ 3.48 (n 2)
+ablGsmC                         38.70   dose1-gsm1-r\d+
+ablGsmV                         47.21   dose1-gsm2-r\d+
+ablGsmD                       $+8.51$   dose1-gsm2-r\d+ minus dose1-gsm1-r\d+
+codeRlN                             3   crl1 vs plain RL, same start
+codeRlDiff                    $-1.31$   crl1 vs plain RL, same start
+codeRlArith                    $-6.2$   same
+RL dose 2e7 -> 4e7, paired by start (7): +1.22 (se 0.43), positive in 6: ['calc2-m2open-r1', 'calc2-m2open-r2', 'calc5-m2open-r3', 'calc5-plain-r1', 'code3-m2openc-r1', 'code3-m2openc-r2', 'code3-m2openc-r3']
+doseN                               7   math-only RL from the same start with 2e7 and 4e7 tokens
+doseDiff                      $+1.22$   same
+doseSe                           0.43   same
+dosePos                             6   same
+rlGainN                             9   plain RL 4e7 first draws paired with their G2+P4 start
+progression Starter baseline (d12)   n  2  5.77 $\pm$ 0.70
+progBase                         5.77   progression: Starter baseline (d12)
+progBaseN                           2   same
+progBaseSd                       0.70   same
+progression Math+code pretraining    n  1  10.30
+progMix                         10.30   progression: Math+code pretraining
+progMixN                            1   same
+progression Our fine-tuning data (d12) n  2  32.25 $\pm$ 1.62
+progFt                          32.25   progression: Our fine-tuning data (d12)
+progFtN                             2   same
+progFtSd                         1.62   same
+progression Depth 14                 n  8  34.89 $\pm$ 1.28
+progDeep                        34.89   progression: Depth 14
+progDeepN                           8   same
+progDeepSd                       1.28   same
+progression Calculator loss masks    n  3  40.95 $\pm$ 1.15
+progMask                        40.95   progression: Calculator loss masks
+progMaskN                           3   same
+progMaskSd                       1.15   same
+progression G2+P4 data, all runs     n 25  44.79 $\pm$ 2.81
+progGp                          44.79   progression: G2+P4 data, all runs
+progGpN                            25   same
+progGpSd                         2.81   same
+progression G2+P4, runs with both RL n  9  46.03 $\pm$ 2.46
+progPaired                      46.03   progression: G2+P4, runs with both RL
+progPairedN                         9   same
+progPairedSd                     2.46   same
+progression + RL from the final step n  9  53.78 $\pm$ 1.57
+progRl                          53.78   progression: + RL from the final step
+progRlN                             9   same
+progRlSd                         1.57   same
+progression + RL from the W1311 average n  9  55.47 $\pm$ 2.37
+progAvg                         55.47   progression: + RL from the W1311 average
+progAvgN                            9   same
+progAvgSd                        2.37   same
+progFtGain                       22.0   progression: fine-tuning data minus mixture
+dRlN                                4   depth-12 RL from strong fine-tuned models
+dRlStart                        31.95   same: start models
+dRlEnd                          31.20   same: last checkpoints
+docsGsmK                        7,100   data manifest
+docsMbpp                          446   data manifest
+docsMetamathqa                233,209   data manifest
+docsPyfunc                     42,294   data manifest
+docsTinygsmAll                679,132   data manifest
+docsTinygsmChange                 316   data manifest
+decontRemoved                      11   results/submission_data_manifest.json
+errArithCalc                      193   results/errors-tok1-tok1-c3-r1-6e7.txt
+errArithCalcRight                  24   results/errors-tok1-tok1-c3-r1-6e7.txt
+errArithWrong                      30   results/errors-tok1-tok1-c3-r1-6e7.txt
+errArithCut                         4   results/errors-tok1-tok1-c3-r1-6e7.txt
+errGsmCalc                        139   results/errors-tok1-tok1-c3-r1-6e7.txt
+errGsmWrong                        51   results/errors-tok1-tok1-c3-r1-6e7.txt
+errPyFail                          41   results/errors-tok1-tok1-c3-r1-6e7.txt
+errPySyntax                         3   results/errors-tok1-tok1-c3-r1-6e7.txt
+errMbppFail                        32   results/errors-tok1-tok1-c3-r1-6e7.txt
+errMbppSyntax                      23   results/errors-tok1-tok1-c3-r1-6e7.txt
+errMbppExc                         21   results/errors-tok1-tok1-c3-r1-6e7.txt
+errMbppCut                          2   results/errors-tok1-tok1-c3-r1-6e7.txt
+errMbppNoDef                        1   results/errors-tok1-tok1-c3-r1-6e7.txt
+calcArithNone                      10   errors of abl1-none-r\d+
+calcGsmNone                         6   errors of abl1-none-r\d+
+calcArithMask                     153   errors of abl1-mask-r\d+
+calcGsmMask                       141   errors of abl1-mask-r\d+
+negNegSft                     $-2.56$   Negative-answer problems (MetaMathQA, 20 or 60 epochs), fine-tuned
+negNegRl                      $-3.14$   Negative-answer problems (MetaMathQA, 20 or 60 epochs), + RL
+negPsixSft                    $-0.10$   Python functions 6 epochs instead of 4 (P6), fine-tuned
+negPsixRl                     $-1.47$   Python functions 6 epochs instead of 4 (P6), + RL
+negGfourSft                   $-4.98$   GSM8K 4 epochs instead of 2 (G4+P4), fine-tuned
+negGfourRl                    $-4.66$   GSM8K 4 epochs instead of 2 (G4+P4), + RL
+negStop                       $-1.66$   Loss weight 3 or 8 on the final-answer marker
+negLate                       $-1.41$   RL from fine-tuning step 1748 instead of the final step
+negTthree                     $-1.24$   Average of steps 1311, 1748, final (W1311 + 1748)
+negTfour                      $-1.41$   Average of steps 874 to final
+Negative-answer problems (MetaMathQA, 20 or 60 epochs), fine-tuned & G2+P4 (all runs) & 25/4 & 44.79 +- 2.81 & 42.24 +- 2.94 & $-2.56$ \\
+Negative-answer problems (MetaMathQA, 20 or 60 epochs), + RL & G2+P4 + RL (plain) & 9/4 & 53.78 +- 1.57 & 50.63 +- 2.58 & $-3.14$ \\
+Python functions 6 epochs instead of 4 (P6), fine-tuned & G2+P4 (all runs) & 25/3 & 44.79 +- 2.81 & 44.70 +- 2.82 & $-0.10$ \\
+Python functions 6 epochs instead of 4 (P6), + RL & G2+P4 + RL (plain) & 9/3 & 53.78 +- 1.57 & 52.31 +- 1.81 & $-1.47$ \\
+GSM8K 4 epochs instead of 2 (G4+P4), fine-tuned & G2+P4 (all runs) & 25/2 & 44.79 +- 2.81 & 39.81 +- 1.33 & $-4.98$ \\
+GSM8K 4 epochs instead of 2 (G4+P4), + RL & G2+P4 + RL (plain) & 9/2 & 53.78 +- 1.57 & 49.12 +- 1.45 & $-4.66$ \\
+Loss weight 3 or 8 on the final-answer marker & the same data, mask only & 3/6 & 40.89 +- 0.62 & 39.24 +- 1.18 & $-1.66$ \\
+RL from fine-tuning step 1748 instead of the final step & the same runs, final step & 2/2 & 55.26 +- 1.45 & 53.85 +- 1.57 & $-1.41$ (se 0.08) \\
+Average of steps 1311, 1748, final (W1311 + 1748) & the same runs, W1311 & 3/3 & 58.35 +- 1.04 & 57.10 +- 1.05 & $-1.24$ (se 0.81) \\
+Average of steps 874 to final & the same runs, W1311 & 3/3 & 58.35 +- 1.04 & 56.94 +- 0.82 & $-1.41$ (se 1.05) \\

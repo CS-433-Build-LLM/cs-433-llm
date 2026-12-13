@@ -128,7 +128,8 @@ command, and [results/](results/) holds the evaluation of every model they train
    `experiments/analysis/recipe_spread.py`).
 8. Final candidates: repeats of the recipe, from which we picked the best by hand on the validation suite.
 
-The report describes each decision with its controlled comparison and noise level.
+The report ([report/report.pdf](report/report.pdf)) describes each decision with its controlled comparison and
+noise level.
 
 ## What we changed and added
 
@@ -144,6 +145,7 @@ Compared with the starter kit (branch `upstream`); none of the course's fixed fi
 | `scripts/soup.py` | Uniform average of checkpoints, with the ledger of the runs they come from (a run counted once) |
 | `experiments/` | The tooling of every study, its variants and averages files, and the index of every job |
 | `results/` | The official evaluation of every model of the studies, and the error analyses |
+| `report/` | The report (`report.pdf`), its LaTeX source, and `make_report_data.py`, which computes every table, figure and number of the report from `results/` |
 | `configs/data/` (other files) | The data configs of the studies |
 | `tests/` | Unit tests: filters, averaging, and a dry run of the runner |
 | `tools/`, `.githooks/`, `.github/` | Checks: fixed files unchanged, no large files or secrets |
@@ -158,6 +160,13 @@ From the repository root, in the project's environment (`uv sync --extra cpu` is
 python -m unittest tests.test_runner tests.test_post_filters tests.test_soup
 bash tools/check_fixed_files.sh
 python experiments/analysis/recipe_spread.py
+```
+
+The report's tables, figures and numbers are regenerated from `results/` (needs `matplotlib`), then compiled:
+
+```bash
+python report/make_report_data.py
+latexmk -pdf -cd report/report.tex
 ```
 
 ## References

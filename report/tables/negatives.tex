@@ -1,0 +1,16 @@
+\begin{tabular}{@{}p{5.6cm}p{3.2cm}rrrr@{}}
+\toprule
+Idea & Compared with & $n$ & Control & Variant & Difference \\
+\midrule
+Negative-answer problems (MetaMathQA, 20 or 60 epochs), fine-tuned & G2+P4 (all runs) & 25/4 & 44.79 $\pm$ 2.81 & 42.24 $\pm$ 2.94 & $-2.56$ \\
+Negative-answer problems (MetaMathQA, 20 or 60 epochs), + RL & G2+P4 + RL (plain) & 9/4 & 53.78 $\pm$ 1.57 & 50.63 $\pm$ 2.58 & $-3.14$ \\
+Python functions 6 epochs instead of 4 (P6), fine-tuned & G2+P4 (all runs) & 25/3 & 44.79 $\pm$ 2.81 & 44.70 $\pm$ 2.82 & $-0.10$ \\
+Python functions 6 epochs instead of 4 (P6), + RL & G2+P4 + RL (plain) & 9/3 & 53.78 $\pm$ 1.57 & 52.31 $\pm$ 1.81 & $-1.47$ \\
+GSM8K 4 epochs instead of 2 (G4+P4), fine-tuned & G2+P4 (all runs) & 25/2 & 44.79 $\pm$ 2.81 & 39.81 $\pm$ 1.33 & $-4.98$ \\
+GSM8K 4 epochs instead of 2 (G4+P4), + RL & G2+P4 + RL (plain) & 9/2 & 53.78 $\pm$ 1.57 & 49.12 $\pm$ 1.45 & $-4.66$ \\
+Loss weight 3 or 8 on the final-answer marker & the same data, mask only & 3/6 & 40.89 $\pm$ 0.62 & 39.24 $\pm$ 1.18 & $-1.66$ \\
+RL from fine-tuning step 1748 instead of the final step & the same runs, final step & 2/2 & 55.26 $\pm$ 1.45 & 53.85 $\pm$ 1.57 & $-1.41$ (se 0.08) \\
+Average of steps 1311, 1748, final (W1311 + 1748) & the same runs, W1311 & 3/3 & 58.35 $\pm$ 1.04 & 57.10 $\pm$ 1.05 & $-1.24$ (se 0.81) \\
+Average of steps 874 to final & the same runs, W1311 & 3/3 & 58.35 $\pm$ 1.04 & 56.94 $\pm$ 0.82 & $-1.41$ (se 1.05) \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,21 @@
+\begin{tabular}{@{}lllrrrrrrr@{}}
+\toprule
+Decision & Control $\rightarrow$ variant & \% of $B$ & $n$ & Control & Variant & $\Delta$arith & $\Delta$gsm8k & $\Delta$pymath & $\Delta$mbpp \\
+\midrule
+\multicolumn{10}{@{}l}{\emph{Fine-tuned models (the same fine-tuning on each base, or the same base)}} \\
+Pretraining data & FineWeb $\rightarrow$ + FineMath, CodeParrot & 46 & 2/2 & 33.99 $\pm$ 1.53 & 32.25 $\pm$ 1.62 & $-2.0$ & $-1.0$ & $-4.5$ & $+0.5$ \\
+Pretraining tokens & 1$\times$ $\rightarrow$ 2$\times$ & 46 $\rightarrow$ 80 & 2/4 & 32.25 $\pm$ 1.62 & 33.95 $\pm$ 0.54 & $-4.4$ & $+4.9$ & $+4.9$ & $+1.4$ \\
+Model size & d12, 2$\times$ tokens $\rightarrow$ d14 & 80 $\rightarrow$ 92 & 4/8 & 33.95 $\pm$ 0.54 & 34.89 $\pm$ 1.28 & $+3.4$ & $-0.1$ & $+0.2$ & $+0.3$ \\
+ & d14 $\rightarrow$ d16 & 92 & 8/4 & 34.89 $\pm$ 1.28 & 33.63 $\pm$ 2.09 & $+0.9$ & $-1.4$ & $-2.6$ & $-1.9$ \\
+ & d14 $\rightarrow$ d18 & 92 & 8/2 & 34.89 $\pm$ 1.28 & 34.15 $\pm$ 1.19 & $-3.5$ & $-1.1$ & $+2.2$ & $-0.5$ \\
+Calculator loss mask & none $\rightarrow$ mask &  & 3/3 & 30.63 $\pm$ 2.07 & 40.89 $\pm$ 0.62 & $+26.8$ & $+10.7$ & $+2.8$ & $+0.7$ \\
+Tool-call loss weight & 1 $\rightarrow$ 5 &  & 3/3 & 30.63 $\pm$ 2.07 & 31.28 $\pm$ 1.23 & $+1.0$ & $-0.9$ & $+2.2$ & $+0.4$ \\
+GSM8K epochs & 1 $\rightarrow$ 2 &  & 2/2 & 38.70 $\pm$ 2.14 & 47.21 $\pm$ 3.48 & $+29.0$ & $+2.7$ & $+1.8$ & $+0.5$ \\
+\midrule
+\multicolumn{10}{@{}l}{\emph{RL ($4 \times 10^7$ math tokens unless noted), paired by G2+P4 fine-tuning run, first RL draws}} \\
+RL after fine-tuning & final step $\rightarrow$ + RL & & 9 & 46.03 $\pm$ 2.46 & 53.78 $\pm$ 1.57 & $+24.6$ & $+7.1$ & $+0.4$ & $-1.1$ \\
+Checkpoint average & final step $\rightarrow$ W1311 & & 9 & 53.78 $\pm$ 1.57 & 55.47 $\pm$ 2.37 & $+2.2$ & $+2.0$ & $+1.2$ & $+1.5$ \\
+Code tokens in RL & 0 $\rightarrow$ $10^7$ & & 3 & 54.40 $\pm$ 2.05 & 53.08 $\pm$ 4.10 & $-6.2$ & $+0.5$ & $-1.0$ & $+1.5$ \\
+RL tokens & $4 \rightarrow 6 \times 10^7$, chosen average & & 9/5 & 57.44 $\pm$ 0.74 & 57.75 $\pm$ 1.28 & & & & \\
+\bottomrule
+\end{tabular}

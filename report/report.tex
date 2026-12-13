@@ -1,0 +1,341 @@
+\documentclass[10pt,conference,compsocconf]{IEEEtran}
+
+\usepackage{xurl}
+\usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{amsmath}
+
+% Every number below that comes from an experiment is a macro of tables/numbers.tex, and every table and figure is
+% a file of tables/ or figures/; all are written by report/make_report_data.py from the repository's results/.
+\input{tables/numbers.tex}
+\newcommand{\G}{G2+P4}
+
+\begin{document}
+\title{Teaching a Small Model to Use Its Calculator:\\Math and Code under $3 \times 10^{18}$ FLOPs}
+
+\author{
+  Author A, Author B, Author C\\
+  \textit{EPFL, CS-433}
+}
+
+\maketitle
+
+\begin{abstract}
+We train a language model from scratch, within $B = 3 \times 10^{18}$ FLOPs for all training, to solve arithmetic,
+grade-school word problems and short Python tasks. Each part of the recipe was chosen by repeated, controlled
+comparisons (\jobsRan{} GPU jobs, \gpuHours{} GPU-hours): a math-and-code pretraining mixture at depth 14; fine-tuning
+on catalog data, with two subsets selected by rule-based filters; calculator loss masks, which leave computed numbers
+out of the fine-tuning loss so that the model calls its calculator instead of guessing (score \ablMaskC{} $\rightarrow$
+\ablMaskV{} on the same data); a uniform average of two checkpoints of one fine-tuning run before RL (\avgGain{}
+points, se \avgSe{}, better in \avgPos{} of \avgN{} paired runs); and RL on math problems only. The submitted model
+scores \pickScore{} on the validation suite with \shareTotal\,\% of $B$ (starter baseline: \baseScore{}). It is the
+best of many final models: one more run of the recipe scores \recipeMean{} $\pm$ \recipeSd{} (\recipeN{} runs), and RL
+repeated from the submitted model's own starting point gives \repSixMean{} $\pm$ \repSixSd{}.
+\end{abstract}
+
+\section{Introduction}
+The task fixes a compute budget, a data catalog, the RL algorithm and the evaluation, and leaves the allocation to
+us: how large a model, which data in which stage, and how much of $B$ each stage gets. The score is the mean of a math
+family (arithmetic and GSM8K-style word problems) and a code family (Python functions for word problems and MBPP-style
+tasks). We built on the course's fork of nanochat~\cite{karpathy2025nanochat} and treated every change as a hypothesis
+tested against the noise of repeated runs. Our contributions:
+\begin{itemize}
+\item a decision log of controlled comparisons, made where they are cheapest (fine-tuning data at depth 12 before the
+depth-14 runs), each with its number of repeats and its noise;
+\item calculator loss masks: the largest gain after the fine-tuning data itself, obtained without changing a single
+training token, since generated or rewritten data is not allowed;
+\item rule-based selection of catalog subsets that match failing problem types, and the epochs of each source;
+\item averaging two checkpoints of one fine-tuning run before RL;
+\item an unbiased estimate of what the recipe gives, reported next to the selected best.
+\end{itemize}
+
+\section{Setup}
+\textbf{Pipeline.} nanochat trains a decoder-only transformer of width $64 \times$ depth with a fixed tokenizer:
+pretraining on text, supervised fine-tuning (SFT) on chat-formatted problems, then the course's fixed RL. We choose
+the model size, the data (from a fixed catalog, built by the course's pipeline; filters may only select documents),
+the fine-tuning settings and the RL token budgets. Synthetic or model-generated training data of any kind is excluded.
+
+\textbf{Budget.} Every checkpoint carries a ledger of the FLOPs of the stages behind it, counted by the course's code
+(training FLOPs of pretraining and SFT; rollouts plus policy-gradient passes for RL; declared FLOPs of model-based data
+selection, zero for us). The total must stay within $B$.
+
+\textbf{Evaluation.} The validation suite has 638 problems: arithmetic (200, e.g.\ ``What is 98 plus 45?''),
+gsm8k\_easy (147), python\_math (200, a \texttt{solution()} function for a word problem) and mbpp\_easy (91). The model
+gives one greedy answer of at most 512 tokens and may call a Python calculator inside it. Each family scores the mean
+accuracy of its two subsets; the score is their mean. The hidden test suite is drawn like it, about twice as large.
+
+\textbf{Noise and validation use.} Repeats of a recipe differ only through GPU numerics (the seed is fixed), yet their
+scores differ with a standard deviation (sd) of \noiseSd{} points (pooled over \noiseRuns{} runs of \noiseGroups{}
+fine-tuning variants), as much as many effects we test. We therefore repeat each
+variant 2--8 times and pair comparisons by fine-tuning run where we can. The validation suite serves only evaluation
+and selection; the data pipeline drops every training document that shares a 13-word sequence (8 words for short
+questions) with it.
+
+\section{Method and decisions}
+Table~\ref{tab:ablations} lists the controlled comparisons behind each decision; Fig.~\ref{fig:progression} shows the
+score along the way. Appendix~B lists every job.
+
+\begin{table*}[t]
+\centering
+\caption{Controlled comparisons behind each decision. Scores are mean $\pm$ sd over $n$ runs (control/variant);
+$\Delta$ columns are the variant minus the control per subset, in points. Base-model rows use the same fine-tuning
+(``tg2b256'', Sec.~\ref{sec:sft}); ``\% of $B$'' is each model's total compute. RL rows are paired by \G{}
+fine-tuning run, using each run's first RL draw (Sec.~\ref{sec:selection}).}
+\label{tab:ablations}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\input{tables/ablations.tex}
+\end{table*}
+
+\subsection{Base model}
+We pretrained depth-12 models on FineWeb alone (the starter's data) and on FineWeb, FineMath and CodeParrot weighted
+0.5/0.3/0.2~\cite{penedo2024fineweb,benallal2025smollm2,codeparrot}. With the starter's fine-tuning the mixture
+doubled the score (\baseScore{} $\rightarrow$ \progMix{}), but after our fine-tuning recipe both bases score alike
+(\ablMixC{} on FineWeb alone, \ablMixV{} on the mixture; two runs each, Table~\ref{tab:ablations}): the fine-tuning
+data, not the pretraining mixture, set the level. We kept the mixture, on which the later studies were built, without
+evidence that it helps. Twice the pretraining tokens added \ablTokD{} points. At about the same total budget with the same fine-tuning, depth 14 scored
+\ablSizeAV{} (8 runs), depth 16 \ablSizeBV{} and depth 18 \ablSizeCV{}: within noise of each other, so we kept depth 14,
+the smallest of the three, whose pretraining on 1.97\,B tokens uses \sharePre\,\% of $B$ and leaves a fifth for
+fine-tuning and RL; within the same budget a larger model sees fewer tokens per parameter~\cite{hoffmann2022chinchilla}.
+
+\subsection{Fine-tuning data}\label{sec:sft}
+Twelve screens at depth 12, each variant run twice, replaced the starter's general chat mixture by problems in the
+formats of the suite: the GSM8K and MBPP training splits~\cite{cobbe2021gsm8k,austin2021mbpp}, TinyGSM (GSM-style
+problems solved by Python functions, the python\_math format)~\cite{liu2023tinygsm} and the GSM8K part of
+MetaMathQA~\cite{yu2024metamath}. The best mixture, tg2b256 (GSM8K 4 epochs, MBPP 8, TinyGSM 2, MetaMathQA 2, batch
+256), raised the depth-12 score from \progMix{} to \progFt{}, the largest step of the project.
+
+\subsection{Calculator loss masks}
+Error analyses of these models showed the main failure: they computed in their heads instead of calling the calculator
+(a depth-12 model answered ``What is 90 times 37?'' with 2925; reference 3330). MetaMathQA works calculations out in
+text, so the model learned to write results itself; only GSM8K's answers call the calculator. Rewriting the data into
+calculator calls is not allowed, so we changed what is trained instead. Our loss masks leave the results of
+calculations in the fine-tuning answers out of the loss: the model still reads them but is never trained to produce
+them, so after an ``='' the only trained continuation is a calculator call. Level~2 also masks results of calculations
+with words between the numbers, and an ``open'' mask leaves out of the loss the first sentence of answers that start by
+naming an unknown, an opening the models copied on plain questions. On the same data (three runs each), the mask raised the score
+from \ablMaskC{} to \ablMaskV{}, with the largest gains on arithmetic and gsm8k (Table~\ref{tab:ablations}); the
+calculator was used on \calcArithMask{} instead of \calcArithNone{} of 200 arithmetic problems and on \calcGsmMask{}
+instead of \calcGsmNone{} of 147 gsm8k problems. A loss weight of 5 on calculator calls, without the mask, did nothing
+(\ablWeightC{} $\rightarrow$ \ablWeightV{}): the model had to stop being trained to write results, not be pushed
+harder towards the tool.
+
+\subsection{Targeted data selection and epochs}
+A per-type analysis of python\_math showed one weak type: problems that ask for a change (``\ldots now has 212. How
+many did he buy?''). A filter keeps the \docsTinygsmChange{} TinyGSM problems of this type
+(\texttt{tinygsm\_change}, 32 epochs). For mbpp\_easy, which wants one short top-level function, a filter keeps the
+SmolTalk~\cite{benallal2025smollm2} answers whose code is exactly that (\texttt{pyfunc}, \docsPyfunc{} answers, 4
+epochs). GSM8K's epochs mattered: two instead of one gave \ablGsmV{} instead of \ablGsmC{} (two runs each), and
+four were worse again (Appendix~B). The final mixture, \G{}, is GSM8K 2 epochs, MBPP 8, TinyGSM 2, MetaMathQA 2,
+\texttt{tinygsm\_change} 32 and \texttt{pyfunc} 4, with the masks: one pass of 1,999 steps costs \shareSft\,\% of $B$.
+Its \progGpN{} fine-tuning runs score \progGp{} $\pm$ \progGpSd{}.
+
+\subsection{Reinforcement learning}
+The course's RL is REINFORCE with a group baseline, a simplified GRPO~\cite{shao2024deepseekmath}, on GSM8K problems
+for math and TinyGSM and MBPP problems for code; we choose the starting checkpoint and the token budgets. At depth 12,
+before the masks, RL from our best fine-tuned models did not raise the score (\dRlStart{} $\rightarrow$ \dRlEnd{},
+mean of \dRlN{} runs; Appendix~B). With the masks it does: from
+the final \G{} step, $4 \times 10^7$ math tokens added \rlGain{} points (se \rlGainSe{}, \rlGainN{} runs). This dose
+beat $2 \times 10^7$ by \doseDiff{} (se \doseSe{}, better in \dosePos{} of \doseN{} pairs), and $6 \times 10^7$ scored
+like $4 \times 10^7$ (Table~\ref{tab:ablations}). Code tokens ($10^7$ next to the math tokens) cost \codeRlDiff{}
+points over \codeRlN{} pairs, \codeRlArith{} on arithmetic, so the final RL uses $6 \times 10^7$ math tokens and no
+code tokens (\shareRl\,\% of $B$).
+
+\subsection{Checkpoint averaging}
+Averaging the weights of fine-tuned models can land in a better region than any of
+them~\cite{wortsman2022soups,wortsman2022wiseft}, and averaging an early with the final fine-tuning checkpoint keeps
+the diversity of sampled answers, which helps RL~\cite{dang2025weight}. We average two checkpoints of one fine-tuning
+run, step 1,311 (two thirds) and the final step 1,999, and start RL from the average (``W1311''). The average trains
+nothing: its ledger counts the shared fine-tuning run once, as the course staff confirmed. Paired by fine-tuning run
+(Fig.~\ref{fig:averaging}), RL from W1311 beat RL from the final step by \avgGain{} points (se \avgSe{}), in \avgPos{}
+of \avgN{} runs. Averages of more checkpoints and RL from step 1,748 alone did worse (Appendix~B,
+Table~\ref{tab:negatives}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/progression.pdf}
+\caption{Validation score along the decisions: mean $\pm$ sd over the runs of each stage, single runs in gray. The
+last three rows are the same fine-tuning runs, so their differences are paired. Dashed: the submitted model.}
+\label{fig:progression}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/averaging.pdf}
+\caption{RL from the final fine-tuning step vs.\ from the W1311 average of the same run (first RL draw of each,
+$4 \times 10^7$ math tokens).}
+\label{fig:averaging}
+\end{figure}
+
+\section{Results}
+Table~\ref{tab:final} gives the submitted model per subset and Table~\ref{tab:compute} its ledger. It is a depth-14
+model pretrained on the math-and-code mixture, fine-tuned with \G{} and the masks, averaged (W1311) and trained with RL
+on $6 \times 10^7$ math tokens: \pickScore{} on the validation suite at \shareTotal\,\% of $B$, against \baseScore{} for
+the starter baseline at \baseShareTotal\,\%. Arithmetic (\pickArith\,\%) and python\_math (\pickPymath\,\%) are the strongest
+subsets; gsm8k\_easy reaches \pickGsm\,\% and mbpp\_easy stays low (\pickMbpp\,\%). The exploration behind it took
+\gpuHours{} GPU-hours on L40S GPUs over \jobsRan{} jobs, all listed with their results in Appendix~B.
+
+\begin{table}[t]
+\centering
+\caption{The submitted model and the starter baseline on the validation suite (accuracy in \%).}
+\label{tab:final}
+\small
+\setlength{\tabcolsep}{3pt}
+\input{tables/final.tex}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Compute: the submitted model's ledger, and all the exploration.}
+\label{tab:compute}
+\small
+\setlength{\tabcolsep}{4pt}
+\input{tables/compute.tex}
+\end{table}
+
+\section{Analysis}
+\textbf{Errors by subset} (error analysis of the submitted model). On arithmetic the calculator is used on
+\errArithCalc{} of 200 problems; in \errArithCalcRight{} of its \errArithWrong{} wrong answers a calculator output was the right
+result, which the model then failed to report: the errors lie in the steps around a calculation, not in the arithmetic.
+On gsm8k\_easy the calculator is used on \errGsmCalc{} of 147 problems, and all \errGsmWrong{} errors are wrong final
+answers (none is cut off or unparsable). python\_math fails by wrong results (\errPyFail{}) far more than
+by syntax (\errPySyntax{}). mbpp\_easy fails in every way: \errMbppFail{} wrong results, \errMbppSyntax{} syntax
+errors, \errMbppExc{} exceptions, \errMbppCut{} cut off. Its \docsMbpp{} training problems (8 epochs) and the short Python
+functions we selected seem to teach the format more than programming at this size.
+
+\textbf{Why it worked.} The gains came from making training match the test: problems in the test's formats, a
+calculator habit the model is never trained against, and data selected for the problem types it failed. RL then
+mostly sharpened math (Table~\ref{tab:ablations}). Spending compute on fine-tuning data paid far more than on
+pretraining: twice the pretraining tokens added \ablTokD{} points, the fine-tuning data screens \progFtGain{}.
+
+\textbf{What did not work} (Table~\ref{tab:negatives} in the appendix). Each idea changed the score by: problems with negative answers
+(MetaMathQA's, selected by a filter) \negNegRl{} points after RL; Python functions for 6 instead of 4 epochs
+\negPsixRl{}; GSM8K for 4 instead of 2 epochs \negGfourRl{}; a loss weight on the final-answer marker \negStop{}; RL from fine-tuning step
+1,748 \negLate{}; averages of three or four checkpoints \negTthree{} and \negTfour{} against W1311; code tokens in RL
+\codeRlDiff{}. Most of these are small against the noise and come from few runs, but none was better, so none entered
+the recipe.
+
+\textbf{Selection and the spread.}\label{sec:selection} We ran the recipe \recipeN{} times from the same pretrained
+model (\G{}, W1311, RL with $4 \times 10^7$ tokens), drew RL again from the best average, and submitted the best last checkpoint of all \rlRuns{} finished RL runs
+by validation score, \pickScore{} (the best of \repSixN{} draws with $6 \times 10^7$ tokens; we take each run's last
+checkpoint, not its best step). The validation
+suite thus chose the model, so its score is optimistic. One run of the recipe, as the runner does it, is estimated
+without selection by the first RL draw of each fine-tuning run: \recipeMean{} $\pm$ \recipeSd{} (\recipeN{} runs,
+Fig.~\ref{fig:spread}). Later draws went only to averages whose first draw was high, so scoring each run by the mean of
+its draws pulls only high scores down (\recipeMeanOfDraws{} $\pm$ \recipeSdOfDraws{}; the averaging gain becomes
+\avgGainMean{}, se \avgSeMean{}). Most of the spread comes from fine-tuning: RL repeated from the submitted model's
+average gives \repFourMean{} $\pm$ \repFourSd{} ($4 \times 10^7$, \repFourN{} draws after the first, \pickFirst{}, that
+made us repeat it) and \repSixMean{} $\pm$ \repSixSd{} ($6 \times 10^7$, \repSixN{} draws). We therefore expect the
+hidden score near this RL mean rather than at \pickScore{}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/spread.pdf}
+\caption{The spread: one run of the recipe (first RL draw of each of \recipeN{} fine-tuning runs) and repeated RL from
+the submitted model's average, with the draw that got it repeated ($\times$) and the submitted model ($\star$).}
+\label{fig:spread}
+\end{figure}
+
+\textbf{Reproducibility and decontamination.} One command, \texttt{runs/experiment.sh}, rebuilds the submitted model
+from an empty data folder (Appendix~A). A rebuild differs in GPU numerics, so it is expected within the recipe's spread,
+not at \pickScore{}. The pipeline removed \decontRemoved{} training documents that overlapped the validation suite,
+at most a few per source (Table~\ref{tab:data}); the graders' pipeline repeats the check against the hidden suite.
+
+\section{Related work}
+Compute-optimal training~\cite{hoffmann2022chinchilla} motivates our small-model, data-heavy split. Our fine-tuning
+data come from TinyGSM~\cite{liu2023tinygsm}, which showed that Python solutions let small models solve GSM8K, and
+MetaMath~\cite{yu2024metamath}; calling a tool or interpreter for arithmetic follows
+PAL~\cite{gao2022pal} and Toolformer~\cite{schick2023toolformer}, which learn tool use from data, whereas we only mask
+what the model should not learn to write. Weight averaging follows model soups and WiSE-FT~\cite{wortsman2022soups,
+wortsman2022wiseft} and its use before RL~\cite{dang2025weight}; the RL is a simplified GRPO~\cite{shao2024deepseekmath}.
+
+\section{Conclusion}
+Within $3 \times 10^{18}$ FLOPs, the levers that mattered were the fine-tuning data and what the fine-tuning loss
+trains: matching the test's formats, masking computed results so that the model calls its calculator, and selecting
+data for weak problem types. Averaging two checkpoints before RL and math-only RL added smaller, measured gains. With
+more budget we would spend it on repeats rather than size: the spread between fine-tuning runs (sd \recipeSd{}) is
+larger than most effects we measured, and code (mbpp\_easy) remains the weakest subset.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\clearpage
+\onecolumn
+\appendices
+
+\section{Reproducibility}
+\texttt{runs/experiment.sh} runs, from a fresh clone and an empty \texttt{\$NANOCHAT\_BASE\_DIR}: the data of
+\texttt{configs/data/final.json} and the RL problems; the fixed tokenizer; pretraining (depth 14, context 1,024, 3,750
+steps of $512 \times 1{,}024$ tokens, mixture \texttt{configs/mixtures/example\_math\_code.json}); \G{} fine-tuning with
+the calculator masks (\texttt{--calc-mask=2 --open-mask=1}), saving every 437 steps; the W1311 average with
+\texttt{scripts/soup.py}; RL with $6 \times 10^7$ math tokens and no code tokens; the official evaluation; and the
+submission package with the data card. The GPU count comes from \texttt{NPROC}; fine-tuning continues the pretraining
+optimizer and therefore uses the pretraining's GPU count. \texttt{tests/test\_runner.py} runs the runner with
+stand-in launchers and checks every command and its arguments.
+The submitted model's ledger names exactly the sources of \texttt{configs/data/final.json}, with their fingerprints. A
+full-scale run from scratch on 4 L40S GPUs is pending; its result will be added here. Its expected score is the
+recipe's spread, \recipeMean{} $\pm$ \recipeSd{}. All numbers of this report are regenerated by
+\texttt{python report/make\_report\_data.py} from \texttt{results/}.
+
+\section{All experiments}
+Table~\ref{tab:negatives} gathers the ideas that did not enter the recipe; Table~\ref{tab:jobs} lists every job in
+the order of the decisions it informed, with its GPU-hours and results (scores of fine-tuned or base models by variant;
+RL runs by start and token budget, last checkpoints). Commands and the question of each job:
+\texttt{experiments/README.md} and the variants files in \texttt{experiments/configs/}.
+
+\begin{table}[h]
+\centering
+\caption{Ideas that did not enter the recipe. Unpaired rows compare with all \G{} runs (the same base); paired rows use
+the same fine-tuning runs (first RL draws, $4 \times 10^7$ math tokens).}
+\label{tab:negatives}
+\small
+\input{tables/negatives.tex}
+\end{table}
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\input{tables/jobs.tex}
+}
+
+\section{Hyperparameters}
+Table~\ref{tab:hyper} gives the settings of each stage; the exact commands are in \texttt{runs/experiment.sh}. Settings
+not listed are the starter kit's defaults.
+\begin{table}[h]
+\centering
+\caption{Settings of the submitted model's stages.}
+\label{tab:hyper}
+\small
+\begin{tabular}{@{}lp{13.2cm}@{}}
+\toprule
+Stage & Settings \\
+\midrule
+Pretraining & depth 14, width 896, context 1,024; 3,750 steps of 512 sequences of 1,024 tokens (1.97\,B tokens); mixture
+FineWeb / FineMath / CodeParrot 0.5 / 0.3 / 0.2 \\
+Fine-tuning & \G{} mixture (weights are epochs): GSM8K 2, MBPP 8, TinyGSM 2, MetaMathQA 2, \texttt{tinygsm\_change} 32,
+\texttt{pyfunc} 4; batch 256 sequences, 1,999 steps; optimizer state continued from pretraining; calculator masks
+\texttt{--calc-mask=2 --open-mask=1}; a checkpoint every 437 steps \\
+Average & uniform average of fine-tuning steps 1,311 and 1,999 (\texttt{scripts/soup.py}) \\
+RL & the course's fixed pipeline: $6 \times 10^7$ math tokens, no code tokens; 16 problems per step, 16 answers each
+at temperature 1.0 (top-$k$ 50), at most 256 tokens; advantage = reward minus the mean reward of the problem's answers \\
+Evaluation & one greedy answer per problem, at most 512 tokens, calculator calls executed \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Data card}
+\begin{table}[h]
+\centering
+\caption{The submitted model's data (from its packaged data manifest): training documents after deduplication and
+decontamination, and documents removed for overlapping the validation suite.}
+\label{tab:data}
+\small
+\input{tables/data.tex}
+\end{table}
+All sources come from the course catalog and are built by \texttt{scripts/prepare\_data.py}. The two selections are
+rule-based filters in \texttt{post\_filters.py} that keep or drop whole documents; no text is generated, rewritten or
+scored by a model, so the declared data-selection compute is zero. \texttt{configs/data\_card.json} describes how each
+source is used.
+
+\end{document}

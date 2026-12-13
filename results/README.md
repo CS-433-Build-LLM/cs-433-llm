@@ -2,8 +2,8 @@
 
 The official evaluation of every model that the studies in `experiments/README.md` trained, averaged or fine-tuned
 with RL, and their error analyses: 89 jobs, all those of `experiments/README.md` except the data job (data-mathcode)
-and the jobs still running (fin2, fin3), whose files are added when they finish. The report's tables and figures are
-computed from these files.
+and the jobs still running (fin2, fin3), whose files are added when they finish. The report's tables, figures and numbers are
+computed from these files by `python report/make_report_data.py`.
 
 | Files | What | Written by |
 |---|---|---|
@@ -12,6 +12,7 @@ computed from these files.
 | `digest-<job>.txt` (44) | Calculator use by arithmetic problem type, and how answers start, for every model of a job | `experiments/analysis/calc_digest.py` |
 | `pymath_types-<job>.txt`, `arith_signs-neg1.txt`, `split-half-evalsave_1.txt` | python_math by problem type; answers to the problems with a negative result; how much of the difference between repeats is real | `experiments/analysis/` |
 | `calc5-followup.txt` | The two variants that job calc5 ran again | `experiments/pick_best.py`, regenerated from these files with calc5's own command (its ranking is the one the job printed) |
+| `jobs.tsv` | Every Slurm job of the studies: its state, elapsed time and GPU count (4 L40S each), from the cluster's job accounting; the exploration compute of the report (GPU-hours = elapsed time × GPUs) | the cluster's accounting (`sacct`) |
 | `submission_data_manifest.json` | The data manifest of the submitted model, as packaged: every source with its spec, fingerprint, document counts and decontamination | `scripts/make_submission.py` |
 
 The submitted model is `tok1-tok1-c3-r1-6e7-step001134.json`: RL run `tok1-tok1-c3-r1-6e7` at its last step. How its

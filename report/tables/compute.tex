@@ -1,0 +1,14 @@
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Stage & FLOPs & Share of $B$ \\
+\midrule
+$C_\mathrm{pretrain}$: depth 14, 1.97\,B tokens & $2.240 \times 10^{18}$ & 74.7\,\% \\
+$C_\mathrm{SFT}$: \G{}, 1,999 steps & $5.972 \times 10^{17}$ & 19.9\,\% \\
+$C_\mathrm{RL}$: $6 \times 10^7$ math, 0 code tokens & $1.002 \times 10^{17}$ & 3.3\,\% \\
+$C_\mathrm{data}$ (declared): rule-based filters & 0 & 0.0\,\% \\
+\midrule
+\textbf{Total} & $2.938 \times 10^{18}$ & \textbf{97.9\,\%} \\
+\midrule
+All studies: 91 GPU jobs on L40S & \multicolumn{2}{r}{861 GPU-hours} \\
+\bottomrule
+\end{tabular}

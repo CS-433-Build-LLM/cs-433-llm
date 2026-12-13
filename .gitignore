@@ -32,3 +32,11 @@ nohup.out
 .idea/
 Thumbs.db
 desktop.ini
+# LaTeX build files of the report (report/report.pdf is tracked)
+report/*.aux
+report/*.bbl
+report/*.blg
+report/*.fls
+report/*.fdb_latexmk
+report/*.out
+report/*.synctex.gz
