@@ -1,0 +1,8 @@
+# Fine-tuning study 11 on the d12-mathcode base: more data at 256 sequences per step. At 512 a third TinyGSM epoch
+# (study 6: -1.7) and MetaMathQA x4 (study 3: -3.4 on study 2's mix) hurt, but the gain from batch 256 grew with the
+# data (+1.2 with one TinyGSM epoch in study 3, +3.9 with two in study 6), so more data may pay off at 256.
+# Compare with tg2b256 (36.3 in study 6, two more runs in study 10).
+#   tg3b256   a third epoch of TinyGSM (about 2394 steps)
+#   mm3b256   a third epoch of MetaMathQA (about 1944 steps)
+tg3b256   gsm8k:4,mbpp:8,tinygsm_all:3,metamathqa:2   --batch-size=256
+mm3b256   gsm8k:4,mbpp:8,tinygsm_all:2,metamathqa:3   --batch-size=256

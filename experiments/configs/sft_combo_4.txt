@@ -1,0 +1,7 @@
+# Combination study 4 (job combo4), with the loss-mask options of scripts/chat_sft.py, on d14-mathcode: our recipe (m2opencw1, gsm8k:4) plus the
+# short Python functions four times (pyfunc:4), saving the SFT checkpoint every 473 steps for the WiSE-FT starts
+# (experiments/configs/soups_combo_4.txt: the checkpoint at step 946 of ~2,009, 47% as in combo2 and combo3). code7's pyfunc:4 on
+# gsm8k:2 gave the best model so far (SFT 51.57, RL 4e7 56.29), but RL started at 0.54 there; gsm8k:4 keeps the start
+# reward near 0.6, and the WiSE start lowers it by ~0.06, so check "mean reward over the first tenth" (collapse below
+# ~0.49). The job must be called combo4 (the soups name its runs).
+p4   gsm8k:4,mbpp:8,tinygsm_all:2,metamathqa:2,tinygsm_change:32,pyfunc:4   --batch-size=256 --calc-mask=2 --open-mask=1 --save-every=473

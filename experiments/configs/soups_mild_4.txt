@@ -1,0 +1,15 @@
+# Mild WiSE-FT, part 4 (job mild4, replaces mild3): the step-1311 + final average of all 8 G2+P4 SFT runs that have no
+# RL yet, each RL'd with 4e7 math tokens, so mild4 adds 8 final candidates of the soup recipe and no plain runs.
+# By 12-09 00:15 (mild1 + mild2), 8 soup-vs-plain pairs gave soup minus plain +1.68 (se 0.62, 7 of 8 positive); soup RL
+# runs: mean 55.67, sd 2.45, best 59.40 (mild2-mild1-w1311-r3-4e7), start reward 0.494-0.515, none below 45.
+# SFT scores of the finals: cand13-gp4-r1 46.08, cand10-gp4-r3 44.53, cand10-gp4-r1 44.44, cand13-gp4-r3 43.61,
+# cand10-gp4-r6 42.77, cand13-gp4-r4 41.92, cand10-gp4-r5 40.29, cand13-gp4-r2 38.59.
+#   bash experiments/soup_batch.sh experiments/configs/soups_mild_4.txt sft
+w1311-r1    d14-mathcode   cand13-gp4-r1:1311 cand13-gp4-r1
+w1311-r2    d14-mathcode   cand10-gp4-r3:1311 cand10-gp4-r3
+w1311-r3    d14-mathcode   cand10-gp4-r1:1311 cand10-gp4-r1
+w1311-r4    d14-mathcode   cand13-gp4-r3:1311 cand13-gp4-r3
+w1311-r5    d14-mathcode   cand10-gp4-r6:1311 cand10-gp4-r6
+w1311-r6    d14-mathcode   cand13-gp4-r4:1311 cand13-gp4-r4
+w1311-r7    d14-mathcode   cand10-gp4-r5:1311 cand10-gp4-r5
+w1311-r8    d14-mathcode   cand13-gp4-r2:1311 cand13-gp4-r2

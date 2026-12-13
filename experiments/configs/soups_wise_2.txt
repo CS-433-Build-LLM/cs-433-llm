@@ -1,0 +1,4 @@
+# WiSE-FT averages of job wise2's SFT runs (the 50% and the final checkpoints), evaluated like any SFT model:
+#   bash experiments/soup_batch.sh experiments/configs/soups_wise_2.txt sft
+wise-r1     d14-mathcode   wise2-m2opencw1-r1:874 wise2-m2opencw1-r1
+wise-r2     d14-mathcode   wise2-m2opencw1-r2:874 wise2-m2opencw1-r2

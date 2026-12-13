@@ -1,0 +1,4 @@
+# WiSE-FT averages of job combo2's SFT runs (gsm8k:2 + pyfunc:2; the 47% and the final checkpoints), evaluated like any
+# SFT model:   bash experiments/soup_batch.sh experiments/configs/soups_combo_2.txt sft
+wise-r1     d14-mathcode   combo2-gp2-r1:874 combo2-gp2-r1
+wise-r2     d14-mathcode   combo2-gp2-r2:874 combo2-gp2-r2

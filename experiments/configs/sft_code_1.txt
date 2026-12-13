@@ -1,0 +1,15 @@
+# Code study 1, on main, on d14-mathcode: the recipe tg2b256 (no loss masks) plus TinyGSM problems of the types that
+# python_math gets wrong. Over the 8 d14 runs (77.1% on python_math), it loses most of its points on one-step problems where
+# the change ("Dora had 186. Hugo took some. Now 77. How many did he take?", 33 of 200 problems, 51%) or the start (24
+# problems, 53%) is unknown. Problems that ask for the result are 84-99% right. TinyGSM mostly asks for the result, so the
+# filters look for the rare others, and tinygsm_easy leaves out floor division (python_math expects 301 / 14 = 21.5).
+# The sources are built by the job first (configs/data/sft_filtered_5.json, filters/post_filters.py); the types are scored by
+# experiments/analysis/pymath_types.py at the end. The job reads this file when it starts, so the weights can still change while it waits
+# (probe of 2026-12-02: strict one-step filters found only 52 start and 90 change problems in 697K; the filters now
+# allow up to three numbers and two plus/minus steps, so the sources are larger. Their sizes are in the job's log.)
+#   sc    repeats of tinygsm_start and tinygsm_change: short plus/minus problems that ask for the start or the change
+#   easy  one epoch of tinygsm_easy: short problems with exactly one operation
+#   sce   both
+sc    gsm8k:4,mbpp:8,tinygsm_all:2,metamathqa:2,tinygsm_start:16,tinygsm_change:32                --batch-size=256
+easy  gsm8k:4,mbpp:8,tinygsm_all:2,metamathqa:2,tinygsm_easy:1                                    --batch-size=256
+sce   gsm8k:4,mbpp:8,tinygsm_all:2,metamathqa:2,tinygsm_start:16,tinygsm_change:32,tinygsm_easy:1 --batch-size=256

@@ -1,0 +1,11 @@
+# More RL draws from the two best W1311 soups (job rep1). RL from the same start model does not repeat on GPUs:
+# mild1-w1311-r3 (code8-gp4-r3's soup) gave 59.40, then 57.90 in soup3 (negatives right 14/25, then 5/25), so each
+# copy below starts a new draw. A one-ingredient line copies the checkpoint under a new name (same weights and ledger).
+# mild2-w1311-r8 is cand13-gp4-r5's soup (58.33). Pick the final model on validation among all draws.
+#   bash experiments/soup_batch.sh experiments/configs/soups_rep_1.txt sft
+c3-r1    -   mild1-w1311-r3
+c3-r2    -   mild1-w1311-r3
+c3-r3    -   mild1-w1311-r3
+c3-r4    -   mild1-w1311-r3
+c8-r1    -   mild2-w1311-r8
+c8-r2    -   mild2-w1311-r8

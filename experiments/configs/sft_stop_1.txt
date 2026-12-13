@@ -1,0 +1,11 @@
+# Stopping study 1, with the loss-mask options of scripts/chat_sft.py (it needs --stop-weight), on d14-mathcode. In the best SFT version (plain: 40.6
+# over 5 runs), the first calculator result of an arithmetic problem is right in about 100 to 120 of 200 answers, but in 40
+# to 65% of those the final answer is wrong, mostly because the model goes on calculating. Compare with plain (arithmetic 27.8,
+# gsm8k_easy 51.0, python_math 81.3, mbpp 4.4). The risk is gsm8k_easy: a model that stops too early fails 2-step problems.
+#   stop3   plain, with the loss on '####' (the marker before the final answer) weighted x3: higher odds of stopping
+#   stop8   the same x8
+#   one     plain plus MetaMathQA problems solved with exactly one calculation, repeated (calc4 only ran it on the full
+#           MetaMathQA, where algebra openings hid any effect, and together with SmolTalk)
+stop3   gsm8k:4,mbpp:8,tinygsm_all:2,metamathqa_plain:3                     --batch-size=256 --calc-mask=2 --tool-weight=5 --stop-weight=3
+stop8   gsm8k:4,mbpp:8,tinygsm_all:2,metamathqa_plain:3                     --batch-size=256 --calc-mask=2 --tool-weight=5 --stop-weight=8
+one     gsm8k:4,mbpp:8,tinygsm_all:2,metamathqa_plain:3,metamathqa_one:16   --batch-size=256 --calc-mask=2 --tool-weight=5

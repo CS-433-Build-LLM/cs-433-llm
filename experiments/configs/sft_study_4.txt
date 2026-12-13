@@ -1,0 +1,13 @@
+# Fine-tuning study 4 on the d12-mathcode base: sources chosen by selection filters that mirror the evaluation subsets,
+# added to study 2's best mixture (gsm8k:4,mbpp:8,tinygsm_all:1,metamathqa:2 = 31.3). Most important first.
+# The filtered sources (configs/data/sft_filtered.json, post_filters.py) are built by the study4 command first:
+#   gsm8k_short       GSM8K problems with at most 2 calculator calls (gsm8k_easy: at most 2 calculation steps):
+#                     short calculator answers that stop at '####', for arithmetic and gsm8k_easy
+#   mbpp_short        MBPP problems whose reference solution has at most 3 lines, like mbpp_easy
+#   metamathqa_short  MetaMathQA problems solved forward with at most 2 equations
+# Weights are epochs (gsm8k_short ~2.5K problems, mbpp_short ~250, metamathqa_short a few tens of thousands).
+gshort128  gsm8k:4,mbpp:8,tinygsm_all:1,metamathqa:2,gsm8k_short:128
+allshort   gsm8k:4,mbpp:8,tinygsm_all:1,metamathqa:2,gsm8k_short:128,mbpp_short:64,metamathqa_short:2
+gshort32   gsm8k:4,mbpp:8,tinygsm_all:1,metamathqa:2,gsm8k_short:32
+mmshort2   gsm8k:4,mbpp:8,tinygsm_all:1,metamathqa:2,metamathqa_short:2
+mshort64   gsm8k:4,mbpp:8,tinygsm_all:1,metamathqa:2,mbpp_short:64

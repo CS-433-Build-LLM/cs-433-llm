@@ -1,0 +1,11 @@
+# Calculator study 3, with the loss-mask options of scripts/chat_sft.py, on d14-mathcode: the data side of calc2's m2 (level 2, tool weight 5).
+# In calc1, 189 wrong arithmetic answers (of 1800) had already seen the right calculator result: the model kept going.
+# The one-calculation sources are built by the job first (configs/data/sft_filtered_3.json, filters/post_filters.py).
+# The job reads this file when it starts, so it can still change while the job waits. Most important first.
+#   m2one   m2 plus problems solved with exactly one calculation, repeated: compute once, then stop
+#   allin   m2one with level 3 and the algebra openings masked: everything at once
+#   m2fwd3  m2 without MetaMathQA's backward problems ("what is the value of unknown variable x?"), whose template the
+#           arithmetic answers copy, with a third epoch to keep the amount of data
+m2one   gsm8k:4,mbpp:8,tinygsm_all:2,metamathqa:2,gsm8k_one:16,metamathqa_one:8   --batch-size=256 --calc-mask=2 --tool-weight=5
+allin   gsm8k:4,mbpp:8,tinygsm_all:2,metamathqa:2,gsm8k_one:16,metamathqa_one:8   --batch-size=256 --calc-mask=3 --tool-weight=5 --open-mask=1
+m2fwd3  gsm8k:4,mbpp:8,tinygsm_all:2,metamathqa_fwd:3                             --batch-size=256 --calc-mask=2 --tool-weight=5

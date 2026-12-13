@@ -1,0 +1,9 @@
+# Ablation 1, with the loss-mask options of scripts/chat_sft.py, on d14-mathcode: the best SFT version (plain: metamathqa_plain:3, --calc-mask=2,
+# --tool-weight=5; 40.6 over 5 runs) with its loss changes taken away one by one. It shows what the filtered data alone are
+# worth, which is the fallback if the TAs do not allow loss masks or weights, and gives the report its ablation table.
+#   none   the filtered data only: no mask, no weight (needs no permission)
+#   w5     the calculator-call weight only
+#   mask   the calculation mask only
+none   gsm8k:4,mbpp:8,tinygsm_all:2,metamathqa_plain:3   --batch-size=256
+w5     gsm8k:4,mbpp:8,tinygsm_all:2,metamathqa_plain:3   --batch-size=256 --tool-weight=5
+mask   gsm8k:4,mbpp:8,tinygsm_all:2,metamathqa_plain:3   --batch-size=256 --calc-mask=2

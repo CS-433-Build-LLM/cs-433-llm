@@ -1,0 +1,5 @@
+# GSM8K twice (gsm8k:2), with the loss-mask options of scripts/chat_sft.py, on d14-mathcode, saving the SFT checkpoint every 437 steps so that WiSE-FT
+# starts (the 50% and the final checkpoints averaged) can be made from any run. dose1's two gsm2 runs were the best SFT
+# models so far (44.75, 49.67; arithmetic 47 vs ~30) and scored 48.75 and 50.17 after RL 4e7 (51.61 at step 100 in both).
+# gsm8k:1 made RL collapse. Used by jobs combo1 (with experiments/configs/soups_combo_1.txt) and gsm2b.
+gsm2   gsm8k:2,mbpp:8,tinygsm_all:2,metamathqa:2,tinygsm_change:32   --batch-size=256 --calc-mask=2 --open-mask=1 --save-every=437

@@ -1,0 +1,6 @@
+# WiSE-FT averages of job combo1's gsm8k:2 SFT runs (the 50% and the final checkpoints), evaluated like any SFT model:
+#   bash experiments/soup_batch.sh experiments/configs/soups_combo_1.txt sft
+# Both changes lower RL's start reward (0.56-0.57 each, against 0.62); RL collapsed from starts at 0.32-0.48, so check
+# "mean reward over the first tenth" of the RL runs from these.
+wise-r1     d14-mathcode   combo1-gsm2-r1:874 combo1-gsm2-r1
+wise-r2     d14-mathcode   combo1-gsm2-r2:874 combo1-gsm2-r2

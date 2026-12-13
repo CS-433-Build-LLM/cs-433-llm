@@ -1,0 +1,27 @@
+# Soup study 2 (job soup2): averages of existing RL checkpoints, evaluated like any model. No training: ~45 min.
+#   bash experiments/soup_batch.sh experiments/configs/soups_2.txt rl
+# Lines: name, reference to measure the spread from (the SFT start), ingredients (TAG = last step, TAG:STEP+ = every
+# saved step from STEP on). The budget of each soup is in its results json (pretraining + SFT + every RL run once).
+#
+# A. RL runs from one SFT model (their RL updates start from the same weights). Single-run scores after RL:
+#    code3-r1 rl8 4e7 50.39, rl9 4e7+code 48.72, rl6 2e7 49.94 | code3-r2 rl8 47.43, rl9 45.60
+#    code3-r3 rl8 54.44, rl6 2e7 52.47 | calc2-r2 rl5 4e7 52.06, rl7 4e7+code 52.97 | calc2-r1 rl7 48.56, rl4 2e7 48.72
+#    calc5-r3 rl7 47.23, rl4 2e7 46.73. Budgets 95.3-98.2% of B.
+x2-code3r1   sft:code3-m2openc-r1   rl8-code3-m2openc-r1-4e7 rl9-code3-m2openc-r1-4e7
+x2-code3r2   sft:code3-m2openc-r2   rl8-code3-m2openc-r2-4e7 rl9-code3-m2openc-r2-4e7
+x2-code3r3   sft:code3-m2openc-r3   rl8-code3-m2openc-r3-4e7 rl6-code3-m2openc-r3-2e7
+x3-code3r1   sft:code3-m2openc-r1   rl6-code3-m2openc-r1-2e7 rl8-code3-m2openc-r1-4e7 rl9-code3-m2openc-r1-4e7
+x2-calc2r2   sft:calc2-m2open-r2    rl5-calc2-m2open-r2-4e7 rl7-calc2-m2open-r2-4e7
+x2-calc2r1   sft:calc2-m2open-r1    rl7-calc2-m2open-r1-4e7 rl4-calc2-m2open-r1-2e7
+x2-calc5r3   sft:calc5-m2open-r3    rl7-calc5-m2open-r3-4e7 rl4-calc5-m2open-r3-2e7
+#
+# B. The last checkpoints of one RL run (steps 400 to the end, 5 checkpoints; the ledger is the run's own, 94.2-94.3%).
+#    Final / best checkpoint: rl8-r3 54.44 / 54.51, cand2-r2 52.22 / 53.39, code5-r2 50.88, cand1-r1 48.31 / 48.94,
+#    cand1-r2 46.97, rl5 52.06 / 52.68, code4-r3 46.90.
+avg-rl8r3    sft:code3-m2openc-r3   rl8-code3-m2openc-r3-4e7:400+
+avg-cand2r2  sft:cand2-m2opencw1-r2 cand2-cand2-m2opencw1-r2-4e7:400+
+avg-code5r2  sft:code5-m2opencw1-r2 code5-code5-m2opencw1-r2-4e7:400+
+avg-cand1r1  sft:cand1-m2opencw1-r1 cand1-cand1-m2opencw1-r1-4e7:400+
+avg-cand1r2  sft:cand1-m2opencw1-r2 cand1-cand1-m2opencw1-r2-4e7:400+
+avg-rl5      sft:calc2-m2open-r2    rl5-calc2-m2open-r2-4e7:400+
+avg-code4r3  sft:code4-m2openc-r3   code4-code4-m2openc-r3-4e7:400+

@@ -1,0 +1,14 @@
+# Fine-tuning study 9: a second SFT stage on calculator data that also replays slices of the main stage's sources,
+# from study 3's best checkpoint study3-tg2-r1 (33.1; arithmetic 11%, the calculator on 40 of 200 problems).
+# Study 7 ran GSM8K alone as the second stage: the calculator came back (used on 145-186 of 200 arithmetic problems,
+# arithmetic 16-24%), but python_math fell 7-28 points and gsm8k_easy 2-12, so every variant ended below its start
+# (best 31.4). Here a slice of TinyGSM (python_math's format) and of forward MetaMathQA comes along to keep those.
+# Run with --source=sft --unembedding-lr=0.008, like study 7. A fractional epoch takes the first part of a source.
+#   rtg      study 7's g4m8 plus 5% of TinyGSM (about 16 steps), against the python_math loss
+#   rtgmf    rtg plus 10% of forward MetaMathQA (about 7 steps), against the gsm8k_easy loss
+#   rtgmf04  rtgmf at half the learning rate
+#   rsgmf    rtgmf with GSM8K's short problems (at most 2 calculations, like gsm8k_easy) in place of all of GSM8K
+rtg      gsm8k:4,mbpp:8,tinygsm_all:0.05
+rtgmf    gsm8k:4,mbpp:8,tinygsm_all:0.05,metamathqa_fwd:0.1
+rtgmf04  gsm8k:4,mbpp:8,tinygsm_all:0.05,metamathqa_fwd:0.1      --init-lr-frac=0.4
+rsgmf    gsm8k_short:16,mbpp:8,tinygsm_all:0.05,metamathqa_fwd:0.1

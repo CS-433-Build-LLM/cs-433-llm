@@ -1,0 +1,11 @@
+# Calculator study 2, with the loss-mask options of scripts/chat_sft.py (levels 2-3 and --open-mask), on d14-mathcode. Calc1 (--calc-mask=1) brought the
+# calculator back (gsm8k_easy: 93 of 147 problems, arithmetic: 24-81 of 200), but gsm8k_easy fell by 5 points. In many of
+# its failures the model writes GSM8K's raw annotations as text ("<<16*0.03=") and then has no result to continue with.
+# All with the calculator-call token weighted x5 (calc1's best). Compare with calc1-calcmaskw5 (35.2 over 3 runs:
+# arithmetic 15.3, gsm8k_easy 44.7) and with tg2b256 (34.9 over 8 runs: 9.3, 49.4). Most important first.
+#   m2      level 2: raw annotations, results after words and units, GSM8K results without a call
+#   m2open  level 2, and the algebra openings ("Let's call the number x") left out of the loss
+#   m3      level 3: every newly computed number of MetaMathQA ("which is equal to 72")
+m2      gsm8k:4,mbpp:8,tinygsm_all:2,metamathqa:2   --batch-size=256 --calc-mask=2 --tool-weight=5
+m2open  gsm8k:4,mbpp:8,tinygsm_all:2,metamathqa:2   --batch-size=256 --calc-mask=2 --tool-weight=5 --open-mask=1
+m3      gsm8k:4,mbpp:8,tinygsm_all:2,metamathqa:2   --batch-size=256 --calc-mask=3 --tool-weight=5

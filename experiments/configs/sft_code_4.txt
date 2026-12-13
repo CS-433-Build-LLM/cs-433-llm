@@ -1,0 +1,5 @@
+# Code study 4, with the loss-mask options of scripts/chat_sft.py, on d14-mathcode: three more repeats of code3's m2openc, our best version so far
+# (m2open plus TinyGSM's change problems). code3: SFT 41.12, 40.19, 48.91 (python_math 82.2); after math RL 2e7 (rl6):
+# 49.94, 46.69, 52.47, mean 49.7, against 47.6 for m2open over 4 models. The job then runs math RL 4e7 from each repeat,
+# so these are candidates for the final model as well as more evidence.
+m2openc   gsm8k:4,mbpp:8,tinygsm_all:2,metamathqa:2,tinygsm_change:32         --batch-size=256 --calc-mask=2 --tool-weight=5 --open-mask=1

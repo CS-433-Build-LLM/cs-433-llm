@@ -1,0 +1,7 @@
+# Combination study 2 (job combo2), with the loss-mask options of scripts/chat_sft.py, on d14-mathcode: GSM8K twice (gsm8k:2) plus the short Python
+# functions twice (pyfunc:2, from configs/data/sft_filtered_7.json), saving the SFT checkpoint every 437 steps for the WiSE-FT
+# starts (experiments/configs/soups_combo_2.txt). code6: pyfunc raised mbpp_easy after RL 4e7 to 7.7 (pyfunc:1) and 8.8 (pyfunc:2),
+# against 2.4 on average (at most 4.4) over 28 earlier models; at the SFT stage 6.0 and 11.5 (2 runs each) against ~3.6.
+# gsm8k:2 and the WiSE start each lowered RL's start reward to ~0.56 (0.62 normally), and RL collapsed from 0.32-0.48,
+# so check "mean reward over the first tenth" of the RL runs. The job must be called combo2 (the soups name its runs).
+gp2   gsm8k:2,mbpp:8,tinygsm_all:2,metamathqa:2,tinygsm_change:32,pyfunc:2   --batch-size=256 --calc-mask=2 --open-mask=1 --save-every=437

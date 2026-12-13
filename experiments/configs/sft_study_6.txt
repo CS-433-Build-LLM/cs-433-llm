@@ -1,0 +1,12 @@
+# Fine-tuning study 6 on the d12-mathcode base: one change at a time from study 3's best, tg2
+# (gsm8k:4,mbpp:8,tinygsm_all:2,metamathqa:2 = 32.9, 869 steps). Most important first.
+#   tg2b256  256 sequences per step, so twice as many steps (study 3: b256 was +1.2 on study 2's best)
+#   tg3      a third epoch of TinyGSM (study 3: the second one was +1.6)
+#   tg2fwd   MetaMathQA without its backward problems ("... what is the value of unknown variable x?", about a third
+#            of it), whose template shows up in the failed arithmetic answers. metamathqa_fwd is built by the study6
+#            command first (configs/data/sft_filtered_2.json, filters/post_filters.py)
+#   tg2      tg2 again: with study 3's two runs, four samples of the reference
+tg2b256  gsm8k:4,mbpp:8,tinygsm_all:2,metamathqa:2       --batch-size=256
+tg3      gsm8k:4,mbpp:8,tinygsm_all:3,metamathqa:2
+tg2fwd   gsm8k:4,mbpp:8,tinygsm_all:2,metamathqa_fwd:2
+tg2      gsm8k:4,mbpp:8,tinygsm_all:2,metamathqa:2

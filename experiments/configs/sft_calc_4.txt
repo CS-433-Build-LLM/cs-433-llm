@@ -1,0 +1,25 @@
+# Calculator study 4, with the loss-mask options of scripts/chat_sft.py, on d14-mathcode. It replaces calc3.
+# The digest of calc1 (9 models) showed where arithmetic and gsm8k_easy are lost:
+#   at least 63% of the arithmetic answers open like MetaMathQA's backward problems ("Let's represent the number as x");
+#     they are right 9% of the time and call the calculator in 14%
+#   when a calculator result is right, the model goes on and loses it about half of the time
+#   16% of the gsm8k_easy answers contain raw <<...>> text (2.2% of MetaMathQA does); they are right 16% of the time
+# And the probes of the catalog (a probe of 2026-12-02) showed that the wording of the arithmetic subset is nearly
+# absent: "N minus N" appears 8 times in MetaMathQA's 233K answers. But a few dozen GSM8K answers have it together with a
+# calculator call ("because 14 plus 12 equals <<14+12=26>>26"), and about 50 SmolTalk conversations start with a plain
+# arithmetic question ("What is 106 - 91?").
+# All: --tool-weight=5, --calc-mask=2 (3 where said). Compare with calc2's m2. One change at a time first, then together.
+# The extra sources are built by the job first (configs/data/sft_filtered_4.json, filters/post_filters.py). The job reads this
+# file when it starts, so the weights can still change while it waits.
+#   plain   m2 with MetaMathQA's plain-arithmetic answers only (no algebra, no backward problems, no raw annotations)
+#   one     m2 plus MetaMathQA problems solved with exactly one calculation, repeated: compute once, then stop
+#   words   m2 plus the GSM8K and SmolTalk answers with the arithmetic subset's wording, repeated
+#   combo   plain, one and words together
+#   combo3  combo with level 3 (every newly computed number)
+#   comboa  one and words on the full MetaMathQA, with level 3 and the algebra openings masked
+plain   gsm8k:4,mbpp:8,tinygsm_all:2,metamathqa_plain:3                                                         --batch-size=256 --calc-mask=2 --tool-weight=5
+one     gsm8k:4,mbpp:8,tinygsm_all:2,metamathqa:2,metamathqa_one:16                                             --batch-size=256 --calc-mask=2 --tool-weight=5
+words   gsm8k:4,mbpp:8,tinygsm_all:2,metamathqa:2,gsm8k_words:64,smoltalk_arith:20                              --batch-size=256 --calc-mask=2 --tool-weight=5
+combo   gsm8k:4,mbpp:8,tinygsm_all:2,metamathqa_plain:3,metamathqa_one:16,gsm8k_words:64,smoltalk_arith:20      --batch-size=256 --calc-mask=2 --tool-weight=5
+combo3  gsm8k:4,mbpp:8,tinygsm_all:2,metamathqa_plain:3,metamathqa_one:16,gsm8k_words:64,smoltalk_arith:20      --batch-size=256 --calc-mask=3 --tool-weight=5
+comboa  gsm8k:4,mbpp:8,tinygsm_all:2,metamathqa:2,metamathqa_one:16,gsm8k_words:64,smoltalk_arith:20            --batch-size=256 --calc-mask=3 --tool-weight=5 --open-mask=1

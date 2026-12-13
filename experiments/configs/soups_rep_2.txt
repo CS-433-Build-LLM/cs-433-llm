@@ -1,0 +1,10 @@
+# More RL draws (job rep2, after rep1): 4 more copies of code8-gp4-r3's W1311 soup (mild1-w1311-r3: 59.40, then 57.90)
+# and 2 of code7-gp4-r1's (mild1-w1311-r1: 57.31; its t3 soup gave 57.61 and its plain RL 56.29, steady but never a
+# lucky draw). Each copy starts a new RL draw (RL does not repeat on GPUs). Pick on validation among all draws.
+#   bash experiments/soup_batch.sh experiments/configs/soups_rep_2.txt sft
+c3-r5    -   mild1-w1311-r3
+c3-r6    -   mild1-w1311-r3
+c3-r7    -   mild1-w1311-r3
+c3-r8    -   mild1-w1311-r3
+c1-r1    -   mild1-w1311-r1
+c1-r2    -   mild1-w1311-r1

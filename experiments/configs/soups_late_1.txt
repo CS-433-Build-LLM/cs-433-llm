@@ -1,0 +1,9 @@
+# RL from a slightly earlier SFT checkpoint (job late1). Each line copies step 1748 of a 2000-step GSM8K x2 + Python x4
+# run (87%: the learning rate is down to a quarter, and the model has fitted the repeated data less), evaluated like any
+# SFT model; RL 4e7 then starts from each copy. A plain checkpoint choice, no averaging, and its ledger counts only the
+# 1748 steps. Pairs with the RL runs from the same runs' final checkpoints: 56.29, 54.24, 52.84, 54.22.
+#   bash experiments/soup_batch.sh experiments/configs/soups_late_1.txt sft
+s1748-r1    -   code7-gp4-r1:1748
+s1748-r2    -   code8-gp4-r1:1748
+s1748-r3    -   code8-gp4-r2:1748
+s1748-r4    -   code8-gp4-r3:1748

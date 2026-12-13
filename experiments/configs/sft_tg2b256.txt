@@ -1,0 +1,7 @@
+# The best SFT recipe so far, tg2b256, as a variants file for applying it to a new base model:
+#   bash experiments/sft_batch.sh BASE_TAG experiments/configs/sft_tg2b256.txt 2
+# gsm8k:4,mbpp:8,tinygsm_all:2,metamathqa:2 at 256 sequences per step, learning-rate fraction 0.8 (the default) and a
+# warm-started optimizer. Scores: d12-mathcode 35.0 over 4 runs (33.3-36.9), d12-mathcode-2x 34.9, d12_baseline 34.0.
+# Studies 10 and 11: batch 128 and learning-rate fractions 0.5-1.2 score the same, and a third epoch of TinyGSM or
+# MetaMathQA does not help.
+tg2b256   gsm8k:4,mbpp:8,tinygsm_all:2,metamathqa:2   --batch-size=256

@@ -1,0 +1,14 @@
+# Fine-tuning study 7: a short second SFT stage on calculator data, from study 3's best checkpoint study3-tg2-r1
+# (33.1, arithmetic 11%: the calculator on 40 of 200 problems, text arithmetic on the rest).
+# GSM8K is the only source with calculator calls. Mixed into the main stage it did not bring the calculator back
+# (study 3: with GSM8K x16 or x64 the model used it on 2-4 of 200 arithmetic problems): here it comes last, alone.
+# Run with --source=sft --unembedding-lr=0.008. chat_sft records its options before filling in the inherited ones, so
+# a second stage would otherwise fall back to an unembedding learning rate of 0.004 instead of pretraining's 0.008.
+#   g4        GSM8K x4 alone (about 10 steps)
+#   g4m8      GSM8K x4 and MBPP x8 (about 11 steps)
+#   g16m8     GSM8K x16 and MBPP x8 (about 42 steps)
+#   g4m8lr02  g4m8 at a quarter of the learning rate
+g4        gsm8k:4
+g4m8      gsm8k:4,mbpp:8
+g16m8     gsm8k:16,mbpp:8
+g4m8lr02  gsm8k:4,mbpp:8      --init-lr-frac=0.2

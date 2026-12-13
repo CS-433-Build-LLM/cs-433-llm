@@ -1,0 +1,7 @@
+# Code study 9 (job code9), with the loss-mask options of scripts/chat_sft.py, on d14-mathcode: GSM8K twice plus the short Python functions six
+# times (pyfunc:6, from configs/data/sft_filtered_7.json). With gsm8k:2, the RL 4e7 score rose with the pyfunc dose: none
+# 49.46 (2 runs), pyfunc:2 51.68 (2), pyfunc:4 53.92 (5: code7, code8), mostly through arithmetic (55.5, 57.2, 66.5) and
+# mbpp (1.1, 7.7, 10.1), while python_math slipped (79.0, 81.2, 78.4). Does a third step keep helping? Cost: ~+0.65% of B
+# per epoch, so ~95.9% of B after SFT and ~98.1% after RL (the most pyfunc the budget allows with margin). RL's start
+# reward was 0.539-0.552 with pyfunc:4 (collapse below ~0.49).
+gp6   gsm8k:2,mbpp:8,tinygsm_all:2,metamathqa:2,tinygsm_change:32,pyfunc:6   --batch-size=256 --calc-mask=2 --open-mask=1 --save-every=437

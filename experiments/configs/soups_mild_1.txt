@@ -1,0 +1,9 @@
+# Mild WiSE-FT (job mild1): the average of the 66% checkpoint (step 1311) and the final checkpoint of the 4 best G2+P4
+# SFT runs, as RL starts. Full WiSE (step 874 + final) gained +2.08 over 10 pairs but lowers RL's start reward by ~0.05,
+# to ~0.49 on G2+P4, too close to the collapse line (~0.48); this milder average should lower it less. Pairs with RL 4e7
+# from the same runs' final checkpoints: 56.29, 54.68, 54.22, 54.24. The ledger is the final checkpoint's (one run).
+#   bash experiments/soup_batch.sh experiments/configs/soups_mild_1.txt sft
+w1311-r1    d14-mathcode   code7-gp4-r1:1311 code7-gp4-r1
+w1311-r2    d14-mathcode   cand10-gp4-r2:1311 cand10-gp4-r2
+w1311-r3    d14-mathcode   code8-gp4-r3:1311 code8-gp4-r3
+w1311-r4    d14-mathcode   code8-gp4-r1:1311 code8-gp4-r1

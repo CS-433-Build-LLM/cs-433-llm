@@ -1,0 +1,11 @@
+# Negative answers, study 2 (job neg2), with the loss-mask options of scripts/chat_sft.py, on d14-mathcode: the settled recipe G2+P4 plus the 77
+# MetaMathQA answers that end in a negative number ("#### -7"), repeated. 25 of the 200 arithmetic problems have a negative
+# answer. neg1 tried this on the old recipe and it did not help, but then the models could not even set up "small minus
+# large". The G2+P4 models now compute it: after RL the calculator held the right negative result in 13-24 of 25 cases,
+# and the final answer was its absolute value in 3-17 (code7-gp4-r1: 24 and 17, 0 right). So the sign is lost at "####",
+# which is exactly what these answers show. Worth up to ~+3 on the score. Read arith_signs (negatives right, of 25) before
+# and after RL against G2+P4's 0-5, then the score against G2+P4's 53.78 (9 RL runs).
+#   gpn20   G2+P4 plus those 77 answers 20 more times (~1,500 rows, ~+0.3% of the SFT steps)
+#   gpn60   the same 60 more times (~4,600 rows): a stronger signal, more risk of copying the 3 problems
+gpn20   gsm8k:2,mbpp:8,tinygsm_all:2,metamathqa:2,tinygsm_change:32,pyfunc:4,metamathqa_negative:20   --batch-size=256 --calc-mask=2 --open-mask=1 --save-every=437
+gpn60   gsm8k:2,mbpp:8,tinygsm_all:2,metamathqa:2,tinygsm_change:32,pyfunc:4,metamathqa_negative:60   --batch-size=256 --calc-mask=2 --open-mask=1 --save-every=437

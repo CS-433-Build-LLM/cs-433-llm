@@ -1,0 +1,9 @@
+# Fine-tuning study 5 on the d12-mathcode base: SFT settings, one at a time, on study 2's best mixture (31.3).
+# Defaults: --init-lr-frac=0.8 (a fraction of pretraining's learning rates, constant, then down to 0 over the second
+# half), and the optimizer warm-started from pretraining's state. Fields after the mixture are chat_sft options.
+#   lr04, lr12, lr16   lower and higher learning rates
+#   noopt              a fresh optimizer: if it does as well, SFT runs on any GPU count, whatever the pretraining used
+lr12    gsm8k:4,mbpp:8,tinygsm_all:1,metamathqa:2   --init-lr-frac=1.2
+lr04    gsm8k:4,mbpp:8,tinygsm_all:1,metamathqa:2   --init-lr-frac=0.4
+noopt   gsm8k:4,mbpp:8,tinygsm_all:1,metamathqa:2   --load-optimizer=0
+lr16    gsm8k:4,mbpp:8,tinygsm_all:1,metamathqa:2   --init-lr-frac=1.6

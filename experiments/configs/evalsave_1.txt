@@ -1,0 +1,27 @@
+# Recipes and their repeats (tg2b256 family, 4 GPUs), for experiments/evalsave.sh: group tag tag ...
+# Repeats of a recipe share the base and the settings, so they differ only through GPU numerics.
+d12-tg2b256     study6-tg2b256-r1 study6-tg2b256-r2 study10-tg2b256-r1 study10-tg2b256-r2 d12-control-tg2b256-r1 d12-control-tg2b256-r2
+d12-tg2b128     study10-tg2b128-r1 study10-tg2b128-r2
+d12-lr05        study10-b256lr05-r1 study10-b256lr05-r2
+d12-lr12        study10-b256lr12-r1 study10-b256lr12-r2
+d12-tg2b512     study3-tg2-r1 study3-tg2-r2 study6-tg2-r1 study6-tg2-r2
+d12x2-tg2b256   study8-tg2b256-r1 study8-tg2b256-r2 d12x2-seeds-tg2b256-r1 d12x2-seeds-tg2b256-r2 d12x2-seeds-tg2b256-r3 d12x2-seeds-tg2b256-r4
+d12x2-tg2b512   study8-tg2-r1 study8-tg2-r2
+fw-tg2b256      study12-tg2b256-r1 study12-tg2b256-r2
+half-tg2b256    d12-half-tg2b256-r1 d12-half-tg2b256-r2
+quarter-tg2b256 d12-quarter-tg2b256-r1 d12-quarter-tg2b256-r2
+math60-tg2b256  d12-math60-tg2b256-r1 d12-math60-tg2b256-r2 d12-math60-tg2b256-r3
+code40-tg2b256  d12-code40-tg2b256-r1 d12-code40-tg2b256-r2 d12-code40-tg2b256-r3
+flr08-tg2b256   d12-flr08-tg2b256-r1 d12-flr08-tg2b256-r2 d12-flr08-tg2b256-r3
+d14-tg2b256     d14-mathcode-tg2b256-r1 d14-mathcode-tg2b256-r2 d14-seeds-tg2b256-r1 d14-seeds-tg2b256-r2 d14-seeds2-tg2b256-r1 d14-seeds2-tg2b256-r2 d14-seeds2-tg2b256-r3 d14-seeds2-tg2b256-r4
+d16-tg2b256     d16-mathcode-tg2b256-r1 d16-mathcode-tg2b256-r2 d16-seeds-tg2b256-r1 d16-seeds-tg2b256-r2
+d18-tg2b256     d18-mathcode-tg2b256-r1 d18-mathcode-tg2b256-r2
+# Soups of soups_1.txt, one model each: listed with their per-problem results, not used for the repeat analysis
+soup-d12-x2-r1  soup1-d12-x2-r1
+soup-d12-x2-r2  soup1-d12-x2-r2
+soup-d12-x4     soup1-d12-x4
+soup-d12-hp5    soup1-d12-hp5
+soup-fw-x2      soup1-fw-x2
+soup-long-x2    soup1-long-x2
+soup-d14-x4     soup1-d14-x4
+soup-d16-x4     soup1-d16-x4

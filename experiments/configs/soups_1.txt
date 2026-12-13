@@ -1,0 +1,16 @@
+# Soups of existing tg2b256 checkpoints (uniform weight average, experiments/soup.py), each evaluated like a run:
+#   bash experiments/soup_batch.sh experiments/configs/soups_1.txt
+# Budget = the base's pretraining + every ingredient's SFT (the soup's ledger shows it).
+# name        base              ingredients
+# d12-mathcode (34.1% of B) + k x 11.8%: the single runs scored 36.87 35.64 (study6) 34.24 33.34 (study10)
+d12-x2-r1     d12-mathcode      study6-tg2b256-r1 study6-tg2b256-r2
+d12-x2-r2     d12-mathcode      study10-tg2b256-r1 study10-tg2b256-r2
+d12-x4        d12-mathcode      study6-tg2b256-r1 study6-tg2b256-r2 study10-tg2b256-r1 study10-tg2b256-r2
+# Different SFT hyperparameters (batch 128, LR fractions 0.5 and 1.2; study10 means 33.8-34.2): 5 x 11.8% -> 92.9% of B
+d12-hp5       d12-mathcode      study10-tg2b256-r1 study10-tg2b128-r1 study10-b256lr05-r1 study10-b256lr12-r1 study6-tg2b256-r1
+# Other bases, two runs each: FineWeb-only (33.99 = 32.91, 35.08; 57.6% of B) and 2x pretraining (34.93; 91.7% of B)
+fw-x2         d12_baseline      study12-tg2b256-r1 study12-tg2b256-r2
+long-x2       d12-mathcode-2x   study8-tg2b256-r1 study8-tg2b256-r2
+# Science only, over budget: does averaging help the bigger models too? (d14 35.48, d16 33.62 over 4 runs)
+d14-x4        d14-mathcode      d14-mathcode-tg2b256-r1 d14-mathcode-tg2b256-r2 d14-seeds-tg2b256-r1 d14-seeds-tg2b256-r2
+d16-x4        d16-mathcode      d16-mathcode-tg2b256-r1 d16-mathcode-tg2b256-r2 d16-seeds-tg2b256-r1 d16-seeds-tg2b256-r2

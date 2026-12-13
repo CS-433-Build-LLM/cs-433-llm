@@ -1,0 +1,5 @@
+# Fine-tuning study 8 on the d12-mathcode-2x base (twice the pretraining: 5040 steps, 68% of B, val bpb 0.949 against
+# 0.981). With study 2's best mixture it scored 31.9 in one run, against 31.3 on d12-mathcode: does doubling the
+# pretraining add to a stronger SFT? Compare with tg2 and tg2b256 on d12-mathcode (studies 3 and 6).
+tg2b256  gsm8k:4,mbpp:8,tinygsm_all:2,metamathqa:2       --batch-size=256
+tg2      gsm8k:4,mbpp:8,tinygsm_all:2,metamathqa:2

@@ -1,0 +1,17 @@
+# Fine-tuning study 3 on the d12-mathcode base: one change at a time from study 2's best mixture,
+#   gsm8k:4,mbpp:8,tinygsm_all:1,metamathqa:2 = 31.3 (arithmetic 10.5, gsm8k_easy 38.4, python_math 72.5, mbpp_easy 3.9)
+# Study 2: the score grew with every source added (16 -> 31), SmolTalk made no difference at this size, arithmetic
+# stayed at ~10% (the calculator is rarely used) and mbpp_easy at 2-4%. Most important first:
+#   b256, b128     the same data in 2x and 4x as many, smaller steps (same FLOPs; the default is 512 sequences of
+#                  1024 tokens per step): do more updates help?
+#   gsm16, gsm64   more GSM8K, the only source with calculator calls: does the calculator come back for arithmetic?
+#   mmqa4, tg2     more epochs of the two big sources
+#   magic          Magicoder, for mbpp_easy
+# Weights are epochs. Fields after the mixture are chat_sft options for that variant only.
+b256    gsm8k:4,mbpp:8,tinygsm_all:1,metamathqa:2              --batch-size=256
+gsm16   gsm8k:16,mbpp:8,tinygsm_all:1,metamathqa:2
+mmqa4   gsm8k:4,mbpp:8,tinygsm_all:1,metamathqa:4
+tg2     gsm8k:4,mbpp:8,tinygsm_all:2,metamathqa:2
+gsm64   gsm8k:64,mbpp:8,tinygsm_all:1,metamathqa:2
+b128    gsm8k:4,mbpp:8,tinygsm_all:1,metamathqa:2              --batch-size=128
+magic   gsm8k:4,mbpp:8,tinygsm_all:1,metamathqa:2,magicoder:1

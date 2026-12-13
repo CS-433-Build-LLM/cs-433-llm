@@ -1,0 +1,11 @@
+# Code study 2, with the loss-mask options of scripts/chat_sft.py, on d14-mathcode: the best SFT version (plain: metamathqa_plain:3, --calc-mask=2,
+# --tool-weight=5) with the TinyGSM sources of code1 that fixed python_math's weak types, without the one that broke another:
+# code1's sc fixed "the change is unknown, given away" (51 -> 68% right) but its "start" source is almost all additions, so
+# "the start is unknown, received" fell from 80 to 36-47%. Sources already built by code1 (339 and 293 problems).
+#   plainc    plain plus the change source only
+#   plaincs   plain plus the change source and a small dose of the start source
+# Compare with plain: 40.6 over 5 runs, python_math 79.6 (calc5 81.3, calc4 77.0); its weak types: change unknown, given
+# away 59-65%, start unknown, given away 56-60%, start unknown, received 43-84%. Judge by experiments/analysis/pymath_types.py as well as
+# by the score. The job reads this file when it starts, so it can still change (e.g. add --stop-weight=3 if stop1 wins).
+plainc    gsm8k:4,mbpp:8,tinygsm_all:2,metamathqa_plain:3,tinygsm_change:32                    --batch-size=256 --calc-mask=2 --tool-weight=5
+plaincs   gsm8k:4,mbpp:8,tinygsm_all:2,metamathqa_plain:3,tinygsm_change:32,tinygsm_start:4    --batch-size=256 --calc-mask=2 --tool-weight=5

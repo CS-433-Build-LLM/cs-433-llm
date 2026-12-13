@@ -1,0 +1,6 @@
+# Code study 7 (job code7), with the loss-mask options of scripts/chat_sft.py, on d14-mathcode: GSM8K twice plus the short Python functions four
+# times (pyfunc:4, from configs/data/sft_filtered_7.json). code6's dose response at the SFT stage: mbpp_easy ~3.6 without,
+# 6.0 with pyfunc:1, 11.5 with pyfunc:2 (2 runs each). Does it keep rising, and does it hold after RL 4e7? Cost: about
+# +0.65% of B per epoch, so ~94.6% of B after SFT and ~96.9% after RL. Watch RL's start reward (code6: 0.618 with
+# pyfunc:1, 0.606 with pyfunc:2) and python_math. Compare with job combo2 (pyfunc:2, same otherwise).
+gp4   gsm8k:2,mbpp:8,tinygsm_all:2,metamathqa:2,tinygsm_change:32,pyfunc:4   --batch-size=256 --calc-mask=2 --open-mask=1 --save-every=437

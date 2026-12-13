@@ -1,0 +1,13 @@
+# W1311 soups (step 1311 + final) of job cand15's 8 new G2+P4 SFT runs (experiments/configs/sft_code_7.txt x8, data config
+# sft_filtered_7.json, exactly as code7/code8/cand10/cand13), made in the same job right after the SFT runs. RL comes
+# later, once tok1 has settled the RL dose, from the soups of the best SFT runs by their own official score (the best
+# pre-screen: r 0.47 with soup RL over 17 soups; the soup's own SFT score only r 0.23).
+#   bash experiments/soup_batch.sh experiments/configs/soups_cand_15.txt sft
+w1311-r1    d14-mathcode   cand15-gp4-r1:1311 cand15-gp4-r1
+w1311-r2    d14-mathcode   cand15-gp4-r2:1311 cand15-gp4-r2
+w1311-r3    d14-mathcode   cand15-gp4-r3:1311 cand15-gp4-r3
+w1311-r4    d14-mathcode   cand15-gp4-r4:1311 cand15-gp4-r4
+w1311-r5    d14-mathcode   cand15-gp4-r5:1311 cand15-gp4-r5
+w1311-r6    d14-mathcode   cand15-gp4-r6:1311 cand15-gp4-r6
+w1311-r7    d14-mathcode   cand15-gp4-r7:1311 cand15-gp4-r7
+w1311-r8    d14-mathcode   cand15-gp4-r8:1311 cand15-gp4-r8

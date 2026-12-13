@@ -1,0 +1,12 @@
+# Fine-tuning study 2 on the d12-mathcode base. Study 1 (vs s0, the baseline's mix, 10.25):
+#   no SmolTalk: arithmetic 2 -> 21, but SFT shrank from 84 to 21 steps, so the other subsets were undertrained
+#   all of MetaMathQA (240K): gsm8k_easy 10 -> 24, python_math 28 -> 42 (score 18.7)
+#   TinyGSM 21K -> 300K: python_math 28 -> 56 (score 18.7)
+# So: the big math sources without SmolTalk, at several sizes, and one control with SmolTalk. Most important first.
+# Weights are epochs; a fraction takes the first part of a source (tinygsm_all ~690K, metamathqa ~240K).
+bothall-nosmol      gsm8k:4,mbpp:8,tinygsm_all:1,metamathqa:1
+mmqa100-nosmol      gsm8k:4,mbpp:8,tinygsm:1,metamathqa:1
+tg300k-nosmol       gsm8k:4,mbpp:8,tinygsm_all:0.43
+both-nosmol         gsm8k:4,mbpp:8,tinygsm_all:0.43,metamathqa:1
+bothall             gsm8k:4,mbpp:8,tinygsm_all:1,smoltalk:1,metamathqa:1
+tgall-mmqa2-nosmol  gsm8k:4,mbpp:8,tinygsm_all:1,metamathqa:2

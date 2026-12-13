@@ -1,0 +1,8 @@
+# Code study 6 (job code6), with the loss-mask options of scripts/chat_sft.py, on d14-mathcode: our recipe (m2opencw1) plus short Python functions
+# from SmolTalk (pyfunc, built from configs/data/sft_filtered_7.json: 42,795 conversations, mostly StarCoder2 Self-OSS-Instruct),
+# seen once or twice. Target: mbpp_easy, 2-5% for every model so far (MBPP has only 446 training problems; unfiltered
+# Magicoder did not help in study 3). Watch python_math too: its prompt ("Write a Python function `solution()` that ...")
+# looks like these questions, and these answers come with explanations and tests. Cost: about +0.5% of B per epoch.
+# Compare with m2opencw1 at the SFT stage (41.3 over 9 runs, mbpp ~3.5) and after RL 4e7 (48.5 over 19).
+pyf1   gsm8k:4,mbpp:8,tinygsm_all:2,metamathqa:2,tinygsm_change:32,pyfunc:1   --batch-size=256 --calc-mask=2 --open-mask=1
+pyf2   gsm8k:4,mbpp:8,tinygsm_all:2,metamathqa:2,tinygsm_change:32,pyfunc:2   --batch-size=256 --calc-mask=2 --open-mask=1

@@ -1,0 +1,10 @@
+# More RL tokens for a soup start (job tok1): 5 copies of code8-gp4-r3's W1311 soup (mild1-w1311-r3), each RL'd with
+# 6e7 math tokens instead of 4e7 (97.9% of B instead of 96.8%). Soup RL runs climb longer than plain ones: final minus
+# step 400 is +0.92 on average over 18 W1311 runs (plain G2+P4: +0.30), final minus step 600 +0.46 (16 of 18 positive).
+# Compare with the 4e7 draws from the same soup: 59.40, 57.90 and the eight of rep1/rep2.
+#   bash experiments/soup_batch.sh experiments/configs/soups_tok_1.txt sft
+c3-r1    -   mild1-w1311-r3
+c3-r2    -   mild1-w1311-r3
+c3-r3    -   mild1-w1311-r3
+c3-r4    -   mild1-w1311-r3
+c3-r5    -   mild1-w1311-r3

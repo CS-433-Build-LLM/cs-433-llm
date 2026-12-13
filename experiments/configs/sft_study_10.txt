@@ -1,0 +1,11 @@
+# Fine-tuning study 10 on the d12-mathcode base: batch size and learning rate around study 6's best, tg2b256
+# (gsm8k:4,mbpp:8,tinygsm_all:2,metamathqa:2 at 256 sequences per step). tg2b256 scored 36.3 in two runs, against 32.4
+# for tg2 at 512 in four runs; on the 2x base it scored 34.9 against 33.2. Every variant trains on the same data.
+#   tg2b256   tg2b256 again: two more samples of the new reference
+#   tg2b128   128 sequences per step, so twice as many steps again (study 3, on study 2's mix: 128 was below 256)
+#   b256lr05  tg2b256 at a learning-rate fraction of 0.5 instead of 0.8
+#   b256lr12  tg2b256 at 1.2
+tg2b256   gsm8k:4,mbpp:8,tinygsm_all:2,metamathqa:2   --batch-size=256
+tg2b128   gsm8k:4,mbpp:8,tinygsm_all:2,metamathqa:2   --batch-size=128
+b256lr05  gsm8k:4,mbpp:8,tinygsm_all:2,metamathqa:2   --batch-size=256 --init-lr-frac=0.5
+b256lr12  gsm8k:4,mbpp:8,tinygsm_all:2,metamathqa:2   --batch-size=256 --init-lr-frac=1.2

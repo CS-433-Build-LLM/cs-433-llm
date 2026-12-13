@@ -1,0 +1,8 @@
+# WiSE-FT study 1 (job wise1), with the loss-mask options of scripts/chat_sft.py, on d14-mathcode: our recipe (m2opencw1), saving the SFT checkpoint
+# every 437 steps (25/50/75%; ~1747 steps in all). experiments/configs/soups_wise_1.txt then makes, per run, the 50% checkpoint
+# alone (half) and its average with the final one (wise); RL 4e7 starts from them and from the final checkpoint.
+# Reason: Dang et al. 2025 (Weight Ensembling Improves Reasoning, Gemma-2-2B on GSM8K) interpolate an early and the last
+# SFT checkpoint, which recovers the diversity SFT loses and is a better start for RL; other work finds early SFT
+# checkpoints better RL starts too. RL samples at temperature 1 and our RL is flat after ~400 steps.
+# The job must be called wise1 (experiments/configs/soups_wise_1.txt names its checkpoints).
+m2opencw1   gsm8k:4,mbpp:8,tinygsm_all:2,metamathqa:2,tinygsm_change:32   --batch-size=256 --calc-mask=2 --open-mask=1 --save-every=437

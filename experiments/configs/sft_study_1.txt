@@ -1,0 +1,11 @@
+# Fine-tuning study 1 on the d12-mathcode base: one change at a time from S0, the baseline's SFT mixture.
+# Weights are epochs; a fraction takes the first part of a source (tinygsm_all ~690K, metamathqa ~240K, magicoder ~38K).
+s0        gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1
+nosmol    gsm8k:4,mbpp:8,tinygsm:1
+gsm8k8    gsm8k:8,mbpp:8,tinygsm:1,smoltalk:1
+mbpp16    gsm8k:4,mbpp:16,tinygsm:1,smoltalk:1
+tg100k    gsm8k:4,mbpp:8,tinygsm_all:0.15,smoltalk:1
+tg300k    gsm8k:4,mbpp:8,tinygsm_all:0.43,smoltalk:1
+mmqa25    gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1,metamathqa:0.25
+mmqa100   gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1,metamathqa:1
+magic     gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1,magicoder:1

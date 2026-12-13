@@ -1,0 +1,4 @@
+# Final candidates (job cand14): 6 SFT runs of one recipe, then RL from the best 3 (experiments/rl_top.sh). The job reads this
+# file when it starts: by default the settled recipe G2+P4; if job neg2 shows that the negative answers help, replace
+# the line by its winning variant (gpn20 or gpn60, copied from experiments/configs/sft_neg_2.txt) before cand14 starts.
+gp4   gsm8k:2,mbpp:8,tinygsm_all:2,metamathqa:2,tinygsm_change:32,pyfunc:4   --batch-size=256 --calc-mask=2 --open-mask=1 --save-every=437

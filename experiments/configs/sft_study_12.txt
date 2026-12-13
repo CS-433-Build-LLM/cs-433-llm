@@ -1,0 +1,5 @@
+# Fine-tuning study 12 on the course baseline's base model d12_baseline, pretrained on web text only (FineWeb): the
+# best recipe so far, tg2b256, to measure what d12-mathcode's math/code pretraining is worth after a strong SFT
+# (tg2b256 on d12-mathcode: 36.3). With the baseline's own SFT, d12_baseline scored 5.27 and d12-mathcode 10.30.
+# d12_baseline was pretrained on 4 GPUs, so its optimizer state warm-starts on 4.
+tg2b256   gsm8k:4,mbpp:8,tinygsm_all:2,metamathqa:2   --batch-size=256

@@ -1,0 +1,6 @@
+# Code study 5, with the loss-mask options of scripts/chat_sft.py, on d14-mathcode: our recipe (m2openc) WITHOUT the calculator-call weight
+# (--tool-weight). On plain, abl1 showed that the weight adds nothing once the mask is on (mask only 40.89, mask and weight
+# 40.57). If the same holds here, the final recipe needs one change fewer to the loss (and one fewer thing to ask the TAs
+# about). The job then runs math RL 4e7 from each repeat. Compare with m2openc (code3 and code4: SFT 42.4 over 6 runs,
+# 49.5 after RL 4e7 over 5).
+m2opencw1   gsm8k:4,mbpp:8,tinygsm_all:2,metamathqa:2,tinygsm_change:32   --batch-size=256 --calc-mask=2 --open-mask=1

@@ -1,0 +1,6 @@
+# Combination study 3 (job combo3), with the loss-mask options of scripts/chat_sft.py, on d14-mathcode: our recipe (m2opencw1, gsm8k:4) plus the
+# short Python functions twice (pyfunc:2), saving the SFT checkpoint every 437 steps for the WiSE-FT starts
+# (experiments/configs/soups_combo_3.txt): pyfunc with the WiSE start, without gsm8k:2, in case gsm8k:2 and the WiSE start together
+# push RL's start reward too low. code6's pyfunc:2 runs: SFT 42.73, 42.70; RL 4e7 from the first 50.92 (mbpp 8.8).
+# The job must be called combo3 (the soups name its runs).
+p2   gsm8k:4,mbpp:8,tinygsm_all:2,metamathqa:2,tinygsm_change:32,pyfunc:2   --batch-size=256 --calc-mask=2 --open-mask=1 --save-every=437

@@ -1,0 +1,11 @@
+# Code study 3, with the loss-mask options of scripts/chat_sft.py, on d14-mathcode. It replaces code2 (cancelled before it started).
+# rl2 showed that RL helps m2open far more than plain: one run each, 2e7 math tokens, m2open 42.1 -> 49.1 (arithmetic 36.5
+# -> 56.5) against plain 43.4 -> 44.7 (46.8 with 4e7). But m2open is weak on python_math (77 before RL, 76 after, against
+# 82-84 for plain), above all where the change is unknown and given away (48% right, plain 59-65%). code1's change
+# source fixed exactly that type (51 -> 68%); its start source broke another type and stays out.
+#   m2openc   m2open plus the change source
+#   plainc    plain plus the change source (code2's first version)
+# Compare with m2open (40.3 over 6 runs, python_math 77-78) and plain (40.6 over 5 runs, python_math 79.6). The question
+# is python_math and its types (results/pymath_types.txt), and then the score after RL.
+m2openc   gsm8k:4,mbpp:8,tinygsm_all:2,metamathqa:2,tinygsm_change:32         --batch-size=256 --calc-mask=2 --tool-weight=5 --open-mask=1
+plainc    gsm8k:4,mbpp:8,tinygsm_all:2,metamathqa_plain:3,tinygsm_change:32   --batch-size=256 --calc-mask=2 --tool-weight=5

@@ -1,0 +1,5 @@
+# WiSE-FT study 2 (job wise2), with the loss-mask options of scripts/chat_sft.py, on d14-mathcode: more pairs for the WiSE-FT start on our recipe
+# (m2opencw1, gsm8k:4). In wise1, per SFT run, RL 4e7 from the final checkpoint gave 48.51 and 48.01, from the WiSE
+# average (the 50% and the final checkpoints) 48.60 and 51.66: +1.87 over 2 pairs, too few to adopt. RL from the 50%
+# checkpoint alone collapsed. The job must be called wise2 (experiments/configs/soups_wise_2.txt names its checkpoints).
+m2opencw1   gsm8k:4,mbpp:8,tinygsm_all:2,metamathqa:2,tinygsm_change:32   --batch-size=256 --calc-mask=2 --open-mask=1 --save-every=437

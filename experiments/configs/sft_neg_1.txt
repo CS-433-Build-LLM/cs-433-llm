@@ -1,0 +1,10 @@
+# Negative answers, study 1, with the loss-mask options of scripts/chat_sft.py, on d14-mathcode. 25 of the 200 arithmetic problems have a negative
+# answer ("What is 8 minus 42?") and the models get 0-5 of them right: they rarely set up the subtraction with the smaller
+# number first, and when the calculator gives -34 they often go on or answer 34. GSM8K never has a negative answer; MetaMathQA
+# has 77 (probe7), already in our recipe twice through metamathqa:2. Here they are repeated much more often.
+#   neg20   m2openc plus those 77 answers 20 more times (~1,500 rows)
+#   neg60   the same 60 more times (~4,600 rows): more signal, more risk of copying the 3 problems
+# Read results/arith_signs.txt (negative answers right, of 25) against the m2openc models of code3, code4 and rl8, then the
+# score. The job reads this file when it starts.
+neg20   gsm8k:4,mbpp:8,tinygsm_all:2,metamathqa:2,tinygsm_change:32,metamathqa_negative:20   --batch-size=256 --calc-mask=2 --tool-weight=5 --open-mask=1
+neg60   gsm8k:4,mbpp:8,tinygsm_all:2,metamathqa:2,tinygsm_change:32,metamathqa_negative:60   --batch-size=256 --calc-mask=2 --tool-weight=5 --open-mask=1

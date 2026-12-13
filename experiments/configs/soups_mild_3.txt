@@ -1,0 +1,8 @@
+# Mild WiSE-FT, part 3 (job mild3): the step-1311 + final average of the 4 best G2+P4 SFT runs that have no RL yet
+# (SFT scores: cand13-gp4-r1 46.08, cand10-gp4-r3 44.53, cand10-gp4-r1 44.44, cand13-gp4-r3 43.61). mild3 RLs each
+# run's final checkpoint and its soup in turn, so it adds 4 pairs and 4 final candidates of each kind.
+#   bash experiments/soup_batch.sh experiments/configs/soups_mild_3.txt sft
+w1311-r1    d14-mathcode   cand13-gp4-r1:1311 cand13-gp4-r1
+w1311-r2    d14-mathcode   cand10-gp4-r3:1311 cand10-gp4-r3
+w1311-r3    d14-mathcode   cand10-gp4-r1:1311 cand10-gp4-r1
+w1311-r4    d14-mathcode   cand13-gp4-r3:1311 cand13-gp4-r3

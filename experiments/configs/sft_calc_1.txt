@@ -1,0 +1,6 @@
+# Calculator study 1, with the loss-mask options of scripts/chat_sft.py: the tg2b256 recipe with MetaMathQA's calculation results left out of the
+# loss (--calc-mask=1), alone and with the calculator-call token weighted x5 and x20 (--tool-weight). Compare with
+# tg2b256 on the same base (d14-mathcode: 34.9 over 8 runs; arithmetic 9.25%, calculator on 1 of 200 problems).
+calcmask      gsm8k:4,mbpp:8,tinygsm_all:2,metamathqa:2   --batch-size=256 --calc-mask=1
+calcmaskw5    gsm8k:4,mbpp:8,tinygsm_all:2,metamathqa:2   --batch-size=256 --calc-mask=1 --tool-weight=5
+calcmaskw20   gsm8k:4,mbpp:8,tinygsm_all:2,metamathqa:2   --batch-size=256 --calc-mask=1 --tool-weight=20

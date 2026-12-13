@@ -1,0 +1,11 @@
+# Soups of job wise1's SFT checkpoints (experiments/configs/sft_wise_1.txt), evaluated like any SFT model:
+#   bash experiments/soup_batch.sh experiments/configs/soups_wise_1.txt sft
+# half: the 50% checkpoint alone (its ledger has half of the SFT compute); wise: the 50% and the final checkpoints
+# averaged (WiSE-FT); wise25: the 25% and the final ones. The ledger of each counts the SFT run once, up to its latest
+# ingredient.
+half-r1     d14-mathcode   wise1-m2opencw1-r1:874
+wise-r1     d14-mathcode   wise1-m2opencw1-r1:874 wise1-m2opencw1-r1
+wise25-r1   d14-mathcode   wise1-m2opencw1-r1:437 wise1-m2opencw1-r1
+half-r2     d14-mathcode   wise1-m2opencw1-r2:874
+wise-r2     d14-mathcode   wise1-m2opencw1-r2:874 wise1-m2opencw1-r2
+wise25-r2   d14-mathcode   wise1-m2opencw1-r2:437 wise1-m2opencw1-r2

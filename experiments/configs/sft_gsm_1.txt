@@ -1,0 +1,7 @@
+# GSM8K dose study 1, with the loss-mask options of scripts/chat_sft.py, on d14-mathcode: our recipe (m2opencw1) with GSM8K seen once or twice
+# instead of 4 times. Reason: RL trains on the same 7.5K GSM8K problems. After 4 SFT epochs the RL reward starts at ~0.61
+# and ends at ~0.83, but the validation gsm8k_easy (easier, unseen problems) stays ~63%; the score is flat after ~400 RL
+# steps. Fewer SFT epochs on RL's own problems should leave RL more to learn. Risk: fewer calculator examples (GSM8K is
+# the only source of calls). Compare with m2opencw1 at gsm8k:4 (d14-mathcode: SFT 41.3, after RL 4e7 48.9 over 12).
+gsm1   gsm8k:1,mbpp:8,tinygsm_all:2,metamathqa:2,tinygsm_change:32   --batch-size=256 --calc-mask=2 --open-mask=1
+gsm2   gsm8k:2,mbpp:8,tinygsm_all:2,metamathqa:2,tinygsm_change:32   --batch-size=256 --calc-mask=2 --open-mask=1
