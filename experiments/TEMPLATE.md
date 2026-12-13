@@ -21,5 +21,3 @@ as `eval.json`. Add the loss if it matters. A subset moves by up to 3.5 points b
 **Checkpoint.** Where it is stored (never in git), with its tag and step.
 
 **Conclusion.** What we decided, and the next step.
-
-Owner:
