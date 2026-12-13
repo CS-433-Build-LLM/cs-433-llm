@@ -1,0 +1,30 @@
+== error analysis of rl:mild4-mild4-w1311-r5-4e7: score 53.55 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 15 (16.5%), cut off at 512 tokens 8, median length 79 tokens
+   outcomes: a test failed (wrong result) 32 · correct 15 · syntax error 14 · exception: TypeError 9 · cut off at 512 tokens 8 · exception: NameError 4 · exception: IndexError 3 · exception: ValueError 2 · exception: AttributeError 2 · exception: UnboundLocalError 1 · exception: ImportError 1
+code/python_math (200 problems): correct 155 (77.5%), cut off at 512 tokens 1, median length 128 tokens
+   outcomes: correct 155 · a test failed (wrong result) 43 · syntax error 1 · cut off at 512 tokens 1
+math/arithmetic (200 problems): correct 118 (59.0%), cut off at 512 tokens 9, median length 83 tokens
+   outcomes: correct 118 · wrong answer after '####' 69 · cut off before '####' 9 · no '####' marker 4
+   calculator: used in 187 of 200 problems (506 calls); correct when used 118/187, when not used 0/13; in 61 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 90 (61.2%), cut off at 512 tokens 2, median length 105 tokens
+   outcomes: correct 90 · wrong answer after '####' 55 · cut off before '####' 2
+   calculator: used in 141 of 147 problems (320 calls); correct when used 86/141, when not used 4/6; in 7 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ import re⏎ def remove_splchar(text):⏎  for char in re.findall('[\w]+', text):⏎     text = text.replace(char, '')⏎  return text⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def first_Digit(n): ⏎             int = int(n)                                                      …                                                                                                               
+   code/mbpp_easy · syntax error: ```python⏎ def replace_list(lst1,lst2):⏎     res_list = [lst1[:-]]*(len(lst2))⏎     return res_list⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def check_type(test_tup):⏎   res = not any(type(n) == type(list(loc)) for sub in test_tup)⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def find_Average_Of_Cube(n) : ⏎     Cube = [i**3 for i in range(1,n+1)] ⏎     Cube[0] = 1  ⏎     for i in range(1,n+1) : ⏎         Cube[i] = Cube[i-1] ⏎     return Cube[n] / Cube[n-1] ⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def move_first(num_list):⏎     a = [0 for i in range(num_list.count(num_list[0]))]⏎     b = [ i for …      g[0] = num_list[i]⏎         h[0] = num_list[i]⏎         i += 1⏎     return a, b, c, d, e, f, g, h, i⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def find_Max_Num(test_list):⏎   res = max(map(int,str(abs(test_list))))⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: ValueError: ```python⏎ def index_on_inner_list(info,w):⏎     result = [(key, val) for key, val in info]⏎     return result⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def extract_symmetric(test_list):⏎   res = dict()⏎   for key, val in test_list:⏎     if val.lower() in res:⏎       res[val] = key⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: ImportError: ```python⏎ from itertools import task⏎ def diff_consecutivenums(nums):⏎ 	sorted_list = sorted(task.testing_lis …  	list2 = [i for i in range(len(nums) - 1) if nums[i] - nums[i + 1] == sorted_list]⏎ 	return list1, list2⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Bonnie had some raspberry.⏎     Vanessa took 18 from him.⏎     … initially?⏎     """⏎     raspberry_initial = 80 - 18⏎     result = raspberry_initial⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Joshua get hold of 4 bags of Press.⏎     how many Press in eac …  4⏎     ⏎    press_per_bag = total_press / num_bags⏎     ⏎     result =press_per_bag⏎ ⏎     return result⏎ ```
+   code/python_math · cut off at 512 tokens: ```python⏎ def solution() -> int:⏎     """⏎     Kimberly had 18 quince.⏎     Kimberly giveed him some more.⏎   …                                                                                                               
+   math/arithmetic · wrong answer after '####' · reference 6693 · extracted 649221: To find 69 times 97, we can multiply 97 by 97.⏎ 97 x 97 = <|python_start|>97*97<|python_end|><|output_start|>9 … 7 is 69 x 9409 = <|python_start|>69*9409<|python_end|><|output_start|>649221<|output_end|>649221.⏎ #### 649221
+   math/arithmetic · cut off before '####' · reference 125 · extracted 192: To find the value of 67 plus 58, we need to add the two numbers together.⏎ 67 + 58 = <|python_start|>67+58<|py … t|>192<|output_end|>192⏎ 67 + 125 = <|python_start|>67+125<|python_end|><|output_start|>192<|output_end|>192⏎ 
+   math/arithmetic · no '####' marker · reference 0 · extracted 1: To find 0 times 67, we can use the multiplication operator (*) to multiply 67 by 1.⏎ ⏎ Here is a Python functi … _67(num):⏎     return get_0_times_67(num)⏎ ```⏎ ⏎ The multiplication operator (*) is used to multiply 67 by 1.
+   math/gsm8k_easy · wrong answer after '####' · reference 38 · extracted 52: In four years, Brett will be 14 + 4 = <|python_start|>14+4<|python_end|><|output_start|>18<|output_end|>18 yea … ng 4 from both sides, we get x = 52.⏎ Therefore, Angela is currently 52 years old.⏎ #### 52⏎ The answer is: 52
+   math/gsm8k_easy · cut off before '####' · reference 10 · extracted 25: The first venue charges a flat fee of $200, regardless of how many guests attend. So, the cost for guests who  … have: $40,000 - $25 * number of guests = $40,000.⏎ Subtracting $40,000 from both sides, we have: -$25 * number

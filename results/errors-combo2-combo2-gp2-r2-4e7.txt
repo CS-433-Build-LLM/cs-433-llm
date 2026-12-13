@@ -1,0 +1,30 @@
+== error analysis of rl:combo2-combo2-gp2-r2-4e7: score 52.77 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 7 (7.7%), cut off at 512 tokens 16, median length 83 tokens
+   outcomes: a test failed (wrong result) 35 · cut off at 512 tokens 16 · syntax error 15 · exception: TypeError 11 · correct 7 · exception: AttributeError 2 · exception: IndexError 2 · exception: NameError 2 · exception: re.error 1
+code/python_math (200 problems): correct 166 (83.0%), cut off at 512 tokens 1, median length 128 tokens
+   outcomes: correct 166 · a test failed (wrong result) 26 · syntax error 5 · exception: NameError 2 · cut off at 512 tokens 1
+math/arithmetic (200 problems): correct 117 (58.5%), cut off at 512 tokens 15, median length 86 tokens
+   outcomes: correct 117 · wrong answer after '####' 71 · cut off before '####' 8 · cut off, no number 2 · no '####' marker 2
+   calculator: used in 177 of 200 problems (363 calls); correct when used 113/177, when not used 4/23; in 50 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 91 (61.9%), cut off at 512 tokens 1, median length 100 tokens
+   outcomes: correct 91 · wrong answer after '####' 55 · cut off before '####' 1
+   calculator: used in 137 of 147 problems (304 calls); correct when used 88/137, when not used 3/10; in 3 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ import re⏎ def remove_splchar(text):⏎  for char in re.split(r'\W+', text):⏎         if not char.isa …                                                                                                               
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def intersection_nested_lists(list1,list2):⏎     result = []⏎     for element in list1:⏎         if element in list2:⏎             result.append(element)⏎     return result⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def replace_list(l1, l2):⏎     l1.sort(re reverse = True)⏎     l2.sort(re reverse = True)⏎     return l1⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def large_product(list1, list2, target):⏎     n=len(list1)⏎     for i in range(0, n):⏎         if l … list1[i] < list2[i]:⏎             list1[i] = list2[i]⏎     return list(map(lambda x: x[1], zip(*list1))) ⏎ ```
+   code/mbpp_easy · exception: re.error: ```python⏎ import re⏎ def remove_lowercase(test_str):⏎   res = re.sub(r"(?=[A-Z])", r"\1 \2", test_str)⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def check_tuplex(tuplex, value):  ⏎     import keyword ⏎     keyword = keyword.kv(tuplex)  ⏎     if keyword.ismatch(value):  ⏎         return True  ⏎     return False⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def is_Sum_Of_Powers_Of_Two(n): ⏎     powersOfTwo = [2, 3, 4, 5, 6, 7, 8, 9, 10] ⏎     sumOfPowers = 0⏎     for i in range(0, n + 1): ⏎         sumOfPowers += powersOfTwo[i] ⏎     return sumOfPowers ⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ import math⏎ def volume_cone(r,h,r_min=r_min,r_max=r_max):⏎     return math.pi * r**2 * h * r_min⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Curtis had 211 cherry.⏎     George get hold of some cherry.⏎   …   ⏎     george_cherry = curtis_now - curtis_cherry⏎     ⏎     result = george_cherry⏎ ⏎     return result⏎ ```
+   code/python_math · exception: NameError: ```python⏎ def solution() -> int:⏎     """⏎     Bridget has 59 Marbles.⏎     James gave him 117 more.⏎     How … marbles_by_by_bridget = 59⏎     ⏎     result = marbles_by_bridget - marbles_by_james⏎ ⏎     return result⏎ ```
+   code/python_math · cut off at 512 tokens: ```python⏎ def solution() -> int:⏎     """⏎     Albert had 24 lychee.⏎     Leonard offered him some more.⏎     … ccompl accompl accompl accompl accompl accompl accompl accompl accompl accompl accompl accompl accompl accompl
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Joshua get hold of 4 bags of Press . how many Press in each ba … gs = 4⏎     ⏎    press_per_bag = total_press / bags⏎     ⏎     result =press_per_bag⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 6693 · extracted 1863: To find the value of 69 times 97, we need to multiply 69 by 97.⏎ Dividing 69 by 97 gives us the value of 27.⏎  … 97 is equal to 27 * 69 = <|python_start|>27*69<|python_end|><|output_start|>1863<|output_end|>1863.⏎ #### 1863
+   math/arithmetic · cut off before '####' · reference 103 · extracted 11: 98 is 98.⏎ 5 is 5.⏎ To find the value of 5, we need to add 5 to 98.⏎ 98 + 5 = <|python_start|>98+5<|python_end …  is <|python_start|>113+5<|python_end|><|output_start|>118<|output_end|>118.⏎ 113 plus 5 is <|python_start|>11
+   math/arithmetic · cut off, no number · reference 12 · extracted None: ⏎ ⏎ We can write the equation as:⏎ ⏎ `⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎  … ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ 
+   math/arithmetic · no '####' marker · reference -56 · extracted 62: We can write a Python function to find 6 minus 62 by using the given expression.⏎ ⏎ Here is the implementation … - `-62` is the subtraction of 62 from `n`.⏎ - `return` returns the value of `n` minus the subtraction of `62`.
+   math/gsm8k_easy · wrong answer after '####' · reference 28 · extracted 42: Let x be the number of books Fawn has.⏎ Anne has 12 fewer books than Fawn, so Anne has x - 12 books.⏎  sofie h … 3x = 106.⏎ Dividing both sides by 3, we get x = 42.⏎ Therefore, Fawn has 42 books.⏎ #### 42⏎ The answer is: 42
+   math/gsm8k_easy · cut off before '####' · reference 83 · extracted 15: The weight of the empty truck is 3755 - 15 * (number of boxes) = 3755 - 15 * (number of boxes) = 3755 - 15 * ( … r of boxes) = 3755 - 15 * (number of boxes) = 3755 - 15 * (number of boxes) = 3755 - 15 * (number of boxes) = 

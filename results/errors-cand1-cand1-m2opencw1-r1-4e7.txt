@@ -1,0 +1,27 @@
+== error analysis of rl:cand1-cand1-m2opencw1-r1-4e7: score 48.31 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 3 (3.3%), cut off at 512 tokens 15, median length 91 tokens
+   outcomes: a test failed (wrong result) 26 · exception: TypeError 22 · cut off at 512 tokens 15 · syntax error 14 · exception: NameError 6 · correct 3 · exception: IndexError 2 · exception: UnboundLocalError 2 · exception: RecursionError 1
+code/python_math (200 problems): correct 149 (74.5%), cut off at 512 tokens 0, median length 128 tokens
+   outcomes: correct 149 · a test failed (wrong result) 45 · syntax error 5 · exception: NameError 1
+math/arithmetic (200 problems): correct 103 (51.5%), cut off at 512 tokens 7, median length 83 tokens
+   outcomes: correct 103 · wrong answer after '####' 93 · cut off before '####' 4
+   calculator: used in 187 of 200 problems (317 calls); correct when used 97/187, when not used 6/13; in 39 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 94 (63.9%), cut off at 512 tokens 1, median length 101 tokens
+   outcomes: correct 94 · wrong answer after '####' 52 · cut off before '####' 1
+   calculator: used in 132 of 147 problems (299 calls); correct when used 85/132, when not used 9/15; in 5 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · exception: TypeError: ```python⏎ import re⏎ def remove_splchar(string):⏎     result = re.sub(r'\s+', '', len(string))⏎     return result⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def intersection_nested_lists(lists,list):⏎     for l in lists:⏎         if l not in lists:⏎             continue⏎     return l⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def tuple_to_int(test_tup):⏎   res = int(((test_tup[int(n)] for test_tup in [ int(str(x)]) ))⏎      …                                                                                                               
+   code/mbpp_easy · exception: IndexError: ```python⏎ def dif_Square(n): ⏎     square = [0] * (n - 1) ⏎     for i in range(1, n): ⏎         if (square[i] …   square[i] = square[i] - 1⏎     if (square[n] == square[n - 1]): ⏎         return False⏎     return True⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def filter_evennumbers(nums):⏎     even numbers = [nums // 2 for _ in range(nums.count(i))⏎     result = list(filter(lambda x: (x % 2 == 0), nums)) ⏎     return result⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ import heapq as hq⏎ def heap_queue_smallest(nums,n):⏎     heapq.heapque(nums)⏎     smallest_nums = min(heapq.heapque(nums), heapq.heapque(nums))⏎     return smallest_nums⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def big_sum(arr):  ⏎     low = 0⏎     mid = 0⏎     high = 0⏎     for i in range(0, len(arr)): ⏎     …             high += 1⏎         else: ⏎             low = mid + 1⏎     sum = big_sum(arr) ⏎     return sum⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def hexagonal_num(n): ⏎ 	hex = 3⏎ 	y = 6⏎ 	z = 15⏎ 	x = hex((x*y)/z) ⏎ 	y = hex((y*x)/z) ⏎ 	z = hex((z*x)/y) ⏎ 	return int((x/y)*z)⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Curtis had 211 cherry.⏎     George get hold of some cherry.⏎   … 11⏎     cherry_curris_now = 65⏎     ⏎     result = cherry_curris_now - cherry_curris⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Albert had 24 lychee.⏎     Leonard offered him some more.⏎     …  lychee_ offered = lychee_final - lychee_initial⏎     ⏎     result = lychee_ offered⏎ ⏎     return result⏎ ```
+   code/python_math · exception: NameError: ```python⏎ def solution() -> int:⏎     """⏎     Rhonda had 147 Doll.⏎     Geneva take hold of some Doll.⏎      … taken_ots⏎     ⏎     rhonda_D = 147⏎     ⏎     result = calculate_aken_ots(rhonda_D)⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 3330 · extracted 2250: ⏎ ⏎ To find 90 times 37, we need to multiply 90 by 37. ⏎ ⏎ 90 times 37 is equal to 2250. ⏎ ⏎ So, 90 times 37 i …  to  90 times 25. ⏎ ⏎ 90 times 25 is equal to 2250. ⏎ ⏎ Therefore, 90 times 37 is equal to 2250. ⏎ ⏎ #### 2250
+   math/arithmetic · cut off before '####' · reference -51 · extracted 1: ⏎ ⏎ To find 1 minus 52, we can add 52 to 1. Then we get 1. Then we add 52 to 1. Then we get 1. Then we add 52  …  get 1. Then we get 1. Then we get 1. Then we get 1. Then we get 1. Then we get 1. Then we get 1. Then we get 
+   math/gsm8k_easy · wrong answer after '####' · reference 60 · extracted 70: James reads 3 pages of his book in 10 minutes, so he reads 3/10 = <|python_start|>3/10<|python_end|><|output_s … ends 10 + 60 = <|python_start|>10+60<|python_end|><|output_start|>70<|output_end|>70 minutes reading.⏎ #### 70
+   math/gsm8k_easy · cut off before '####' · reference 160 · extracted 5: Sandra ordered 4 times as many red roses as white carnations, so she ordered 4 * white carnations = 4 * white  … te carnations - 5 pm = 9 * white carnations - 5 pm = 9 * white carnations - 5 pm = 9 * white carnations - 5 pm

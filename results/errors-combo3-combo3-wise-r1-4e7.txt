@@ -1,0 +1,29 @@
+== error analysis of rl:combo3-combo3-wise-r1-4e7: score 54.42 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 7 (7.7%), cut off at 512 tokens 14, median length 76 tokens
+   outcomes: a test failed (wrong result) 38 · cut off at 512 tokens 14 · syntax error 11 · exception: TypeError 11 · correct 7 · exception: NameError 3 · exception: AttributeError 2 · exception: IndexError 2 · exception: ValueError 2 · exception: ModuleNotFoundError 1
+code/python_math (200 problems): correct 152 (76.0%), cut off at 512 tokens 1, median length 129 tokens
+   outcomes: correct 152 · a test failed (wrong result) 44 · syntax error 3 · cut off at 512 tokens 1
+math/arithmetic (200 problems): correct 136 (68.0%), cut off at 512 tokens 26, median length 71 tokens
+   outcomes: correct 136 · wrong answer after '####' 46 · cut off before '####' 17 · no '####' marker 1
+   calculator: used in 188 of 200 problems (1135 calls); correct when used 136/188, when not used 0/12; in 43 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 97 (66.0%), cut off at 512 tokens 2, median length 103 tokens
+   outcomes: correct 97 · wrong answer after '####' 48 · cut off before '####' 2
+   calculator: used in 142 of 147 problems (400 calls); correct when used 94/142, when not used 3/5; in 7 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · syntax error: ```python⏎ import re⏎ def remove_splchar(text):⏎  for char in text:⏎  if char.isalnum():⏎       text = re.sub(r'[^a-zA-Z0-9]', '', char)⏎       text = re.sub(r'[^a-zA-Z0-9]', '', char)⏎     return text⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def intersection_nested_lists(list1,list2):⏎     result = []⏎     for element in list1:⏎         if element in list2:⏎             result.append(element)⏎     return result⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def first_Digit(n) : ⏎                                                                              …                                                                                                               
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def replace_list(list1,list2):⏎  result = list(map(list.replace,list1,list2)) ⏎  return result⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def tuple_to_int(test_tup):⏎  res = int(test_tup)⏎  return (res) ⏎ ```
+   code/mbpp_easy · exception: ModuleNotFoundError: ```python⏎ from collections import Counter⏎ import element ⏎ def freq_element(list1):⏎     element_freq = Counter(list1)⏎     return element_freq.most_common(1)[0][0]⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def substract_elements(test_tup1, test_tup2):⏎   res = tuple(t - a for a, b in zip(test_tup1, test_tup2))⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def overlapping(arr1,arr2): ⏎     for i in range(len(arr1)): ⏎         if arr1[i] > arr2[i]: ⏎             return False⏎     return True⏎ ```
+   code/mbpp_easy · exception: ValueError: ```python⏎ def swap_numbers(n,m):⏎     if (n !=m):⏎         raise ValueError("The two numbers must be equal.")⏎     if (n == m):⏎         return (n,m)⏎     x = n⏎     y = m⏎     return (x,y)⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Elizabeth has 102 Marbles.⏎     Johnny gave him 36 more.⏎      … s_increase = marbles_elizabeth - marbles_johnny⏎     ⏎     result = marbles_increase⏎ ⏎     return result⏎ ```
+   code/python_math · cut off at 512 tokens: ```python⏎ def solution() -> int:⏎     """⏎     Gloria had some raspberry.⏎     Margaret gave him 7 more.⏎     …  r r r r r r r r r r r r r r r r r r r r r r r r r r r r r r r r r r r r r r r r r r r r r r r r r r r r r r r
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     John had 92 Car.⏎     Velma took 11 from him.⏎     Now How man …  11⏎     ⏎     car_deducted = car_john - car_ Velma⏎     ⏎     result = car_deducted⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference -56 · extracted 98: To find 42 minus 98, we subtract 98 from 42.⏎ 42 - 98 = <|python_start|>42-98<|python_end|><|output_start|>-56 … tput_end|>-56⏎ Finally, we multiply -56 by -1 to find that 42 is equal to 98.⏎ So, 42 is equal to 98.⏎ #### 98
+   math/arithmetic · cut off before '####' · reference 148 · extracted 74: To find 74 plus 74, we add 74 and 74 together.⏎ 74 + 74 = <|python_start|>74+74<|python_end|><|output_start|>1 … 74 is <|python_start|>74+74<|python_end|><|output_start|>148<|output_end|>148.⏎ 74 plus 74 is <|python_start|>
+   math/arithmetic · no '####' marker · reference 4 · extracted 1: ⏎ ⏎ To solve this problem, we need to understand the definition of multiplication. Multiplication is a mathema … hat involves multiplying two numbers. In this case, we want to multiply 4 by 1, so we need to multiply 4 by 1.
+   math/gsm8k_easy · wrong answer after '####' · reference 60 · extracted 70: James reads 18 pages of his book and it takes him 10 minutes to read 3 pages, so he spends 18/3 * 10 = <|pytho … l of 60 + 10 = <|python_start|>60+10<|python_end|><|output_start|>70<|output_end|>70 minutes reading.⏎ #### 70
+   math/gsm8k_easy · cut off before '####' · reference 28 · extracted 3: Let's say Anne has x books.⏎ Since Sofie has 25 more books than Anne, Sofie has x + 25 books.⏎ And since Anne  … deyour codeyour codeyour codeyour codeyour codeyour codeyour codeyour codeyour codeyour codeyour codeyour code

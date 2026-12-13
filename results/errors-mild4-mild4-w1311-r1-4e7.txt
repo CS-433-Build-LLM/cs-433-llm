@@ -1,0 +1,31 @@
+== error analysis of rl:mild4-mild4-w1311-r1-4e7: score 53.05 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 10 (11.0%), cut off at 512 tokens 11, median length 88 tokens
+   outcomes: a test failed (wrong result) 37 · exception: TypeError 14 · cut off at 512 tokens 11 · correct 10 · syntax error 8 · exception: NameError 3 · exception: ValueError 2 · exception: re.error 1 · exception: IndexError 1 · exception: ZeroDivisionError 1 · exception: AttributeError 1 · exception: ImportError 1 · exception: RecursionError 1
+code/python_math (200 problems): correct 151 (75.5%), cut off at 512 tokens 0, median length 128 tokens
+   outcomes: correct 151 · a test failed (wrong result) 47 · syntax error 2
+math/arithmetic (200 problems): correct 129 (64.5%), cut off at 512 tokens 16, median length 77 tokens
+   outcomes: correct 129 · wrong answer after '####' 57 · cut off before '####' 12 · no '####' marker 2
+   calculator: used in 173 of 200 problems (539 calls); correct when used 127/173, when not used 2/27; in 39 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 90 (61.2%), cut off at 512 tokens 1, median length 104 tokens
+   outcomes: correct 90 · wrong answer after '####' 56 · cut off before '####' 1
+   calculator: used in 141 of 147 problems (321 calls); correct when used 87/141, when not used 3/6; in 6 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · exception: re.error: ```python⏎ import re⏎ def remove_splchar(text):⏎  for character in re.finditer(r'[\w\d]', text):⏎     return ''.join(re.sub(r'[^a-zA-Z0-9\]', '', text))⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def intersection_nested_lists(list1,list2):⏎     result = []⏎     for item in list1:⏎         if it …             result.extend(list1[item])⏎         else:⏎             result.append(item)⏎     return result⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def first_Digit(n): ⏎                                                                               …                                                                                                               
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def replace_list(lst1,lst2):⏎     new_list = []⏎     for i in range(len(lst1)):⏎         if lst1[i] …       new_list.append(lst1[i])⏎         else:⏎             new_list.append(lst2[-1])⏎     return new_list⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def tuple_to_int(test_tup):⏎   res = int(test_tup,  ()⏎   for ele in test_tup:⏎     res = res + (ele,)⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def dif_Square(n): ⏎     square = [abs(x) for x in range(1, n+1)] ⏎     for i in range(1, n+1): ⏎         if (i**2) - (square[i]) == 0: ⏎             return True ⏎     return False⏎ ```
+   code/mbpp_easy · exception: ValueError: ```python⏎ def find_tuples(test_list, N):⏎   res = [(key, value) for key, value in test_list if key % N == 0 and value % N == 1]⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def substract_elements(test_tup1, test_tup2):⏎   res = tuple(tup1 + tup2) - tuple(set(test_tup1)).add(set(test_tup2))⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: ZeroDivisionError: ```python⏎ def find_Divisor(n,d): ⏎     divisor = {}⏎     for i in range(n): ⏎         if (d % i == 0): ⏎             divisor[d] = i ⏎     return divisor ⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def drop_empty(dict):⏎     return dict.dit(('', ''))⏎ ```
+   code/mbpp_easy · exception: ImportError: ```python⏎ from array import list⏎ def rotate_left(mylist,n,d):⏎     for i in range(n):⏎         mylist[i], mylist[d] = mylist[d], mylist[i]⏎     return list(mylist)⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def add_lists(test_list, test_tup):⏎   temp = list(test_list)⏎   test_tup = tuple(test_tup)⏎   add_lists(test_list, test_tup)⏎   return (test_list) ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Richard had 292 Flower.⏎     Erica clasped some Flower.⏎     N … 0⏎     ⏎     Erica_Red = Erica_Flower - Richard_Flower⏎     ⏎     result = Erica_Red⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     John had 92 Car.⏎     Velma took 11 from him.⏎     Now How man … ""⏎     car_john = 92⏎     car_ Velma = 11⏎     ⏎     result = car_john - car_ Velma⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference -56 · extracted 56: To find 42 minus 98, we need to subtract 98 from 42.⏎ 42 - 98 = <|python_start|>42-98<|python_end|><|output_st … tput_end|>42⏎ 42 minus 98 is <|python_start|>42-98<|python_end|><|output_start|>-56<|output_end|>-56.⏎ #### 56
+   math/arithmetic · cut off before '####' · reference 72 · extracted 114: We know that 10 plus 62 is equal to 10 + 62.⏎ We can write this as an equation: 10 + 62 = 10 + 62.⏎ Simplifyin … = 10 + 62.⏎ Subtracting 10 from both sides, we get: 62 = 126 - 10.⏎ Simplifying the equation, we get: 62 = 114
+   math/arithmetic · no '####' marker · reference 1115 · extracted 7: To find the sum, we add the numbers together: 538 + 577 = <|python_start|>538+577<|python_end|><|output_start| …  = int()⏎     sum_of_numbers = sum([num1, num2, num3, num4, num5, num6, num7])⏎     return sum_of_numbers⏎ ```
+   math/gsm8k_easy · wrong answer after '####' · reference 60 · extracted 6: James takes 10 minutes to read 3 pages of his book, so he reads 10/3 = <|python_start|>10/3<|python_end|><|out … 33335<|python_end|><|output_start|>5.3999999999999995<|output_end|>5.3999999999999995 minutes reading.⏎ #### 6
+   math/gsm8k_easy · cut off before '####' · reference 90 · extracted 5: A fifth of the jellyfish are large, so there are 1/5 * total jellyfish = <|python_start|>1/5****************** … **************************************************************************************************************

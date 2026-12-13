@@ -1,0 +1,30 @@
+== error analysis of rl:combo4-combo4-wise-r1-4e7: score 50.68 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 11 (12.1%), cut off at 512 tokens 5, median length 78 tokens
+   outcomes: a test failed (wrong result) 42 · syntax error 12 · correct 11 · exception: TypeError 9 · cut off at 512 tokens 5 · exception: IndexError 3 · exception: NameError 3 · exception: ZeroDivisionError 2 · exception: ValueError 2 · exception: UnboundLocalError 1 · exception: KeyError 1
+code/python_math (200 problems): correct 157 (78.5%), cut off at 512 tokens 1, median length 127 tokens
+   outcomes: correct 157 · a test failed (wrong result) 42 · cut off at 512 tokens 1
+math/arithmetic (200 problems): correct 95 (47.5%), cut off at 512 tokens 25, median length 107 tokens
+   outcomes: correct 95 · wrong answer after '####' 52 · no '####' marker 33 · cut off before '####' 19 · cut off, no number 1
+   calculator: used in 155 of 200 problems (560 calls); correct when used 93/155, when not used 2/45; in 53 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 95 (64.6%), cut off at 512 tokens 2, median length 103 tokens
+   outcomes: correct 95 · wrong answer after '####' 50 · cut off before '####' 2
+   calculator: used in 142 of 147 problems (357 calls); correct when used 93/142, when not used 2/5; in 3 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ import re⏎ def remove_splchar(text):⏎  return (re.sub(r'[^\w ]', '', text))⏎ ```
+   code/mbpp_easy · exception: ZeroDivisionError: ```python⏎ def first_Digit(n): ⏎     first = 0⏎     for i in range(0,n): ⏎         if ((n % i) == 0): ⏎             first = i ⏎     return first⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def tuple_to_int(test_tup):⏎   res = int(test_tup[0]) * 10 + int(test_tup[1]) * 10 + int(test_tup[2]) * 10 + int(test_tup[3]) * 10)⏎   return (res) ⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def find_Average_Of_Cube(n): ⏎         sum = 0⏎         for i in range(1,n + 1): ⏎             sum  …                                                                                                               
+   code/mbpp_easy · exception: TypeError: ```python⏎ def all_unique(test_list):⏎   res = False⏎   for ele in test_list:⏎     if ele not in res:⏎       res = False⏎       break⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def find_Max_Num(list): ⏎     max = float() ⏎     for i in list: ⏎         if (i < int((list[i]) - 1)) and ((list[i]) - 1) == i: ⏎             max = i ⏎     return max⏎ ```
+   code/mbpp_easy · exception: ValueError: ```python⏎ def find_tuples(test_list, k):⏎   res = [(a for t in test_list if t[0] % k == 0) for a, test_ in test_list if (a, test_) in test_]⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ import re⏎ def split_lowerstring(text):⏎  lowercase_str = re.compile(r'[a-z]')⏎  split_lowercase(lowercase_str)⏎  return list(split_lowercase(text))⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def Find_Max(lst): ⏎     max = max(lst) ⏎     for i in range(len(lst)): ⏎         if lst[i] > max: ⏎             max = lst[i] ⏎     return max⏎ ```
+   code/mbpp_easy · exception: KeyError: ```python⏎ def merge_dictionaries_three(dict1,dict2,dict3):⏎   merged_dict = {}⏎   for key in dict1:⏎     merged_dict[key] = dict2[key]⏎   for key in dict2:⏎     merged_dict[key] = dict3[key]⏎   return merged_dict⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Elizabeth has 102 Marbles.⏎     Johnny gave him 36 more.⏎      … d⏎     ⏎     increase = marbles_final - marbles_initial⏎     ⏎     result = increase⏎ ⏎     return result⏎ ```
+   code/python_math · cut off at 512 tokens: ```python⏎ def solution() -> int:⏎     """⏎     Kimberly had 18 quince.⏎     Kimberly giveed him some more.⏎   … ⏎      ⏎      ⏎      ⏎      ⏎      ⏎      ⏎      ⏎      ⏎      ⏎      ⏎      ⏎      ⏎      ⏎      ⏎      ⏎    
+   math/arithmetic · wrong answer after '####' · reference 450 · extracted 30: If we divide 30 by 15, we get 30/15 = <|python_start|>30/15<|python_end|><|output_start|>2.0<|output_end|>2.0⏎ So, 2 times 15 is <|python_start|>2*15<|python_end|><|output_start|>30<|output_end|>30⏎ #### 30
+   math/arithmetic · cut off before '####' · reference 143 · extracted 60: To find the value of 83 plus 60, we add 83 to 60 and then use the result.⏎ 83 plus 60 is equal to 83 + 60 = <| … t|>143<|output_end|>143.⏎ 83 plus 60 is equal to 83 + 60 = <|python_start|>83+60<|python_end|><|output_start|>
+   math/arithmetic · no '####' marker · reference -56 · extracted 98: You can solve this problem by converting the input number to a string and then adding it to the result.⏎ ⏎ Her … e `str()` function converts the number to a string, and the `abs()` function removes the sign from the string.
+   math/arithmetic · cut off, no number · reference 79 · extracted None: We can solve this problem by using the mathematical operators operator (<<) to combine like terms.⏎ The left o … to combine the two expressions.⏎ The right operator returns the value of the right side of the equation, which
+   math/gsm8k_easy · wrong answer after '####' · reference 60 · extracted 70: James reads 18 pages of his book, and it takes him 10 minutes to read 3 pages, so it takes him 18/3 * 10 = <|p … + 10 minutes reading = <|python_start|>60+10<|python_end|><|output_start|>70<|output_end|>70 minutes.⏎ #### 70
+   math/gsm8k_easy · cut off before '####' · reference 12 · extracted 20: The probability of winning on the lottery ticket is 20%, so the probability of winning on the second lottery t … python_end|><|python_end|> <|python_start|>20*60*<|python_end|><|python_end|><|python_end|> <|python_start|>20

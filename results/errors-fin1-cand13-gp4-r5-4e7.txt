@@ -1,0 +1,29 @@
+== error analysis of rl:fin1-cand13-gp4-r5-4e7: score 55.44 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 12 (13.2%), cut off at 512 tokens 12, median length 72 tokens
+   outcomes: a test failed (wrong result) 26 · syntax error 12 · cut off at 512 tokens 12 · correct 12 · exception: NameError 11 · exception: TypeError 9 · exception: AttributeError 4 · exception: UnboundLocalError 2 · exception: RecursionError 2 · exception: IndexError 1
+code/python_math (200 problems): correct 139 (69.5%), cut off at 512 tokens 1, median length 127 tokens
+   outcomes: correct 139 · a test failed (wrong result) 52 · syntax error 7 · exception: NameError 1 · cut off at 512 tokens 1
+math/arithmetic (200 problems): correct 153 (76.5%), cut off at 512 tokens 6, median length 53 tokens
+   outcomes: correct 153 · wrong answer after '####' 41 · cut off before '####' 4 · no '####' marker 2
+   calculator: used in 189 of 200 problems (341 calls); correct when used 151/189, when not used 2/11; in 32 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 92 (62.6%), cut off at 512 tokens 0, median length 104 tokens
+   outcomes: correct 92 · wrong answer after '####' 55
+   calculator: used in 139 of 147 problems (310 calls); correct when used 89/139, when not used 3/8; in 4 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · syntax error: ```python⏎ import re⏎ def remove_splchar(text):⏎  remove_ascii characters = re.sub(r'[^a-zA-Z0-9\s]', '', text)⏎  return remove_ascii characters⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def intersection_nested_lists(list1,list2):⏎     result = []⏎     for element in list1:⏎         if … ntersection_nested_lists(list1[:]))⏎         else:⏎             result.append(element)⏎     return result⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def tuple_to_int(t):⏎  means = t⏎ def tuple_to_int(t):⏎   if means == 0:⏎     return 0⏎   else:⏎    …                                                                                                               
+   code/mbpp_easy · exception: NameError: ```python⏎ def dif_Square(n): ⏎     n = nMat  ⏎     output = nSMat - nSquare(n - 1)  ⏎     return output⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def kth_element(arr, n):⏎ 	n = len(arr)⏎ 	k = 1⏎ 	j = 0⏎ 	while(i < n):⏎ 		if arr[i] == arr[j]:⏎ 			k = k + 1⏎ 			j = j + 1⏎ 		else:⏎ 			break⏎ 		i = i + 1⏎ 		j = j + 1⏎ 	return k⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def insert_element(list, element):⏎     new_list = []⏎     for x in list:⏎         new_list.append(x)⏎         element.insert(x, element)⏎     return new_list⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ import re⏎ def remove_lowercase(text):⏎         return re.sub(r'[^a-z]', '', text).lower()⏎ def remove_lowercase(text):⏎         return remove_lowercase(text)⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def move_first(l):⏎     a = l[0]⏎     b = l[1]⏎     c = b[0]⏎     d = c.extend(b)⏎     l[d-1] = l[0] + d⏎     l[d] = l[1] + d⏎     return (l)⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def list_split(myList, n):⏎ 	splitList = []⏎ 	for x in myList:⏎ 		splitList.append([x[i] for i in range(n)])⏎ 	returnsList⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Richard had 292 Flower.⏎     Erica clasped some Flower.⏎     N … or = 40⏎     Erica_Clasped = Erica_Flsor - Richard_Flsor⏎     result = Erica_Clasped⏎ ⏎     return result⏎ ```
+   code/python_math · exception: NameError: ```python⏎ def solution() -> int:⏎     """⏎     Eugene had some Biscuit.⏎     Helen took 20 from him.⏎     Now … y?⏎     """⏎     Pendendswith((49 - 20))⏎     ⏎     result = Pendendswith((49 - 20))⏎ ⏎     return result⏎ ```
+   code/python_math · cut off at 512 tokens: ```python⏎ def solution() -> int:⏎     """⏎     Randy had 288 Doll.⏎     Nathan grabbed some Doll.⏎     Now Ra …                                                                                                               
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Priscilla buy 7 bags of Book .⏎     how many Book in each bag? …     ⏎     Book_per_bag = total_book_ Priscilla/bags⏎     ⏎     result = Book_per_bag⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 143 · extracted 226: To find the sum of the numbers, we add the numbers together: 83 + 60 = <|python_start|>83+60<|python_end|><|ou …  add 83 and 60: 143 + 83 = <|python_start|>143+83<|python_end|><|output_start|>226<|output_end|>226.⏎ #### 226
+   math/arithmetic · cut off before '####' · reference 610 · extracted 10: To find 61 times 10, we multiply 61 by 10 and add the result to 10.⏎ 61 * 10 + 10 = <|python_start|>61*10+10<| … nd|>620⏎ 61 * 10 + 10 = <|python_start|>61*10+10<|python_end|><|output_start|>620<|output_end|>620⏎ 61 * 10 + 
+   math/arithmetic · no '####' marker · reference 51 · extracted 3: ⏎ ⏎  expression for the expression 6 * 9 - 3, we need to use the parentheses to group the terms inside the par … s the expression multiplied by 9 and plus 3. ⏎ ⏎  `(6 * 9) - 3` is the expression multiplied by 9 and minus 3.
+   math/gsm8k_easy · wrong answer after '####' · reference 60 · extracted 5: James takes 10 minutes to read 3 pages of his book, so he reads 10/3 = <|python_start|>10/3<|python_end|><|out … 33335<|python_end|><|output_start|>5.3999999999999995<|output_end|>5.3999999999999995 minutes reading.⏎ #### 5

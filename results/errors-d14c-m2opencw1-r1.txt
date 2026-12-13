@@ -1,0 +1,28 @@
+== error analysis of sft:d14c-m2opencw1-r1: score 38.09 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 1 (1.1%), cut off at 512 tokens 10, median length 85 tokens
+   outcomes: a test failed (wrong result) 36 · syntax error 18 · exception: TypeError 16 · cut off at 512 tokens 10 · exception: NameError 4 · exception: UnboundLocalError 2 · exception: IndexError 1 · exception: KeyError 1 · no Sort() defined 1 · exception: ValueError 1 · correct 1
+code/python_math (200 problems): correct 162 (81.0%), cut off at 512 tokens 0, median length 130 tokens
+   outcomes: correct 162 · a test failed (wrong result) 37 · syntax error 1
+math/arithmetic (200 problems): correct 48 (24.0%), cut off at 512 tokens 43, median length 131 tokens
+   outcomes: wrong answer after '####' 113 · correct 48 · cut off before '####' 39
+   calculator: used in 154 of 200 problems (546 calls); correct when used 45/154, when not used 3/46; in 60 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 68 (46.3%), cut off at 512 tokens 2, median length 105 tokens
+   outcomes: wrong answer after '####' 77 · correct 68 · cut off before '####' 2
+   calculator: used in 127 of 147 problems (301 calls); correct when used 60/127, when not used 8/20; in 4 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ import re⏎ def remove_splchar(string):⏎         s = re.sub('(\d{4})([A-Z]+)', r'\1_\2',string)⏎         return s ⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def intersection_nested_lists(list1,list2):⏎     tuple1 = list1[0]⏎     tuple2 = list2[0]⏎     for  … erate(list1):⏎         if not isinstance(ele, tuple1):⏎             tuple1.append(ele)⏎     return tuple1⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def first_Digit(n) : ⏎          ⏎                 ⏎                                                 …                                                                                                               
+   code/mbpp_easy · syntax error: ```python⏎ def tuple_to_int(num):⏎         int = 0⏎         for ele in num:⏎             if ele is):⏎                 int += 1⏎         return int⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def filter_evennumbers(nums):⏎     result = list(filter(lambda x: (x%2 == 0) and (nums[i]%2 == 0), nums)) ⏎     return result⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def find_Average_Of_Cube(n) : ⏎     cube = [0] * n ⏎     for i in range(1,n + 1) : ⏎         cube[i] = cube[i - 1] ⏎         cube[i - 2] = cube[i - 3] ⏎     return cube[n] / cube[n-1] ⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def multiple_to_single(nums):⏎         single = nums[i:i+1]⏎         s = [suple(i) for i in range(len(s))]⏎         if s[0] == s[1]:⏎             return s[0]⏎         else:⏎             return s[1]⏎ ```
+   code/mbpp_easy · exception: KeyError: ```python⏎ def check_value(test_tup, vow_list):⏎   res = [i for i in range(vow_list + 1) for j in range(vow_list + 1) if test_tup[i] == vow_list and test_tup[j] == vow_list]⏎   return (res) ⏎ ```
+   code/mbpp_easy · no Sort() defined: ```python⏎ def sorting(list1):⏎     sorted = sorted(list1, key = lambda x: x['a'])⏎     return sorted⏎ ```
+   code/mbpp_easy · exception: ValueError: ```python⏎ from itertools import combinations ⏎ def specified_element(test_list, m):⏎   res = [i for i, j in combinations(test_list, m) if len(list1)>m]⏎   return (res) ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Curtis had 211 cherry.⏎     George get hold of some cherry.⏎   … rtis = 211⏎     cherry_George = 65⏎     ⏎     result = cherry_George - cherry_Curtis⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Carol has 57 Marbles.⏎     Hope gave him 170 more.⏎     How ma …      total_marbles = marbles_carol + marbles_ hope⏎     ⏎     result = total_marbles⏎ ⏎     return result⏎ ```
+   math/arithmetic · cut off before '####' · reference 6693 · extracted 97: To find 69 times 97, we need to multiply 97 by 69.⏎ So, 69 times 97 is equal to 69 times 97, which is equal to … 97 is equal to 69 times 97.⏎ To find 69 times 97, we divide 69 by 97, which is equal to 69 divided by 97.⏎ So,
+   math/arithmetic · wrong answer after '####' · reference 143 · extracted 18: First, we need to find the total number of points, which is the sum of the number of points for each team.⏎ Th … r each team: 3 + 4 + 5 + 6 = <|python_start|>3+4+5+6<|python_end|><|output_start|>18<|output_end|>18.⏎ #### 18
+   math/gsm8k_easy · wrong answer after '####' · reference 12 · extracted 11.48: David wants to buy 16 bolts, and each bolt costs $0.03, so the total cost of the bolts is 16 * $0.03 = $1.⏎ Da … $12.48 - $1 = $<|python_start|>12.48-1<|python_end|><|output_start|>11.48<|output_end|>11.48 left.⏎ #### 11.48
+   math/gsm8k_easy · cut off before '####' · reference 2 · extracted 4: If half the mural is yellow, then the mural is 12/2 = <|python_start|>12/2<|python_end|><|output_start|>6.0<|o … , which means that 4.0 = 4.0, which means that 4.0 = 4.0, which means that 4.0 = 4.0, which means that 4.0 = 4

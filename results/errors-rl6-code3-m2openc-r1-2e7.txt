@@ -1,0 +1,29 @@
+== error analysis of rl:rl6-code3-m2openc-r1-2e7: score 49.94 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 4 (4.4%), cut off at 512 tokens 8, median length 87 tokens
+   outcomes: a test failed (wrong result) 28 · syntax error 16 · exception: TypeError 15 · cut off at 512 tokens 8 · exception: NameError 8 · exception: IndexError 4 · correct 4 · exception: re.error 2 · exception: UnboundLocalError 2 · exception: RecursionError 2 · exception: ZeroDivisionError 1 · exception: AttributeError 1
+code/python_math (200 problems): correct 164 (82.0%), cut off at 512 tokens 0, median length 128 tokens
+   outcomes: correct 164 · a test failed (wrong result) 34 · syntax error 2
+math/arithmetic (200 problems): correct 107 (53.5%), cut off at 512 tokens 4, median length 81 tokens
+   outcomes: correct 107 · wrong answer after '####' 89 · cut off before '####' 3 · no '####' marker 1
+   calculator: used in 185 of 200 problems (307 calls); correct when used 107/185, when not used 0/15; in 50 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 88 (59.9%), cut off at 512 tokens 0, median length 100 tokens
+   outcomes: correct 88 · wrong answer after '####' 59
+   calculator: used in 140 of 147 problems (321 calls); correct when used 83/140, when not used 5/7; in 0 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · exception: re.error: ```python⏎ import re⏎ def remove_splchar(S):⏎     result = re.sub('(\.[^)*{})', '', S) ⏎     return result⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def intersection_nested_lists(lists,size):⏎     nested_lists = []⏎     for l in lists:⏎         if l not in nested_lists:⏎             nested_lists.append(l)⏎     return lists⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def first_Digit(n) :  ⏎     first_digit = 0⏎     for i in range(int(n) != str(i) :  ⏎         if i  …                                                                                                               
+   code/mbpp_easy · exception: TypeError: ```python⏎ def replace_list(nums, m, n):⏎     replace_list(nums, m, n)⏎     return replace_list(m, n)⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def tuple_to_int(test_tup):⏎   res = int(ele) ⏎   for ele in test_tup:⏎     if ele.isdigit():⏎       res += ele⏎     else:⏎       res += 1⏎   return res ⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def pos_count(nums):⏎     count = 0  ⏎     for i in range(len(nums)):⏎         if (nums[i] != nums[i+1]):⏎             count += 1⏎     return count⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def check_type(test_tup):⏎   res = any(map(lambda ele: ele is= None, test_tup))⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: ZeroDivisionError: ```python⏎ def opposite_Signs(n,x): ⏎     if (n == 0): ⏎         return True; ⏎     x = n; ⏎     y = n; ⏎      … ange(0, x): ⏎         if ((n % i == 0) and (n % j == 0)): ⏎             return False; ⏎     return True; ⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ from collections import defaultdict⏎ def freq_element(test_list):⏎   res = defaultdict(int)⏎   for  … res_dict = dict()⏎   for key, val in res:⏎     res_dict[key] = len(list(val))⏎   return (str(dict_dict)) ⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ import re⏎ def split_lowerstring(string):⏎     lowercase_letters = len(string)⏎     uppercase_lette … string)⏎     if lowercase_num > uppercase_num:⏎         return 'lower'⏎     else:⏎         return 'upper'⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ import re⏎ def find_char(S):⏎     result = find_char(S)⏎     return result⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Bonnie had some raspberry.⏎     Vanessa took 18 from him.⏎     … re taking from Vanessa⏎     result = Bonnie_r # Bonnie's initial number of raspberry⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Joshua get hold of 4 bags of Press . how many Press in each ba …  4⏎     ⏎    press_per_bag = total_press / num_bags⏎     ⏎     result =press_per_bag⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference -56 · extracted 42: To find the number of minus98, we need to subtract the number of the other two values from the sum of the two  … So, 140 - 98 = <|python_start|>140-98<|python_end|><|output_start|>42<|output_end|>42 is equal to 42.⏎ #### 42
+   math/arithmetic · cut off before '####' · reference 103 · extracted 19: ⏎ ⏎ We know that 5 is equal to 98. ⏎ ⏎ To find the value of 5, we can divide 98 by 5. ⏎ ⏎ 98 divided by 5 is 1 … 19 is equal to 98. ⏎ ⏎ To find the value of 5, we can divide 98 by 5. ⏎ ⏎ 98 divided by 5 is 19. ⏎ ⏎ So, 19 is
+   math/arithmetic · no '####' marker · reference 12 · extracted 60: ⏎ ⏎ To find the number of 60 equals <|python_start|>60<|python_end|><|output_start|>60<|output_end|>60 minus 4 … end|><|output_start|>12<|output_end|>12.⏎ ⏎ Finally, subtract 12 from 60 to find the number that equals 60: 60
+   math/gsm8k_easy · wrong answer after '####' · reference 10 · extracted 60: If 25% of the riders can stay upright, then 100 * 0.25 = <|python_start|>100*0.25<|python_end|><|output_start| …  15 - 25 = <|python_start|>100-15-25<|python_end|><|output_start|>60<|output_end|>60 men on the wave.⏎ #### 60

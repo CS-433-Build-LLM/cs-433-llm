@@ -1,0 +1,27 @@
+== error analysis of sft:code5-m2opencw1-r1: score 44.44 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 5 (5.5%), cut off at 512 tokens 9, median length 85 tokens
+   outcomes: exception: TypeError 29 · a test failed (wrong result) 29 · cut off at 512 tokens 9 · syntax error 8 · exception: NameError 6 · correct 5 · exception: ValueError 1 · exception: UnboundLocalError 1 · exception: IndexError 1 · no find_exponentio() defined 1 · exception: KeyError 1
+code/python_math (200 problems): correct 166 (83.0%), cut off at 512 tokens 0, median length 128 tokens
+   outcomes: correct 166 · a test failed (wrong result) 33 · syntax error 1
+math/arithmetic (200 problems): correct 67 (33.5%), cut off at 512 tokens 15, median length 107 tokens
+   outcomes: wrong answer after '####' 118 · correct 67 · cut off before '####' 15
+   calculator: used in 168 of 200 problems (447 calls); correct when used 64/168, when not used 3/32; in 60 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 82 (55.8%), cut off at 512 tokens 0, median length 106 tokens
+   outcomes: correct 82 · wrong answer after '####' 65
+   calculator: used in 118 of 147 problems (280 calls); correct when used 68/118, when not used 14/29; in 8 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ import re⏎ def remove_splchar(string):⏎     import re⏎     gcd = re.sub('\s+', '', string)  ⏎     f … urn '$'⏎ def remove_splchar(string):⏎     for i in range(len(gcd)):⏎         if len(gcd)[i] == ' ':⏎          
+   code/mbpp_easy · exception: NameError: ```python⏎ def intersection_nested_lists(list1,list2):⏎     result = [el for el in list1 if el]⏎     if not el in list2:⏎         return result⏎     return result⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def replace_list(actual_list,sale_list): ⏎     if(sale_list == actual_list):⏎         return None⏎  … ⏎     replace_list[1] = replace_list[1] ⏎     return replace_list[0] + replace_list[1] - replace_list[0] ⏎ ```
+   code/mbpp_easy · exception: ValueError: ```python⏎ def tuple_to_int(test_tup):⏎   res = int('.'.join(str(ele) for ele in test_tup))⏎   return (res) ⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def dif_Square(n) : ⏎     side = 0⏎     for i in range(1,int(n ** 0.5) + 1) : ⏎         if (n % i = … 0) : ⏎             side = i ⏎     if (side == int(side ** 0.5)) : ⏎         return False⏎     return True⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ import re⏎ def remove_lowercase(test_str):⏎   res = re.sub('(\A-Z][a-z]+)', r'\1_\2', test_str.lower()⏎   return res⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def multiply_int(n, x):⏎     int = int(n * x)⏎     return int(n)  ⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def big_sum(arr):⏎     largest = max(arr)⏎     smallest = min(arr)⏎     for i in range(0, len(arr)):⏎         if arr[i] == arr[i + 1]:⏎             largest = max(largest, smallest)⏎     return largest⏎ ```
+   code/mbpp_easy · no find_exponentio() defined: ```python⏎ def find_exponentiation(test_tup1, test_tup2):⏎   res = ((test_tup1 + test_tup2) ** 0.5)⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: KeyError: ```python⏎ def drop_empty(dict1):⏎     purple = dict1[0]⏎     for key, val in dict1.items():⏎         if val == [1] * key:⏎             purple[key] = 0⏎         else:⏎             purple[key] = 1⏎     return purple⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Bridget has 59 Marbles.⏎     James gave him 117 more.⏎     How … 9⏎     marbles_James = 117⏎     ⏎     result = marbles_James - marbles_Bridget⏎     ⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Carol has 57 Marbles.⏎     Hope gave him 170 more.⏎     How ma …  57⏎     marbles_ hope = 170⏎     ⏎     result = marbles_carol + marbles_ hope⏎     ⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 450 · extracted 1350: If 30 times 15 is equal to 450, then we can divide 450 by 15 to find the value of 1.⏎ 450 divided by 15 is equ … ultiply 450 by 30.⏎ 450 * 30 = 1350.⏎ Therefore, 30 times 15 is equal to 1350.⏎ #### 1350⏎ The answer is: 1350
+   math/arithmetic · cut off before '####' · reference 4324 · extracted 46: To find 46 times 94, we need to multiply 46 by 94.⏎ 46 x 94 = <|python_start|>46*94<|python_end|><|output_star … 4208724⏎ 46 x 91494 = <|python_start|>46*91494<|python_end|><|output_start|>4208724<|output_end|>4208724⏎ 46 x
+   math/gsm8k_easy · wrong answer after '####' · reference 38 · extracted 40: If Brett is 14 years old, then in four years he will be 14 + 4 = <|python_start|>14+4<|python_end|><|output_st …  4 = 42.⏎ Subtracting 4 from both sides, we get x = 40.⏎ Therefore, Angela is currently 40 years old.⏎ #### 40

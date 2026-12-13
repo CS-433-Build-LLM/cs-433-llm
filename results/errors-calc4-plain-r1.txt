@@ -1,0 +1,29 @@
+== error analysis of sft:calc4-plain-r1: score 37.53 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 3 (3.3%), cut off at 512 tokens 17, median length 90 tokens
+   outcomes: a test failed (wrong result) 30 · cut off at 512 tokens 17 · syntax error 15 · exception: TypeError 14 · exception: NameError 4 · exception: IndexError 3 · correct 3 · exception: RecursionError 2 · exception: AttributeError 1 · exception: ZeroDivisionError 1 · exception: ValueError 1
+code/python_math (200 problems): correct 155 (77.5%), cut off at 512 tokens 0, median length 130 tokens
+   outcomes: correct 155 · a test failed (wrong result) 44 · syntax error 1
+math/arithmetic (200 problems): correct 57 (28.5%), cut off at 512 tokens 41, median length 113 tokens
+   outcomes: wrong answer after '####' 102 · correct 57 · cut off before '####' 35 · cut off, no number 5 · no '####' marker 1
+   calculator: used in 146 of 200 problems (447 calls); correct when used 56/146, when not used 1/54; in 48 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 60 (40.8%), cut off at 512 tokens 0, median length 105 tokens
+   outcomes: wrong answer after '####' 87 · correct 60
+   calculator: used in 146 of 147 problems (358 calls); correct when used 60/146, when not used 0/1; in 12 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ import re⏎ def remove_splchar(text):⏎  for m in re.finditer("\w+", text):⏎         return m.start()⏎         ⏎         return m.end()⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def intersection_nested_lists(list1,list2,list3):⏎     result = []⏎     for tup in list1:⏎         result.append(tup)⏎     return result ⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def replace_list(inputs, each_list): ⏎     return [inputs[i] for i in each_list] ⏎     return [inputs[i-1] for i in each_list] ⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def tuple_to_int(test_tup):⏎   res = int(map(int, test_tup.split(', ')))⏎   return (res) ⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def dif_Square(n): ⏎     if (n < 0): ⏎         return False⏎     temp = [int(d) for d in []    ⏎    …  0): ⏎             temp[i] = temp[i - 1] ⏎             temp[i] = temp[i - 1] + 1⏎     return temp[n - 1] ⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def pos_count(nums):⏎                                                                               …                                                                                                               
+   code/mbpp_easy · exception: NameError: ```python⏎ def check_type(test_tup):⏎   res = all(ele in data_type for ele in test_tup) ⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: ZeroDivisionError: ```python⏎ import sys ⏎ def find_Divisor(n, m): ⏎     if (m == 0): ⏎         return 0;⏎     if (n == 1): ⏎     … maxsize; ⏎     for i in range(0, m): ⏎         if (n % i == 0): ⏎             x = x + i; ⏎     return x; ⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def hexagonal_num(n): ⏎ 	diagonal = ((n * (n - 1)) / 2) ** 0.5 ⏎ 	return int(diagonal) ⏎ def hexagonal_num(n): ⏎ 	return int(hexagonal_num(n) + (hexagonal_num(n - 1)) / 2) ⏎ ```
+   code/mbpp_easy · exception: ValueError: ```python⏎ from itertools import combinations⏎ def specified_element(list1, L):⏎     result = [i for i, j in combinations(list1, L)]⏎     return result⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Bethany had some Pen.⏎     James took 34 from him.⏎     Now Be …  had in the beginning?⏎     """⏎     pen_initial = 41 - 34⏎     result = pen_initial⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     John wants to split 244 Breads among 27 friends.⏎     How many …  breads_per_friend = total_breads / num_friends⏎     ⏎     result =breads_per_friend⏎ ⏎     return result⏎ ```
+   math/arithmetic · cut off before '####' · reference 6693 · extracted 69: Let's say the number of times that 97 is equal to 69 times the number of times that 10 is equal to 69 times th … es the number of times that 10 is equal to 69 times the number of times that 9 is equal to 69 times the number
+   math/arithmetic · wrong answer after '####' · reference 143 · extracted 60: To find the total, we add the values of the two types of values: 83 + 60 = <|python_start|>83+60<|python_end|> … 60<|output_end|>60.⏎ So, the total is 60 more than the number of values in the other types of values.⏎ #### 60
+   math/arithmetic · cut off, no number · reference -51 · extracted None: Let's say the first number is x.⏎ The second number is y.⏎ The third number is z.⏎ The fourth number is az.⏎ T …  sixteenth number is ay.⏎ The sixteenth number is ay.⏎ The sixteenth number is ay.⏎ The sixteenth number is ay
+   math/arithmetic · no '####' marker · reference 1123 · extracted 1: The given values are the [0] for [0] in range(0, 784) and [1] for [0] in range(0, 784)]⏎ def sum(values):⏎     … if len(values)>= i:⏎             total = total + 1⏎         else:⏎             continue⏎     return total⏎ ```
+   math/gsm8k_easy · wrong answer after '####' · reference 28 · extracted 32: Let A be the number of books Fawn has.⏎ Anne has A-12 books.⏎ Sofie has A+25 books.⏎ Together, they have A+(A- … , meaning Fawn has 20+12=<|python_start|>20+12<|python_end|><|output_start|>32<|output_end|>32 books.⏎ #### 32

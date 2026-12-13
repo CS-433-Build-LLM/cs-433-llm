@@ -1,0 +1,32 @@
+== error analysis of rl:code7-code7-gp4-r1-4e7: score 56.29 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 8 (8.8%), cut off at 512 tokens 10, median length 84 tokens
+   outcomes: a test failed (wrong result) 30 · syntax error 17 · exception: TypeError 10 · cut off at 512 tokens 10 · correct 8 · exception: NameError 7 · exception: AttributeError 3 · exception: re.error 1 · exception: ValueError 1 · exception: UnboundLocalError 1 · exception: IndexError 1 · exception: ZeroDivisionError 1 · exception: RecursionError 1
+code/python_math (200 problems): correct 156 (78.0%), cut off at 512 tokens 1, median length 127 tokens
+   outcomes: correct 156 · a test failed (wrong result) 39 · syntax error 3 · exception: NameError 1 · cut off at 512 tokens 1
+math/arithmetic (200 problems): correct 157 (78.5%), cut off at 512 tokens 7, median length 51 tokens
+   outcomes: correct 157 · wrong answer after '####' 38 · cut off before '####' 5
+   calculator: used in 194 of 200 problems (397 calls); correct when used 154/194, when not used 3/6; in 36 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 88 (59.9%), cut off at 512 tokens 2, median length 103 tokens
+   outcomes: correct 88 · wrong answer after '####' 57 · cut off before '####' 2
+   calculator: used in 138 of 147 problems (311 calls); correct when used 86/138, when not used 2/9; in 6 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · syntax error: ```python⏎ import re⏎ def remove_splchar(text):⏎  ignore_ alphanumeric = re.escape(r'[\W_]+')⏎  return re.sub(r'[^a-zA-Z0-9\s]', '', text, flags=re.MULTILINE)⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def intersection_nested_lists(list1,list2,list3):⏎     result = []⏎     for x in list1:⏎         if … n list2:⏎             result.append(x)⏎         else:⏎             result.append((x,))⏎     return result⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def replace_list(l1, l2): ⏎     return l1[:] + l2[:] ⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def kth_element(arr, n):⏎ 	i = 0⏎ 	j = 0⏎ 	k = -1⏎ 	while(i < n):⏎ 		if arr[i] ==                   …                                                                                                               
+   code/mbpp_easy · exception: NameError: ```python⏎ def move_first(numList):⏎     a = [0 for i in range(numList.count(num))]⏎     x = [ i for i in numList if i != numList.count(num)]⏎     x.extend(a)⏎     return (x)⏎ ```
+   code/mbpp_easy · exception: re.error: ```python⏎ import re⏎ def remove_uppercase(test_str):⏎   res = re.sub(r"(\.\u)", "", test_str)⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: ValueError: ```python⏎ def check_tuplex(tuplex,value): ⏎     if value == None:⏎         return True⏎     elif isinstance(t … value:⏎             return True⏎         else:⏎             return False⏎     else:⏎         return False⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def max_Product(arr): ⏎     arr_len = len(arr) ⏎     max = arr[0] * max(0, arr_len - 1) ⏎     for i …         if (arr[i] > arr[j]): ⏎                 max = arr[i] * max(max, arr[j] - arr[i]) ⏎     return max⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def is_Sum_Of_Powers_Of_Two(n): ⏎     powers = [[ 0] * (2 + i) for i in range(2, 2 + 1)] ⏎     for i in range(2, n): ⏎         powers[i] = powers[i] + [0] * powers[i - 1] ⏎     return powers[1] == 0⏎ ```
+   code/mbpp_easy · exception: ZeroDivisionError: ```python⏎ def last_Digit(n): ⏎  ⏎  ⏎     last_digit = n % 10 ⏎      ⏎     for i in range(len(str(n))): ⏎         if (n % i == 0): ⏎             last_digit = n ⏎             break⏎      ⏎     return last_digit ⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ import collections ⏎ def count_Occurrence(test_tup, ord_list):⏎   res = sum(collections.terfond(lambda ele: ele) for ele in ord_list)⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def power(x,b): ⏎ 	if (b == 0): ⏎ 		return 1⏎ 	elif (b % 2 == 0): ⏎ 		return x * power(x,b - 1) ⏎ 	else: ⏎ 		return x * (x * power(x, -b)) ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Curtis had 211 cherry.⏎     George get hold of some cherry.⏎   …      george_fought = curtis_final - curtis_initial⏎     ⏎     result = george_fought⏎ ⏎     return result⏎ ```
+   code/python_math · exception: NameError: ```python⏎ def solution() -> int:⏎     """⏎     Nicole had 20 nectarine . He mince each nectarine into 5 slice … otal_slices = nectarine_num * slices_per__nectarine⏎     ⏎     result = total_slices⏎ ⏎     return result⏎ ```
+   code/python_math · cut off at 512 tokens: ```python⏎ def solution() -> int:⏎     """⏎     Kimberly had 18 quince.⏎     Kimberly giveed him some more.⏎   …                                                                                                               
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Dorothy wants to dispense 75 Biscuits among 28 friends.⏎     H … s_per_friend = total_ biscuits / num_friends⏎     ⏎     result = biscuits_per_friend⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference -56 · extracted 56: To find 42 minus 98, we need to subtract 98 from 42.⏎ 42 - 98 = <|python_start|>42-98<|python_end|><|output_start|>-56<|output_end|>-56⏎ So, 42 minus 98 is equal to 56.⏎ #### 56
+   math/arithmetic · cut off before '####' · reference 116 · extracted 63: To find the value of 53 plus 63, we need to add the two values together.⏎ 53 + 63 = <|python_start|>53+63<|pyt … output_end|>116⏎ 53 + 63 = <|python_start|>53+63<|python_end|><|output_start|>116<|output_end|>116⏎ 53 + 63 = 
+   math/gsm8k_easy · wrong answer after '####' · reference 38 · extracted 6: If Brett is 14 years old, then in four years he will be 14 + 4 = <|python_start|>14+4<|python_end|><|output_st … Dividing both sides by 3, we get x = 6.⏎ Therefore, Angela is currently 6 years old.⏎ #### 6⏎ The answer is: 6
+   math/gsm8k_easy · cut off before '####' · reference 10 · extracted 25: The first venue charges a flat fee of $200.⏎ The second venue charges $25 per person who attends, but they cha … sts = $200 + $25 x guests - $200.⏎ Combining like terms, we get:⏎ $25 x number of guests = $200 + $25 x guests

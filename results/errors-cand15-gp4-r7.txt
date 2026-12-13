@@ -1,0 +1,27 @@
+== error analysis of sft:cand15-gp4-r7: score 42.75 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 7 (7.7%), cut off at 512 tokens 6, median length 85 tokens
+   outcomes: a test failed (wrong result) 48 · exception: TypeError 19 · correct 7 · cut off at 512 tokens 6 · syntax error 4 · exception: NameError 2 · exception: IndexError 2 · exception: ValueError 1 · exception: AttributeError 1 · exception: ZeroDivisionError 1
+code/python_math (200 problems): correct 152 (76.0%), cut off at 512 tokens 0, median length 131 tokens
+   outcomes: correct 152 · a test failed (wrong result) 46 · syntax error 2
+math/arithmetic (200 problems): correct 78 (39.0%), cut off at 512 tokens 69, median length 126 tokens
+   outcomes: correct 78 · cut off before '####' 62 · wrong answer after '####' 60
+   calculator: used in 186 of 200 problems (1988 calls); correct when used 77/186, when not used 1/14; in 101 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 71 (48.3%), cut off at 512 tokens 2, median length 105 tokens
+   outcomes: wrong answer after '####' 74 · correct 71 · cut off before '####' 2
+   calculator: used in 123 of 147 problems (297 calls); correct when used 60/123, when not used 11/24; in 11 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ import re⏎ def remove_splchar(text):⏎  for char in text:⏎     if not re.match(r'\w+', char):⏎         return False⏎     else:⏎         return True⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def first_Digit(n): ⏎     for i in range(len(n)): ⏎         if (n % i == 0): ⏎             return i  ⏎     return n ⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def filter_evennumbers(lambda x: int(x % 2 == 0) :  ⏎                 x != 0 for x in lambda x: x % …                                                                                                               
+   code/mbpp_easy · syntax error: ```python⏎ def cube_Sum(n) : ⏎     ⏎     j = 0⏎     ⏎     for i in range(1,n + 1) : ⏎         ⏎         j = (2 …             : ⏎             j = j + 1 ⏎             ⏎             j = j + 2 ⏎             ⏎     return j ⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def substract_elements(test_tup1, test_tup2):⏎   res = tuple(tuplt_i(ele1, sub_tup1) for ele1, sub_tup1 in zip(test_tup1, test_tup2))⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: ValueError: ```python⏎ def sort_mixed_list(nums):⏎         int_list = list(map(int, nums))⏎         str_list = ''.join(str(int(num)) for num in int_list)⏎         return int_list, str_list⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def chkList(lst): ⏎     if len(lst) == 0: ⏎         return True⏎     else: ⏎         for i in range(len(lst)): ⏎             if lst[i] != lst[i+1]: ⏎                 return False⏎         return True⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def count_integer(num_list):⏎     count = 0⏎     for item in num_list:⏎         if item.isdigit():⏎             count += 1⏎     return count⏎ ```
+   code/mbpp_easy · exception: ZeroDivisionError: ```python⏎ import re ⏎ def find_Divisor(n, m): ⏎     count = 0⏎     for i in range(0,n): ⏎         if ((n % i == 0) and (n % m == 0)): ⏎             count += 1⏎     if (count > n): ⏎         return  ⏎     return n ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Curtis had 211 cherry.⏎     George get hold of some cherry.⏎   …  211⏎     george_cherry = 65⏎     ⏎     result = george_cherry - curtis_cherry⏎     ⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Joshua get hold of 4 bags of Press . how many Press in each ba …  4⏎     ⏎    press_per_bag = total_press / num_bags⏎     ⏎     result =press_per_bag⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 6693 · extracted 97: To find the value of 69 times 97, we need to multiply 69 by 97 and then divide by 69.⏎ 69 times 97 is equal to … tart|>6693/69<|python_end|><|output_start|>97.0<|output_end|>97.0.⏎ The value of 69 times 97 is 97.0.⏎ #### 97
+   math/arithmetic · cut off before '####' · reference 143 · extracted 60: To find the value of 83 plus 60, we need to add the two numbers together.⏎ 83 + 60 = <|python_start|>83+60<|py … output_end|>143⏎ 83 + 60 = <|python_start|>83+60<|python_end|><|output_start|>143<|output_end|>143⏎ 83 + 60 = 
+   math/gsm8k_easy · wrong answer after '####' · reference 60 · extracted 108: James takes 10 minutes to read 3 pages of his book, so he reads 3/10 = 1/10 of a page per minute.⏎ If he reads …  6.0 = <|python_start|>18*6.0<|python_end|><|output_start|>108.0<|output_end|>108.0 minutes reading.⏎ #### 108
+   math/gsm8k_easy · cut off before '####' · reference 3 · extracted 4.4255666666666667: On Monday and Tuesday, Frankie watched a 1-hour episode each night, so he watched a total of 1 + 1 = <|python_ … ⏎ Since he watched 5.433333333333334 hours and 4.4255666666666667 hours, he watched 4.4255666666666667 hours /

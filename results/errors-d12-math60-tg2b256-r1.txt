@@ -1,0 +1,28 @@
+== error analysis of sft:d12-math60-tg2b256-r1: score 31.18 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 2 (2.2%), cut off at 512 tokens 5, median length 79 tokens
+   outcomes: a test failed (wrong result) 34 · exception: TypeError 21 · syntax error 18 · exception: NameError 5 · cut off at 512 tokens 5 · correct 2 · exception: RecursionError 2 · exception: UnboundLocalError 1 · no Sort() defined 1 · exception: AttributeError 1 · timeout 1
+code/python_math (200 problems): correct 147 (73.5%), cut off at 512 tokens 0, median length 129 tokens
+   outcomes: correct 147 · a test failed (wrong result) 51 · syntax error 2
+math/arithmetic (200 problems): correct 11 (5.5%), cut off at 512 tokens 23, median length 106 tokens
+   outcomes: wrong answer after '####' 169 · cut off before '####' 20 · correct 11
+   calculator: used in 4 of 200 problems (9 calls); correct when used 0/4, when not used 11/196; in 3 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 64 (43.5%), cut off at 512 tokens 1, median length 100 tokens
+   outcomes: wrong answer after '####' 82 · correct 64 · cut off before '####' 1
+   calculator: used in 4 of 147 problems (10 calls); correct when used 1/4, when not used 63/143; in 0 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · exception: NameError: ```python⏎ def remove_splchar(S):⏎     result = (S[S[0]-1] for S in range(0, len(s)))⏎     return result⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def intersection_nested_lists(list1,list2):⏎     result = list1[0] + list2[0] + list1[1] + list2[1] … ist1[4] + list1[4] + list1[5] + list1[6] + list1[7] + list1[8] + list1[9] + list1[10]]⏎     return result⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def replace_list(test_list1, test_list2):⏎   res = [ele for sub in test_list1 for ele in test_list2]⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def large_product(nums1, nums2, minnum, maxnum):⏎     result = list(map(lambda x, y: x[0] == y, nums1, nums2))⏎     return result⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def find_Average_Of_Cube(n) : ⏎     s = [0 for i in range(n+1)] ⏎     res = [1 for j in range(i+1,n … in range(n+1,n+1) : ⏎         res[i] = res[i-1] ⏎     average = sum(res) / len(res) ⏎     return average ⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def find_Max_Num(lst): ⏎     max = 0⏎     for i in range(len(str(ele) :    ⏎         if lst[i] >= ' …                                                                                                               
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def adjacent_num_product(nums):⏎     import itertools⏎     return list(adjacent_num_product(nums))⏎ ```
+   code/mbpp_easy · no Sort() defined: ```python⏎ def sort(list): ⏎     s = [s[key] for key in list] ⏎     return (s) ⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def reverse_string_list(list1):⏎     for char in list1:⏎         new_list = char[:-1] + char[-1] + '.' ⏎         new_list.append(new_list)⏎     return new_list⏎ ```
+   code/mbpp_easy · timeout: ```python⏎ import math⏎ def sumofFactors(n): ⏎     res = 1⏎     while n % 2 == 0: ⏎         n = n // 2 ⏎     f …  += curr_term    ⏎         res *= curr_sum    ⏎     if n >= 2: ⏎         res *= (1 + n) ⏎     return res ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Curtis had 211 cherry.⏎     George get hold of some cherry.⏎   … rtis = 211⏎     cherry_george = 65⏎     ⏎     result = cherry_george - cherry_curtis⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     '''⏎     Elba had 1 Banana.⏎     Elia accorded him some more.⏎     Now  … otal = 101⏎     elia_ accorded = elba_total - elba_banana⏎     result = elia_ accorded⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 3330 · extracted 2925: To find 90 times 37, we need to multiply 90 by 37.⏎ 90 times 37 is equal to 90 * 37 = 2925.⏎ So, 90 times 37 i …  divide 2925 by 90.⏎ 2925 / 90 = 37.⏎ Therefore, 90 times 37 is equal to 2925.⏎ #### 2925⏎ The answer is: 2925
+   math/arithmetic · cut off before '####' · reference 6693 · extracted 10: To find the value of 69, we need to add 97 to 11 (the number that represents 11).⏎ 11 + 97 = 100⏎ 100 + 97 = 1 …  106 + 97 = 106⏎ 106 + 97 = 106⏎ 106 + 97 = 106⏎ 106 + 97 = 106⏎ 106 + 97 = 106⏎ 106 + 97 = 106⏎ 106 + 97 = 10
+   math/gsm8k_easy · wrong answer after '####' · reference 12 · extracted 11: David wants to buy 16 bolts at the hardware store, and each bolt costs $0.03, so he will spend 16 * $0.03 = $0 … as $12.48 and he spends $0.48 on bolts, so he will have $12.48 - $0.48 = $11 left.⏎ #### 11⏎ The answer is: 11
+   math/gsm8k_easy · cut off before '####' · reference 10 · extracted 2: The first venue charges a flat fee of $200.⏎ The second venue charges $25 per person who attends.⏎ For each pe …  by 2, we get:⏎ number of guests = 1 x number of guests / 2.⏎ Since we know that the number of guests is equal

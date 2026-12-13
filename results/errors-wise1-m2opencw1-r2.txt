@@ -1,0 +1,29 @@
+== error analysis of sft:wise1-m2opencw1-r2: score 39.10 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 4 (4.4%), cut off at 512 tokens 11, median length 92 tokens
+   outcomes: a test failed (wrong result) 33 · syntax error 17 · exception: TypeError 16 · cut off at 512 tokens 11 · exception: NameError 6 · correct 4 · exception: IndexError 2 · exception: RecursionError 1 · exception: UnboundLocalError 1
+code/python_math (200 problems): correct 153 (76.5%), cut off at 512 tokens 2, median length 132 tokens
+   outcomes: correct 153 · a test failed (wrong result) 44 · cut off at 512 tokens 2 · syntax error 1
+math/arithmetic (200 problems): correct 49 (24.5%), cut off at 512 tokens 18, median length 119 tokens
+   outcomes: wrong answer after '####' 132 · correct 49 · cut off before '####' 17 · cut off, no number 1 · no '####' marker 1
+   calculator: used in 159 of 200 problems (479 calls); correct when used 44/159, when not used 5/41; in 70 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 75 (51.0%), cut off at 512 tokens 4, median length 108 tokens
+   outcomes: correct 75 · wrong answer after '####' 68 · cut off before '####' 4
+   calculator: used in 120 of 147 problems (303 calls); correct when used 64/120, when not used 11/27; in 4 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · syntax error: ```python⏎ def remove_splchar(string):⏎     """⏎     for i in range(len(string)):⏎         if(string[i] != '0'):⏎             return i  ⏎     return "None"⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def intersection_nested_lists(lists):⏎     result = []⏎     for l in lists:⏎         result.append(l)⏎     return result⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def tuple_to_int(test_tup):⏎   res = tuple(int(num) for num in test_tup)⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def remove_uppercase(str):⏎         return re.sub('[\A_]+', '', str)⏎         return remove_uppercase('\A_]+', str)⏎         return remove_uppercase('\A_]+', str)⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def check_tuplex(tuplex1, tuplex2, check_tuplex = tuplex1, tuplex2, check_tuplex = tuplex1, tuplex2 … x1, tuplex2, check_tuplex = tuplex1, tuplex2, check_tuplex = tuplex1, tuplex2, check_tuplex = tuplex1, tuplex2
+   code/mbpp_easy · exception: IndexError: ```python⏎ def extract_symmetric(test_list):⏎   res = []⏎   for sub in test_list:⏎     if (sub[0] == sub[1]):⏎ … == sub[1]):⏎       res[0] = sub[0]⏎     else:⏎       res.append([sub[0] for sub in res])⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ import math⏎ def sumofFactors(n): ⏎     res = 0⏎     while n % 2 == 0: ⏎         n = n // 2 ⏎     res = res + sumofFactors(n) ⏎     res = res * n ⏎     res = res / n ⏎     return res ⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def add_lists(test_tup1, test_tup2):⏎   temp = list(test_tup1)⏎   temp.append(temp)⏎   test_tup1 =  … ⏎   test_tup2 = len(test_tup2)⏎   temp_list = [temp for temp in temp_list if temp]⏎   return (temp_list) ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Elizabeth has 102 Marbles.⏎     Johnny gave him 36 more.⏎      …     ⏎     increase = marbles_johnny - marbles_elizabeth⏎     ⏎     result = increase⏎ ⏎     return result⏎ ```
+   code/python_math · cut off at 512 tokens: ```python⏎ def solution() -> int:⏎     """⏎     Homer had 90 Flower.⏎     Hubert took 16 from him.⏎     Now Ho … HomerHomerHomerHomerHomerHomerHomerHomerHomerHomerHomerHomerHomerHomerHomerHomerHomerHomerHomerHomerHomerHomer
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Carol has 57 Marbles.⏎     Hope gave him 170 more.⏎     How ma …      total_marbles = marbles_carol + marbles_ hope⏎     ⏎     result = total_marbles⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 450 · extracted 11700: If we want to find 30 times 15, we need to multiply 30 by 15.⏎ 30 times 15 is equal to 450.⏎ So, we multiply 4 … ⏎ So, we multiply 3900 by 30.⏎ 3900 x 30 = 11700.⏎ Therefore, we have 11700.⏎ #### 11700⏎ The answer is: 11700
+   math/arithmetic · cut off before '####' · reference 4324 · extracted 0.6: If we want to find 46 times 94, we need to multiply 46 by 94.⏎ Dividing 46 by 94, we get 46/94 = 0.6.⏎ So, we  …  60.⏎ And we multiply 0.6 by 100 to get 60.⏎ Therefore, we multiply 0.6 by 100 to get 60.⏎ And we multiply 0.6
+   math/arithmetic · cut off, no number · reference 35 · extracted None: The equation is already balanced, so we can solve for x.⏎ The equation is not balanced, so we can conclude tha …  x is not balanced.⏎ The equation is not balanced, so we can conclude that x is not balanced.⏎ The equation is
+   math/arithmetic · no '####' marker · reference -15 · extracted -66: The value of 51 is 51.⏎ The value of 66 is 66.⏎ To find the value of 51, we need to add 66 to 51.⏎ 51 + 66 = < … ubtract 117 from 51.⏎ 51 - 117 = <|python_start|>51-117<|python_end|><|output_start|>-66<|output_end|>-66⏎ -66
+   math/gsm8k_easy · wrong answer after '####' · reference 60 · extracted 3: James reads 18 pages of his book and it takes him 10 minutes to read 3 pages, so he reads 18/3 = <|python_star … on_start|>10/3<|python_end|><|output_start|>3.3333333333333335<|output_end|>3.3333333333333334 minutes⏎ #### 3
+   math/gsm8k_easy · cut off before '####' · reference 5 · extracted 3: Greg found $20 and he decided to split it equally among his 3 siblings.⏎ To find out how much money each sibli …  3 siblings = $20 / 3 siblings = $20 / 3 siblings = $20 / 3 siblings = $20 / 3 siblings = $20 / 3 siblings = $

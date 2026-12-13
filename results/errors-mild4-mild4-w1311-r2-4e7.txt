@@ -1,0 +1,29 @@
+== error analysis of rl:mild4-mild4-w1311-r2-4e7: score 57.10 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 11 (12.1%), cut off at 512 tokens 8, median length 84 tokens
+   outcomes: a test failed (wrong result) 48 · correct 11 · syntax error 9 · cut off at 512 tokens 7 · exception: TypeError 7 · timeout 3 · exception: IndexError 2 · exception: NameError 1 · exception: AttributeError 1 · no volume_cone() defined 1 · exception: ValueError 1
+code/python_math (200 problems): correct 162 (81.0%), cut off at 512 tokens 1, median length 130 tokens
+   outcomes: correct 162 · a test failed (wrong result) 35 · syntax error 2 · cut off at 512 tokens 1
+math/arithmetic (200 problems): correct 140 (70.0%), cut off at 512 tokens 10, median length 59 tokens
+   outcomes: correct 140 · wrong answer after '####' 38 · no '####' marker 13 · cut off before '####' 9
+   calculator: used in 165 of 200 problems (375 calls); correct when used 139/165, when not used 1/35; in 16 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 96 (65.3%), cut off at 512 tokens 0, median length 105 tokens
+   outcomes: correct 96 · wrong answer after '####' 51
+   calculator: used in 137 of 147 problems (307 calls); correct when used 91/137, when not used 5/10; in 3 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · syntax error: ```python⏎ import re⏎ def remove_splchar(text):⏎  for c in text:⏎  if re.match(r'^[a-zA-Z0-9]+$', c):⏎  return c⏎  text = ''.join(c for c in text if re.match(r'^[a-zA-Z0-9]+$', c))⏎  return text⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def intersection_nested_lists(list1,list2):⏎     result = []⏎     for element in list1:⏎         if … ction_nested_lists(element, list2))⏎         else:⏎             result.append(element)⏎     return result⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def first_Digit(n): ⏎     s = [0] * (n + 1)  ⏎     i = 0⏎     while (i < n): ⏎         if ((s[i] == …  22]) and ((s[i] > s[i - 23]) and ((s[i] > s[i - 24]) and ((s[i] > s[i - 25]) and ((s[i] > s[i - 26]) and ((s[
+   code/mbpp_easy · exception: TypeError: ```python⏎ def large_product(list1,list2):⏎     temp=list1[0]⏎     list1=list1[1:]⏎     list2=list2[0]⏎     li … roduct=max(list1[i],list2[j])⏎                 max_product=max(list1[i],list2[j])⏎     return max_product⏎ ```
+   code/mbpp_easy · timeout: ```python⏎ def kth_element(arr, n):⏎ 	i = 0⏎ 	j = 0⏎ 	d = 0⏎ 	while (i < n):⏎ 		if (arr[i] < arr[j]):⏎ 			i += … k += 1⏎ 				d += arr[k]⏎ 			e += arr[j]⏎ 			f += arr[k]⏎ 			e += arr[l]⏎ 			f += arr[l]⏎ 			return arr[k]⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def smallest_num(input_list):⏎     low = 0⏎     high = len(input_list) - 1⏎     while low <= high:⏎ … high = mid - 1⏎     if input_list[-1] < input_list[-2]:⏎         low = mid + 1⏎     return input_list[-1]⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def diameter_circle(rad):⏎     diameter = 2 * radius⏎     return diameter⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ import string⏎ def text_lowercase_underscore(text):⏎  string.choices(string.ascii_lowercase + string.digits, k=len(text))⏎  return any(text[i].lower() == '_' for i in range(len(text)))⏎ ```
+   code/mbpp_easy · no volume_cone() defined: ```python⏎ import math⏎ ⏎ def math_isclose(volume_cone, r,h):⏎     V = (1/3) * math.pi * r**2 * volume_cone⏎     if math.isclose(V, r, rel_tol=0.001):⏎         return V⏎     else:⏎         return None⏎ ```
+   code/mbpp_easy · exception: ValueError: ```python⏎ def count_integer(input_list):⏎     count = 0⏎     for item in input_list:⏎         if item != int(item):⏎             count += 1⏎     return count⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Curtis had 211 cherry.⏎     George get hold of some cherry.⏎   …   curis_now = 65⏎     difference = curis_now - curis_cherry⏎     result = difference⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Joseph has 191 Marbles.⏎     Debra gave him 76 more.⏎     How  …    total_marbles = marbles_Joseph + marbles_ Debra⏎     ⏎     result = total_marbles⏎ ⏎     return result⏎ ```
+   code/python_math · cut off at 512 tokens: ```python⏎ def solution() -> int:⏎     """⏎     Ayanna had 118 Mango.⏎     Ernest gripped some Mango.⏎     Now … ult = 84 - 118 #Erstituting the value of a into the equation, result = 21 #Erstituting the value of a into the
+   math/arithmetic · wrong answer after '####' · reference 450 · extracted 6750: To find 30 times 15, we need to multiply 30 by 15.⏎ 30 times 15 is equal to 450.⏎ So, 30 times 15 is equal to  … 0*15<|python_end|><|output_start|>6750<|output_end|>6750.⏎ Therefore, 30 times 15 is equal to 6750.⏎ #### 6750
+   math/arithmetic · no '####' marker · reference 103 · extracted 5: 98 plus 5 is the code for the function that calculates the sum of the numbers from 1 to 5.⏎ ⏎ ```python⏎ def s … m.⏎ ⏎ You can call this function with your desired integer value to obtain the sum of the numbers from 1 to 5.
+   math/arithmetic · cut off before '####' · reference 0 · extracted 67: To find 0 times 67, we need to divide 67 by 1 and multiply the result by 1.⏎ 67 divided by 1 is 67.⏎ So, 67 is …  To find 67, we multiply 67 by 1.⏎ 67 * 1 = <|python_start|>67*1<|python_end|><|output_start|>67<|output_end|>
+   math/gsm8k_easy · wrong answer after '####' · reference 163 · extracted 22: Candice had 23 post-it notes remaining after purchasing the coffee cups.⏎ She placed a single Post-it note on  … .⏎ Since she purchased a package of Post-it notes, the number of Post-it notes in the package was 22.⏎ #### 22

@@ -1,0 +1,24 @@
+== error analysis of sft:wise2-wise-r1: score 48.82 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 5 (5.5%), cut off at 512 tokens 11, median length 88 tokens
+   outcomes: a test failed (wrong result) 37 · exception: TypeError 23 · cut off at 512 tokens 11 · syntax error 8 · correct 5 · exception: IndexError 3 · exception: AttributeError 2 · exception: NameError 2
+code/python_math (200 problems): correct 169 (84.5%), cut off at 512 tokens 0, median length 129 tokens
+   outcomes: correct 169 · a test failed (wrong result) 31
+math/arithmetic (200 problems): correct 99 (49.5%), cut off at 512 tokens 27, median length 78 tokens
+   outcomes: correct 99 · wrong answer after '####' 78 · cut off before '####' 23
+   calculator: used in 184 of 200 problems (776 calls); correct when used 95/184, when not used 4/16; in 38 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 82 (55.8%), cut off at 512 tokens 2, median length 104 tokens
+   outcomes: correct 82 · wrong answer after '####' 64 · cut off before '####' 1
+   calculator: used in 111 of 147 problems (271 calls); correct when used 67/111, when not used 15/36; in 5 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ import re⏎ def remove_splchar(text):⏎         return (re.findall(r'\b+',text))⏎                     …                                                                                                               
+   code/mbpp_easy · exception: TypeError: ```python⏎ def intersection_nested_lists(list1):⏎     result = list1[0] ⏎     for l in list1: ⏎         result = result + l ⏎     return result⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def replace_list(nums1,nums2):⏎   replace_list = []⏎   for x, y in zip(nums1, nums2):⏎     replace_list.append(x)⏎   for x, y in zip(nums1, nums2):⏎     replace_list.append(y)⏎   return replace_list⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def filter_evennumbers(array_nums):⏎     result = list(filter_evennumbers(lambda x: (x % 2 == 0) , array_nums)))⏎     return result⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def kth_element(arr, n): ⏎     s = set() ⏎     for i in range(n): ⏎         if (arr[i] != arr[i - 1 …             s.append(arr[i]) ⏎         else: ⏎             s.append(arr[i]) ⏎     return (s[-1] + s[-2]) ⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def move_first(list): ⏎     a = [1] * list[0] ⏎     b = [2] * list[1] ⏎     c = [3] * list[2] ⏎     … = c[i - 1] ⏎         else: ⏎             d[i] = d[i - 1] ⏎             e[i] = e[i - 1] ⏎     return e[0] ⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def adjacent_num_product(nums):⏎     n = len(nums)⏎     n1 = 1⏎     for i in range(n):⏎         j = nums[i]⏎         if (i * j == n1 * n2):⏎             return i⏎     return n1⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Richard had 292 Flower.⏎     Erica clasped some Flower.⏎     N … 292⏎     erica_clasped = total_flowers - initial_flowers⏎     result = erica_clasped⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 450 · extracted 30: If we divide 30 by 15, we get 30/15 = <|python_start|>30/15<|python_end|><|output_start|>2.0<|output_end|>2.0⏎ So, 2.0 x 15 = <|python_start|>2.0*15<|python_end|><|output_start|>30.0<|output_end|>30.0⏎ #### 30
+   math/arithmetic · cut off before '####' · reference 0 · extracted 67: To find 0 times 67, we need to multiply 67 by 0.⏎ 67 times 0 is equal to 67 * 0 = <|python_start|>67*0<|python … 0 * 67 = <|python_start|>0*67<|python_end|><|output_start|>0<|output_end|>0.⏎ 0 times 67 is equal to 0 * 67 = 
+   math/gsm8k_easy · wrong answer after '####' · reference 750 · extracted 480: The average car can go 120 Miles per hour.⏎ The 2nd fastest car was 5 times faster than the average car, so it … .25 = <|python_start|>600/1.25<|python_end|><|output_start|>480.0<|output_end|>480.0 Miles per hour.⏎ #### 480
+   math/gsm8k_easy · cut off before '####' · reference 25 · extracted 98010.0: If 5% of the more dangerous candles also have a defect, then 5% of 50000 candles is 0.05 * 50000 = <|python_st … candles will both smell like wet dog and 98010.0 candles will both smell like wet dog and 98010.0 candles will

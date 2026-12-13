@@ -1,0 +1,29 @@
+== error analysis of rl:soup3-soup3-t3-r2-4e7: score 55.90 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 14 (15.4%), cut off at 512 tokens 11, median length 76 tokens
+   outcomes: a test failed (wrong result) 35 · correct 14 · cut off at 512 tokens 11 · exception: TypeError 11 · syntax error 10 · exception: NameError 3 · exception: ZeroDivisionError 2 · exception: AttributeError 2 · timeout 1 · exception: ValueError 1 · exception: ImportError 1
+code/python_math (200 problems): correct 151 (75.5%), cut off at 512 tokens 0, median length 128 tokens
+   outcomes: correct 151 · a test failed (wrong result) 48 · exception: NameError 1
+math/arithmetic (200 problems): correct 143 (71.5%), cut off at 512 tokens 10, median length 55 tokens
+   outcomes: correct 143 · wrong answer after '####' 48 · cut off before '####' 6 · no '####' marker 3
+   calculator: used in 186 of 200 problems (363 calls); correct when used 142/186, when not used 1/14; in 40 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 90 (61.2%), cut off at 512 tokens 1, median length 106 tokens
+   outcomes: correct 90 · wrong answer after '####' 56 · cut off before '####' 1
+   calculator: used in 138 of 147 problems (320 calls); correct when used 86/138, when not used 4/9; in 8 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ import re⏎ def remove_splchar(text):⏎  remove_ascii_letters = re.findall(r'[^a-zA-Z0-9\\\\\\\\\\\\\ … \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def intersection_nested_lists(list1,list2):⏎     result = []⏎     for element in list1:⏎         if … ection_nested_lists(element,list2))⏎         else:⏎             result.append(element)⏎     return result⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def tuple_to_int(test_tup):⏎   res = int("".join(map(int, test_tup)))⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: ZeroDivisionError: ```python⏎ def dif_Square(n): ⏎     n = abs(n) ⏎     for i in range(0, n) :  ⏎         if (n % i == 0) : ⏎             return True⏎     return False⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def large_product(list1,list2,n):⏎  temp= sorted(list1) sorted(list2)  ⏎  res=[el for el in temp if el >= n]⏎  return res ⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def insert_element(lst, element):⏎     new_list = []⏎     for x in lst:⏎         new_list.append(x)⏎         element.insert(0, x)⏎     return new_list⏎ ```
+   code/mbpp_easy · timeout: ```python⏎ def move_first(numList):⏎     a = [0 for i in range(numList[0])]⏎     b = [ i for i in range(numLis …       x.insert(0, i)⏎         a[i] = numList[i]⏎         a[i] = b[i]⏎         x.extend(a)⏎     return (a)⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def find_exponentio(test_tup1, test_tup2):⏎   res = tuple(map(exp, (test_tup1, test_tup2)))⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: ValueError: ```python⏎ def get_equal(test_list):⏎   res = all(len(key) == len(value) for key, value in test_list)⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: ImportError: ```python⏎ from itertools import islicelongest⏎ def rotate_left(my_list,size,dtype):⏎ 	for i in range(size):⏎ 		my_list[i] = islicelongest(my_list[i], i, dtype=dtype)⏎ 	return my_list⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Richard had 292 Flower.⏎     Erica clasped some Flower.⏎     N … me = 40⏎     Erica_Clasped = Erica_Flame - Richard_Flame⏎     result = Erica_Clasped⏎ ⏎     return result⏎ ```
+   code/python_math · exception: NameError: ```python⏎ def solution() -> int:⏎     """⏎     Ralph had 30 Biscuit.⏎     Betsy gifted him some more.⏎     No … = 30⏎     Ralph_BinglesBEDy = 72 - PENNY_BinglesBEDy⏎     result = Betsy_BinglesBEDy⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference -56 · extracted 42: To find 42 minus 98, we need to subtract 98 from 42.⏎ 42 minus 98 is 42.⏎ So, 42 minus 98 is 42.⏎ #### 42⏎ The answer is: 42
+   math/arithmetic · cut off before '####' · reference 610 · extracted 6100: To find 61 times 10, we can multiply 61 by 10 and add the result to 10.⏎ 61 * 10 = <|python_start|>61*10<|pyth … ⏎ 6100 = 6100⏎ 6100 = 6100⏎ 6100 = 6100⏎ 6100 = 6100⏎ 6100 = 6100⏎ 6100 = 6100⏎ 6100 = 6100⏎ 6100 = 6100⏎ 6100
+   math/arithmetic · no '####' marker · reference -51 · extracted 52: You can use the following code to calculate 1 minus 52:⏎ ⏎ ```python⏎ def get_1_minus_52(n):⏎     return (n -  …  52) - 1` is used to calculate the minimum value minus 52, which is the difference between `n` and 10 plus 52.
+   math/gsm8k_easy · wrong answer after '####' · reference 28 · extracted 24: Let x be the number of books Anne has.⏎ Since Anne has 12 fewer books than Fawn does, then Fawn has x + 12 boo … fore, Fawn has 12 + 12 = <|python_start|>12+12<|python_end|><|output_start|>24<|output_end|>24 books.⏎ #### 24
+   math/gsm8k_easy · cut off before '####' · reference 11 · extracted 4: Tom bought a CD for $4 and a headphone set, so he spent a total of $4 + $''''''''''''''''''''''''''''''''''''' … ''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''

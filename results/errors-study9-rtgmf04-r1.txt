@@ -1,0 +1,31 @@
+== error analysis of sft:study9-rtgmf04-r1: score 32.39 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 4 (4.4%), cut off at 512 tokens 2, median length 68 tokens
+   outcomes: a test failed (wrong result) 28 · exception: TypeError 21 · syntax error 19 · exception: NameError 7 · correct 4 · exception: IndexError 2 · cut off at 512 tokens 2 · exception: UnboundLocalError 2 · exception: OverflowError 1 · no find_Average_Of_Cube() defined 1 · exception: AttributeError 1 · exception: ZeroDivisionError 1 · no add_pairwise() defined 1 · exception: KeyError 1
+code/python_math (200 problems): correct 138 (69.0%), cut off at 512 tokens 0, median length 127 tokens
+   outcomes: correct 138 · a test failed (wrong result) 61 · syntax error 1
+math/arithmetic (200 problems): correct 28 (14.0%), cut off at 512 tokens 10, median length 96 tokens
+   outcomes: wrong answer after '####' 162 · correct 28 · cut off before '####' 7 · cut off, no number 3
+   calculator: used in 88 of 200 problems (194 calls); correct when used 19/88, when not used 9/112; in 40 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 62 (42.2%), cut off at 512 tokens 0, median length 93 tokens
+   outcomes: wrong answer after '####' 85 · correct 62
+   calculator: used in 34 of 147 problems (91 calls); correct when used 12/34, when not used 50/113; in 2 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def remove_splchar(string):⏎     for i in range(len(string)):⏎         if(string[i] == ' '):⏎             return i⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def intersection_nested_lists(list1,list2,list3):⏎     result = []⏎     for l in list1 if l in  list2 and l in  list3]⏎         if l in  list3:⏎             result.append(l)⏎     return result⏎ ```
+   code/mbpp_easy · exception: OverflowError: ```python⏎ import math ⏎ def first_Digit(n) : ⏎     fact = 1⏎     for i in range(2,n + 1) : ⏎         fact = f …  int(fact / 10) ⏎     while (fact >= 10) : ⏎         fact = int(fact / 10) ⏎     return math.floor(fact) ⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def replace_list(l1, l2, w1):⏎     result = [l1[i] for i in range(len(l1))] ⏎     return result⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def pos_count(nums):⏎     positive_numbers = [0] * n⏎     for i in range(len(nums)):⏎         if sum(i) == nums[i]:⏎             positive_numbers[i] += 1⏎     return len(nums) ⏎ ```
+   code/mbpp_easy · no find_Average_Of_Cube() defined: ```python⏎ def find_Average_Of_Cubes(n): ⏎     if (n == 0): return 0⏎     for i in range(1,n + 1): ⏎         s …  n * (n - 1) * (n - 2) ⏎         if sum / (i + 1) == 0: ⏎             return 0⏎     return sum % (i + 1) ⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def remove_uppercase(test_str):⏎   res = 'cstyoravoitshos' ⏎   for idx in range(0, len(test_str)):⏎ … f test_str[idx].isuppercase():⏎       res = str(x)⏎     else:⏎       res = str().zfill(2)⏎   return (res)⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def find_tuples(test_list, K):⏎   res = [sub[K] for sub in test_list if not all(ele == None for ele in sub)]⏎   return (res) ⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def filter_oddnumbers(nums):⏎   first_row = set(x)⏎   second_row = len(x)⏎   third_row = set(x)⏎    …                                                                                                               
+   code/mbpp_easy · exception: ZeroDivisionError: ```python⏎ def sum_even_and_even_index(list_):⏎     even_numbers = list_.count([])⏎     for i in range(len(lis … en_numbers) + 1) == even_numbers:⏎             even_numbers.remove(even_numbers)⏎     return even_numbers⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def Find_Min(lst): ⏎     x = len(x) ⏎     for i in range(x): ⏎         if (min(i, x) <= max(i, 1)): ⏎             return i ⏎     return x[-1] ⏎ ```
+   code/mbpp_easy · no add_pairwise() defined: ```python⏎ def pairwise(test_tuple1):⏎   res = tuple(map(lambda ele: ele is None, test_tuple1))⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: KeyError: ```python⏎ def remove_matching_tuple(test_list, ord_list):⏎   temp = dict(test_list)⏎   res = [(key, temp[key]) for key in ord_list]⏎   return (res) ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Curtis had 211 cherry.⏎     George get hold of some cherry.⏎   … George_total = cherry_George - cherry_Curtis⏎     ⏎     result = cherry_George_total⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Joshua get hold of 4 bags of Press . how many Press in each ba …  4⏎     ⏎    press_per_bag = total_press / num_bags⏎     ⏎     result =press_per_bag⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 3330 · extracted 9999: Let's assume the first term is 37 years old.⏎ The second term is 37 + 37 = 75 years old.⏎ The third term is 75 …  term is 240 + 240 = 480 years old.⏎ Therefore, 90 times 37 is 90 * 37 = 9999.⏎ #### 9999⏎ The answer is: 9999
+   math/arithmetic · cut off before '####' · reference 6693 · extracted 97: Let's assume the common factor is x.⏎ So, 97x = 69 * 97⏎ To find the value of x, we divide both sides of the e …  by 97, we get 97x = 69 * 97 * 97 / 97⏎ Dividing both sides of the equation by 97, we get 97x = 69 * 97 * 97 /
+   math/arithmetic · cut off, no number · reference 110 · extracted None: The first part of the equation is "x" which is the sum of the parts of the equation."⏎ The second part of the  … ts of the equation is equal to "x + "y + "."⏎ This can be written as "x + "y + "."⏎ Since the sum of the parts
+   math/gsm8k_easy · wrong answer after '####' · reference 12 · extracted 9: David has $12.48 and wants to buy 16 bolts, so he needs to pay 16 * $0.03 = $4.96⏎ After paying for the bolts, David will have $12.48 - $4.96 = $9.36 left.⏎ #### 9⏎ The answer is: 9

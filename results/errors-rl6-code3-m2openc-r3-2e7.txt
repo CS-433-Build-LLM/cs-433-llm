@@ -1,0 +1,28 @@
+== error analysis of rl:rl6-code3-m2openc-r3-2e7: score 52.47 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 3 (3.3%), cut off at 512 tokens 6, median length 96 tokens
+   outcomes: a test failed (wrong result) 28 · exception: TypeError 26 · syntax error 16 · exception: NameError 7 · cut off at 512 tokens 6 · correct 3 · exception: IndexError 2 · exception: ZeroDivisionError 1 · exception: UnboundLocalError 1 · exception: AttributeError 1
+code/python_math (200 problems): correct 168 (84.0%), cut off at 512 tokens 0, median length 130 tokens
+   outcomes: correct 168 · a test failed (wrong result) 30 · syntax error 2
+math/arithmetic (200 problems): correct 120 (60.0%), cut off at 512 tokens 8, median length 67 tokens
+   outcomes: correct 120 · wrong answer after '####' 72 · cut off before '####' 7 · cut off, no number 1
+   calculator: used in 188 of 200 problems (326 calls); correct when used 119/188, when not used 1/12; in 43 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 92 (62.6%), cut off at 512 tokens 1, median length 103 tokens
+   outcomes: correct 92 · wrong answer after '####' 54 · cut off before '####' 1
+   calculator: used in 136 of 147 problems (304 calls); correct when used 87/136, when not used 5/11; in 3 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · syntax error: ```python⏎ import re⏎ def remove_splchar(string):⏎     for i in range(len(string)):⏎         if(string[i] == ' ') and (string[i] == ' ')):⏎             return ' '⏎     return (' ')⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def intersection_nested_lists(lists):⏎     result = []⏎     for l in lists:⏎         if l not in lists:⏎             result.append(l)⏎     return result⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def first_Digit(n) :  ⏎     fact = 1⏎     for i in range(2, int(n ** 0. ) + 1) : ⏎         fact = fact * i  ⏎     while (fact % 10!= 0) : ⏎         fact = fact / 10 ⏎     return math.floor(fact) ⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def replace_list(nums1,nums2):⏎    replace_list = [nums1, nums2]⏎    return replace_list⏎ ```
+   code/mbpp_easy · exception: ZeroDivisionError: ```python⏎ def opposite_Signs(n,x): ⏎     sign = 'abcd'⏎     for i in range(x,n + 1): ⏎         if (n % i == 0): ⏎             sign = i ⏎     return sign⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ import re⏎ def remove_lowercase(text):⏎         patterns = '[^[0-9]+[^[0-9]]+[^[0-9]]+[^[0-9]]+[^[0 … ]+[^[0-9]]+[^[0-9]]+[^[0-9]]+[^[0-9]]+[^[0-9]]+[^[0-9]]+[^[0-9]]+[^[0-9]]+[^[0-9]]+[^[0-9]]+[^[0-9]]+[^[0-9]]+
+   code/mbpp_easy · exception: IndexError: ```python⏎ def find_Max_Num(list): ⏎     max = [0 for i in list] ⏎     for i in list: ⏎         if (i >= 0): ⏎             max[i] = i ⏎     return max[max[0]] ⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def multiply_int(n,k):⏎     int = int((n * k) % 100)⏎     return int(int)⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def reverse_string_list(string):⏎         return [reverse(reverse) for _ in string.split()]⏎         return [reverse(reverse) for _ in string.split()]⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Bridget has 59 Marbles.⏎     James gave him 117 more.⏎     How …    ⏎     difference = marbles_James - marbles_Bridget⏎     ⏎     result = difference⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Homer had 90 Flower.⏎     Hubert took 16 from him.⏎     Now Ho … 6⏎     ⏎    flower_left = total_flower - taken_flower⏎     ⏎     result =flower_left⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 3330 · extracted 37: The value of 1 times 37 is <|python_start|>1*37<|python_end|><|output_start|>37<|output_end|>37.⏎ The value of … s 37.⏎ The value of 1 times 37 is 37.⏎ The value of 1 times 37 is 37.⏎ The value of 1 times 37 is 37.⏎ #### 37
+   math/arithmetic · cut off before '####' · reference -51 · extracted -95: 44 minus 95 is equal to 44 minus 95.⏎ This can be written as 44 - 95 = <|python_start|>44-95<|python_end|><|ou … 44 - 95 is equal to -51.⏎ This can be written as 44 - 95 = <|python_start|>44-95<|python_end|><|output_start|>
+   math/arithmetic · cut off, no number · reference 15 · extracted None: ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎  … ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ 
+   math/gsm8k_easy · wrong answer after '####' · reference 750 · extracted 480: The average car can go 120 Miles per hour.⏎ The 2nd fastest car is 5 times faster than the average car, so it  …  1.25 = <|python_start|>600/1.25<|python_end|><|output_start|>480.0<|output_end|>480 Miles per hour.⏎ #### 480
+   math/gsm8k_easy · cut off before '####' · reference 10 · extracted 200: The first venue charges a flat fee of $200.⏎ The second venue charges $25 per person who attends.⏎ The first v … g $5 * number of guests from both sides, we get $200 + $5 * number of guests - $5 * number of guests = $200.⏎ 

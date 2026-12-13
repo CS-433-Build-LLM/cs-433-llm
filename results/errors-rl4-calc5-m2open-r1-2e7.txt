@@ -1,0 +1,27 @@
+== error analysis of rl:rl4-calc5-m2open-r1-2e7: score 45.74 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 2 (2.2%), cut off at 512 tokens 15, median length 102 tokens
+   outcomes: a test failed (wrong result) 27 · exception: TypeError 21 · syntax error 17 · cut off at 512 tokens 15 · exception: NameError 4 · exception: ValueError 2 · exception: IndexError 2 · correct 2 · exception: ZeroDivisionError 1
+code/python_math (200 problems): correct 156 (78.0%), cut off at 512 tokens 0, median length 131 tokens
+   outcomes: correct 156 · a test failed (wrong result) 43 · syntax error 1
+math/arithmetic (200 problems): correct 79 (39.5%), cut off at 512 tokens 12, median length 97 tokens
+   outcomes: wrong answer after '####' 108 · correct 79 · cut off before '####' 12 · no '####' marker 1
+   calculator: used in 144 of 200 problems (298 calls); correct when used 75/144, when not used 4/56; in 31 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 93 (63.3%), cut off at 512 tokens 2, median length 102 tokens
+   outcomes: correct 93 · wrong answer after '####' 52 · cut off before '####' 2
+   calculator: used in 137 of 147 problems (307 calls); correct when used 88/137, when not used 5/10; in 4 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ import re⏎ def remove_splchar(string):⏎     text = re.compile(r".*[0-9]$")⏎     if text.match(string):⏎         return None⏎     else:⏎         return(re.search(r"\w{4}", text))⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def intersection_nested_lists(lists):⏎     result = tuple(el for pair in zip(lists, key=s) for key in pair)⏎     return result⏎ ```
+   code/mbpp_easy · exception: ValueError: ```python⏎ def tuple_to_int(test_tup):⏎   res = int(str(int(ele) for ele in test_tup))⏎   return (res) ⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def pos_count(nums):⏎     count = 0⏎     for num in nums:⏎         if num <= num <= num else:⏎             count += 1⏎     return count⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ import re⏎ def remove_uppercase(string):⏎         patterns = '[A-Z]+[a-z]+$'⏎         if re.search( … move_uppercase(string):⏎         return ''⏎ '⏎ def remove_uppercase(string):⏎         return ''⏎ '⏎ def remove
+   code/mbpp_easy · exception: NameError: ```python⏎ def max_Product(arr): ⏎     for i in range(0, l): ⏎         for j in range(i + 1, l): ⏎             if (arr[i] * arr[j] > 0): ⏎                 return i * j ⏎     return -1⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def find_Max_Num(list): ⏎     max = sorted(list) ⏎     for i in list: ⏎         if (i < len(list)) and ((len(list) - 1) == 0): ⏎             max[i] = len(list) ⏎     return max[i] ⏎ ```
+   code/mbpp_easy · exception: ZeroDivisionError: ```python⏎ def check(n): ⏎     if (n < 0): ⏎         return False⏎     for i in range(int(n * 2) + 1): ⏎         if (n % i == 0): ⏎             return True⏎         else:⏎             return False⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Elinor wants to share some kiwi among 15 friendsIf each friend …  * num_friends⏎     john_kiwi = total_kiwi - kiwi_per_friend⏎     result = john_kiwi⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     John wants to split 244 Breads among 27 friends.⏎     How many …  breads_per_friend = total_breads / num_friends⏎     ⏎     result =breads_per_friend⏎ ⏎     return result⏎ ```
+   math/arithmetic · cut off before '####' · reference 6693 · extracted 97: If 69 times 97 is equal to 69 times 97 divided by 97, then 69 times 97 divided by 97 is equal to 69 times 97 d … o 69 times 97 divided by 97.⏎ Hence, 69 times 97 divided by 97 is equal to 69 times 97 divided by 97.⏎ Hence, 
+   math/arithmetic · wrong answer after '####' · reference 1980 · extracted 66: If 30 times 66 is 66 times x, then we can write the equation 30x = 66 * x.⏎ Dividing both sides of the equatio … 1.⏎ So, 30 times 66 is 66 * 1 = <|python_start|>66*1<|python_end|><|output_start|>66<|output_end|>66.⏎ #### 66
+   math/arithmetic · no '####' marker · reference 547 · extracted 333: The equation is 285 + 262 = x + 86⏎ To solve for x, we need to isolate x on one side of the equation.⏎ Subtrac … ion is 247 + 86 = <|python_start|>247+86<|python_end|><|output_start|>333<|output_end|>333⏎ The answer is: 333
+   math/gsm8k_easy · wrong answer after '####' · reference 60 · extracted 70: James takes 10 minutes to read 3 pages of his book, so he reads 3/10 = <|python_start|>3/10<|python_end|><|out … ends 10 + 60 = <|python_start|>10+60<|python_end|><|output_start|>70<|output_end|>70 minutes reading.⏎ #### 70
+   math/gsm8k_easy · cut off before '####' · reference 160 · extracted 40: Sandra ordered 4 times as many red roses as white carnations, so if she ordered x white carnations, she ordere … rnations.⏎ To find out how many red roses she must deliver, we need to know the number of white carnations she

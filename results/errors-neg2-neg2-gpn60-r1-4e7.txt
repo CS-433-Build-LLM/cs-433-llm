@@ -1,0 +1,31 @@
+== error analysis of rl:neg2-neg2-gpn60-r1-4e7: score 49.92 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 8 (8.8%), cut off at 512 tokens 10, median length 82 tokens
+   outcomes: a test failed (wrong result) 34 · syntax error 18 · exception: TypeError 11 · cut off at 512 tokens 10 · correct 8 · exception: NameError 4 · exception: ZeroDivisionError 1 · exception: AttributeError 1 · exception: UnboundLocalError 1 · exception: IndexError 1 · no volume_cone() defined 1 · exception: ValueError 1
+code/python_math (200 problems): correct 158 (79.0%), cut off at 512 tokens 0, median length 127 tokens
+   outcomes: correct 158 · a test failed (wrong result) 39 · syntax error 2 · exception: NameError 1
+math/arithmetic (200 problems): correct 100 (50.0%), cut off at 512 tokens 28, median length 102 tokens
+   outcomes: correct 100 · wrong answer after '####' 70 · cut off before '####' 20 · no '####' marker 6 · cut off, no number 4
+   calculator: used in 153 of 200 problems (312 calls); correct when used 96/153, when not used 4/47; in 25 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 91 (61.9%), cut off at 512 tokens 0, median length 104 tokens
+   outcomes: correct 91 · wrong answer after '####' 56
+   calculator: used in 138 of 147 problems (321 calls); correct when used 88/138, when not used 3/9; in 3 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · syntax error: ```python⏎ def intersection_nested_lists(list1,list2):⏎ 	 result = []⏎ 	 for element in list1:⏎ 		if isinstanc … res.extend(intersection_nested_lists(list2, element))⏎ 		else:⏎ 			res.extend([element])⏎ 	 return result⏎ ```
+   code/mbpp_easy · exception: ZeroDivisionError: ```python⏎ def first_Digit(n) : ⏎     for i in range(0,(n)+1) : ⏎         if (n % i == 0) : ⏎             return i ⏎         elif (n % i == 1) : ⏎             return ' ' ⏎         else : ⏎             return '-' ⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def replace_list(l1, l2):⏎     result = []⏎     for i in range(len(l1)):⏎         if l1[i] == l2[0]:⏎             result.append(l1[i])⏎         else:⏎             result.append(l1[i])⏎     return result⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def tuple_to_int(test_tup):⏎   res = int(''.join([idx for j, ele in enumerate(test_tup) if j != idx]))⏎   return (res) ⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def smallest_num(nums):⏎     min_num = nums[0]                                                      …                                                                                                               
+   code/mbpp_easy · exception: AttributeError: ```python⏎ import re⏎ def remove_uppercase(text):⏎         url = re.search(r"\.upper$", text).group(1)⏎         return re.sub(r"[A-Z]", "", url)⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def count_odd(list1):⏎     odd1 = next((el for el in list1 if el%2!=0),-1)⏎     return len(odd1)⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def sum_series(n):⏎     cur = n⏎     for i in range(n, 0, -1):⏎         cur = cur + i⏎         n = n + i⏎     return n - 2*i - n⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def Find_Max(lst): ⏎     max_length = max(len(x) for x in lst)   ⏎     return [x[max_length] for x in lst] ⏎ ```
+   code/mbpp_easy · no volume_cone() defined: ```python⏎ def mathisclose(volume_cone, r_tol, rel_tol=0.001):⏎     return volume_cone - r_tol * rel_tol⏎ ```
+   code/mbpp_easy · exception: ValueError: ```python⏎ import itertools ⏎ ⏎ def remove_matching_tuple(test_list, K):⏎   res = [(M, R) for M, R in itertools.chain(*test_list) if M != R]⏎   return (res) ⏎ ```
+   code/python_math · exception: NameError: ```python⏎ def solution() -> int:⏎     """⏎     Curtis had 211 cherry.⏎     George get hold of some cherry.⏎   … w = 65⏎     george_cherry = curisis_cherry - curisis_now⏎     result = george_cherry⏎ ⏎     return result⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Joseph has 191 Marbles.⏎     Debra gave him 76 more.⏎     How  …   ⏎     marbles_Add = marbles_Debra - marbles_Joseph⏎     ⏎     result = marbles_Add⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Randy had 288 Doll.⏎     Nathan grabbed some Doll.⏎     Now Ra … output_end|>246.⏎     ⏎     result = manipulation_Therefore, Nathan grabbedbeds 246.⏎ ⏎     return result⏎ ```
+   math/arithmetic · no '####' marker · reference -56 · extracted 2: ⏎ ⏎ The given expression is `42 minus 98`, which can be simplified to `42 - 98`. ⏎ ⏎ To find 42 minus 98, we c …  calculate the difference between `num1` and `num2`, and then subtracts the results to get the desired result.
+   math/arithmetic · wrong answer after '####' · reference 8439 · extracted 734193: To find 87 times 97, we need to multiply 87 by 97.⏎ 87 * 97 = <|python_start|>87*97<|python_end|><|output_star … 7 is 87 * 8439 = <|python_start|>87*8439<|python_end|><|output_start|>734193<|output_end|>734193.⏎ #### 734193
+   math/arithmetic · cut off before '####' · reference 79 · extracted 892: To find the value of 971 minus 892, we need to find the difference between the two numbers.⏎ 971 minus 892 is  … s 1 is equal to 971 minus 892 minus 1.⏎ To find this, we subtract 971 from 971 and add 1.⏎ 971 minus 892 minus
+   math/arithmetic · cut off, no number · reference 490 · extracted None: ⏎ ⏎ ⏎ def add(a, b):⏎     """Add two numbers together."""⏎     return a + b⏎ ⏎ ⏎ def multiply(a, b):⏎     """M … ogether."""⏎     return a * b⏎ ⏎ ⏎ def add(a, c):⏎     """Add two numbers together."""⏎     return a + c⏎ ⏎ ⏎ 
+   math/gsm8k_easy · wrong answer after '####' · reference 38 · extracted 50: If Brett is currently 14 years old, in four years he will be 14 + 4 = <|python_start|>14+4<|python_end|><|outp … y, Angela is 54 - 4 = <|python_start|>54-4<|python_end|><|output_start|>50<|output_end|>50 years old.⏎ #### 50

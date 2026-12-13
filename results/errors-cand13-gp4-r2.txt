@@ -1,0 +1,28 @@
+== error analysis of sft:cand13-gp4-r2: score 38.59 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 9 (9.9%), cut off at 512 tokens 4, median length 80 tokens
+   outcomes: a test failed (wrong result) 42 · exception: TypeError 13 · syntax error 11 · correct 9 · cut off at 512 tokens 4 · exception: NameError 4 · exception: IndexError 4 · exception: RecursionError 2 · exception: ValueError 1 · exception: AttributeError 1
+code/python_math (200 problems): correct 144 (72.0%), cut off at 512 tokens 0, median length 132 tokens
+   outcomes: correct 144 · a test failed (wrong result) 55 · syntax error 1
+math/arithmetic (200 problems): correct 47 (23.5%), cut off at 512 tokens 60, median length 128 tokens
+   outcomes: wrong answer after '####' 99 · cut off before '####' 53 · correct 47 · cut off, no number 1
+   calculator: used in 141 of 200 problems (1025 calls); correct when used 43/141, when not used 4/59; in 83 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 72 (49.0%), cut off at 512 tokens 2, median length 110 tokens
+   outcomes: wrong answer after '####' 73 · correct 72 · cut off before '####' 2
+   calculator: used in 122 of 147 problems (306 calls); correct when used 63/122, when not used 9/25; in 7 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ import re⏎ def remove_splchar(text):⏎   return (re.sub(r'[^a-zA-Z0-9\s]', '', text))⏎ ```
+   code/mbpp_easy · exception: ValueError: ```python⏎ def tuple_to_int(test_tup):⏎   res = int('.'.join(str(ele) for ele in test_tup))⏎   return (res) ⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def check_type(test_tup):⏎   res = not any(map(lambda ele: ele.data type, test_tup))⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def large_product(nums1,nums2):⏎     result = [nums1,nums2]⏎     for a, b in zip(nums1, nums2):⏎    …  b:⏎             result.append(b)⏎         else:⏎             result.append(max(a, b))⏎     return result⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def smallest_num(test_list):⏎   res = 1⏎   for sub in test_list:⏎     res = res * sub               …                                                                                                               
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def remove_uppercase(str):⏎     if (str.isupper()): ⏎         return str⏎     return (str.every(n=2))⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def find_Max_Num(str1):⏎     max = 0⏎     for i in range(len(str1)):⏎         if str1[i] > str2[i]:⏎             max = max+1⏎     return max⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def find_tuples(test_list, K):⏎   res = [ele for sub in test_list for ele in (sub[K] if (ele[0] % K == 0) and (ele[1] % K == 0) else ele for ele in sub[K])]⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def hexagonal_num(n) : ⏎ 	if (n == 0) : ⏎ 		return 0⏎ 	return hexagonal_num(n) + 6⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Richard had 292 Flower.⏎     Erica clasped some Flower.⏎     N …  40⏎     Erica_Clasped = Erica_Flowers - Richard_Flowers⏎     result = Erica_Clasped⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Kimberly had 18 quince.⏎     Kimberly giveed him some more.⏎   … e⏎         return kimberly_gift⏎     ⏎     result = calculate_kimberly_gift(180, 18)⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 450 · extracted 480: To find 30 times 15, we need to multiply 30 by 15 and then add the result to 30.⏎ 30 * 15 + 30 = <|python_start|>30*15+30<|python_end|><|output_start|>480<|output_end|>480⏎ #### 480
+   math/arithmetic · cut off before '####' · reference 6693 · extracted 69: To find 69 times 97, we need to multiply 69 by 97 and add the result to 1.⏎ 69 * 97 + 1 = 69 * 97 + 1 = 69 * 9 …  97 + 1 = 69 * 97 + 1 = 69 * 97 + 1 = 69 * 97 + 1 = 69 * 97 + 1 = 69 * 97 + 1 = 69 * 97 + 1 = 69 * 97 + 1 = 69
+   math/arithmetic · cut off, no number · reference 148 · extracted None: The problem statement is not a complete. It suggests that the function is not intended to return a value to be … e that is not a number, but it is intended to return a value that is not a number.⏎ ⏎ The function is intended
+   math/gsm8k_easy · wrong answer after '####' · reference 38 · extracted 50: If Brett is currently 14 years old, in four years he will be 14 + 4 = <|python_start|>14+4<|python_end|><|outp … y, Angela is 54 - 4 = <|python_start|>54-4<|python_end|><|output_start|>50<|output_end|>50 years old.⏎ #### 50
+   math/gsm8k_easy · cut off before '####' · reference 10 · extracted 25: If 25% of the riders can stay upright, then 100 * 0.25 = <|python_start|>100*0.25<|python_end|><|output_start| … tart|>100*0.60<|python_end|><|output_start|>60.0<|output_end|>60.0 riders are women.⏎ If 25% of the riders can

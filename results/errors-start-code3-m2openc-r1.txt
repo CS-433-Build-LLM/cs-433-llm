@@ -1,0 +1,28 @@
+== error analysis of sft:code3-m2openc-r1: score 41.12 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 1 (1.1%), cut off at 512 tokens 8, median length 89 tokens
+   outcomes: a test failed (wrong result) 37 · exception: TypeError 21 · syntax error 14 · cut off at 512 tokens 8 · exception: NameError 4 · exception: UnboundLocalError 2 · exception: IndexError 1 · exception: AttributeError 1 · no count_Occurrence() defined 1 · exception: ValueError 1 · correct 1
+code/python_math (200 problems): correct 159 (79.5%), cut off at 512 tokens 1, median length 129 tokens
+   outcomes: correct 159 · a test failed (wrong result) 38 · syntax error 2 · cut off at 512 tokens 1
+math/arithmetic (200 problems): correct 63 (31.5%), cut off at 512 tokens 21, median length 108 tokens
+   outcomes: wrong answer after '####' 117 · correct 63 · cut off before '####' 20
+   calculator: used in 143 of 200 problems (326 calls); correct when used 62/143, when not used 1/57; in 55 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 77 (52.4%), cut off at 512 tokens 0, median length 107 tokens
+   outcomes: correct 77 · wrong answer after '####' 70
+   calculator: used in 123 of 147 problems (306 calls); correct when used 63/123, when not used 14/24; in 5 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ import re⏎ def remove_splchar(S):⏎     result = re.sub('(\.[0]*S)', '', S)  ⏎     return result⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def intersection_nested_lists(lists, n):⏎     result = []⏎     for l in lists:⏎         if l not in … , 53, 48, 49, 51, 52, 53, 48, 49, 51, 52, 53, 48, 49, 51, 52, 53, 53, 48, 49, 51, 52, 53, 53, 48, 49, 51, 52, 
+   code/mbpp_easy · syntax error: ```python⏎ def replace_list(nums, m, n):⏎     result = [nums[m], nums[n] for _ in range(m)]⏎     return result⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def pos_count(nums):⏎     count = 0  ⏎     for i in range(len(nums)):⏎         if (nums[i] != nums[i+1]):⏎             count += 1⏎     return count⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def large_product(nums, m, n):  ⏎     result = [sorted(x)[i] for x in nums] ⏎     return result ⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def smallest_num(list): ⏎     min = min(len(x) for x in  list ) ⏎     if x > min: ⏎         return  …  for i in range(len(x)): ⏎         if x[i] > min: ⏎             min = min(x[i], x[i+1]) ⏎     return min ⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ from collections import defaultdict⏎ def freq_element(test_list):⏎   res = defaultdict(int)⏎   for  …  res_dict = dict()⏎   for key, val in res:⏎     res_dict[key] = len(list(val))⏎   return (str(res_dict)) ⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ import re⏎ def split_lowerstring(string):⏎     lowercase_letters = len(string)⏎     uppercase_lette … Cd'⏎     elif lowercase_num == lowercase_num[0]:⏎         return 'AbCd'⏎     else:⏎         return 'They'⏎ ```
+   code/mbpp_easy · no count_Occurrence() defined: ```python⏎ import re ⏎ def count_Occuprence(test_tup, K):⏎   res = 0⏎   for ele in test_tup:⏎     if ele == 0:⏎       res = res + 1⏎     else:⏎       res = count_Occuprence(ele, K)⏎   return res ⏎ ```
+   code/mbpp_easy · exception: ValueError: ```python⏎ from itertools import combinations⏎ def specified_element(list1,list2):⏎     result = [x for x, y in combinations(list1, list2) if x[0] == y[0]]⏎     return result⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Bonnie had some raspberry.⏎     Vanessa took 18 from him.⏎     … nie took 18 raspberry⏎     result = Bonnie_r - 18 # Bonnie had 2 raspberry initially⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Joshua get hold of 4 bags of Press . how many Press in each ba …  4⏎     ⏎    press_per_bag = total_press / num_bags⏎     ⏎     result =press_per_bag⏎ ⏎     return result⏎ ```
+   code/python_math · cut off at 512 tokens: ```python⏎ def solution() -> int:⏎     """⏎     Lorraine had some Biscuit.⏎     Larry took 88 from him.⏎     N … ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎ 
+   math/arithmetic · wrong answer after '####' · reference 450 · extracted 30: ⏎ ⏎ To find 30 times 15, we need to multiply 30 by 15. ⏎ ⏎ 30 times 15 is equal to 450. ⏎ ⏎ So, 30 times 15 is … divide 450 by 15. ⏎ ⏎ 450 / 15 = 30. ⏎ ⏎ Therefore, 30 times 15 is equal to 30. ⏎ ⏎ #### 30⏎ The answer is: 30
+   math/arithmetic · cut off before '####' · reference 1479 · extracted 17: To find 87 times 17, we need to multiply 87 by 17.⏎ 87 x 17 = 87 x 17 = 177⏎ So, 87 times 17 is equal to 87 x  …  87 = 17 x 87 = 17 x 87 = 17 x 87 = 17 x 87 = 17 x 87 = 17 x 87 = 17 x 87 = 17 x 87 = 17 x 87 = 17 x 87 = 17 x
+   math/gsm8k_easy · wrong answer after '####' · reference 60 · extracted 90: James reads 3 pages in 10 minutes, so he reads 3/10 = 1/5 pages per minute.⏎ He reads 18 pages in total, so he … (1/5) = <|python_start|>18/(1/5)<|python_end|><|output_start|>90.0<|output_end|>90.0 minutes reading.⏎ #### 90

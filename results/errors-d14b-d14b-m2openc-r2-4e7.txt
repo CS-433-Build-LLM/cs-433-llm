@@ -1,0 +1,29 @@
+== error analysis of rl:d14b-d14b-m2openc-r2-4e7: score 46.51 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 1 (1.1%), cut off at 512 tokens 8, median length 88 tokens
+   outcomes: exception: TypeError 28 · a test failed (wrong result) 22 · syntax error 19 · cut off at 512 tokens 8 · exception: NameError 6 · exception: ZeroDivisionError 3 · exception: IndexError 2 · exception: AttributeError 1 · correct 1 · exception: KeyError 1
+code/python_math (200 problems): correct 152 (76.0%), cut off at 512 tokens 1, median length 128 tokens
+   outcomes: correct 152 · a test failed (wrong result) 46 · exception: NameError 1 · cut off at 512 tokens 1
+math/arithmetic (200 problems): correct 90 (45.0%), cut off at 512 tokens 15, median length 75 tokens
+   outcomes: wrong answer after '####' 97 · correct 90 · cut off before '####' 12 · cut off, no number 1
+   calculator: used in 183 of 200 problems (320 calls); correct when used 88/183, when not used 2/17; in 48 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 94 (63.9%), cut off at 512 tokens 1, median length 105 tokens
+   outcomes: correct 94 · wrong answer after '####' 52 · cut off before '####' 1
+   calculator: used in 136 of 147 problems (300 calls); correct when used 88/136, when not used 6/11; in 3 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · exception: AttributeError: ```python⏎ import re⏎ def remove_splchar(string):⏎     for char in re.finditer('\d+', string):⏎         s = re.sub('\d+', '', string)⏎         if s.start():⏎             return (' '.join(s))⏎     return(s)⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def intersection_nested_lists(list1):⏎     tmp = list(map(list1)) ⏎     n = len(tmp)⏎     return n⏎ ```
+   code/mbpp_easy · exception: ZeroDivisionError: ```python⏎ def first_Digit(n) : ⏎     first = 0⏎     for i in range(0,n) : ⏎         if (n % i == 0): ⏎             first = i ⏎             break⏎     return first ⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def tuple_to_int(test_num):⏎   res = tuple(int(num) for num in test_num)⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def pos_count(nums):⏎         count = 0⏎         for i in range(len(nums)):⏎             if nums[i] != nums[i + 1]:⏎                 count += 1⏎         return count⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def filter_evennumbers(array_nnnnn):⏎     evennumbers = []⏎     for i in range(len(array_nnnnnn)):⏎         if (array_nnnnnnnnn % i == 0):⏎             evennumbers.append(i)⏎     return evennumbers⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def opposite_Signs(n, s): ⏎     if (s == 0): return False⏎     for i in range(0,n) : ⏎         if ( … eturn False⏎     if ((s[i] == s[i + 1]) and ((s[i] == s[i + 1])): ⏎         return True⏎     return False⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def move_first(num):⏎     a = [num[0] for i in range(num[0])]⏎     x = [ i for i in num] ⏎     x[0] …  num[30] ⏎     x[31] = num[31] ⏎     x[32] = num[32] ⏎     x[33] = num[33] ⏎     x[34] = num[34] ⏎     x[35] =
+   code/mbpp_easy · exception: KeyError: ```python⏎ def power(output,n): ⏎ 	dict = {} ⏎ 	for i in range(n): ⏎ 		dict[i] = 1⏎ 		for j in range(i + 1,n): ⏎ 			dict[j] = dict[i] * dict[j] ⏎ 	return dict[(output[i] ** n)] ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Bonnie had some raspberry.⏎     Vanessa took 18 from him.⏎     … ry_remaining = raspberry_initial - raspberry_taken⏎     result = raspberry_remaining⏎ ⏎     return result⏎ ```
+   code/python_math · exception: NameError: ```python⏎ def solution() -> int:⏎     """⏎     Anne weighs 67 pounds.⏎     Douglas weighs 52 pounds.⏎     How … = 52⏎     ⏎     difference = weight_anne - weight_dou⏎     ⏎     result = difference⏎ ⏎     return result⏎ ```
+   code/python_math · cut off at 512 tokens: ```python⏎ def solution() -> int:⏎     """⏎     Janet had some Mango.⏎     Shawn gave him 9 more.⏎     Now Jan …      Mango_in_sixteenth = 0⏎     Mango_in_fourteenth = 0⏎     Mango_in_fixteenth = 0⏎     Mango_in_sixteenth =
+   math/arithmetic · wrong answer after '####' · reference 3330 · extracted 3663: To find 90 times 37, we need to multiply 37 by 90.⏎ First, we multiply 37 by 90, which gives us 37 * 90 = <|py … 99 times 37 is 99 * 37 = <|python_start|>99*37<|python_end|><|output_start|>3663<|output_end|>3663.⏎ #### 3663
+   math/arithmetic · cut off before '####' · reference -56 · extracted 98: To find 42 minus 98, we can subtract 98 from 42.⏎ 42 minus 98 is equal to 42 minus 98.⏎ So, 42 minus 98 is equ … .⏎ Therefore, 42 minus 98 is equal to 42 minus 98.⏎ Therefore, 42 minus 98 is equal to 42 minus 98.⏎ Therefore
+   math/arithmetic · cut off, no number · reference 85 · extracted None: To find the total number of plus-denow-denow-denow-denow-denow-denow-denow-denow-denow-denow-denow-denow-denow … -denow-denow-denow-denow-denow-denow-denow-denow-denow-denow-denow-denow-denow-denow-denow-denow-denow-denow-d
+   math/gsm8k_easy · wrong answer after '####' · reference 60 · extracted 70: James reads 3 pages of his book in 10 minutes, so he reads 3/10 = <|python_start|>3/10<|python_end|><|output_s … ends 10 + 60 = <|python_start|>10+60<|python_end|><|output_start|>70<|output_end|>70 minutes reading.⏎ #### 70
+   math/gsm8k_easy · cut off before '####' · reference 10 · extracted 25: The first venue charges a flat fee of $200.⏎ The second venue charges $25 per person who attends.⏎ For each pe … ho attends) as the number of guests who attends, we get: 1 + ($25 * (number of guests who attends)) = $25 * (n

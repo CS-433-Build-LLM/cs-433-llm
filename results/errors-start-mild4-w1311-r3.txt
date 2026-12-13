@@ -1,0 +1,31 @@
+== error analysis of sft:mild4-w1311-r3: score 45.02 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 13 (14.3%), cut off at 512 tokens 6, median length 81 tokens
+   outcomes: a test failed (wrong result) 46 · exception: TypeError 16 · correct 13 · cut off at 512 tokens 5 · syntax error 2 · exception: RecursionError 2 · exception: UnboundLocalError 1 · timeout 1 · exception: NameError 1 · exception: IndexError 1 · no count_Occurrence() defined 1 · exception: ZeroDivisionError 1 · exception: AttributeError 1
+code/python_math (200 problems): correct 151 (75.5%), cut off at 512 tokens 0, median length 128 tokens
+   outcomes: correct 151 · a test failed (wrong result) 48 · syntax error 1
+math/arithmetic (200 problems): correct 69 (34.5%), cut off at 512 tokens 50, median length 126 tokens
+   outcomes: wrong answer after '####' 74 · correct 69 · cut off before '####' 43 · no '####' marker 14
+   calculator: used in 114 of 200 problems (787 calls); correct when used 62/114, when not used 7/86; in 43 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 82 (55.8%), cut off at 512 tokens 2, median length 103 tokens
+   outcomes: correct 82 · wrong answer after '####' 63 · cut off before '####' 2
+   calculator: used in 119 of 147 problems (281 calls); correct when used 68/119, when not used 14/28; in 2 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def intersection_nested_lists(list1,list2):⏎     result = []⏎     for x in list1:⏎         if x in list2:⏎             result.append(x)⏎         else:⏎             result.append([])⏎     return result⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def replace_list(l1,l2):⏎     res_l1 = [l1[i] for i in range(len(l1))]                              …                                                                                                               
+   code/mbpp_easy · syntax error: ```python⏎ def tuple_to_int(test_tup):⏎  res = int(test_tup, 2)⏎   res_int = res * 2⏎   return res_int⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def dif_Square(n) : ⏎     mat = [[0 for j in range(n + 1)] for i in range(n + 1)] ⏎     for i in range(1, n + 1) : ⏎         if (i - mat[i]) ** 2 == n : ⏎             return True⏎     return False⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def max_Product(arr): ⏎     for i in range(len(arr)): ⏎         for j in range(i + 1, len(arr)): ⏎  … arr[j]): ⏎                 max_Product = arr[i] * arr[j] ⏎                 break⏎     return max_Product ⏎ ```
+   code/mbpp_easy · timeout: ```python⏎ import heapq⏎ def heap_queue_smallest(nums,n):⏎     smallest_nums = []⏎     while len(nums) > n:⏎         smallest_nums.append(heapq.nsmallest(n, nums))⏎     return smallest_nums⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def multiple_to_single(numbers):⏎     return delimiter.join(map(str, numbers))⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def find_even_pair(A):⏎     even_pairs = []⏎     for i in range(0, len(A), 2):⏎         if (A[i] ^ A[i+2]) % 2 == 0:⏎             even_pairs.append((i, i+2))⏎     return even_pairs⏎ ```
+   code/mbpp_easy · no count_Occurrence() defined: ```python⏎ def count_NumberOfCeurence(test_tuple, L):⏎   res = 0⏎   for i in range(0, len(test_tuple)):⏎     if test_tuple[i] == L:⏎       count = 1⏎     else:⏎       count = 0⏎     res += count⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: ZeroDivisionError: ```python⏎ import re  ⏎ def find_Divisor(n,d): ⏎     pattern = [d for d in range(n + 1) if ((n % d) == 0 and (d % d) == 0)] ⏎     return max(pattern) ⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def get_equal(test_list):⏎   res = len(set(test_list))⏎   for test_item in test_list:⏎     if len(t …  test_item.items():⏎       if key != len(test_item):⏎         res = False⏎         break⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def hexagonal_num(n): ⏎ 	if (n == 0): ⏎ 		return 0⏎ 	return (hexagonal_num(n-1) * (hexagonal_num(n-2)) / 6) ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Bethany had some Pen.⏎     James took 34 from him.⏎     Now Be …   bethany_in_beginning = bethany_now - james_took⏎     result = bethany_in_beginning⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     The Montoya family spends 0.6 of their budget on groceries and … ⏎     fraction_spent = total_spent / total_budget⏎     ⏎     result = fraction_spent⏎ ⏎     return result⏎ ```
+   math/arithmetic · no '####' marker · reference 143 · extracted 60: The problem statement asks for the solution in a single line of code. The solution is based on the given infor … hese two functions is the `83` function, and the `60` function returns the integer value of the `x`-th number.
+   math/arithmetic · wrong answer after '####' · reference -56 · extracted 42: To find the value of 42 minus 98, we can subtract 98 from both sides of the equation.⏎ 42 minus 98 = 42 - 98⏎  … both sides of the equation by -1 to solve for 42.⏎ 42 = 42⏎ The value of 42 is 42.⏎ #### 42⏎ The answer is: 42
+   math/arithmetic · cut off before '####' · reference 8439 · extracted 97: To find the value of 87 times 97, we need to multiply 87 by 97.⏎ 87 times 97 is 87 * 97 = <|python_start|>87*9 … 87 * 97 = <|python_start|>87*97<|python_end|><|output_start|>8439<|output_end|>8439.⏎ 87 times 97 is 87 * 97 =
+   math/gsm8k_easy · wrong answer after '####' · reference 60 · extracted 90: James takes 10 minutes to read 3 pages of his book, so he reads 3/10 = 1/5 of a page per minute.⏎ He reads 18  … (1/5) = <|python_start|>18/(1/5)<|python_end|><|output_start|>90.0<|output_end|>90.0 minutes reading.⏎ #### 90
+   math/gsm8k_easy · cut off before '####' · reference 10 · extracted 200: The first venue charges a flat fee of $200, regardless of how many guests attend. So, the cost per guest for t … 0 / (round(number of guests)) = $200 / (round(number of guests)) = $200 / (round(number of guests)) = $200 / (

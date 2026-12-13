@@ -1,0 +1,28 @@
+== error analysis of sft:mild2-w1311-r6: score 44.90 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 12 (13.2%), cut off at 512 tokens 1, median length 85 tokens
+   outcomes: a test failed (wrong result) 60 · correct 12 · exception: TypeError 11 · syntax error 2 · exception: RecursionError 2 · exception: ValueError 1 · exception: AttributeError 1 · cut off at 512 tokens 1 · exception: IndexError 1
+code/python_math (200 problems): correct 158 (79.0%), cut off at 512 tokens 0, median length 129 tokens
+   outcomes: correct 158 · a test failed (wrong result) 41 · syntax error 1
+math/arithmetic (200 problems): correct 66 (33.0%), cut off at 512 tokens 29, median length 96 tokens
+   outcomes: wrong answer after '####' 102 · correct 66 · cut off before '####' 20 · no '####' marker 11 · cut off, no number 1
+   calculator: used in 101 of 200 problems (578 calls); correct when used 61/101, when not used 5/99; in 24 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 80 (54.4%), cut off at 512 tokens 2, median length 106 tokens
+   outcomes: correct 80 · wrong answer after '####' 65 · cut off before '####' 2
+   calculator: used in 119 of 147 problems (310 calls); correct when used 64/119, when not used 16/28; in 5 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def intersection_nested_lists(list1,list2):⏎     result = []⏎     for element in list1:⏎         if …              result.append(element)⏎         else:⏎             result.append(element)⏎     return result⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def first_Digit(n) : ⏎         if (n == 0) : ⏎             return 0⏎         elif (n == 1) : ⏎             return 1⏎         else : ⏎             return 0⏎     else : ⏎         return 0⏎ ```
+   code/mbpp_easy · exception: ValueError: ```python⏎ def tuple_to_int(test_tup):⏎   res = int('.'.join(str(ele) for ele in test_tup))⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ from collections import defaultdict⏎ def freq_element(list1):⏎     result = defaultdict(int)⏎     for x in list1:⏎         result[x] += 1⏎     return result⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ import heapq⏎ def heap_queue_smallest(nums,n):⏎   smallest_nums = heapq.nlargest(n, nums)⏎   smallest_nums.heappush()⏎   return smallest_nums⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def check_value(dict,k,v):⏎   if(k in dict):⏎       return True⏎                                    …                                                                                                               
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def remove_odd(str): ⏎         str = str.replace("y", "")⏎         return str⏎         ⏎ def remove … d(str): ⏎             str = remove_odd(str)⏎             return str⏎             ⏎             return str⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def replace_char(string,char1,char2):⏎  flag = 0⏎  for i in range(len(string)):⏎     if(char1[i] == … = flag + 1⏎     else:⏎         flag = 0⏎  if(flag == flag):⏎     return(string)⏎  else:⏎     return(flag)⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Richard had 292 Flower.⏎     Erica clasped some Flower.⏎     N … ple = 292 - 40⏎     erica_multiple = total_multiple / 2⏎     result = erica_multiple⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Rhonda had 147 Doll.⏎     Geneva take hold of some Doll.⏎      … = 12⏎     ⏎    Geneva_doll = total_doll - rhonda_doll⏎     ⏎     result =Geneva_doll⏎ ⏎     return result⏎ ```
+   math/arithmetic · cut off before '####' · reference 143 · extracted 60: To find the value of x, we need to add 83 to x.⏎ 83 + 60 = <|python_start|>83+60<|python_end|><|output_start|> …  60 = <|python_start|>83+60<|python_end|><|output_start|>143<|output_end|>143⏎ 83 + 60 = <|python_start|>83+60
+   math/arithmetic · wrong answer after '####' · reference -56 · extracted 100: To find the value of 42, we can use the following formula:⏎ 42 = 42 - x⏎ where x is the unknown variable.⏎ To  … 42 is not equal to 100.⏎ Therefore, there is no solution for x in this equation.⏎ #### 100⏎ The answer is: 100
+   math/arithmetic · no '####' marker · reference -136 · extracted 225: To find the value of 89 minus 225, we can use the following Python function:⏎ ⏎ ```python⏎ def nine_diff(num): … s input and calculates the difference between it and 225. The result is returned as the value of 89 minus 225.
+   math/arithmetic · cut off, no number · reference 2 · extracted None: If we let x be the number of people who people people people people people people people people people people  … eople people people people people people people people people people people people people people people people
+   math/gsm8k_easy · wrong answer after '####' · reference 60 · extracted 28: James takes 10 minutes to read 3 pages of his book, so he reads 3/3 = 1 page of his book per minute.⏎ He reads … ends 10 + 18 = <|python_start|>10+18<|python_end|><|output_start|>28<|output_end|>28 minutes reading.⏎ #### 28
+   math/gsm8k_easy · cut off before '####' · reference 10 · extracted 200: The first venue charges a flat fee of $200, regardless of how many guests attend. So, the cost per guest at th …  $200/guests = $200/guests = $200/guests = $200/guests = $200/guests = $200/guests = $200/guests = $200/guests

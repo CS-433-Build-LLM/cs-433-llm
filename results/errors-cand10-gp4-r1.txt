@@ -1,0 +1,32 @@
+== error analysis of sft:cand10-gp4-r1: score 44.44 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 10 (11.0%), cut off at 512 tokens 7, median length 77 tokens
+   outcomes: a test failed (wrong result) 44 · exception: TypeError 14 · correct 10 · cut off at 512 tokens 7 · exception: IndexError 5 · exception: NameError 2 · syntax error 2 · exception: AttributeError 1 · exception: UnboundLocalError 1 · timeout 1 · exception: ValueError 1 · exception: re.error 1 · exception: ImportError 1 · exception: RecursionError 1
+code/python_math (200 problems): correct 160 (80.0%), cut off at 512 tokens 0, median length 129 tokens
+   outcomes: correct 160 · a test failed (wrong result) 39 · syntax error 1
+math/arithmetic (200 problems): correct 62 (31.0%), cut off at 512 tokens 38, median length 129 tokens
+   outcomes: wrong answer after '####' 90 · correct 62 · cut off before '####' 33 · no '####' marker 15
+   calculator: used in 128 of 200 problems (794 calls); correct when used 59/128, when not used 3/72; in 54 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 82 (55.8%), cut off at 512 tokens 1, median length 104 tokens
+   outcomes: correct 82 · wrong answer after '####' 64 · cut off before '####' 1
+   calculator: used in 126 of 147 problems (324 calls); correct when used 70/126, when not used 12/21; in 7 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · exception: TypeError: ```python⏎ import re⏎ def remove_splchar(text):⏎  list = re.sub(r'[^a-zA-Z0-9]', '', text)⏎  result = list(filter(None, text))⏎  return result⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def intersection_nested_lists(list1,list2):⏎     result = []⏎     for element in list1:⏎         if … ction_nested_lists(element, list2))⏎         else:⏎             result.append(element)⏎     return result⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def first_Digit(n): ⏎           ⏎           while n > 0: ⏎                                          …                                                                                                               
+   code/mbpp_easy · exception: IndexError: ```python⏎ def large_product(list1,list2,n):⏎     result = [0]*(n+1)⏎     for i in range(len(list1)):⏎         result[i] = max(result[i], list1[i]*list2[i])⏎     return result⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def move_first(num_list):⏎     a = [num_list[0] for i in range(num_list.count(num_list[0]))]⏎     t … range(1, len(num_list)):⏎         temp.remove(num_list[i])⏎         a.append(num_list[i])⏎     return (a)⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ import re⏎ def find_char(input_str):⏎   pattern = '|'.join([r'[a-z]+' for x in re.finditer(pattern, input_str)])⏎   return (pattern[0], pattern[1], pattern[2])⏎ ```
+   code/mbpp_easy · timeout: ```python⏎ def swap_numbers(num1,num2):⏎     temp = num1⏎     num2 = num2⏎     num1 = num1⏎     num2 = num2⏎     while (num1 != num2):⏎         num1 = num1 - 1⏎         num2 = num2 + 1⏎     return (num1, num2)⏎ ```
+   code/mbpp_easy · exception: ValueError: ```python⏎ def count_charac(string):⏎     count_dict = dict(string)⏎     charac_count = 0⏎     for char in str …             count_dict[char] += 1⏎         else:⏎             count_dict[char] = 1⏎     return count_dict⏎ ```
+   code/mbpp_easy · exception: re.error: ```python⏎ import re⏎ def remove_odd(text):⏎         return re.sub(r'\1', '',text)⏎ ```
+   code/mbpp_easy · exception: ImportError: ```python⏎ from itertools import diff⏎ def diff_consecutivenums(nums):⏎     return [sum(diff(nums))] ⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def Sort(nums):⏎     return numsorted(nums, reverse=True)⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ import re  ⏎ def find_Divisor(n,d): ⏎     pattern = '{}%d'.format(d) ⏎     match = re.search(pattern,n): ⏎         if match: ⏎             return match.group(0) ⏎     return n ⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def hexagonal_num(n): ⏎ 	if (n == 0): ⏎ 		return 0⏎ 	return (hexagonal_num(n) + (hexagonal_num(n - 1))) / 2⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Bethany had some Pen.⏎     James took 34 from him.⏎     Now Be …  james_pen = 34⏎     bethany_pen = current_pen - james_pen⏎     result = bethany_pen⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Ayanna had 118 Mango.⏎     Ernest gripped some Mango.⏎     Now … a_ Mango = 118⏎     ayanna_gripped = ayanna_ Mango - 84⏎     result = ayanna_gripped⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 450 · extracted 13500: If we have 30 times 15, we can set up the equation 30 * 15 = <|python_start|>30*15<|python_end|><|output_start … mes 15 is 450 * 30 = <|python_start|>450*30<|python_end|><|output_start|>13500<|output_end|>13500.⏎ #### 13500
+   math/arithmetic · no '####' marker · reference 143 · extracted 3: You can use the following code to solve the problem:⏎ ⏎ ```python⏎ def add_and_remainder(number):⏎     if numb … e result of adding 1 to the result. In this case, the input number is 83. The output of the program will be 3.
+   math/arithmetic · cut off before '####' · reference 1479 · extracted 87: To find 87 times 17, we need to multiply 87 by 17.⏎ 87 times 17 is equal to 87 * 17.⏎ 87 times 17 is equal to  … 7, we can divide 87 by 17.⏎ 87 times 17 is equal to 17 * 87.⏎ To find 87 times 17, we can divide 87 by 17.⏎ 87
+   math/gsm8k_easy · wrong answer after '####' · reference 60 · extracted 180: James takes 10 minutes to read 3 pages of his book, so he reads 3/10 = 1/10 of a page per minute.⏎ He reads 18 … ) = <|python_start|>18/(1/10)<|python_end|><|output_start|>180.0<|output_end|>180.0 minutes reading.⏎ #### 180
+   math/gsm8k_easy · cut off before '####' · reference 10 · extracted 0.25: If 25% of the riders can stay upright, then 100 * 0.25 = <|python_start|>100*0.25<|python_end|><|output_start| … 25% of the riders can stay upright and 25% are women, then 100 * 0.25 = <|python_start|>100*0.25<|python_end|>

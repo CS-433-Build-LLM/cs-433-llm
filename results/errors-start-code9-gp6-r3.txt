@@ -1,0 +1,28 @@
+== error analysis of sft:code9-gp6-r3: score 41.64 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 9 (9.9%), cut off at 512 tokens 5, median length 75 tokens
+   outcomes: a test failed (wrong result) 47 · exception: TypeError 14 · correct 9 · exception: NameError 6 · syntax error 6 · cut off at 512 tokens 5 · exception: AttributeError 2 · exception: IndexError 1 · no Sort() defined 1
+code/python_math (200 problems): correct 155 (77.5%), cut off at 512 tokens 0, median length 129 tokens
+   outcomes: correct 155 · a test failed (wrong result) 43 · exception: ValueError 1 · exception: TypeError 1
+math/arithmetic (200 problems): correct 59 (29.5%), cut off at 512 tokens 64, median length 140 tokens
+   outcomes: wrong answer after '####' 92 · correct 59 · cut off before '####' 47 · no '####' marker 2
+   calculator: used in 172 of 200 problems (1536 calls); correct when used 58/172, when not used 1/28; in 100 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 73 (49.7%), cut off at 512 tokens 1, median length 105 tokens
+   outcomes: correct 73 · wrong answer after '####' 73 · cut off before '####' 1
+   calculator: used in 128 of 147 problems (298 calls); correct when used 66/128, when not used 7/19; in 2 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def intersection_nested_lists(list1,list2):⏎     result = []⏎     for l in list1:⏎         if l in list2:⏎             result.append(l)⏎         else:⏎             result.append(None)⏎     return result⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def replace_list(list1, list2):⏎     result = []⏎     for i in range(len(list1)):⏎         if list1 …            result.append(list1[i])⏎         else:⏎             result.append(list2[i])⏎     return result⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def dif_Square(n) :⏎     SequenceMatcher = [None, 0]; ⏎     str1 = "The first square is the differe …    str3 = str3.strip(after3) ⏎     if SequenceMatcher[1] != str1: ⏎         return True⏎     return False⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ from itertools import product⏎ def large_product(list1,list2):⏎     result = [''.join(map(str, product(list1, list2))) for list1, list2 in zip(list1, list2)]⏎     return result⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def find_Average_Of_Cube(cubes,n): ⏎     sum = 0⏎     for i in range(n + 1): ⏎         sum += (i *  …                                                                                                               
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def insert_element(list, element):⏎     new_list = []⏎     for x in list:⏎         new_list.append(x.insert(0, element))⏎     return new_list⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ import re ⏎ def find_char(string): ⏎ 	regex = r"\b([a-zA-Z]+)\b" ⏎ 	matches = re.findall(regex, str …  			if (c == '5' and len(match) > 5): ⏎ 				continue⏎ 			else: ⏎ 				continue⏎ 	return			for c in string ⏎ ```
+   code/mbpp_easy · no Sort() defined: ```python⏎ def sorted(inputList): ⏎     return sorted(inputList, key=inputList.__getitem__) ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Curtis had 211 cherry.⏎     George get hold of some cherry.⏎   …   george_holding = curtis_holding - curtis_cherry⏎     ⏎     result = george_holding⏎ ⏎     return result⏎ ```
+   code/python_math · exception: ValueError: ```python⏎ def solution() -> int:⏎     '''⏎     Marcus had some Car.⏎     John gave him 2 more.⏎     Now Marcu … s:⏎         result = marcus_cars⏎     else:⏎         result = "Cannot determine"⏎     ⏎     return result⏎ ```
+   code/python_math · exception: TypeError: ```python⏎ def solution() -> int:⏎     """⏎     Angela had some Biscuit.⏎     Iva took 31 from him.⏎     Now A … result = pos - constant⏎         return result⏎     ⏎     result = calculate_valid()⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 3330 · extracted 125: To find the value of 90 times 37, we need to multiply 90 by 37.⏎ 90 times 37 is equal to 2250.⏎ So, 90 times 3 … , we multiply 25 by 37.⏎ 25 * 37 = 125.⏎ Therefore, 90 times 37 is equal to 125.⏎ #### 125⏎ The answer is: 125
+   math/arithmetic · cut off before '####' · reference 1980 · extracted 30: To find 30 times 66, we need to multiply 30 by 66.⏎ 30 times 66 is equal to 30 * 66 = <|python_start|>30*66<|p … times 66 is equal to 1980 * 6 = <|python_start|>30*66<|python_end|><|output_start|>1980<|output_end|>1980.⏎ 30
+   math/arithmetic · no '####' marker · reference 73 · extracted 51: The problem is asking us to add 51 to 51, which is equivalent to adding 51 to 51.⏎ ⏎ Here is the implementatio … +=` operator to add 51 to the given number, and then return the result. This is equivalent to adding 51 to 51.
+   math/gsm8k_easy · wrong answer after '####' · reference 38 · extracted 50: If Brett is currently 14 years old, in four years he will be 14 + 4 = <|python_start|>14+4<|python_end|><|outp … y, Angela is 54 - 4 = <|python_start|>54-4<|python_end|><|output_start|>50<|output_end|>50 years old.⏎ #### 50
+   math/gsm8k_easy · cut off before '####' · reference 90 · extracted 1: If a fifth of the jellyfish are large, then 1/5 * total number of jellyfish = number of large jellyfish⏎ 1/5 * … lyfish = 1/5 * total number of jellyfish⏎ 1/5 * total number of jellyfish = 1/5 * total number of jellyfish⏎ 1

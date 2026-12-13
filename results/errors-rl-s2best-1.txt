@@ -1,0 +1,27 @@
+== error analysis of rl:rl-s2best-1: score 31.03 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 2 (2.2%), cut off at 512 tokens 3, median length 54 tokens
+   outcomes: a test failed (wrong result) 34 · exception: TypeError 21 · syntax error 17 · exception: NameError 6 · exception: RecursionError 3 · cut off at 512 tokens 3 · correct 2 · exception: AttributeError 2 · exception: IndexError 2 · exception: re.error 1
+code/python_math (200 problems): correct 140 (70.0%), cut off at 512 tokens 0, median length 121 tokens
+   outcomes: correct 140 · a test failed (wrong result) 60
+math/arithmetic (200 problems): correct 29 (14.5%), cut off at 512 tokens 15, median length 87 tokens
+   outcomes: wrong answer after '####' 156 · correct 29 · cut off before '####' 13 · no '####' marker 1 · cut off, no number 1
+   calculator: used in 14 of 200 problems (25 calls); correct when used 11/14, when not used 18/186; in 1 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 55 (37.4%), cut off at 512 tokens 0, median length 96 tokens
+   outcomes: wrong answer after '####' 92 · correct 55
+   calculator: used in 3 of 147 problems (8 calls); correct when used 0/3, when not used 55/144; in 0 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · syntax error: ```python⏎ import re⏎ def remove_splchar(string):⏎  for i in re.finditer(r".*[0-9]$", string):⏎     return (string.start(), string.end()⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def intersection_nested_lists(list1,list2):⏎     result = [list1 for _ in range(len(list1)) for _ in list2]⏎     return result⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def find_Average_Of_Cube(n): ⏎     if (n == 0): return 0⏎     return (1 + find_Average_Of_Cube(n)) / 3⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def smallest_num(nest):⏎     second = min(nest, 2)⏎     first = max(second, min(nest))⏎     return first⏎ ```
+   code/mbpp_easy · exception: re.error: ```python⏎ import re⏎ def remove_lowercase(test_str):⏎   res = re.sub(r'([ ,.]', '{ ,}):', test_str)⏎   return (res) ⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def find_tuples(test_list, k): ⏎ 	res = [0 for k in test_list] ⏎ 	for sub in test_list: ⏎ 		if (sub … uple(tuple(x +  if x == k)): ⏎ 					return (find_tuple(tuple(tuple(x +  if x == k)): ⏎ 					return (find_tuple
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def sum_even_and_even_index(list_s):⏎     first_even_number = next((el for el in list_s if el%2==0),-1)⏎     first_even_index = first_even_number.index(first_even_number)⏎     return first_even_index⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def multiple_to_single(list):⏎     multiple = [list[i] for i in list]⏎     return multiple⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def chkList(lis):⏎   return ( li[0] == li[1] ) ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Curtis had 211 cherry.⏎     George get hold of some cherry.⏎   … "⏎     cherry_Curtis = 211⏎     cherry_george = 65⏎     ⏎     result = cherry_george⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 3330 · extracted 9474: If 90 times 37 is equal to 9975, then 1, the number of times 37 is equal to 9975 / 90 = 117.25.⏎ So, 117.25 ti … y 117.25.⏎ 9975 x 117.25 = 9,4725.⏎ Therefore, 90 times 37 is equal to 9,4725.⏎ #### 9474⏎ The answer is: 9474
+   math/arithmetic · cut off before '####' · reference 35 · extracted 47: To solve this problem, we need to determine the value of 648.⏎ Let's break down the information given:⏎ Number … 47⏎ Number of 47: 47⏎ Number of 47: 47⏎ Number of 47: 47⏎ Number of 47: 47⏎ Number of 47: 47⏎ Number of 47: 47
+   math/arithmetic · no '####' marker · reference -56 · extracted 62: ```python⏎ def solution -> int:⏎     '''⏎       What is 6 minus 62?⏎     '''⏎     num = 6⏎     num = num - 62⏎     result = num⏎     return result⏎ ```
+   math/arithmetic · cut off, no number · reference 79 · extracted None: ⏎ ⏎ To solve this problem, we need to determine the value of x, which represents the unknown number.⏎ ⏎ Let's  … e any number.⏎ ⏎ The problem states that the equation is true for any value of x.⏎ ⏎ Therefore, the value of x
+   math/gsm8k_easy · wrong answer after '####' · reference 12 · extracted 11: David wants to buy 16 bolts at $0.03 each, so he will spend 16 * $0.03 = $2. ⏎ David starts with $12.48 and sp … o he will have $12.48 - $2 = $11. ⏎ David has $11 left after paying for the bolts.⏎ #### 11⏎ The answer is: 11

@@ -1,0 +1,30 @@
+== error analysis of sft:calc1-calcmaskw5-r2: score 34.16 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 3 (3.3%), cut off at 512 tokens 5, median length 84 tokens
+   outcomes: a test failed (wrong result) 39 · exception: TypeError 24 · syntax error 11 · cut off at 512 tokens 5 · correct 3 · exception: NameError 3 · exception: UnboundLocalError 2 · exception: IndexError 1 · exception: ValueError 1 · no Sort() defined 1 · timeout 1
+code/python_math (200 problems): correct 157 (78.5%), cut off at 512 tokens 0, median length 130 tokens
+   outcomes: correct 157 · a test failed (wrong result) 42 · syntax error 1
+math/arithmetic (200 problems): correct 24 (12.0%), cut off at 512 tokens 33, median length 136 tokens
+   outcomes: wrong answer after '####' 144 · correct 24 · cut off before '####' 22 · cut off, no number 9 · no '####' marker 1
+   calculator: used in 50 of 200 problems (148 calls); correct when used 21/50, when not used 3/150; in 12 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 63 (42.9%), cut off at 512 tokens 6, median length 113 tokens
+   outcomes: wrong answer after '####' 78 · correct 63 · cut off before '####' 6
+   calculator: used in 87 of 147 problems (214 calls); correct when used 42/87, when not used 21/60; in 4 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def intersection_nested_lists(list1,list2):⏎     result = []⏎     for l in list1:  ⏎         result.append(len(list1))⏎     for w in list2:  ⏎         result.append(len(list2))⏎     return result  ⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def replace_list(lst1, lst2):⏎     res = [lst1[i] + lst2[i] for i in range(len(lst1))] ⏎     return res ⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def tuple_to_int(t):⏎     if (tuple_to_int(t)) >= 0:⏎         return int(t)⏎     int(t)   ⏎     for … ge(1, int(t) + 1):⏎         if (t[i] != int(t[i])):⏎             int(t[i]) = int(t[i])⏎     return int(t)⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def filter_evennumbers(nums):⏎     result = list(filter(lambda x: (nums>0) ,nums))⏎     return result⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ import re⏎ def remove_uppercase(text):⏎         return (re.sub('[A-Z][^A-Z]+', '',text))⏎           …                                                                                                               
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def find_Max_Num(list): ⏎     max = max(len(list) for l in list) ⏎     for m in l: ⏎         if (len(list) % m == 0): ⏎             max = max((len(list) for l in list) ) ⏎     return max⏎ ```
+   code/mbpp_easy · exception: ValueError: ```python⏎ import math ⏎ def sum_series(n):⏎  total = 0⏎  total = math.pow((n / 2) + (n - 2) + (n - 4), 0.5)⏎  return total⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def diff_consecutivenums(nums):⏎     result = [bisect_consecutivenums(nums) - nums]⏎     return result⏎ ```
+   code/mbpp_easy · no Sort() defined: ```python⏎ def Theft(num, x):⏎     sorted = sorted(num, key = lambda x: x[1])[:x]⏎     return sorted[x]⏎ ```
+   code/mbpp_easy · timeout: ```python⏎ import math⏎ def sumofFactors(n): ⏎     res = 0⏎     while n % 2 == 0: ⏎         n = n // 2 ⏎     f …   curr_sum += curr_term    ⏎         res *= curr_sum  ⏎     if n >= 2: ⏎         res = 0⏎     return res ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Curtis had 211 cherry.⏎     George get hold of some cherry.⏎   … erry_george = cherry_curtis_george - cherry_curtis⏎     ⏎     result = cherry_george⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     John wants to split 244 Breads among 27 friends.⏎     How many …  breads_per_friend = total_breads / num_friends⏎     ⏎     result =breads_per_friend⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 450 · extracted 60: Let's assume 15x is the value of 30x.⏎ According to the given information, 15x = 30.⏎ Dividing both sides of t … t_end|>2.0.⏎ Therefore, 30(2) = <|python_start|>30*2<|python_end|><|output_start|>60<|output_end|>60.⏎ #### 60
+   math/arithmetic · cut off before '####' · reference 1479 · extracted 5.11764705882352: Let's assume the number of times we divide 87 by 17 is 87/17 = <|python_start|>87/17<|python_end|><|output_sta … 7/17 divided by 5.117647058823529 equals 87/17 divided by 5.117647058823529⏎ 87/17 divided by 5.11764705882352
+   math/arithmetic · cut off, no number · reference 0 · extracted None: Let's call the number of times we call the number of times we call the number of times we call the number of t … all the number of times we call the number of times we call the number of times we call the number of times we
+   math/arithmetic · no '####' marker · reference 1309 · extracted 1.048878205128205: To find the total value of the coins, we need to add the value of each coin and then convert it to a percentag … python_end|><|output_start|>1.048878205128205<|output_end|>1.048878205128205⏎ The answer is: 1.048878205128205
+   math/gsm8k_easy · cut off before '####' · reference 12 · extracted 0: David wants to buy 16 bolts at $0.03 each, so he will spend 16 * $0.03 = $<<16*0.03=<<16*0.03=<<16*0.03=<<16*0 … .03=<<16*0.03=<<16*0.03=<<16*0.03=<<16*0.03=<<16*0.03=<<16*0.03=<<16*0.03=<<16*0.03=<<16*0.03=<<16*0.03=<<16*0
+   math/gsm8k_easy · wrong answer after '####' · reference 60 · extracted 3.6: James reads 3 pages of his book in 10 minutes, so he reads 3/10 = 1/5 of a page per minute.⏎ He reads 18 pages …  (1/5) = <|python_start|>18*(1/5)<|python_end|><|output_start|>3.6<|output_end|>3.6 minutes reading.⏎ #### 3.6

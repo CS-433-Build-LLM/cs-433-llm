@@ -1,0 +1,26 @@
+== error analysis of rl:abl1-abl1-none-r1-2e7: score 30.82 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 2 (2.2%), cut off at 512 tokens 10, median length 81 tokens
+   outcomes: a test failed (wrong result) 24 · syntax error 24 · exception: TypeError 22 · cut off at 512 tokens 10 · exception: NameError 3 · exception: re.error 2 · correct 2 · exception: UnboundLocalError 2 · exception: ValueError 1 · exception: IndexError 1
+code/python_math (200 problems): correct 153 (76.5%), cut off at 512 tokens 0, median length 127 tokens
+   outcomes: correct 153 · a test failed (wrong result) 45 · syntax error 2
+math/arithmetic (200 problems): correct 13 (6.5%), cut off at 512 tokens 13, median length 119 tokens
+   outcomes: wrong answer after '####' 176 · correct 13 · cut off before '####' 11
+   calculator: used in 2 of 200 problems (3 calls); correct when used 1/2, when not used 12/198; in 1 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 56 (38.1%), cut off at 512 tokens 0, median length 96 tokens
+   outcomes: wrong answer after '####' 91 · correct 56
+   calculator: used in 4 of 147 problems (8 calls); correct when used 0/4, when not used 56/143; in 0 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ import re⏎ def remove_splchar(text):⏎  for match in re.finditer('\b\w{4,}\b', text):⏎     s = match.start()⏎     e = match.end()⏎     return (split(e))⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def intersection_nested_lists(list1):⏎     nested_lists = []⏎     for l in list1:⏎         for m in list1:⏎             nested_lists.append((l, m))⏎     return lists⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def tuple_to_int(test_str):⏎   res = int( int((test_str[idx : idx + 1]) % 2 == 0)⏎     for idx in r …  idx + 1].isupper() and test_str[idx : idx + 1] == "0":⏎         res = res[idx : idx + 1]⏎     return res⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def pos_count(nums):⏎                 return nums[-1] ⏎                         ⏎                   …                                                                                                               
+   code/mbpp_easy · exception: NameError: ```python⏎ def find_Average_Of_Cube(n): ⏎     cost = 1⏎     res = cost * (cube(n)); ⏎     return (res) ⏎ ```
+   code/mbpp_easy · exception: re.error: ```python⏎ import re⏎ def remove_lowercase(text):⏎         patterns = '[A-Z][a-z]+[\]'⏎         if re.search(p …   text):⏎                 return 'Found a match!'⏎         else:⏎                 return ('Not matched!')⏎ ```
+   code/mbpp_easy · exception: ValueError: ```python⏎ def check_tuplex(tuplex,value): ⏎   if tuplex.index(value): ⏎       return True ⏎   else:⏎       return False⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def filter_oddnumbers(list1):⏎         return [list1[i] for i in list1]⏎         count = 0⏎         …  2 == 0:⏎                 count += 1⏎             else:⏎                 count += 1⏎         return count⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def reverse_string_list(string):⏎     for char in string:⏎         l = l.split()⏎         for word  …             if l[word] == ' ':⏎                 return ' '.join(reversed(word[::-1])) ⏎     return 'None'⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Elizabeth has 102 Marbles.⏎     Johnny gave him 36 more.⏎      … s_increase = marbles_elizabeth - marbles_johnny⏎     ⏎     result = marbles_increase⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Eugene had some Biscuit.⏎     Helen took 20 from him.⏎     Now … "⏎     Biscuit Eugene = 0⏎     Biscuit Eugene = 49 - 20⏎     result = Biscuit Eugene⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 3330 · extracted 900: To find 90 times 37, we need to divide 90 by 10 (since 10 is the value of 1).⏎ So, 90 times 37 is 90 x 10 = 90 …  divide 900 by 10.⏎ So, 900 divided by 10 is 90.⏎ Therefore, 90 times 37 is 900.⏎ #### 900⏎ The answer is: 900
+   math/arithmetic · cut off before '####' · reference 8439 · extracted 97: To find 87 times 97, we need to divide 87 by 1 and then multiply by 97.⏎ 87 divided by 1 is 87.⏎ So, 87 is 87  …  97.⏎ To find 97, we divide 97 by 1 and then multiply by 97.⏎ 97 divided by 1 is 97.⏎ So, 97 is 97 times 97.⏎ 
+   math/gsm8k_easy · wrong answer after '####' · reference 12 · extracted 0: David wants to buy 16 bolts at $0.03 each, so the total cost of the bolts is 16 * $0.03 = $0.28.⏎ David has $1 … e has $12.48 - $0.28 = $0.84 left.⏎ David has $0.84 left after paying for the bolts.⏎ #### 0⏎ The answer is: 0

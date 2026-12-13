@@ -1,0 +1,30 @@
+== error analysis of sft:study6-tg2fwd-r1: score 28.70 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 5 (5.5%), cut off at 512 tokens 9, median length 86 tokens
+   outcomes: a test failed (wrong result) 25 · exception: TypeError 20 · syntax error 16 · cut off at 512 tokens 9 · exception: NameError 8 · correct 5 · timeout 3 · exception: AttributeError 2 · exception: re.error 1 · exception: RecursionError 1 · exception: ModuleNotFoundError 1
+code/python_math (200 problems): correct 141 (70.5%), cut off at 512 tokens 0, median length 131 tokens
+   outcomes: correct 141 · a test failed (wrong result) 56 · syntax error 3
+math/arithmetic (200 problems): correct 15 (7.5%), cut off at 512 tokens 31, median length 134 tokens
+   outcomes: wrong answer after '####' 152 · cut off before '####' 28 · correct 15 · no '####' marker 3 · cut off, no number 2
+   calculator: used in 12 of 200 problems (33 calls); correct when used 4/12, when not used 11/188; in 7 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 46 (31.3%), cut off at 512 tokens 1, median length 102 tokens
+   outcomes: wrong answer after '####' 100 · correct 46 · cut off before '####' 1
+   calculator: used in 9 of 147 problems (25 calls); correct when used 0/9, when not used 46/138; in 2 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · exception: re.error: ```python⏎ import re⏎ def remove_splchar(string):⏎   result = re.sub(r".*[\A-Z]$", r"\1 \2", string)⏎   return result⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def intersection_nested_lists(list1,list2):⏎     result = []⏎     for l in list1:⏎         result.append(l)⏎     return result⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def replace_list(l1, l2, l3):⏎     result = [l1 + l2 + l3]⏎     return result⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def pos_count(nums):⏎     first_num = 0⏎     second_num = 0⏎     third_num = 0⏎     fourth_num = 0⏎ …         elif num <= 11:⏎             first_num = num⏎         elif num <= 12:⏎             first_num = num⏎   
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def all_unique(test_list):⏎   res = all_unique(test_list)⏎   return (res) ⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ import re⏎ def remove_lowercase(text):⏎         return (re.sub('[ ,.]", ":", text))⏎     return (re.sub('[ ,.]", ":", text))⏎ ```
+   code/mbpp_easy · timeout: ```python⏎ def sum_even_and_even_index(nums):⏎     first_even = nums[0]⏎     first_odd = nums[1]⏎     last_eve … even) % 2!= 0:⏎         first_even += 1⏎         last_even += 1⏎     return (first_even + last_even) // 2⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def count_charac(string):⏎     count = 0⏎     for i in range(len(string)):⏎         if(string[i] == …       else:⏎             break⏎     if(string[i] == charlottees()):⏎         count += 1⏎     return count⏎ ```
+   code/mbpp_easy · exception: ModuleNotFoundError: ```python⏎ def adjacent_num_product(nums):⏎     import xsize⏎     nums[0] = xsize - 1⏎     nums[1] = xsize - 2 …  in range(2, nums - 1):⏎         if nums[i] == xsize:⏎             return i⏎     return ns[0] * xsize - 1⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def array_3d(arr, n, d):⏎     arr.sort()⏎     return arr[n/d]⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Bethany had some Pen.⏎     James took 34 from him.⏎     Now Be … the beginning?⏎     """⏎     bethany_initial = 41 - 34⏎     result = bethany_initial⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Joshua get hold of 4 bags of Press . how many Press in each ba …  4⏎     ⏎    press_per_bag = total_press / num_bags⏎     ⏎     result =press_per_bag⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 3330 · extracted 2700: We know that 37 is the number of times we can divide 90 by.⏎ So, 90 can be written as 90/1 = 90.⏎ To find the  … y 1.⏎ 90 divided by 1 is 90/1 = 90.⏎ Therefore, 90 times 37 is 90 * 37 = 2700.⏎ #### 2700⏎ The answer is: 2700
+   math/arithmetic · cut off before '####' · reference -56 · extracted 7: We can start by finding the value of 42, then subtract 98 from 42.⏎ 42 - 98 = 7⏎ So, 42 minus 98 is equal to 7 … 42 minus 98 is equal to 7.⏎ Therefore, 42 minus 98 is equal to 7.⏎ So, 42 minus 98 is equal to 7.⏎ Therefore, 
+   math/arithmetic · no '####' marker · reference 72 · extracted 7: ```python⏎ def solution⏎ def solution⏎ def solution⏎ def solution⏎ def solution⏎ def solution⏎     """⏎     Wh … num3 + num3⏎     num6 = num4 + num4⏎     num7 = num5 + num6⏎     ⏎     result = num7⏎ ⏎     return result⏎ ```
+   math/arithmetic · cut off, no number · reference 56 · extracted None: ```python⏎ def solution⏎ def solution⏎ def solution⏎ def solution⏎ def solution⏎ def solution⏎ def solution⏎ d … ution⏎     '''⏎     solution⏎     '''⏎     solution⏎     '''⏎     solution⏎     '''⏎     solution⏎     '''⏎   
+   math/gsm8k_easy · wrong answer after '####' · reference 12 · extracted 8: David has $12.48 and wants to buy 16 bolts, so he will spend 16 * $0.03 = $4.48 on the bolts.⏎ After paying for the bolts, David will have $12.48 - $4.48 = $8.48 left.⏎ #### 8⏎ The answer is: 8
+   math/gsm8k_easy · cut off before '####' · reference 12 · extracted 9: If this is 3 quarters of the number of novels Regina has written this year, then we can set up the equation 3/ … 4/3 * 9.⏎ This simplifies to (3/4) * 9 = 4/3 * 9.⏎ This simplifies to (3/4) * 9 = 4/3 * 9.⏎ This simplifies to

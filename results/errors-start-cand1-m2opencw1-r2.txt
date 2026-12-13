@@ -1,0 +1,31 @@
+== error analysis of sft:cand1-m2opencw1-r2: score 38.33 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 4 (4.4%), cut off at 512 tokens 7, median length 79 tokens
+   outcomes: a test failed (wrong result) 33 · exception: TypeError 23 · syntax error 11 · cut off at 512 tokens 7 · exception: NameError 5 · correct 4 · exception: UnboundLocalError 2 · exception: IndexError 2 · exception: RecursionError 1 · no diff_consecutivenums() defined 1 · exception: ImportError 1 · exception: ModuleNotFoundError 1
+code/python_math (200 problems): correct 155 (77.5%), cut off at 512 tokens 0, median length 129 tokens
+   outcomes: correct 155 · a test failed (wrong result) 44 · exception: NameError 1
+math/arithmetic (200 problems): correct 34 (17.0%), cut off at 512 tokens 60, median length 139 tokens
+   outcomes: wrong answer after '####' 108 · cut off before '####' 54 · correct 34 · no '####' marker 2 · cut off, no number 2
+   calculator: used in 102 of 200 problems (367 calls); correct when used 31/102, when not used 3/98; in 50 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 80 (54.4%), cut off at 512 tokens 2, median length 106 tokens
+   outcomes: correct 80 · wrong answer after '####' 65 · cut off before '####' 2
+   calculator: used in 124 of 147 problems (298 calls); correct when used 68/124, when not used 12/23; in 10 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ import re⏎ def remove_splchar(text):⏎         return (re.sub(' +',' ',text))⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def intersection_nested_lists(lists, n):⏎     result = []⏎     for a, b in lists:⏎         if a > b … lt.append(a)⏎             b = a - b⏎         elif b > a:⏎             result.append(b)⏎     return result⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def dif_Square(n): ⏎     return int(n ** 0.5) ⏎ def dif_Square(n): ⏎     return int(dif_Square(n) - 1) ⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def filter_evennumbers(nums):⏎     numbers = [i for i in range(nums.count(nums[i]) if i % 2 == 0]⏎     result = [i for i in numbers if i%2 == 0]⏎     return result⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def opposite_Signs(num1,num2): ⏎ 	signs = [0 for i in range(num1)] ⏎ 	for i in range(num2): ⏎ 		sig … ns[i] - num1) ⏎ 		if (signs[i] + num1) >= num2: ⏎ 			signs[i] = max(signs[i] - num1) ⏎ 	return(signs[i]) ⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def all_unique(list1):⏎         return list1[:len(list1)] - list1[len(list1)]⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def filter_oddnumbers(nums):⏎     first_term = 0⏎     second_term = 0⏎     third_term = 0⏎     four … ond_term * 2 + third_term * 2 + fourth_term * 2 + fifth_term * 2 + sixth_term * 2 + seventh_term * 2) / 2⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ import re⏎ def split_lowerstring(string):⏎                                                          …                                                                                                               
+   code/mbpp_easy · no diff_consecutivenums() defined: ```python⏎ def diff_consecutiveums(nums):⏎     result = [bcomele(nums) for income in diff_consecutiveums(nums)]⏎     return result⏎ ```
+   code/mbpp_easy · exception: ImportError: ```python⏎ from sys import max_val⏎ def min_val(num_list):⏎     result = max_val(num_list)⏎     return result⏎ ```
+   code/mbpp_easy · exception: ModuleNotFoundError: ```python⏎ from specified_element import xs⏎ def specified_element(list1,list2):⏎     return  list1[:len(xs)] +  list2[:len(xs)]⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Bonnie had some raspberry.⏎     Vanessa took 18 from him.⏎     … ally = Bonnie_raspberry - Vanessa_raspberry⏎     result = Bonnie_raspberry_initially⏎ ⏎     return result⏎ ```
+   code/python_math · exception: NameError: ```python⏎ def solution() -> int:⏎     """⏎     Myrtle had 145 raspberry.⏎     Clara took 81 from him.⏎     No … berry_raspberry - 81⏎     result = raspberry_raspberry_raspberry_raspberry_raspberry⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 3330 · extracted 1: We know that 90 times 37 equals 1890.⏎ To find the value of 1, we divide 1890 by 90.⏎ 1890 divided by 90 equal … ided by 90 equals 1/90.⏎ So, 90 times 37 equals 1.⏎ Therefore, 90 times 37 equals 1.⏎ #### 1⏎ The answer is: 1
+   math/arithmetic · cut off before '####' · reference 6693 · extracted 97: We know that 69 times 97 is equal to 69.⏎ To find 69 times 97, we can multiply 69 by 97 and then divide by 69. … , 69 times 97 is equal to 69.⏎ To find 69 times 97, we can multiply 69 by 97 and then divide by 69.⏎ 69 * 97 /
+   math/arithmetic · no '####' marker · reference 83 · extracted 115: If we add 16 to 99, we get 99 + 16 = <|python_start|>99+16<|python_end|><|output_start|>115<|output_end|>115⏎ The answer is: 115
+   math/arithmetic · cut off, no number · reference 3068 · extracted None: The number of times the number of times the number of times the number of times the number of times the number … r of times the number of times the number of times the number of times the number of times the number of times
+   math/gsm8k_easy · wrong answer after '####' · reference 60 · extracted 6.7: James reads 3 pages of his book in 10 minutes, so he reads 3/10 = <|python_start|>3/10<|python_end|><|output_s … eep takes 7 - 0.3 = <|python_start|>7-0.3<|python_end|><|output_start|>6.7<|output_end|>6.7 minutes.⏎ #### 6.7
+   math/gsm8k_easy · cut off before '####' · reference 2325 · extracted 1000: The total number of cookies made so far is 7995 + 3075 + x, where x is the number of chocolate chip cookies.⏎  … 95.⏎ Combining like terms again, we get 1000 + 5500 = 1000 + x + 2595.⏎ Simplifying, we get 1000 + 5500 = 1000

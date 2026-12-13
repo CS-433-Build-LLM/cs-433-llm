@@ -1,0 +1,29 @@
+== error analysis of rl:tok1-tok1-c3-r1-6e7: score 59.62 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 12 (13.2%), cut off at 512 tokens 2, median length 74 tokens
+   outcomes: a test failed (wrong result) 32 · syntax error 23 · correct 12 · exception: TypeError 8 · exception: NameError 3 · exception: RecursionError 3 · exception: AttributeError 3 · cut off at 512 tokens 2 · exception: IndexError 2 · exception: ValueError 1 · exception: UnboundLocalError 1 · no check_Consecutive() defined 1
+code/python_math (200 problems): correct 156 (78.0%), cut off at 512 tokens 0, median length 130 tokens
+   outcomes: correct 156 · a test failed (wrong result) 41 · syntax error 3
+math/arithmetic (200 problems): correct 164 (82.0%), cut off at 512 tokens 5, median length 71 tokens
+   outcomes: correct 164 · wrong answer after '####' 30 · cut off before '####' 4 · no '####' marker 2
+   calculator: used in 193 of 200 problems (372 calls); correct when used 163/193, when not used 1/7; in 24 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 96 (65.3%), cut off at 512 tokens 0, median length 112 tokens
+   outcomes: correct 96 · wrong answer after '####' 51
+   calculator: used in 139 of 147 problems (315 calls); correct when used 92/139, when not used 4/8; in 3 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ import re⏎ def remove_splchar(text):⏎  for c in text:⏎     if re.match(r'^[a-zA-Z0-9]+$', c):⏎         return c⏎     else:⏎         return re.sub(r'[^a-zA-Z0-9]', '', text)⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def first_Digit(n): ⏎                                                                               …                                                                                                               
+   code/mbpp_easy · syntax error: ```python⏎ def replace_list(l1,l2):⏎     res = [l1[:-]] + [l2[:-]] ⏎     return res ⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def check_type(test_tup):⏎   res = all(isinstance(ele, data_type) for ele in test_tup)⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: ValueError: ```python⏎ def large_product(list1,list2,n):⏎     if (len(list1) != len(list2)):⏎         raise ValueError("Th … 2[:n]; list1[n:] * list2[:n]⏎     else:⏎         raise ValueError("The lists must have the same length.")⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def find_Average_Of_Cube(n):⏎     S = [i**3 for i in range(1,n+1)]⏎     C = [i**3 for i in range(1, … in range(1,n+1):⏎         for j in range(1,n+1):⏎             C[i] += S[i] * C[j]⏎     return C[n] / C[n]⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ import re⏎ def remove_lowercase(text):⏎     url = ''⏎     for char in text:⏎         if char.islowe … rl += char⏎     return url⏎ def remove_lowercase(text):⏎     url = remove_lowercase(text)⏎     return url⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def move_first(num_list):⏎     a, b = 0, num_list[0]⏎     for i in range(1, len(num_list)):⏎         a = i⏎         b = num_list[i - 1]⏎         a[0] = a⏎         b[0] = b⏎     return list(zip(a, b))⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def merge_dictionaries_three(dict1,dict2,dict3):⏎     result = dict((dict1.get(k), dict2.get(v), di … ):⏎         if k in dict2 and v in dict3:⏎             result[k] = dict2[k] + dict3[k]⏎     return result⏎ ```
+   code/mbpp_easy · no check_Consecutive() defined: ```python⏎ def check_Consecutcutive(nums):⏎     for i in range(len(nums) - 1):⏎         if nums[i] != nums[i + 1]:⏎             return False⏎     return True⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def count_Occurrence(test_tup,lst):⏎   res = sum([ ele for ele in lst if ele.isdswit() ] )⏎   return (res) ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Bryan had some kiwi.⏎     Ray took 55 from him.⏎     Now Bryan …  ⏎     kiwi_incipiently = kiwi_Bryan - kiwi_Ray⏎     ⏎     result = kiwi_incipiently⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Eugene had some Biscuit.⏎     Helen took 20 from him.⏎     Now … _B biscuit = final_B biscuit + taken_B biscuit⏎     ⏎     result = initial_B biscuit⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 1980 · extracted 66: To find 30 times 66, we need to multiply 66 by 30.⏎ Dividing 66 by 30, we get 66/30 = <|python_start|>66/30<|p … , 30 times 66 is 30 * 2.2 = <|python_start|>30*2.2<|python_end|><|output_start|>66.0<|output_end|>66.⏎ #### 66
+   math/arithmetic · cut off before '####' · reference 0 · extracted 6: To find 0 times 67, we need to divide 67 by 1.⏎ Dividing 67 by 1 is the same as multiplying 4.⏎ So, 67 is equa … iplying 6.⏎ So, 67 is equal to 6.⏎ To find 13, we divide 67 by 6.⏎ Dividing 67 by 6 is the same as multiplying
+   math/arithmetic · no '####' marker · reference -51 · extracted 52: One minus 52 is the result of subtracting 52 from  Inside a function, which is a arithmetic operation. ⏎ ⏎ Her …  52⏎ ```⏎ ⏎ In this implementation, the function `add_52` takes an input `x` and returns the sum of 52 and ```
+   math/gsm8k_easy · wrong answer after '####' · reference 38 · extracted 2: In four years, Brett will be 14 + 4 = <|python_start|>14+4<|python_end|><|output_start|>18<|output_end|>18 yea …  Dividing both sides by 3, we get x = 2⏎ Therefore, Angela is currently 2 years old.⏎ #### 2⏎ The answer is: 2

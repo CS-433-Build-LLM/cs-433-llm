@@ -1,0 +1,52 @@
+
+== rl-calc1-w20
+arithmetic by type (right; used the calculator; the right result among its results):
+   2-digit +         16/39 (41%)    used 30/39 (77%)    had it 26/39 (67%)
+   2-digit -         7/37 (19%)     used 15/37 (41%)    had it 12/37 (32%)
+   2-digit x         12/43 (28%)    used 30/43 (70%)    had it 24/43 (56%)
+   3-digit +         17/35 (49%)    used 34/35 (97%)    had it 32/35 (91%)
+   3-digit -         7/33 (21%)     used 23/33 (70%)    had it 13/33 (39%)
+   1-digit, 2 steps  6/13 (46%)     used 11/13 (85%)    had it 5/13 (38%)
+arithmetic outcomes: call, right answer 61 · no call, wrong 53 · first call right, then lost 39 · calls, never the right result 30 · first call right, only one call, answer still wrong 10 · no call, right 4 · a later call right, then lost 3
+arithmetic answers start with (times, right, used the calculator):
+    50  27  49  The equation is N
+    39   8  17  We know that N
+    36  13  32  The value of N
+    19   3  10  Let's represent the number
+    14   3  11  Let's call the number
+    11   2   4  N minus N is
+     6   4   6  Let's assume the number
+     4   0   4  The sum of the
+     3   0   0  Let's assume the value
+     2   2   2  N is the multiplier
+     2   0   1  We need to add
+     2   1   2  We can add the
+     2   0   0  We can set up
+     2   0   1  The expression "N" is
+gsm8k_easy: calculator calls in 123/147 (84%), right 77/123 (63%) · raw <<...>> text in 8/147 (5%), right 5/8 (62%) · neither in 24/147 (16%), right 9/24 (38%)
+
+== start-calc1-calcmaskw20-r1
+arithmetic by type (right; used the calculator; the right result among its results):
+   2-digit +         13/39 (33%)    used 29/39 (74%)    had it 28/39 (72%)
+   2-digit -         1/37 (3%)      used 5/37 (14%)     had it 2/37 (5%)
+   2-digit x         8/43 (19%)     used 26/43 (60%)    had it 19/43 (44%)
+   3-digit +         7/35 (20%)     used 31/35 (89%)    had it 31/35 (89%)
+   3-digit -         0/33 (0%)      used 12/33 (36%)    had it 1/33 (3%)
+   1-digit, 2 steps  4/13 (31%)     used 10/13 (77%)    had it 6/13 (46%)
+arithmetic outcomes: no call, wrong 84 · first call right, then lost 50 · call, right answer 30 · calls, never the right result 26 · first call right, only one call, answer still wrong 5 · no call, right 3 · a later call right, then lost 2
+arithmetic answers start with (times, right, used the calculator):
+    56  15  52  The equation is N
+    25   2  17  The value of N
+    23   3  11  Let's assume the number
+    23   4  13  Let's represent the number
+    16   0   0  Let's assume the value
+    12   2   4  We know that N
+    12   0   0  Let's represent the value
+     9   1   3  Let's call the number
+     7   0   3  N minus N is
+     2   2   2  N is the multiplier
+     2   0   0  We can set up
+     2   1   2  The sum of the
+     2   1   1  The expression "N" is
+     2   1   2  To find the total
+gsm8k_easy: calculator calls in 106/147 (72%), right 59/106 (56%) · raw <<...>> text in 18/147 (12%), right 1/18 (6%) · neither in 25/147 (17%), right 11/25 (44%)

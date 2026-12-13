@@ -1,0 +1,27 @@
+== error analysis of sft:abl1-none-r1: score 28.71 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 1 (1.1%), cut off at 512 tokens 11, median length 79 tokens
+   outcomes: a test failed (wrong result) 27 · exception: TypeError 26 · syntax error 17 · cut off at 512 tokens 11 · exception: NameError 3 · exception: UnboundLocalError 2 · no remove_splchar() defined 1 · exception: ValueError 1 · exception: IndexError 1 · exception: RecursionError 1 · correct 1
+code/python_math (200 problems): correct 144 (72.0%), cut off at 512 tokens 0, median length 128 tokens
+   outcomes: correct 144 · a test failed (wrong result) 54 · syntax error 2
+math/arithmetic (200 problems): correct 10 (5.0%), cut off at 512 tokens 18, median length 125 tokens
+   outcomes: wrong answer after '####' 174 · cut off before '####' 16 · correct 10
+   calculator: used in 1 of 200 problems (2 calls); correct when used 0/1, when not used 10/199; in 1 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 54 (36.7%), cut off at 512 tokens 0, median length 98 tokens
+   outcomes: wrong answer after '####' 93 · correct 54
+   calculator: used in 8 of 147 problems (16 calls); correct when used 1/8, when not used 53/139; in 1 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · no remove_splchar() defined: ```python⏎ import re⏎ def remove_split(text):⏎         import re⏎         str1 = re.sub('(\B) + (\C)', '',text)⏎         return re.sub('(\B)', '', str1)⏎         return re.sub('(\B)', '', str1)⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def intersection_nested_lists(list1,list2):⏎     result = []⏎     for tup in list1:⏎         for a, b in tup:⏎             if b!= a:⏎                 result.append((a, b))⏎     return result⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def first_Digit(n) :  ⏎     first_Digit = 0⏎     for i in range(2,n + 1) : ⏎         first_Digit += …      if (first_Digit % 10 == 0) : ⏎             first_Digit = first_Digit // 10 ⏎     return first_Digit ⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def replace_list(raws1, m = len(raws1[0])): ⏎ 	return raws1[m]⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def tuple_to_int(test_str):⏎   res = int( int((test_str[0]) + int((test_str[1])*(test_str[2])))⏎   return (res) ⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ import re⏎ def remove_lowercase(text):⏎         patterns = '[A-Z][a-z]+[\B-Z]$'⏎         if re.sear … ', '$', '$', '$', '$', '$', '$', '$', '$', '$', '$', '$', '$', '$', '$', '$', '$', '$', '$', '$', '$', '$', '$
+   code/mbpp_easy · exception: ValueError: ```python⏎ def check_tuplex(tuplex,value): ⏎   if (tuplex.index(value)>=tuplex.count(tuplex[0])): ⏎     return True⏎   else:⏎     return False⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def find_tuples(test_list, K):⏎   res = [sub[K] for sub in test_list]⏎   res_tuples = [sub[K] for sub in test_list]⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def multiple_to_single(nums):⏎     result = [multiple_to_single(nums) for num in zip(nums, nums)]⏎     return result⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def Find_Max(lst): ⏎     maxLength = max(len(x) for x in lst )⏎     if x in maxLength: ⏎         re …      x = 0⏎     for i in range(maxLength): ⏎         if (i % 1 == 0): ⏎             x = i ⏎     return x ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Curtis had 211 cherry.⏎     George get hold of some cherry.⏎   …  211⏎     cherry_george = 65⏎     ⏎     result = cherry_george - cherry_curtis⏎     ⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Eugene had some Biscuit.⏎     Helen took 20 from him.⏎     Now … "⏎     Biscuit Eugene = 0⏎     Biscuit Eugene = 49 - 20⏎     result = Biscuit Eugene⏎ ⏎     return result⏎ ```
+   math/arithmetic · cut off before '####' · reference 3330 · extracted 22.5: To find 90 times 37, we need to divide 90 by 90 and then multiply by 37.⏎ 90 divided by 90 is 0.9.⏎ So, 90 tim … 7 is 0.63 x 37 = 22.5.⏎ To find 90 times 37, we need to multiply 90 by 37.⏎ 90 times 37 is 0.63 x 37 = 22.5.⏎ 
+   math/arithmetic · wrong answer after '####' · reference 6693 · extracted 9999: To find 69 times 97, we need to find the value of 69 from the equation.⏎ 69 = 999⏎ To find 999, we divide both … d 69, we multiply 999 by 69.⏎ 69 = 999 * 69⏎ 69 = 9999⏎ Therefore, 69 is 9999.⏎ #### 9999⏎ The answer is: 9999
+   math/gsm8k_easy · wrong answer after '####' · reference 12 · extracted 0: David wants to buy 16 bolts at $0.03 each, so the total cost of the bolts is 16 * $0.03 = $0.48.⏎ David has $1 … e has $12.48 - $0.48 = $0.84 left.⏎ David has $0.84 left after paying for the bolts.⏎ #### 0⏎ The answer is: 0

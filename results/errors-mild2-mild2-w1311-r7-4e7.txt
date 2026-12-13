@@ -1,0 +1,26 @@
+== error analysis of rl:mild2-mild2-w1311-r7-4e7: score 52.35 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 10 (11.0%), cut off at 512 tokens 3, median length 83 tokens
+   outcomes: a test failed (wrong result) 44 · exception: TypeError 13 · syntax error 12 · correct 10 · exception: NameError 6 · exception: AttributeError 3 · cut off at 512 tokens 3
+code/python_math (200 problems): correct 159 (79.5%), cut off at 512 tokens 0, median length 128 tokens
+   outcomes: correct 159 · a test failed (wrong result) 38 · syntax error 3
+math/arithmetic (200 problems): correct 114 (57.0%), cut off at 512 tokens 3, median length 65 tokens
+   outcomes: correct 114 · wrong answer after '####' 80 · cut off before '####' 3 · no '####' marker 3
+   calculator: used in 185 of 200 problems (352 calls); correct when used 110/185, when not used 4/15; in 50 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 91 (61.9%), cut off at 512 tokens 5, median length 107 tokens
+   outcomes: correct 91 · wrong answer after '####' 50 · cut off before '####' 5 · no '####' marker 1
+   calculator: used in 138 of 147 problems (327 calls); correct when used 86/138, when not used 5/9; in 5 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def intersection_nested_lists(list1,list2):⏎     result = []⏎     for item in list1:⏎         if it … ist2:⏎             result.append(item)⏎         else:⏎             result.append(item)⏎     return result⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def dif_Square(n): ⏎     define dif_Square_test = [None] * (n + 1) ⏎     for i in range(1, n + 1):  …    if (i - 1)**2 == n: ⏎             define dif_Square_test[i] = i ⏎             break ⏎     return False⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def find_Average_Of_Cube(n): ⏎     Cube = [[0 for i in range(n + 1)] for j in range(n + 1)] ⏎     f …  ⏎         for j in range(n + 1): ⏎             Cube[i][j] = Cube[i - 1][j - 1] ⏎     return Cube[n] / n ⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def move_first(num_list):⏎     a = [0 for i in range(num_list.count(last))]⏎     x = [ i for i in num_list if i != 0]⏎     x.extend(a)⏎     return (x)⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def check_tuplex(tuplex,value): ⏎     tuplex.sort() ⏎     for i in range(0, len(tuplex)): ⏎         if tuplex[i] == value: ⏎             return True⏎     return False⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def diameter_circle(rad):⏎                                                                          …                                                                                                               
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Richard had 292 Flower.⏎     Erica clasped some Flower.⏎     N …  = 40⏎     erica_clasped = erica_flrick - richard_flrick⏎     result = erica_clasped⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Elba had 1 Banana.⏎     Elia accorded him some more.⏎     Now  … ⏎    /els = 101⏎     ⏎    uroba_accorded =/els - 1⏎     ⏎     result =uroba_accorded⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 3330 · extracted 666: To find 90 times 37, we need to multiply 90 by 37.⏎ .⏎ Dividing 90 by 37 gives us 18.⏎ So, 90 times 37 is 18 * 37 = <|python_start|>18*37<|python_end|><|output_start|>666<|output_end|>666.⏎ #### 666
+   math/arithmetic · cut off before '####' · reference 4324 · extracted 94: To find the value of 46 times 94, we need to multiply 46 by 94 and then add the result.⏎ 46 * 94 = <|python_st … tart|>46*94<|python_end|><|output_start|>4324<|output_end|>4324⏎ 46 * 94 = <|python_start|>46*94<|python_end|>
+   math/arithmetic · no '####' marker · reference 39 · extracted 34: To find 5 plus 34, we can use the following code:⏎ ⏎ ```python⏎ def five_plus_34():⏎     num = 5⏎     num_str  … he `num_list`, which contains the the elements of the `num_str` plus the corresponding elements of `num_list`.
+   math/gsm8k_easy · wrong answer after '####' · reference 38 · extracted 48: If Brett is currently 14 years old, in four years he will be 14 + 4 = <|python_start|>14+4<|python_end|><|outp … ing 4 from both sides, we get x = 48⏎ Therefore, Angela is currently 48 years old.⏎ #### 48⏎ The answer is: 48
+   math/gsm8k_easy · cut off before '####' · reference 10 · extracted 20: The first venue charges a flat fee of $200, so the cost per guest is $200.⏎ The second venue charges $25 per p …  $5 * number of guests.⏎ Subtracting $5 * number of guests from both sides, we get: $20 * number of guests = $
+   math/gsm8k_easy · no '####' marker · reference 90 · extracted 5: A fifth of the jellyfish are large, so there are 1/5 *  = <|python_start|>1/5*` = <|python_start|>1/5*`<|pytho … thon_end|><|python_end|> <|python_start|>1/5*`<|python_end|><|python_end|> <|python_start|>1/5*`<|python_end|>

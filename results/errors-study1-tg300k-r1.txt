@@ -1,0 +1,31 @@
+== error analysis of sft:study1-tg300k-r1: score 19.33 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 2 (2.2%), cut off at 512 tokens 5, median length 79 tokens
+   outcomes: a test failed (wrong result) 46 · exception: TypeError 20 · syntax error 8 · exception: IndexError 5 · cut off at 512 tokens 5 · correct 2 · exception: NameError 2 · no chkList() defined 1 · no volume_cone() defined 1 · timeout 1
+code/python_math (200 problems): correct 117 (58.5%), cut off at 512 tokens 3, median length 125 tokens
+   outcomes: correct 117 · a test failed (wrong result) 78 · cut off at 512 tokens 3 · timeout 1 · exception: NameError 1
+math/arithmetic (200 problems): correct 6 (3.0%), cut off at 512 tokens 33, median length 94 tokens
+   outcomes: no '####' marker 162 · cut off before '####' 32 · correct 6
+   calculator: used in 2 of 200 problems (4 calls); correct when used 1/2, when not used 5/198; in 1 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 20 (13.6%), cut off at 512 tokens 5, median length 115 tokens
+   outcomes: wrong answer after '####' 105 · correct 20 · no '####' marker 18 · cut off before '####' 3 · cut off, no number 1
+   calculator: used in 123 of 147 problems (378 calls); correct when used 18/123, when not used 2/24; in 14 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def remove_splchar(text):⏎   return (None if text.isalnum() else None for _ in range(len(text)))⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def intersection_nested_lists(list1,list2):⏎     result = [list(x) for x in  list1]⏎     return result⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ import math ⏎ def first_Digit(n): ⏎     if (n < 0): ⏎         return None⏎     digits = [int(digit) … ts[n // 10] + 1⏎         else: ⏎             digits[n // 10] = digits[n // 10] + 1⏎     return digits[1] ⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def filter_evennumbers(num):⏎     return list(filter(lambda x: (x % 2 == 0 and x/2 == 0) or (num,x))⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def kth_element(arr, n): ⏎ 	if (n == 0): ⏎ 		return 1⏎ 	else: ⏎ 		return n ⏎ def kth_element(arr, m … , m): ⏎ 	if (m == 0): ⏎ 		return 0⏎ 	else: ⏎ 		return m ⏎ def kth_element(arr, n): ⏎ 	if (n == 6): ⏎ 		return 
+   code/mbpp_easy · exception: NameError: ```python⏎ def Find_Max(lst):  ⏎     if len(lst) < 3:  ⏎         return None⏎     max_lst = [0 for x in lst if …  - 1] = max_lst[i], max_lst[i - 1]  ⏎             return max_lst[i], max_lst[i - 1]  ⏎     return max_lst⏎ ```
+   code/mbpp_easy · no chkList() defined: ```python⏎ def chList(newList): ⏎     return all(newList[0] == newList[1] for _ in range(len(newList))) ⏎ def  … () -> list:⏎     return [None] * len(newList) ⏎ def setList() -> list:⏎     return [None] * len(newList) ⏎ ```
+   code/mbpp_easy · no volume_cone() defined: ```python⏎ import math⏎ import sys⏎ def math_isclose(r,h,l):⏎     c = r * h⏎     r = math.sqrt(c * l)⏎     return r⏎ ```
+   code/mbpp_easy · timeout: ```python⏎ def big_sum(arr):  ⏎     low = 0⏎     high = len(arr)  ⏎     res = 0⏎     while (low <= high):  ⏎   … mid - 1]:  ⏎             low = mid - 1  ⏎         else:  ⏎             high = mid + 1  ⏎     return res  ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Bonnie had some raspberry.⏎     Bonnie took 18 from him.⏎      …  = 0⏎     initial_raspberry = initial_raspberry + 18⏎     result = initial_raspberry⏎ ⏎     return result⏎ ```
+   code/python_math · timeout: ```python⏎ def solution() -> int:⏎     '''⏎     If I subtract 6 from a number and then multiply the difference … number += subtract⏎         subtract -= 6⏎         multiply⏎     ⏎     result = number⏎     return result⏎ ```
+   code/python_math · cut off at 512 tokens: ```python⏎ def solution() -> int:⏎     """⏎     Amanda had some Banana.⏎     Amanda took 35 from him.⏎     Now …  amanda_end + 37⏎     amanda_end = amanda_end + 37⏎     amanda_end = amanda_end + 37⏎     amanda_end = amanda_
+   code/python_math · exception: NameError: ```python⏎ def solution() -> int:⏎     """⏎     Ora had 4 Book . He mince each Book into 17 slices.⏎     How m … _in_each_book⏎     ⏎     result = Book_Number_in_each_book_in_each_book_in_each_book⏎ ⏎     return result⏎ ```
+   math/arithmetic · no '####' marker · reference 450 · extracted 150: To find 30 times 15, we can start by multiplying 30 by 15. This gives us 150. Then, we multiply 150 by 15, whi … tiply 150 by 15, which gives us 150. This process continues, with each time we multiply 150 by 15, we get 150.
+   math/arithmetic · cut off before '####' · reference 6693 · extracted 133: To find 69 times 97, we can start by multiplying 69 by 97. This gives us 69 * 97 = 133. Then, we multiply 133  … 97 = 133 * 97 = 133 * 97 = 133 * 97 = 133 * 97 = 133 * 97 = 133 * 97 = 133 * 97 = 133 * 97 = 133 * 97 = 133 * 
+   math/gsm8k_easy · wrong answer after '####' · reference 60 · extracted 1.2: He reads 18 pages of his book and then goes to bed so he reads 18 + 10 = <|python_start|>18+10<|python_end|><| … ook which is 72/60 = <|python_start|>72/60<|python_end|><|output_start|>1.2<|output_end|>1.2 minutes⏎ #### 1.2
+   math/gsm8k_easy · cut off before '####' · reference 28 · extracted 85: If Anne has 12 fewer books than Fawn, then Anne has 85 - 12 = 78 books.⏎ If Sofie has 25 more books than Anne, … s.⏎ The total number of books that Fawn and Anne have is 85 + 82 = 85 books.⏎ The total number of books that F
+   math/gsm8k_easy · no '####' marker · reference 4 · extracted 11: To find the regular price of popcorn, we need to know the cost of the popcorn and the soda. We know that the s … t of popcorn: $22 - $20 = $11.⏎ ⏎ So, the regular price of popcorn is $11, and the cost of the popcorn is $11.
+   math/gsm8k_easy · cut off, no number · reference 25 · extracted None: The razor's razor's razor's razor's razor's razor's razor's razor's razor's razor's razor's razor's razor's ra …  razor's razor's razor's razor's razor's razor's razor's razor's razor's razor's razor's razor's razor's razor

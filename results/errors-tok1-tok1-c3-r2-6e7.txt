@@ -1,0 +1,30 @@
+== error analysis of rl:tok1-tok1-c3-r2-6e7: score 57.20 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 11 (12.1%), cut off at 512 tokens 3, median length 74 tokens
+   outcomes: a test failed (wrong result) 29 · syntax error 19 · correct 11 · exception: NameError 8 · exception: TypeError 7 · exception: AttributeError 5 · cut off at 512 tokens 3 · exception: IndexError 2 · exception: ValueError 2 · exception: RecursionError 2 · exception: UnboundLocalError 2 · no check_Consecutive() defined 1
+code/python_math (200 problems): correct 159 (79.5%), cut off at 512 tokens 0, median length 128 tokens
+   outcomes: correct 159 · a test failed (wrong result) 35 · syntax error 6
+math/arithmetic (200 problems): correct 152 (76.0%), cut off at 512 tokens 9, median length 67 tokens
+   outcomes: correct 152 · wrong answer after '####' 38 · cut off before '####' 8 · no '####' marker 2
+   calculator: used in 192 of 200 problems (363 calls); correct when used 152/192, when not used 0/8; in 34 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 90 (61.2%), cut off at 512 tokens 3, median length 107 tokens
+   outcomes: correct 90 · wrong answer after '####' 55 · cut off before '####' 2
+   calculator: used in 138 of 147 problems (300 calls); correct when used 85/138, when not used 5/9; in 6 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ import re⏎ def remove_splchar(text):⏎  for c in text:⏎     if re.match(r'^[a-zA-Z0-9]+$', c):⏎         return c⏎     else:⏎         return re.sub(r'[^a-zA-Z0-9]', '', c)⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def intersection_nested_lists(list1,list2):⏎     result = []⏎     for item in list1:⏎         if it … sult.append(item)⏎         elif item in list1:⏎             result.append(list1[item])⏎     return result⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def first_Digit(n): ⏎                                                                               …                                                                                                               
+   code/mbpp_easy · syntax error: ```python⏎ def replace_list(l1,l2):⏎     res = [l1[:-]] + [l2[:-]] ⏎     return res ⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def dif_Square(n): ⏎     return n.sq(n) - n ⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def check_type(test_tup):⏎   res = all(isinstance(ele, data_type) for ele in test_tup)⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: ValueError: ```python⏎ def large_product(list1,list2,n):⏎     import sys ⏎     if n > len(list1):⏎         raise ValueErro …      if product > largest_product:⏎                 largest_product = product⏎     return largest_product⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def find_Average_Of_Cube(cn, n): ⏎     if (n <= 1): ⏎         return n  ⏎     if (n == 1): ⏎        …  cube[1][2] = cube[2][3]; ⏎     cube[1][2] = cube[2][3] = cube[3][1]; ⏎     return cube[n] / cube[n + 1] ⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ import re⏎ def remove_lowercase(text):⏎     url = ''⏎     for char in text:⏎         if char.islowe … rl += char⏎     return url⏎ def remove_lowercase(text):⏎     url = remove_lowercase(text)⏎     return url⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def find_Max_Num(digits):⏎     max = max(digits)⏎     for i in range(len(digits)):⏎         for j i … gits[j] and digits[i] < digits[j] + digits[j]:⏎                 max = max(max, digits[i])⏎     return max⏎ ```
+   code/mbpp_easy · no check_Consecutive() defined: ```python⏎ def check_Consecutcutive(nums):⏎     for i in range(len(nums) - 1):⏎         if nums[i] != nums[i + 1]:⏎             return False⏎     return True⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Richard had 292 Flower.⏎     Erica clasped some Flower.⏎     N …  = 40⏎     Flower_Ginked = Flower_Erica - Flower_Richard⏎     result = Flower_Ginked⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Eugene had some Biscuit.⏎     Helen took 20 from him.⏎     Now … _B biscuit = final_B biscuit + taken_B biscuit⏎     ⏎     result = initial_B biscuit⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 3330 · extracted 2727: To find 90 times 37, we need to multiply 90 by 37.⏎ Dividing 90 by 1 gives us 90.⏎ So, 90 times 37 is 2727.⏎ T … thon_start|>2727/1<|python_end|><|output_start|>2727.0<|output_end|>2727.⏎ So, 90 times 37 is 2727.⏎ #### 2727
+   math/arithmetic · cut off before '####' · reference 465 · extracted 436: To find 901 minus 436, we subtract 436 from 901.⏎ 901 - 436 = <|python_start|>901-436<|python_end|><|output_st …                                                                                                               
+   math/arithmetic · no '####' marker · reference -51 · extracted 1: To find 1 minus 52, you can subtract 52 from 1.⏎ ⏎ Here is the code:⏎ ⏎ ```python⏎ def find_1_minus_52(num):⏎  … alue. It subtracts 52 from 1 and returns the result.⏎ ⏎ The expression `n - 52` is used to subtract 52 from 1.
+   math/gsm8k_easy · wrong answer after '####' · reference 60 · extracted 70: James takes 10 minutes to read 3 pages of his book before he goes to bed.⏎ He reads 18 pages of his book, so i … l of 10 + 60 = <|python_start|>10+60<|python_end|><|output_start|>70<|output_end|>70 minutes reading.⏎ #### 70
+   math/gsm8k_easy · cut off before '####' · reference 28 · extracted 85: Let x be the number of books Fawn has.⏎ Since Anne has 12 fewer books than Fawn, Anne has x - 12 books.⏎ And s …                                                                                                               

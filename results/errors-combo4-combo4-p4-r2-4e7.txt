@@ -1,0 +1,30 @@
+== error analysis of rl:combo4-combo4-p4-r2-4e7: score 48.09 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 12 (13.2%), cut off at 512 tokens 9, median length 85 tokens
+   outcomes: a test failed (wrong result) 25 · exception: TypeError 17 · syntax error 14 · correct 12 · exception: NameError 9 · cut off at 512 tokens 9 · exception: RecursionError 1 · exception: UnboundLocalError 1 · exception: IndexError 1 · exception: ModuleNotFoundError 1 · exception: ImportError 1
+code/python_math (200 problems): correct 147 (73.5%), cut off at 512 tokens 1, median length 131 tokens
+   outcomes: correct 147 · a test failed (wrong result) 49 · syntax error 3 · cut off at 512 tokens 1
+math/arithmetic (200 problems): correct 93 (46.5%), cut off at 512 tokens 18, median length 97 tokens
+   outcomes: correct 93 · wrong answer after '####' 77 · cut off before '####' 17 · no '####' marker 11 · no number at all 2
+   calculator: used in 170 of 200 problems (586 calls); correct when used 91/170, when not used 2/30; in 63 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 87 (59.2%), cut off at 512 tokens 0, median length 102 tokens
+   outcomes: correct 87 · wrong answer after '####' 60
+   calculator: used in 130 of 147 problems (298 calls); correct when used 79/130, when not used 8/17; in 5 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · syntax error: ```python⏎ def intersection_nested_lists(list1,list2):⏎     result = []⏎     for l in list1:⏎         if l not …          if len(result) > 0:⏎                 result.extend(list1[list2[len(result):])⏎     return result⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ import math ⏎ def first_Digit(n) : ⏎     if (n == 0): return 0⏎     elif (n == 1): return 1⏎     else: ⏎         return int(math.ceil(n / 10))⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def check_type(test_tup):⏎   res = all(type(ele) == type(worth) for ele in test_tup)⏎   return (res) ⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def smallest_num(nums):⏎      iter(nums)⏎      IdentifyAndkeepSince an ⏎             is an ⏎        …                                                                                                               
+   code/mbpp_easy · exception: TypeError: ```python⏎ def find_Max_Num(arr): ⏎     numbers = [int(i) for i in arr] ⏎     odd_nums = [num for num in numbe … [i]: ⏎                 table[i].append(numbers[i]) ⏎     largest_num = max(table)⏎     return largest_num⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def overlapping(sequence, value):⏎   if (overlapping(sequence, value)):⏎     return True  ⏎   else:⏎     return False⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def sort_mixed_list(arr):⏎     sorted= sorted(arr, reverse=True)⏎     return list(sorted)⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def Sort(list): ⏎     ⏎     first = list[0] ⏎     ⏎     second = list[1:] ⏎     ⏎     third = list[ …    for k in range(j + 1, len(first)): ⏎                 tmp[i, j] = list[[i, j]] ⏎     return sorted_list⏎ ```
+   code/mbpp_easy · exception: ModuleNotFoundError: ```python⏎ import newdict as newdict⏎ def merge_dictionaries_three(dict1,dict2,dict3):⏎     merged_dict = newd … dict2[key]⏎         elif key in dict3:⏎             merged_dict[key] = dict3[key]⏎     return merged_dict⏎ ```
+   code/mbpp_easy · exception: ImportError: ```python⏎ from math import pow, list ⏎ def specified_element(arr,n):⏎     result = []⏎     for i in range(n):⏎         for j in range(i + 1, n):⏎             result.append(arr[i] ^ arr[j])⏎     return result ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Victoria had 127 strawberry.⏎     Nancy get hold of some straw … rry_got = strawberry_victoria_now - strawberry_victoria⏎     result = strawberry_got⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Linda had 25 orange.⏎     Regina accorded him some more.⏎      …   Regina_ accorded = Linda_after - Linda_before⏎     ⏎     result = Regina_ accorded⏎ ⏎     return result⏎ ```
+   code/python_math · cut off at 512 tokens: ```python⏎ def solution() -> int:⏎     """⏎     Amanda procure 5 bags of banana . how many banana in each bag? …                                                                                                               
+   math/arithmetic · wrong answer after '####' · reference 450 · extracted 13500: To find 30 times 15, we need to multiply 15 by 30.⏎ 15 x 30 = <|python_start|>15*30<|python_end|><|output_star … re, 13500 is equal to <|python_start|>13500<|python_end|><|output_start|>13500<|output_end|>13500.⏎ #### 13500
+   math/arithmetic · cut off before '####' · reference 79 · extracted 892: To find 971 minus 892, we need to subtract 892 from 971.⏎ 971 - 892 = <|python_start|>971-892<|python_end|><|o …  - 892 = <|python_start|>971-892<|python_end|><|output_start|>79<|output_end|>79⏎ 971 - 892 = <|python_start|>
+   math/arithmetic · no number at all · reference 72 · extracted None: You can write a Python function that calculates the sum of the two numbers by using the + operator.⏎ ⏎ Here's  … :⏎     return a + b⏎ ```⏎ ⏎ This function takes two numbers, `a` and `b`, as parameters and returns their sum.
+   math/arithmetic · no '####' marker · reference 95 · extracted 75: We need to add 20 to the number of number you provide, such as 75.⏎ ⏎ Here is the code:⏎ ⏎ ```python⏎ def add_ … ment 75 and store the result in the variable `result`. The result is then printed using the `print` statement.
+   math/gsm8k_easy · wrong answer after '####' · reference 28 · extracted 20: Let x be the number of books Fawn has.⏎ Anne has 12 fewer books than Fawn, so Anne has x - 12 books.⏎ Sofie ha …  3x = 60.⏎ Dividing both sides by 3, we get x = 20.⏎ Therefore, Fawn has 20 books.⏎ #### 20⏎ The answer is: 20

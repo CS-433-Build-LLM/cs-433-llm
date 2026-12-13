@@ -1,0 +1,30 @@
+== error analysis of sft:stop1-stop8-r3: score 39.77 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 3 (3.3%), cut off at 512 tokens 8, median length 83 tokens
+   outcomes: a test failed (wrong result) 35 · exception: TypeError 17 · syntax error 15 · cut off at 512 tokens 8 · exception: NameError 5 · correct 3 · exception: AttributeError 3 · timeout 1 · exception: MemoryError 1 · exception: IndexError 1 · exception: UnboundLocalError 1 · exception: ValueError 1
+code/python_math (200 problems): correct 155 (77.5%), cut off at 512 tokens 0, median length 126 tokens
+   outcomes: correct 155 · a test failed (wrong result) 44 · syntax error 1
+math/arithmetic (200 problems): correct 60 (30.0%), cut off at 512 tokens 47, median length 137 tokens
+   outcomes: wrong answer after '####' 99 · correct 60 · cut off before '####' 34 · cut off, no number 6 · no '####' marker 1
+   calculator: used in 172 of 200 problems (838 calls); correct when used 59/172, when not used 1/28; in 60 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 71 (48.3%), cut off at 512 tokens 0, median length 102 tokens
+   outcomes: wrong answer after '####' 76 · correct 71
+   calculator: used in 144 of 147 problems (348 calls); correct when used 71/144, when not used 0/3; in 9 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · exception: TypeError: ```python⏎ import re⏎ def remove_splchar(string):⏎   result = re.sub('[\W_]+', '', len(string))⏎   return result⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def intersection_nested_lists(lists, key=lambda x: x[1] is x[0] for x in lists] ⏎     return lists ⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def replace_list(nums1,nums2):⏎     result = []⏎     for x in nums1:⏎         result.append(x)⏎     return result ⏎ ```
+   code/mbpp_easy · timeout: ```python⏎ def dif_Square(n): ⏎     square = [0] * n ⏎     count = 0⏎     while (square[0] <= square[1]): ⏎    …  square[0] = square[1] ⏎         square[1] = square[0] + 1⏎         count += 1⏎     return dif_Square(n) ⏎ ```
+   code/mbpp_easy · exception: MemoryError: ```python⏎ def pos_count(nums):⏎         nums = [nums]⏎         for x in nums:⏎             if x >= nums[0]:⏎                 nums.append(x)⏎         return nums⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def find_Average_Of_Cube(n) : ⏎     S = ((2*n) + 1) / 6 ⏎     res = S * (S-1) * (S-2) * (S-3) * (S- … 2) * (S-24) * (S-24) * (S-23) * (S-22) * (S-24) * (S-24) * (S-23) * (S-22) * (S-24) * (S-24) * (S-24) * (S-23)
+   code/mbpp_easy · exception: NameError: ```python⏎ def count_odd(array_nums):⏎   count_odd = 0⏎   for n in range(len(list(filter_nums))):⏎     if ((n % 2 == 0) and ((n / 2) % 2 == 0)):⏎       count_odd += 1⏎   return count_odd⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def swap_numbers(n,d):⏎     total = 0⏎     temp = [n,d]⏎     for i in range(0,n):⏎         if (i % 2 == 0) and (temp[i] == temp[i - 1]):⏎             total = total + 1⏎     return total⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def is_Sum_Of_Powers_Of_Two(n): ⏎     m = n.split(' ')  ⏎     for i in range(0, len(n) - 1): ⏎      … m == i) : ⏎             m = i * 2 + (n[i] * 2) ⏎     if (m == 0): ⏎         return False⏎     return True⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def add_pairwise(test_tup):⏎   temp = []⏎   for sub in test_tup:⏎     if res == sub[0]:⏎       temp.append(sub[0])⏎     else:⏎       temp.append(sub[1])⏎   res = tuple(temp)⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: ValueError: ```python⏎ from itertools import combinations ⏎ def specified_element(list1,list2):⏎     return [i for i, j in combinations(list1, list2)]⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Curtis had 211 cherry.⏎     George get hold of some cherry.⏎   … "⏎     cherry_Curtis = 211⏎     cherry_George = 65⏎     ⏎     result = cherry_George⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Joshua get hold of 4 bags of Press . how many Press in each ba …  4⏎     ⏎    press_per_bag = total_press / num_bags⏎     ⏎     result =press_per_bag⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 3330 · extracted 243.24324324324326: To find 90 times 37, we need to divide 90 by 37.⏎ 90 divided by 37 is 90/37.⏎ To convert this to a percentage, … 324324324326<|output_end|>243.24324324324326.⏎ So, 90 times 37 is 243.24324324324326.⏎ #### 243.24324324324326
+   math/arithmetic · cut off, no number · reference 6693 · extracted None: Let's say the number of times the number of times the number of times the number of times the number of times  …  times the number of times the number of times the number of times the number of times the number of times the
+   math/arithmetic · cut off before '####' · reference 79 · extracted 971: 971 - 892 is equal to 971 minus 892.⏎ 971 minus 892 is equal to 971 minus 892.⏎ 971 minus 892 is equal to 971  … ual to 971 minus 892.⏎ 971 minus 892 is equal to 971 minus 892.⏎ 971 minus 892 is equal to 971 minus 892.⏎ 971
+   math/arithmetic · no '####' marker · reference 17 · extracted 4176: ⏎ ⏎ To find 29 minus 12, we can multiply 29 by 12 and then subtract 12. ⏎ 29 x 12 = <|python_start|>29*12<|pyt … 76 = <|python_start|>4176<|python_end|><|output_start|>4176<|output_end|>4176⏎ ⏎ 29 minus 12 is 4176. ⏎ ⏎ 4176
+   math/gsm8k_easy · wrong answer after '####' · reference 60 · extracted 59: James takes 10 minutes to read 3 pages of his book, so he reads 10/3 = <|python_start|>10/3<|python_end|><|out … |>18*3.33333333333333<|python_end|><|output_start|>59.999999999999936<|output_end|>59.999999999999996⏎ #### 59

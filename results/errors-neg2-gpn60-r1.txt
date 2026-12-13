@@ -1,0 +1,26 @@
+== error analysis of sft:neg2-gpn60-r1: score 41.96 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 10 (11.0%), cut off at 512 tokens 9, median length 85 tokens
+   outcomes: a test failed (wrong result) 41 · exception: TypeError 10 · syntax error 10 · correct 10 · cut off at 512 tokens 9 · exception: NameError 5 · exception: IndexError 3 · exception: ValueError 2 · exception: re.error 1
+code/python_math (200 problems): correct 167 (83.5%), cut off at 512 tokens 1, median length 130 tokens
+   outcomes: correct 167 · a test failed (wrong result) 32 · cut off at 512 tokens 1
+math/arithmetic (200 problems): correct 46 (23.0%), cut off at 512 tokens 63, median length 134 tokens
+   outcomes: wrong answer after '####' 96 · cut off before '####' 57 · correct 46 · no '####' marker 1
+   calculator: used in 118 of 200 problems (553 calls); correct when used 46/118, when not used 0/82; in 44 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 74 (50.3%), cut off at 512 tokens 0, median length 103 tokens
+   outcomes: correct 74 · wrong answer after '####' 73
+   calculator: used in 126 of 147 problems (289 calls); correct when used 67/126, when not used 7/21; in 10 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · exception: TypeError: ```python⏎ import re⏎ def remove_splchar(text):⏎  for n in re.finditer(r'[\w]+', text):⏎     text = text[n] + '$'⏎     return (text) ⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def first_Digit(n) : ⏎     for i in range(0,n) : ⏎         if (n i) : ⏎             if (n == 0) : ⏎ … rn int(nn) ⏎         elif (n == 2) : ⏎             return 2⏎         else : ⏎             return int(nn) ⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def replace_list(lst1, lst2):⏎     result = lst1[:-1] + lst2[:-1]⏎     return result⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def find_Average_Of_Cube(cube): ⏎     sum = 0⏎     for i in range(1,n + 1): ⏎         sum += (cube  …                                                                                                               
+   code/mbpp_easy · exception: IndexError: ```python⏎ def max_Product(arr): ⏎     output = [0] * len(arr) ⏎     for i in range(0,len(arr)): ⏎         for … range(len(arr)-i+1): ⏎         if (arr[i] > arr[j]): ⏎             output[i] = arr[i] ⏎     return output⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def count_odd(nums):⏎   count_odd = lambda x: ns.count(x) % 2 != 1⏎   return count_odd(nums)⏎ ```
+   code/mbpp_easy · exception: ValueError: ```python⏎ from collections import defaultdict⏎ def freq_element(list1):⏎     result = defaultdict(int)⏎     for (x, y) in list1:⏎         result[(x, y)] += 1⏎     return result⏎ ```
+   code/mbpp_easy · exception: re.error: ```python⏎ import re⏎ def find_char(text):⏎   return (re.findall(r"\b{3,4}\b", text))⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Victoria had 127 strawberry.⏎     Nancy get hold of some straw … oria_strawberries_now - victoria_strawberries⏎     ⏎     result = nancy_strawberries⏎ ⏎     return result⏎ ```
+   code/python_math · cut off at 512 tokens: ```python⏎ def solution() -> int:⏎     """⏎     Sean had 4 Biscuit                                             …                                                                                                               
+   math/arithmetic · cut off before '####' · reference 3330 · extracted 90: 90 times 37 is <|python_start|>90*37<|python_end|><|output_start|>3330<|output_end|>3330.⏎ 3330 divided by 90  … t|>3330/90<|python_end|><|output_start|>37.0<|output_end|>37.0.⏎ 3330 divided by 90 is <|python_start|>3330/90
+   math/arithmetic · wrong answer after '####' · reference 6693 · extracted 69: To find 69 times 97, we need to multiply 69 by 97.⏎ 69 times 97 is equal to 69 times 97.⏎ To divide by 1, we c … ⏎ 69 divided by 1 is equal to 69.⏎ Therefore, 69 times 97 is equal to 69 times 97.⏎ #### 69⏎ The answer is: 69
+   math/arithmetic · no '####' marker · reference 1213 · extracted 601: ⏎ ⏎ The problem involves adding 601 to both numbers. ⏎ ⏎ To solve this problem, we can convert the numbers to  …  numbers to integers using `int()` before adding them.⏎ - The result is the sum of the two numbers plus `601`.
+   math/gsm8k_easy · wrong answer after '####' · reference 60 · extracted 1.8: James takes 10 minutes to read 3 pages of his book, so he reads 3/10 = 1/10 of a page per minute.⏎ He reads 18 … 1/10) = <|python_start|>18*(1/10)<|python_end|><|output_start|>1.8<|output_end|>1.8 minutes reading.⏎ #### 1.8

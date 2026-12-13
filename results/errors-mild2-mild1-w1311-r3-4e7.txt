@@ -1,0 +1,27 @@
+== error analysis of rl:mild2-mild1-w1311-r3-4e7: score 59.40 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 12 (13.2%), cut off at 512 tokens 3, median length 72 tokens
+   outcomes: a test failed (wrong result) 38 · syntax error 17 · correct 12 · exception: TypeError 9 · exception: NameError 4 · exception: IndexError 3 · cut off at 512 tokens 3 · exception: ValueError 2 · exception: AttributeError 2 · no check_Consecutive() defined 1
+code/python_math (200 problems): correct 158 (79.0%), cut off at 512 tokens 0, median length 129 tokens
+   outcomes: correct 158 · a test failed (wrong result) 39 · syntax error 3
+math/arithmetic (200 problems): correct 167 (83.5%), cut off at 512 tokens 4, median length 60 tokens
+   outcomes: correct 167 · wrong answer after '####' 28 · cut off before '####' 4 · no '####' marker 1
+   calculator: used in 193 of 200 problems (326 calls); correct when used 166/193, when not used 1/7; in 18 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 91 (61.9%), cut off at 512 tokens 0, median length 104 tokens
+   outcomes: correct 91 · wrong answer after '####' 56
+   calculator: used in 137 of 147 problems (305 calls); correct when used 85/137, when not used 6/10; in 5 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ import re⏎ def remove_splchar(text):⏎  for c in text:⏎     if re.match(r'^[a-zA-Z0-9]+$', c):⏎         return c⏎     else:⏎         return re.sub(r'[^a-zA-Z0-9]+', '', c)⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def intersection_nested_lists(list1,list2):⏎     result = []⏎     for item in list1:⏎         if it … sult.append(item)⏎         elif item in list1:⏎             result.append(list1[item])⏎     return result⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def first_Digit(n): ⏎                                                                               …                                                                                                               
+   code/mbpp_easy · syntax error: ```python⏎ def replace_list(l1,l2):⏎     res = [l1[:-]] + [l2[:-]] ⏎     return res ⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def check_type(test_tup):⏎   res = all(isinstance(ele, data_type) for ele in test_tup)⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def find_Average_Of_Cube(cn, n): ⏎     if (n <= 1): ⏎         return 0⏎     if (n == 1): ⏎          …  for j in range(n + 1): ⏎             cube[i][j] = cube[i - 1][j - 1] ⏎     return sum(cube) / len(cube) ⏎ ```
+   code/mbpp_easy · exception: ValueError: ```python⏎ def median_numbers(n,m,num):⏎     if (n > m):⏎         raise ValueError("n must be greater than m") … % 3 == 0):⏎         return (num // 2) + (num // 3)⏎     else:⏎         return (num // 2) + (num // 3) + 1⏎ ```
+   code/mbpp_easy · no check_Consecutive() defined: ```python⏎ def check_Consecutcutive(nums):⏎     for i in range(len(nums) - 1):⏎         if nums[i] != nums[i + 1]:⏎             return False⏎     return True⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def count_Occurrence(test_tup,lst):⏎   res = sum([ ele for ele in lst if ele.isdswit() ] )⏎   return (res) ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Bryan had some kiwi.⏎     Ray took 55 from him.⏎     Now Bryan …  = 0⏎     kiwi_R = 55⏎     ⏎     kiwi_B = kiwi_B + kiwi_R⏎     ⏎     result = kiwi_B⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Eugene had some Biscuit.⏎     Helen took 20 from him.⏎     Now … ⏎     initial_B biscuit = final_B biscuit - 20⏎     ⏎     result = initial_B biscuit⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 1980 · extracted 66: To find 30 times 66, we need to multiply 66 by 30.⏎ Dividing 66 by 30, we get 66/30 = <|python_start|>66/30<|p … , 30 times 66 is 30 * 2.2 = <|python_start|>30*2.2<|python_end|><|output_start|>66.0<|output_end|>66.⏎ #### 66
+   math/arithmetic · cut off before '####' · reference 148 · extracted 74: To find 74 plus 74, we add 74 and 74 together.⏎ 74 + 74 = <|python_start|>74+74<|python_end|><|output_start|>1 …  + 74 = <|python_start|>74+74<|python_end|><|output_start|>148<|output_end|>148⏎ 74 + 74 = <|python_start|>74+
+   math/arithmetic · no '####' marker · reference -51 · extracted 1: To find 1 minus 52, you can subtract 52 from 1.⏎ ⏎ Here is the code:⏎ ⏎ ```python⏎ def find_1_minus_52(num):⏎  … ence. It subtracts 52 from 1 and returns the result.⏎ ⏎ The expression `n - 52` is used to subtract 52 from 1.
+   math/gsm8k_easy · wrong answer after '####' · reference 60 · extracted 90: James takes 10 minutes to read 3 pages of his book, so he reads 3/10 = 1/5 of a page per minute.⏎ He reads 18  … / (1/5) = <|python_start|>18/(1/5)<|python_end|><|output_start|>90.0<|output_end|>90 minutes to read.⏎ #### 90

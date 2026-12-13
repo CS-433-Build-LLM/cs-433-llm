@@ -1,0 +1,29 @@
+== error analysis of sft:code3-plainc-r1: score 40.88 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 4 (4.4%), cut off at 512 tokens 9, median length 86 tokens
+   outcomes: a test failed (wrong result) 33 · exception: TypeError 25 · syntax error 11 · cut off at 512 tokens 9 · exception: NameError 5 · correct 4 · exception: re.error 1 · exception: ZeroDivisionError 1 · exception: RecursionError 1 · exception: UnboundLocalError 1
+code/python_math (200 problems): correct 163 (81.5%), cut off at 512 tokens 0, median length 129 tokens
+   outcomes: correct 163 · a test failed (wrong result) 36 · syntax error 1
+math/arithmetic (200 problems): correct 60 (30.0%), cut off at 512 tokens 30, median length 109 tokens
+   outcomes: wrong answer after '####' 111 · correct 60 · cut off before '####' 24 · cut off, no number 4 · no '####' marker 1
+   calculator: used in 175 of 200 problems (506 calls); correct when used 57/175, when not used 3/25; in 53 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 70 (47.6%), cut off at 512 tokens 2, median length 104 tokens
+   outcomes: wrong answer after '####' 75 · correct 70 · cut off before '####' 2
+   calculator: used in 146 of 147 problems (352 calls); correct when used 70/146, when not used 0/1; in 11 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def remove_splchar(string):⏎     result = []⏎     for i in range(len(string)):⏎         if(string[i] == ' '.join(list(string))):⏎             result.append(' ')⏎     return result⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def intersection_nested_lists(list1,list2,list3):⏎     result = []⏎     for count, ele in enumerate(list1):⏎         result.append(ele)⏎     return result⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def tuple_to_int(test_tup):⏎   res = int((tuple(int(x) & int(y) + 1))(test_tup))⏎   return (res) ⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def dif_Square(n): ⏎     return n  ⏎ def dif_Square(n): ⏎     return int(dif_Square(n) ⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def split_lowerstring(str1):⏎                                                                       …                                                                                                               
+   code/mbpp_easy · exception: re.error: ```python⏎ import re⏎ def find_char(string):⏎   result = re.sub('[\A-Z][a-z]+', r'\1 \2', string)⏎   return result⏎ ```
+   code/mbpp_easy · exception: ZeroDivisionError: ```python⏎ def find_Divisor(n, d): ⏎     count = 0⏎     for i in range(n + 1): ⏎         if (n % i == 0): ⏎    … n = len(n) ⏎     for i in range(1,n + 1): ⏎         if (n % i == 0): ⏎             n /= i ⏎     return n ⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def hexagonal_num(n): ⏎ 	hex = (n * (n + 1)) / 2⏎ 	hex_squared = (n * (n + 1)) ** 2⏎ 	hex = (hex_squared) ** 0.5⏎ 	n = (n + 1) * hexagonal_num(n)⏎ 	return round(n, 2)⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def sum_negativenum(nums):⏎     nnum = len(nums)⏎     sum_negativenum = 0⏎     for x in nums:⏎      … x < 0:⏎             sum_negatum += x⏎         else:⏎             sum_negatum += x⏎     return sum_negatum⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Richard had 292 Flower.⏎     Erica clasped some Flower.⏎     N … al_flower = 292⏎     total_erica = 40⏎     ⏎     result = total_erica - total_flower⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Carol has 57 Marbles.⏎     Hope gave him 170 more.⏎     How ma …      total_marbles = marbles_carol + marbles_ hope⏎     ⏎     result = total_marbles⏎ ⏎     return result⏎ ```
+   math/arithmetic · cut off before '####' · reference 450 · extracted 45: 30 times 15 is 30*15 = <|python_start|>30*15<|python_end|><|output_start|>450<|output_end|>450⏎ 450 is 450/15  … 0.0⏎ 30 times 15 is 30*15 = <|python_start|>30*15<|python_end|><|output_start|>450<|output_end|>450⏎ 450 is 45
+   math/arithmetic · cut off, no number · reference 6693 · extracted None: Let's say the number of times the number of times the number of times the number of times the number of times  …  times the number of times the number of times the number of times the number of times the number of times the
+   math/arithmetic · wrong answer after '####' · reference 1980 · extracted 66: To find 30 times 66, we need to divide 66 by 30.⏎ 66 divided by 30 is 66 / 30 = <|python_start|>66/30<|python_ … 30 times 66 is 30 x 2.2 = <|python_start|>30*2.2<|python_end|><|output_start|>66.0<|output_end|>66.0.⏎ #### 66
+   math/arithmetic · no '####' marker · reference -434 · extracted 906: To find 236 minus 670, we need to subtract 670 from 236.⏎ 236 - 670 = <|python_start|>236-670<|python_end|><|o … 434⏎ 236 + 670 = <|python_start|>236+670<|python_end|><|output_start|>906<|output_end|>906⏎ The answer is: 906
+   math/gsm8k_easy · wrong answer after '####' · reference 60 · extracted 3: James spends 10 minutes to read 3 pages of his book.⏎ So, he spends 10/3 = <|python_start|>10/3<|python_end|>< … 333 pages per minute.⏎ He reads 18 pages, so he spends 18/3.3333333333333333 pages per minute reading.⏎ #### 3
+   math/gsm8k_easy · cut off before '####' · reference 10 · extracted 20: The first venue charges a flat fee of $200 for the first venue.⏎ The second venue charges $25 per person who a … 0.⏎ Since the cost of the guests at the first venue is $200, the cost for the guests at the first venue is $20

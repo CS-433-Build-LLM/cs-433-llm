@@ -1,0 +1,29 @@
+== error analysis of rl:code7-code7-gp4-r2-4e7: score 52.02 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 14 (15.4%), cut off at 512 tokens 9, median length 75 tokens
+   outcomes: a test failed (wrong result) 23 · syntax error 19 · correct 14 · exception: TypeError 11 · exception: NameError 9 · cut off at 512 tokens 8 · exception: AttributeError 2 · exception: ValueError 2 · exception: IndexError 1 · timeout 1 · exception: RecursionError 1
+code/python_math (200 problems): correct 148 (74.0%), cut off at 512 tokens 1, median length 127 tokens
+   outcomes: correct 148 · a test failed (wrong result) 43 · syntax error 8 · cut off at 512 tokens 1
+math/arithmetic (200 problems): correct 119 (59.5%), cut off at 512 tokens 30, median length 72 tokens
+   outcomes: correct 119 · wrong answer after '####' 48 · cut off before '####' 26 · no '####' marker 7
+   calculator: used in 186 of 200 problems (958 calls); correct when used 115/186, when not used 4/14; in 57 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 87 (59.2%), cut off at 512 tokens 1, median length 107 tokens
+   outcomes: correct 87 · wrong answer after '####' 60
+   calculator: used in 139 of 147 problems (310 calls); correct when used 84/139, when not used 3/8; in 8 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · syntax error: ```python⏎ import re⏎ def remove_splchar(text):⏎  for char in re.sub(r'[^a-zA-Z0-9]', '', text):⏎  return text.lower()⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def intersection_nested_lists(list1,list2):⏎  set1 = set(list1)⏎  set2 = set(list2)⏎  intersection = list(set1 & set2)⏎  return list(intersection)⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def first_Digit(n): ⏎             while (n != 10): ⏎                                                …                                                                                                               
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def replace_list(list1,list2):⏎  string = list1[:-len(list2)]⏎  list2 = list2[:-len(list2)]⏎  list1 = list1.reverse()⏎  list2 = list2.reverse()⏎  return list2.tuple()⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def dif_Square(n): ⏎     for i in range(1,n+1):   ⏎         if n%i==0: ⏎             return i  ⏎     return False⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def check_type(test_tup):⏎   res = set(test_tup) != set()⏎   for ele in test_tup:⏎     if not isinstance(ele, data_type):⏎       res.add(ele)⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: ValueError: ```python⏎ def sort_mixed_list(l):⏎     int_list = list(map(int, l))⏎     sorted_list = sorted(int_list)⏎     return sorted_list⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ import re ⏎ def find_Divisor(n, m): ⏎     arr = [int(n)]  ⏎     i = 0⏎     while (i < m): ⏎         …         i += 1⏎     while (i > m): ⏎         arr[i] = arr[i - 1] ⏎         i += 1⏎     return arr[m - 1] ⏎ ```
+   code/mbpp_easy · timeout: ```python⏎ import math ⏎ def sumofFactors(n): ⏎     res = 0⏎     while n != 1: ⏎         if n % 2 == 0: ⏎             res += n ⏎         n = n / 2 ⏎     return res ⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def power(x,y):⏎   if x == 0:⏎     return 1⏎   elif x == 1:⏎     return 1 ** y⏎   else:⏎     return power(x,y) ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Richard had 292 Flower.⏎     Erica clasped some Flower.⏎     N …  = 40⏎     Erica_Clasped = Erica_Flower - Richard_Flower⏎     result = Erica_Clasped⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Albert had 24 lychee.⏎     Leonard offered him some more.⏎     … ⏎     Leonard_ offered = Albert_after - Albert_before⏎     result = Leonard_ offered⏎ ⏎     return result⏎ ```
+   code/python_math · cut off at 512 tokens: ```python⏎ def solution() -> int:⏎     """⏎     George had 268 apricot.⏎     Mary take hold of some apricot.⏎  …                                                                                                               
+   math/arithmetic · wrong answer after '####' · reference 143 · extracted 226: You add 60 to 83 to get <|python_start|>60+83<|python_end|><|output_start|>143<|output_end|>143.⏎ 83 plus 143 is <|python_start|>83+143<|python_end|><|output_start|>226<|output_end|>226.⏎ #### 226
+   math/arithmetic · no '####' marker · reference 72 · extracted 62: You can define a function called 10plus62 as follows:⏎ ⏎ ```python⏎ def 10plus62(num):⏎     squared_num = num* … lue of `num` using the `**` operator, and then adds 62 to it. Finally, the sum of squared numbers is returned.
+   math/arithmetic · cut off before '####' · reference -136 · extracted 225: To find 89 minus 225, we can subtract 225 from 89.⏎ 89 - 225 = <|python_start|>89-225<|python_end|><|output_st …  225 = <|python_start|>89-225<|python_end|><|output_start|>-136<|output_end|>-136⏎ 89 - 225 = <|python_start|>
+   math/gsm8k_easy · wrong answer after '####' · reference 38 · extracted 52: If Brett is 14 years old, in four years he will be 14 + 4 = <|python_start|>14+4<|python_end|><|output_start|> … ing 4 from both sides, we get x = 52⏎ Therefore, Angela is 52 years old right now.⏎ #### 52⏎ The answer is: 52

@@ -1,0 +1,29 @@
+== error analysis of rl:code6-code6-pyf1-r1-4e7: score 53.91 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 7 (7.7%), cut off at 512 tokens 7, median length 85 tokens
+   outcomes: a test failed (wrong result) 35 · exception: TypeError 16 · syntax error 12 · cut off at 512 tokens 7 · correct 7 · exception: NameError 7 · exception: AttributeError 2 · exception: IndexError 2 · exception: ZeroDivisionError 1 · exception: ValueError 1 · exception: RecursionError 1
+code/python_math (200 problems): correct 162 (81.0%), cut off at 512 tokens 1, median length 129 tokens
+   outcomes: correct 162 · a test failed (wrong result) 35 · syntax error 2 · cut off at 512 tokens 1
+math/arithmetic (200 problems): correct 126 (63.0%), cut off at 512 tokens 6, median length 81 tokens
+   outcomes: correct 126 · wrong answer after '####' 67 · no '####' marker 4 · cut off before '####' 3
+   calculator: used in 193 of 200 problems (384 calls); correct when used 124/193, when not used 2/7; in 52 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 94 (63.9%), cut off at 512 tokens 0, median length 103 tokens
+   outcomes: correct 94 · wrong answer after '####' 53
+   calculator: used in 140 of 147 problems (315 calls); correct when used 89/140, when not used 5/7; in 3 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ import re⏎ def remove_splchar(text):⏎  flag = -1⏎  for i in range(len(text)):⏎     if (text[i]):⏎         flag = i⏎     else:⏎         break⏎  return flag⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def first_Digit(n): ⏎     temp = [int(i) for i in range(n)] ⏎     for i in range(len(t)): ⏎         … ] == 'Y'): ⏎             temp[-2] = temp[-2] + 2; ⏎     if (t[-1] == 'Z'): ⏎             temp[-1] = temp[-1] +
+   code/mbpp_easy · exception: TypeError: ```python⏎ def replace_list(l1, l2):⏎     for i in range(len(l1)):⏎         if l1[i] != l2[i]:⏎             l1 = l1[i]⏎         else:⏎             l2 = l2[i]⏎     return l1, l2⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def smallest_num(A): ⏎     None = fficiency =function =function + lambda i: i + 1⏎     return i ⏎ d … i + 1⏎     if (__name__ == "__main__"): ⏎         return None⏎     num = smallest_num(A)⏎     print (num)⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ import heapq as hq⏎ def heap_queue_smallest(nums,n):⏎   smallest_nums = heapq.nsmallest(n, num)⏎   return smallest_nums⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def check_value(dict, idea):⏎   if(dict.valdef != idea):⏎       return False⏎   for val in dict.valdefdefault():⏎     if val not in idea:⏎       return False⏎   return True⏎ ```
+   code/mbpp_easy · exception: ZeroDivisionError: ```python⏎ def find_Divisor(n,u): ⏎     if (n % u == 0): ⏎         return n; ⏎     i = n % u ⏎     while (i >  …    if ((n % i == 0) and (n % (i / u)) == 0): ⏎             return i; ⏎         i = i / u ⏎     return n; ⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def add_pairwise(test_tup):⏎   temp = test_tup[0]⏎   temp = test_tup[1]⏎   temp = temp + test_tup[2 … emp = temp + test_tup[4]⏎   temp = temp + test_tup[5]⏎   temp = temp + test_tup[6]⏎   return (temp, temp)⏎ ```
+   code/mbpp_easy · exception: ValueError: ```python⏎ def specified_element(list1, L):⏎     for i in range(L, 0, L):⏎         if (i == 0 or l[i] == L[i - 1]):⏎             return i⏎     return L⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def power(x,y):⏎     if x == 0 or y == 0:⏎         return 1⏎     elif x == 1 or y == 0:⏎         return x⏎     else:⏎         return power(x,y)     ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Curtis had 211 cherry.⏎     George get hold of some cherry.⏎   …  numCheris = 211⏎     numGeorge = 65⏎     ⏎     result = numGeorge - numCheris⏎     ⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Anne weighs 67 pounds.⏎     Douglas weighs 52 pounds.⏎     How … nne = 67⏎     weight_ douglas = 52⏎     ⏎     result = weight_anne - weight_ douglas⏎ ⏎     return result⏎ ```
+   code/python_math · cut off at 512 tokens: ```python⏎ def solution() -> int:⏎     """⏎     Kimberly had 18 quince.⏎     Kimberly giveed him some more.⏎   …                                                                                                               
+   math/arithmetic · wrong answer after '####' · reference -56 · extracted 10: To find 42 minus 98, we can subtract 98 from 42: 42 - 98 = <|python_start|>42-98<|python_end|><|output_start|> … minus 98, so we can conclude that 98 is equal to 42 minus 56.⏎ Therefore, 42 minus 56 is equal to 10.⏎ #### 10
+   math/arithmetic · cut off before '####' · reference 465 · extracted 436: To find 901 minus 436, we can subtract 436 from 901: 901 - 436 = <|python_start|>901-436<|python_end|><|output …                                                                                                               
+   math/arithmetic · no '####' marker · reference 39 · extracted 11: To find 50 minus 11, we can use the operator (`-`) and the operator (`*`) in Python.⏎ ⏎ ```python⏎ def 50_minu … turn n - 11⏎ ```⏎ ⏎ The `-` operator is used to subtract the given number from the result of the `-` operator.
+   math/gsm8k_easy · wrong answer after '####' · reference 28 · extracted 10: Let x represent the number of books that Fawn has.⏎ Anne has 12 fewer books than Fawn, so Anne has x - 12 book … = 31.⏎ Dividing both sides by 3, we get x =  tenth.⏎ Therefore, Fawn has 10 books.⏎ #### 10⏎ The answer is: 10

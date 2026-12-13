@@ -1,0 +1,26 @@
+== error analysis of sft:cand10-gp4-r2: score 46.57 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 12 (13.2%), cut off at 512 tokens 5, median length 81 tokens
+   outcomes: a test failed (wrong result) 41 · exception: TypeError 20 · correct 12 · syntax error 6 · cut off at 512 tokens 5 · exception: IndexError 3 · exception: NameError 3 · exception: ZeroDivisionError 1
+code/python_math (200 problems): correct 150 (75.0%), cut off at 512 tokens 0, median length 128 tokens
+   outcomes: correct 150 · a test failed (wrong result) 49 · syntax error 1
+math/arithmetic (200 problems): correct 86 (43.0%), cut off at 512 tokens 50, median length 119 tokens
+   outcomes: correct 86 · wrong answer after '####' 56 · cut off before '####' 40 · no '####' marker 18
+   calculator: used in 151 of 200 problems (1383 calls); correct when used 86/151, when not used 0/49; in 51 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 81 (55.1%), cut off at 512 tokens 3, median length 102 tokens
+   outcomes: correct 81 · wrong answer after '####' 63 · cut off before '####' 3
+   calculator: used in 124 of 147 problems (294 calls); correct when used 72/124, when not used 9/23; in 3 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ import re⏎ def remove_splchar(text):⏎  for c in text:⏎     if (re.match(r'\w+', c)):⏎         text = re.sub(r'\w+', '', c)⏎     else:⏎         return text⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def intersection_nested_lists(list1,list2):⏎     result = []⏎     for x in list1:⏎         result.extend(x)⏎     for x in list2:⏎         result.extend(x)⏎     return result⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def first_Digit(n) : ⏎         if (n-10                                                             …                                                                                                               
+   code/mbpp_easy · exception: IndexError: ```python⏎ def kth_element(arr, n):⏎ 	n = len(arr)⏎ 	i = 0⏎ 	for i in range(n):⏎ 		if (arr[i] != arr[i - 1]):⏎ 			i = i + 1⏎ 		else:⏎ 			i = n - 1⏎ 	return arr[i]⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def move_first(num_list):⏎     a = [0 for i in range(num_list.count(num_list[0]))] ⏎     x = [ i fo …  for i in range(1,num_list.count(num_list[0]))):⏎         x[i] = x[i - 1] + 1⏎     return (x,num_list[0])⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def check_value(k,v):⏎     result = False⏎     for k, v in kv:⏎         if not isinstance(k, t) or not isinstance(v, t):⏎             return False⏎         result = True⏎     return result⏎ ```
+   code/mbpp_easy · exception: ZeroDivisionError: ```python⏎ def find_even_pair(A):⏎     odd_pairs = [0] * (len(A) + 1)⏎     for i in range(len(A)):⏎         if …  if (A[i] % j == 0) :  ⏎                     odd_pairs[i] = odd_pairs[j] + 1  ⏎     return odd_pairs[0]  ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Curtis had 211 cherry.⏎     George get hold of some cherry.⏎   …  211⏎     george_cherry = 65⏎     ⏎     result = george_cherry - curtis_cherry⏎     ⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Randy had 286 Biscuit.⏎     Gary gripped some Biscuit.⏎     No …  = Randy_ biscuit - Randy_ biscuit_gripped⏎     ⏎     result = Gary_ biscuit_gripped⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 450 · extracted 6750: To find 30 times 15, we can multiply 30 by 15.⏎ 30 times 15 is equal to 30 * 15 = <|python_start|>30*15<|pytho …  is equal to 450 * 15 = <|python_start|>450*15<|python_end|><|output_start|>6750<|output_end|>6750.⏎ #### 6750
+   math/arithmetic · no '####' marker · reference -56 · extracted 98: To find 42 minus 98, we can use the following algorithm:⏎ ⏎ 1. First, we need to convert 98 to a number.⏎ 2. T … and subtracts 98 from it. The result is returned as the difference between the original number and the result.
+   math/arithmetic · cut off before '####' · reference -51 · extracted -95: To find 44 minus 95, we can use the following algorithm:⏎ 44 - 95 = <|python_start|>44-95<|python_end|><|outpu … thon_end|><|output_start|>-51<|output_end|>-51⏎ 44 - 95 = <|python_start|>44-95<|python_end|><|output_start|>-
+   math/gsm8k_easy · wrong answer after '####' · reference 60 · extracted 90: James takes 10 minutes to read 3 pages of his book, so he reads 3/10 = 1/5 of a page per minute.⏎ If he reads  … |python_start|>18/(1/5)<|python_end|><|output_start|>90.0<|output_end|>90.0 minutes to read 18 pages.⏎ #### 90
+   math/gsm8k_easy · cut off before '####' · reference 28 · extracted 49: Let's assign variables to represent the number of books each person has.⏎ Let S be the number of books Sofie h … f A from the second equation into the first equation, we get:⏎ (A + 25) + (F - 12) = 49⏎ Combining like terms,

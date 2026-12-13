@@ -1,0 +1,32 @@
+== error analysis of sft:calc5-plain-r1: score 43.38 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 3 (3.3%), cut off at 512 tokens 7, median length 82 tokens
+   outcomes: a test failed (wrong result) 34 · exception: TypeError 14 · syntax error 14 · cut off at 512 tokens 7 · exception: NameError 7 · exception: IndexError 4 · exception: ZeroDivisionError 3 · correct 3 · exception: UnboundLocalError 2 · exception: RecursionError 1 · no find_exponentio() defined 1 · timeout 1
+code/python_math (200 problems): correct 167 (83.5%), cut off at 512 tokens 0, median length 129 tokens
+   outcomes: correct 167 · a test failed (wrong result) 30 · syntax error 2 · exception: NameError 1
+math/arithmetic (200 problems): correct 66 (33.0%), cut off at 512 tokens 28, median length 103 tokens
+   outcomes: wrong answer after '####' 107 · correct 66 · cut off before '####' 18 · cut off, no number 8 · no '####' marker 1
+   calculator: used in 148 of 200 problems (291 calls); correct when used 65/148, when not used 1/52; in 49 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 79 (53.7%), cut off at 512 tokens 1, median length 103 tokens
+   outcomes: correct 79 · wrong answer after '####' 67 · cut off before '####' 1
+   calculator: used in 143 of 147 problems (338 calls); correct when used 79/143, when not used 0/4; in 7 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ import re⏎ def remove_splchar(test_str):⏎   res = re.sub('(\W_or_R)', '', test_str)⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def intersection_nested_lists(list1,list2,list3):⏎     return []⏎ ⏎ ```
+   code/mbpp_easy · exception: ZeroDivisionError: ```python⏎ def first_Digit(num):⏎     first_Digit = 0⏎     for i in range(num):⏎         if (i <= 10) and (num % i == 0):⏎             first_Digit = i⏎     return first_Digit⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def pos_count(nums):⏎     count = 0⏎     for num in nums:⏎         if num > len(nums):⏎             …                      count += 1⏎                         continue⏎                         count += 1⏎        
+   code/mbpp_easy · syntax error: ```python⏎ def find_Average_Of_Cube(c): ⏎     n = 1⏎    dp = [0] * n⏎     while(n <= 1): ⏎         for i in ra … ] = i ⏎                 break; ⏎         n += 1         ⏎     average = sum(dp) / n ⏎     return average ⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def all_unique(nums):⏎     return all_unique(nums) ⏎ def all_unique(nums):⏎     return all_unique(nums)⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def find_Max_Num(arr): ⏎     ans = [0] * (len(arr) - 1) ⏎     for i in range(0, len(arr)): ⏎         if (arr[i] >= 0): ⏎             ans[i] = 0⏎     return (ans[i]) ⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ import heapq as hq⏎ def heap_queue_smallest(nums,n):⏎     heapq.nsmallest(nums,n)⏎     return heapq.nlargest(nums,n)⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def Find_Max(lst):  ⏎     max = [len(x) for x in lst] ⏎     if x[0] == x[1]: ⏎         return x[0]  …      return x[0] ⏎     elif x[0] == x[1]: ⏎         return x[1] ⏎     else: ⏎         return x[0] + x[1] ⏎ ```
+   code/mbpp_easy · no find_exponentio() defined: ```python⏎ def find_exponentiation(test_tup1, test_tup2):⏎   res = tuple(exponentiation for number, number in zip(test_tup1, test_tup2))⏎   return (res) ⏎ ```
+   code/mbpp_easy · timeout: ```python⏎ def power(n, m): ⏎     if (m == 0): ⏎         return 0⏎     pow = n ⏎     for i in range(0, m): ⏎   … j == 0): ⏎                 return j ⏎                 pow = i ⏎                 j = 1; ⏎     return pow; ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Grace wants to share some strawberry among 21 friendsIf each f … er_friend⏎     john_strawberry = total_strawberry // 2⏎     result = john_strawberry⏎ ⏎     return result⏎ ```
+   code/python_math · exception: NameError: ```python⏎ def solution() -> int:⏎     """⏎     Francis had 195 papaya.⏎     Sherry took 28 from him.⏎     Now … apaya_decrease = papaya_francis - papaya_Heather⏎     ⏎     result = papaya_decrease⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Joshua get hold of 4 bags of Press . how many Press in each ba …  4⏎     ⏎    press_per_bag = total_press / num_bags⏎     ⏎     result =press_per_bag⏎ ⏎     return result⏎ ```
+   math/arithmetic · cut off before '####' · reference 6693 · extracted 97: Let's say "x" is the number of times we have to add up to the given values.⏎ The sum of the values is equal to … we get 97 + x = 69 * 97.⏎ Simplifying the equation, we get 97 + x = 69 * 97.⏎ Simplifying the equation, we get
+   math/arithmetic · cut off, no number · reference 1980 · extracted None: Let's say the number of times the number of times the number of times the number of times the number of times  …  times the number of times the number of times the number of times the number of times the number of times the
+   math/arithmetic · wrong answer after '####' · reference -56 · extracted -14: The value of 42 minus 98 is equal to 42 - 98 = <|python_start|>42-98<|python_end|><|output_start|>-56<|output_ … So, 42 minus 56 is equal to <|python_start|>42-56<|python_end|><|output_start|>-14<|output_end|>-14.⏎ #### -14
+   math/arithmetic · no '####' marker · reference 95 · extracted 20: First, we need to find the value of 75 plus 20.⏎ We can use the formula for the sum of the values: 75 + 20 = < … +20<|python_end|><|output_start|>115<|output_end|>115.⏎ Therefore, 75 is 115, and 20 is 20.⏎ The answer is: 20
+   math/gsm8k_easy · wrong answer after '####' · reference 28 · extracted 85: Let A be the number of books Fawn has.⏎ Anne has A - 25 books.⏎ So, Sofie, Anne, and Fawn have A + A - 25 + 12 … art|>56.666666666666664+28.333333333333332<|python_end|><|output_start|>85.0<|output_end|>85.0 books.⏎ #### 85
+   math/gsm8k_easy · cut off before '####' · reference 40 · extracted 20: If Courtney reported the number of people in attendance was 48, then Kelly made the mistake 20% of that number … 0000⏎ If Courtney had made the mistake of 20% of the number of people in attendance, then the number of people

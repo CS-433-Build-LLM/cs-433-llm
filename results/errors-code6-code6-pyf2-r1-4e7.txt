@@ -1,0 +1,28 @@
+== error analysis of rl:code6-code6-pyf2-r1-4e7: score 50.92 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 8 (8.8%), cut off at 512 tokens 4, median length 69 tokens
+   outcomes: a test failed (wrong result) 48 · syntax error 13 · exception: TypeError 8 · correct 8 · exception: NameError 7 · cut off at 512 tokens 4 · exception: IndexError 1 · exception: AttributeError 1 · exception: UnboundLocalError 1
+code/python_math (200 problems): correct 154 (77.0%), cut off at 512 tokens 0, median length 128 tokens
+   outcomes: correct 154 · a test failed (wrong result) 41 · syntax error 4 · exception: NameError 1
+math/arithmetic (200 problems): correct 112 (56.0%), cut off at 512 tokens 18, median length 85 tokens
+   outcomes: correct 112 · wrong answer after '####' 71 · cut off before '####' 9 · no '####' marker 4 · cut off, no number 4
+   calculator: used in 180 of 200 problems (556 calls); correct when used 109/180, when not used 3/20; in 53 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 91 (61.9%), cut off at 512 tokens 0, median length 101 tokens
+   outcomes: correct 91 · wrong answer after '####' 56
+   calculator: used in 141 of 147 problems (313 calls); correct when used 89/141, when not used 2/6; in 4 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · exception: TypeError: ```python⏎ import re⏎ def remove_splchar(text):⏎  for char in re.findall('[\W_]+', text):⏎     if char != ' alphanumeric':⏎         text = text[:char] + ' '⏎  return text⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def intersection_nested_lists(list1,list2):⏎     result = []⏎     for element in list1:⏎         if element in list2:⏎             result.append(element)⏎     return result⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def replace_list(list1, list2):⏎     result = []⏎     for i in list1:⏎         result.append(list2[i])⏎     for i in list2:⏎         result.append(list1[i])⏎     return result⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def find_Max_Num(digits):⏎     max = 0⏎     for i in digits:⏎         if (i >= isdigit and i % len(digits) == 0):⏎             max = max(max, i)⏎     return max⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def find_tuples(test_list, K):⏎   res = [(ele for ele in tuple if ele % K == 0) for if ele != None in test_list]⏎   return (res) ⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def sum_series(n): ⏎ 	sum = 0⏎ 	i = 0⏎ 	while i < n: ⏎ 		if (i < 0): ⏎ 			sum += i ⏎ 		elif (i < 2) … 																																																																																																														
+   code/mbpp_easy · exception: AttributeError: ```python⏎ import itertools⏎ def array_3d(n, m, l):⏎     arr = [[] for _ in range(n)]⏎     for i in range(n):⏎ …     for j in range(m):⏎             arr[i].append(''.join(map(str, itertools.list(arr))))⏎     return arr⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ import math ⏎ def find_Divisor(n, d): ⏎     e = math.ceil(n / d) ⏎     f = find_Divisor(e, f) ⏎     if f: ⏎         return f ⏎     else: ⏎         return n ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Curtis had 211 cherry.⏎     George get hold of some cherry.⏎   … CherisCheris = 211⏎     totalCherisGeorge = 65⏎     ⏎     result = totalCherisGeorge⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Randy had 288 Doll.⏎     Nathan grabbed some Doll.⏎     Now Ra … abbedbeds = Randy_Daned - Nathan_Daned⏎     ⏎     result = Nathan_Daned_ grabbedbeds⏎ ⏎     return result⏎ ```
+   code/python_math · exception: NameError: ```python⏎ def solution() -> int:⏎     """⏎     Lorraine had some Biscuit.⏎     Larry took 88 from him.⏎     N … iscuitLorraineLarryLarry⏎     ⏎     result = BiscuitLorraineLraineLraineLarryAtfirst⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference -56 · extracted 42: To find 42 minus 98, we can use the formula:⏎ 42 - 98 = <|python_start|>42-98<|python_end|><|output_start|>-56 … on:⏎ -56 = 42 - 98⏎ -56 = -84⏎ Dividing both sides by -1, we get:⏎ -84/1 = 42⏎ So, 42 is equal to 42.⏎ #### 42
+   math/arithmetic · cut off before '####' · reference -136 · extracted 89: To find 89 minus 225, we can use the arithmetic operators (<, >>, &).⏎ 89 = (number) + (right shift) * (number … r - left shift)⏎ 89 = (number) + ((right shift) * (number - left shift)) + (right shift * (number - left shift
+   math/arithmetic · no '####' marker · reference -51 · extracted 5: To find 1 minus 52, we can use the following code:⏎ ⏎ ```python⏎ def one_min_52(n):⏎     one_min = 0⏎     for  …  like this:⏎ ⏎ ```python⏎ n = 5⏎ print(one_min_52(n))  # Output: 5⏎ ```⏎ ⏎ The output will be `5`, which is 5.
+   math/arithmetic · cut off, no number · reference 51 · extracted None: ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎  … ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ 
+   math/gsm8k_easy · wrong answer after '####' · reference 60 · extracted 64: James takes 10 minutes to read 3 pages of his book, so he spends 10/3 = <|python_start|>10/3<|python_end|><|ou … ends 54 + 10 = <|python_start|>54+10<|python_end|><|output_start|>64<|output_end|>64 minutes reading.⏎ #### 64

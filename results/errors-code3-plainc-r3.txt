@@ -1,0 +1,30 @@
+== error analysis of sft:code3-plainc-r3: score 37.26 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 2 (2.2%), cut off at 512 tokens 6, median length 83 tokens
+   outcomes: a test failed (wrong result) 38 · syntax error 16 · exception: TypeError 15 · cut off at 512 tokens 6 · exception: NameError 6 · exception: AttributeError 2 · exception: ZeroDivisionError 2 · correct 2 · exception: IndexError 1 · exception: re.error 1 · exception: UnboundLocalError 1 · exception: ValueError 1
+code/python_math (200 problems): correct 143 (71.5%), cut off at 512 tokens 0, median length 128 tokens
+   outcomes: correct 143 · a test failed (wrong result) 56 · syntax error 1
+math/arithmetic (200 problems): correct 50 (25.0%), cut off at 512 tokens 45, median length 140 tokens
+   outcomes: wrong answer after '####' 110 · correct 50 · cut off before '####' 38 · cut off, no number 1 · no '####' marker 1
+   calculator: used in 142 of 200 problems (626 calls); correct when used 47/142, when not used 3/58; in 54 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 74 (50.3%), cut off at 512 tokens 0, median length 103 tokens
+   outcomes: correct 74 · wrong answer after '####' 73
+   calculator: used in 141 of 147 problems (334 calls); correct when used 73/141, when not used 1/6; in 8 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · syntax error: ```python⏎ import re⏎ def remove_splchar(text):⏎     for m in re.finditer('\d+', text):⏎         if m.start(): …        continue⏎         else:⏎             return '\d+', m)⏎         else:⏎             return '\d+', m)⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def intersection_nested_lists(lists, n):⏎     result = lists.sort()⏎     return result⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def tuple_to_int(test_tup):⏎   res = int(str(int(num) if num <= 0 else num))                        …                                                                                                               
+   code/mbpp_easy · exception: IndexError: ```python⏎ def dif_Square(n): ⏎     square = [0] * n ⏎     for i in range(1,n + 1): ⏎         if (square[i] != square[i - 1]): ⏎             square[i] = square[i - 1] ⏎     return square[n - 1] ⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def pos_count(arr):⏎     pos = min((1 << arr[0]) ^ set(arr))⏎     return ((1 << (pos - 1)) | (1 << (pos - 2)))⏎ ```
+   code/mbpp_easy · exception: re.error: ```python⏎ import re⏎ def remove_lowercase(text):⏎     text = re.sub('(\d{4})', '\d{1,2}', text)⏎     if text.match('KDALOO'):⏎         return ('KDALOO')⏎     elif text.match('Labor'):⏎         return ('Labor')⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def find_tuples(test_list, K):⏎   res = []⏎   for sub in test_list:⏎     if res and res[-1] == K:⏎       res[-1] = K⏎     res = res.append([ele for ele in sub])⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def substract_elements(test_tup1, test_tup2):⏎   res = tuple(tuple(a - b for a, b in zip(tup1, tup2)))⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def count_charac(str1):⏎     count = 0⏎     for char in str1:⏎         count += 1⏎     if char == "apple":⏎         return 0⏎     else:⏎         return count⏎ ```
+   code/mbpp_easy · exception: ZeroDivisionError: ```python⏎ def is_Sum_Of_Powers_Of_Two(n) : ⏎     if (n == 0) : ⏎         return False⏎     i = 0⏎     while ( … alse⏎         j = n // j ⏎     if (n % j == 0) : ⏎         return True⏎     else : ⏎         return False⏎ ```
+   code/mbpp_easy · exception: ValueError: ```python⏎ from itertools import combinations ⏎ def specified_element(nums,n):⏎     n = len(nums)⏎     for m,  … 0:⏎             return 0⏎         elif n == 1:⏎             return 1⏎         else:⏎             return 2⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Curtis had 211 cherry.⏎     George get hold of some cherry.⏎   … rtis = 211⏎     cherry_George = 65⏎     ⏎     result = cherry_George - cherry_Curtis⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Carol has 57 Marbles.⏎     Hope gave him 170 more.⏎     How ma …  57⏎     marbles_ hope = 170⏎     ⏎     result = marbles_carol + marbles_ hope⏎     ⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 450 · extracted 30000: 30 times 15 is 30 x 15 = <|python_start|>30*15<|python_end|><|output_start|>450<|output_end|>450.⏎ 450 is 450/ … s 15 is 30 x 1000 = <|python_start|>30*1000<|python_end|><|output_start|>30000<|output_end|>30000.⏎ #### 30000
+   math/arithmetic · cut off before '####' · reference 6693 · extracted 15: Let's say the number of times 97 is x⏎ The number of times 97 is y⏎ The number of times 97 is z⏎ The number of …  The number of times 97 is 3x = 10 + 3y = 12⏎ The number of times 97 is 3x = 12 + 3y = 15⏎ The number of times
+   math/arithmetic · cut off, no number · reference 207 · extracted None: Let's say the number of parts in the ratio is x, the number of parts in the fraction representing the number o … esents the part that represents the part that represents the part that represents the part that represents the
+   math/arithmetic · no '####' marker · reference 80 · extracted 1024: 8 + 8 = <|python_start|>8+8<|python_end|><|output_start|>16<|output_end|>16⏎ 16 = <|python_start|>16<|python_e … >1024<|output_end|>1024⏎ 1024 = <|python_start|>1024<|python_end|><|output_start|>1024<|output_end|>1024⏎ 1024
+   math/gsm8k_easy · wrong answer after '####' · reference 60 · extracted 90: James takes 10 minutes to read 3 pages of his book.⏎ He reads 18 pages of his book and then decides to go to s … tes * 9 pages = <|python_start|>10*9<|python_end|><|output_start|>90<|output_end|>90 minutes reading.⏎ #### 90

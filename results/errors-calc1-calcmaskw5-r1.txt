@@ -1,0 +1,26 @@
+== error analysis of sft:calc1-calcmaskw5-r1: score 36.35 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 3 (3.3%), cut off at 512 tokens 5, median length 84 tokens
+   outcomes: a test failed (wrong result) 34 · exception: TypeError 21 · syntax error 16 · exception: NameError 6 · cut off at 512 tokens 5 · exception: IndexError 3 · correct 3 · exception: RecursionError 1 · exception: AttributeError 1 · exception: ZeroDivisionError 1
+code/python_math (200 problems): correct 155 (77.5%), cut off at 512 tokens 0, median length 129 tokens
+   outcomes: correct 155 · a test failed (wrong result) 45
+math/arithmetic (200 problems): correct 34 (17.0%), cut off at 512 tokens 16, median length 118 tokens
+   outcomes: wrong answer after '####' 152 · correct 34 · cut off before '####' 14
+   calculator: used in 76 of 200 problems (242 calls); correct when used 23/76, when not used 11/124; in 35 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 70 (47.6%), cut off at 512 tokens 5, median length 108 tokens
+   outcomes: wrong answer after '####' 72 · correct 70 · cut off before '####' 5
+   calculator: used in 99 of 147 problems (231 calls); correct when used 56/99, when not used 14/48; in 5 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def remove_splchar(string):⏎   result = []⏎   for i in range(len(string)):⏎     if(string[i] == '0'):⏎       result.append(i)⏎   return result⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def intersection_nested_lists(list1,list2,n):⏎     result = []⏎     for l in list1: ⏎         result.append(l)⏎     for n in list2: ⏎         result.append(n)⏎     return result⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def replace_list(nums1,nums2):⏎     result = [replace(replace(nums1, nums2) - ''(nums1), 0) for replace(replace(nums2, nums1) - ''(nums2)]⏎     return result⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def kth_element(arr, n):⏎     s = set(arr)⏎     if (n < 0):⏎         return arr[0] ⏎     mid = len( … urn arr[mid - 1] ⏎     if (arr[mid] == arr[high]):⏎         return arr[mid] + 1⏎     return arr[mid - 1] ⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def find_Average_Of_Cube(n) : ⏎     c = n ⏎     n = 0 ⏎     while (n <= 1) : ⏎         for i in ran … e_Of_Cube(n) : ⏎     if (n == 1) : ⏎         return 1⏎     res = find_Average_Of_Cube(n)⏎     return res ⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def opposite_Signs(A,B): ⏎     if (A == 0 and B == 0): ⏎         return True⏎     A = A.remove(A) ⏎     B = B.remove(B) ⏎     if (A > 0 and B < 0): ⏎         return True⏎     else: ⏎         return False⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def cube_Sum(n): ⏎     sum = 0                                                                      …                                                                                                               
+   code/mbpp_easy · exception: ZeroDivisionError: ```python⏎ def find_Max_Num(digits):⏎     max = 0⏎     for i in range(len(digits)):⏎         if len(digits) % i == 0:⏎             max = i⏎     return max⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ import re⏎ def count_charac(str1):⏎     count_charac = 0⏎     for i in range(len(str1)):⏎         if str1[i] == str1[i + 1]:⏎             count_charac += 1⏎     return count_charac⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Curtis had 211 cherry.⏎     George get hold of some cherry.⏎   …  211⏎     cherry_george = 65⏎     ⏎     result = cherry_george - cherry_curtis⏎     ⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 3330 · extracted 74: Let's represent the number of times we want to find 37⏎ We can set up an equation: 37x = 90⏎ Where x represent … imes 37⏎ This gives us: 2 * 37 = <|python_start|>2*37<|python_end|><|output_start|>74<|output_end|>74⏎ #### 74
+   math/arithmetic · cut off before '####' · reference 6693 · extracted 69: Let's represent the number as 69⏎ The value of 69 is 69⏎ To find the value of 69, we can divide 69 by 69 and g … t the answer.⏎ 69 divided by 69 is 1.⏎ So, the value of 69 is 1.⏎ To find the value of 69, we can divide 69 by
+   math/gsm8k_easy · wrong answer after '####' · reference 12 · extracted 8: David wants to buy 16 bolts at $0.03 each, so the total cost of the bolts is 16 * $0.03 = $<<16*0.03=8>>8.⏎ David started with $12.48 and spent $8, so he has $12.48 - $8 = $<<12.48-8=8>>8 left.⏎ #### 8⏎ The answer is: 8
+   math/gsm8k_easy · cut off before '####' · reference 720 · extracted 48: Tom gets 4 car washes a month, so in a year, he gets 4 car washes/month x 12 months = 48 car washes.⏎ Each car … *15=>><<48*15=>><<48*15=>><<48*15=>><<48*15=>><<48*15=>><<48*15=>><<48*15=>><<48*15=>><<48*15=>><<48*15=>><<48

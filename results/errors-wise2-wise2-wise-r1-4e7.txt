@@ -1,0 +1,29 @@
+== error analysis of rl:wise2-wise2-wise-r1-4e7: score 53.63 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 2 (2.2%), cut off at 512 tokens 7, median length 81 tokens
+   outcomes: a test failed (wrong result) 28 · exception: TypeError 24 · syntax error 19 · cut off at 512 tokens 7 · exception: NameError 4 · exception: AttributeError 2 · correct 2 · exception: IndexError 2 · exception: ZeroDivisionError 1 · timeout 1 · exception: UnboundLocalError 1
+code/python_math (200 problems): correct 168 (84.0%), cut off at 512 tokens 0, median length 127 tokens
+   outcomes: correct 168 · a test failed (wrong result) 32
+math/arithmetic (200 problems): correct 126 (63.0%), cut off at 512 tokens 9, median length 66 tokens
+   outcomes: correct 126 · wrong answer after '####' 67 · cut off before '####' 4 · cut off, no number 2 · no '####' marker 1
+   calculator: used in 193 of 200 problems (358 calls); correct when used 124/193, when not used 2/7; in 54 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 96 (65.3%), cut off at 512 tokens 1, median length 102 tokens
+   outcomes: correct 96 · wrong answer after '####' 50 · cut off before '####' 1
+   calculator: used in 139 of 147 problems (313 calls); correct when used 92/139, when not used 4/8; in 5 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · exception: ZeroDivisionError: ```python⏎ def remove_splchar(string):⏎     s = [char for char in string if len(string) != 0]⏎     for i in ra … len(string)):⏎         if len(string) % i == 0:⏎             s[i] = char⏎             break⏎     return s⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def intersection_nested_lists(list1):⏎     result = list1[0]⏎     for l in list1:⏎         if l not in result:⏎             result.append(l)⏎     return result⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def first_Digit(n): ⏎                                                                               …                                                                                                               
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def replace_list(nums1,nums2):⏎   replace_list = []⏎   for x, y in zip(nums1, nums2):⏎     replace_list.append(x)⏎   for x, y in zip(nums1, nums2):⏎     replace_list.append(y)⏎   return replace_list⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def pos_count(nums):⏎     count = 0⏎     for i in range(len(nums)):⏎         if (nums[i] != nums[i - 1])):⏎             count += 1⏎         else:⏎             break⏎     return count⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def kth_element(arr, n): ⏎     s = set() ⏎     for i in range(n): ⏎         if (arr[i] != arr[i - 1]): ⏎             s.append(arr[i]) ⏎         else: ⏎             s.append(arr[i]) ⏎     return (len(s)) ⏎ ```
+   code/mbpp_easy · timeout: ```python⏎ def find_Average_Of_Cube(n): ⏎     n = 1⏎     while (n * (n + 1)) / 2!= (n * (n + 2)) / 2: ⏎         n += 1⏎     average = (n * (n + 1)) / 2⏎     return average⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def neg_nos(nums):⏎     nos = []⏎     for i in range(len(nums)):⏎         if nums[i] != -1:⏎             nos.append(i)⏎     return list(os)⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def multiple_to_single(list):⏎     multiple_to_single = list[multiple_to_single]⏎     for i in list:⏎         if (i % 2 == 0):⏎             multiple_to_single += 1⏎     return multiple_to_single⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def remove_odd(str):⏎         count = 0⏎         for idx in range(len(str)):⏎             if str[idx] != str[idx + 2]:⏎                 count += 1⏎         return count⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Elizabeth has 102 Marbles.⏎     Johnny gave him 36 more.⏎      … s_increase = marbles_johnny - marbles_elizabeth⏎     ⏎     result = marbles_increase⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference -56 · extracted 0: To find 42 minus 98, we need to add 42 and 98.⏎ First, we add 42 and 98, which is 42 + 98 = <|python_start|>42 … o -98, which gives us -98 + 98 = <|python_start|>-98+98<|python_end|><|output_start|>0<|output_end|>0.⏎ #### 0
+   math/arithmetic · cut off before '####' · reference 79 · extracted 971: To find the value of 971 minus 892, we subtract 892 from 971.⏎ 971 - 892 = <|python_start|>971-892<|python_end … .⏎ 971 is 971.⏎ 971 is 971.⏎ 971 is 971.⏎ 971 is 971.⏎ 971 is 971.⏎ 971 is 971.⏎ 971 is 971.⏎ 971 is 971.⏎ 971
+   math/arithmetic · cut off, no number · reference 7 · extracted None: ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎  … ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ 
+   math/arithmetic · no '####' marker · reference 2 · extracted 7: We know that the sum of the numbers is 4 + 7 +  ""⏎ ""⏎     sum = 4 + 7 + ""⏎     ⏎     result = sum⏎ ⏎     return result⏎ ```
+   math/gsm8k_easy · wrong answer after '####' · reference 60 · extracted 90: James reads 18 pages of his book, and it takes him 10 minutes to read 3 pages, so he spends 18/3 * 10 = <|pyth … ds 60.0 + 30 = <|python_start|>60+30<|python_end|><|output_start|>90<|output_end|>90 minutes reading.⏎ #### 90
+   math/gsm8k_easy · cut off before '####' · reference 2325 · extracted 13665: The Adams family has a total of 7995 + 2595 + 3075 = <|python_start|>7995+2595+3075<|python_end|><|output_star …                                                                                                               

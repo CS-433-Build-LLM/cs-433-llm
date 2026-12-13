@@ -1,0 +1,25 @@
+== error analysis of rl:wise2-wise2-m2opencw1-r2-4e7: score 49.78 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 5 (5.5%), cut off at 512 tokens 5, median length 84 tokens
+   outcomes: a test failed (wrong result) 29 · syntax error 25 · exception: TypeError 11 · cut off at 512 tokens 5 · correct 5 · exception: UnboundLocalError 4 · exception: AttributeError 4 · exception: IndexError 3 · exception: NameError 3 · exception: RecursionError 2
+code/python_math (200 problems): correct 168 (84.0%), cut off at 512 tokens 0, median length 128 tokens
+   outcomes: correct 168 · a test failed (wrong result) 32
+math/arithmetic (200 problems): correct 90 (45.0%), cut off at 512 tokens 2, median length 64 tokens
+   outcomes: wrong answer after '####' 108 · correct 90 · cut off before '####' 2
+   calculator: used in 181 of 200 problems (278 calls); correct when used 87/181, when not used 3/19; in 38 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 95 (64.6%), cut off at 512 tokens 0, median length 99 tokens
+   outcomes: correct 95 · wrong answer after '####' 52
+   calculator: used in 138 of 147 problems (306 calls); correct when used 92/138, when not used 3/9; in 4 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def remove_splchar(string):⏎     for char in string:⏎         if char == ' ':⏎             return ' '.join(reversed(char))⏎     return ''.join(reversed(string))⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def first_Digit(n) :  ⏎     fact = 1⏎     for i in range(2,n + 1) : ⏎         fact = fact * 10 - i  …         fact = fact - 1  ⏎     return = 'None'⏎ ⏎ def first_Digit(n) : ⏎     return = first_Digit(n - 1) ⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def dif_Square(n): ⏎     square = [0] * n ⏎     for i in range(1,n + 1): ⏎         if ((square[i] % …        square[i] = square[i - 1] ⏎     if square[0] == square[1]: ⏎         return False⏎     return True⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def large_product(nums, m, n):⏎     arr = sorted(mod(nums, m, n))⏎     sorted = sorted(mod(nums, m, … orted):⏎         j = nums[i]⏎         if (i * j == nums[i]) and (j * i == nums[j]):⏎             return i⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def check_tuplex(tuple1,index):⏎   if ((tuple1[index] != tuple1[-index])):⏎     return False⏎   for ele in tuple1:⏎     if ele in ((tuple1[index], ele)):⏎       return True⏎     else:⏎       return False⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def sum_even_and_even_index(arr):⏎     sum_even_and_even_index = arr.slen()⏎     for i in range(len … ⏎         if arr[i]%2 == 0:⏎             sum_even_and_even_index += 1⏎     return sum_even_and_even_index⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def swap_numbers( x,y )                                                                             …                                                                                                               
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def multiple_to_single(list):⏎     single_list = []⏎     for m in list:⏎         if (multiple_to_single(list) != m):⏎             single_list.append(m)⏎     return single_list⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def diff_consecutivenums(nums):⏎     diff_consecutivenums = [nums[i] - diff_consecutivenums[i] for i in range(len(nums))]⏎     return diff_consecutivenums⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Curtis had 211 cherry.⏎     George get hold of some cherry.⏎   … rtis = 211⏎     cherry_George = 65⏎     ⏎     result = cherry_George - cherry_Curtis⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 6693 · extracted 69: To find 69 times 97, we need to multiply 69 by 97.⏎ We can do this by multiplying 69 by 97, which equals 69 ti … times 97 is equal to 69 times 97.⏎ Therefore, 69 times 97 is equal to 69 times 97.⏎ #### 69⏎ The answer is: 69
+   math/arithmetic · cut off before '####' · reference 72 · extracted 62: We know that 10 plus 62 is equal to 10 plus 62.⏎ We can write this as an equation: 10 + 62 = 10 + 62.⏎ Simplif … al to 10 plus 62.⏎ 10 plus 62 is equal to 10 plus 62.⏎ 10 plus 62 is equal to 10 plus 62.⏎ 10 plus 62 is equal
+   math/gsm8k_easy · wrong answer after '####' · reference 28 · extracted 14: Let x be the number of books Fawn has.⏎ Anne has 12 fewer books than Fawn, so Anne has x - 12 books.⏎ Sofie ha …  3x = 42.⏎ Dividing both sides by 3, we get x = 14.⏎ Therefore, Fawn has 14 books.⏎ #### 14⏎ The answer is: 14

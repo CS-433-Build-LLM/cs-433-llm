@@ -1,0 +1,28 @@
+== error analysis of rl:mild4-mild4-w1311-r8-4e7: score 49.28 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 9 (9.9%), cut off at 512 tokens 4, median length 73 tokens
+   outcomes: a test failed (wrong result) 34 · syntax error 19 · exception: TypeError 14 · correct 9 · cut off at 512 tokens 4 · exception: IndexError 3 · exception: AttributeError 3 · exception: NameError 2 · exception: ZeroDivisionError 1 · exception: ImportError 1 · timeout 1
+code/python_math (200 problems): correct 149 (74.5%), cut off at 512 tokens 0, median length 128 tokens
+   outcomes: correct 149 · a test failed (wrong result) 50 · syntax error 1
+math/arithmetic (200 problems): correct 103 (51.5%), cut off at 512 tokens 27, median length 77 tokens
+   outcomes: correct 103 · wrong answer after '####' 72 · cut off before '####' 22 · no '####' marker 3
+   calculator: used in 160 of 200 problems (451 calls); correct when used 99/160, when not used 4/40; in 56 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 90 (61.2%), cut off at 512 tokens 0, median length 101 tokens
+   outcomes: correct 90 · wrong answer after '####' 57
+   calculator: used in 140 of 147 problems (326 calls); correct when used 86/140, when not used 4/7; in 3 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · syntax error: ```python⏎ import re⏎ def remove_splchar(text):⏎  for char in text:⏎  if not re.match(r'[^a-zA-Z0-9]+', char):⏎     return ''.join(c for c in text if c.isalnum())⏎  return(text)⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def intersection_nested_lists(list1,list2):⏎     result = []⏎     for x in list1:⏎         if x in list2:⏎             result.append(x)⏎         else:⏎             result.append((x,))⏎     return result⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ from itertools import product ⏎ def large_product(nums1, nums2):⏎     largest_product = max(product … in product(nums1, nums2):⏎         if a > b:⏎             largest_product = a⏎     return largest_product⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def find_Average_Of_Cube(n): ⏎     total = 0⏎     for i in range(1,n + 1): ⏎         cube = i ** 3  …                                                                                                               
+   code/mbpp_easy · exception: NameError: ```python⏎ from heapq import heappush, heappop⏎ def heap_queue_smallest(nums,n):⏎   smallest_n, smallest_p = heappush(heappop(lmallest_n, num), (n,))⏎   return smallest_n, smallest_p⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def Find_Max(lst): ⏎     max_length = 0⏎     for i in range(len(lst)): ⏎         if lst[i] > lst[max_length]: ⏎             max_length = len(lst) ⏎     return max_length ⏎ ```
+   code/mbpp_easy · exception: ZeroDivisionError: ```python⏎ def last_Digit(n): ⏎     res = 1⏎     power = 0⏎     while (power <= n): ⏎         digit = n % power ⏎         res = (digit)**power ⏎         power = (power + 1) ⏎     return res ⏎ ```
+   code/mbpp_easy · exception: ImportError: ```python⏎ from itertools import consecutive⏎ def diff_consecutivenums(nums):⏎     diff=list(consecutive(nums[0]))-nums[0]+1⏎     return diff⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ import math⏎ def find_angle(a,b):⏎ 	angle = math.phase((a,b))⏎ 	n = len(a)⏎ 	den = len(b)⏎ 	rem = n … (a + b) % 2)⏎ 	dp = math.dot(angle,rem)⏎ 	dn = math.dot(angle,(rem - (dp * (i / n))))⏎ 	return (dn / den)⏎ ```
+   code/mbpp_easy · timeout: ```python⏎ import math⏎ def sumofFactors(n): ⏎     res = 1⏎     while n % 2 == 0: ⏎         n = n // 2 ⏎     f … urr_sum += curr_sum ⏎             n = n % i ⏎     if n > 1: ⏎         res *= (curr_sum) ⏎     return res ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Richard had 292 Flower.⏎     Erica clasped some Flower.⏎     N … chard = 292⏎     flower_erica = 40⏎     ⏎     result = flower_erica - flower_richard⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     John had 92 Car.⏎     Velma took 11 from him.⏎     Now How man … car = 92⏎     taken_by_ Velma = 11⏎     ⏎     result = initial_car - taken_by_ Velma⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 6693 · extracted 649221: To find 69 times 97, we need to multiply 97 by 1 and then add 1 to it.⏎ 69 * 1 + 1 = <|python_start|>69*1+1<|p … 69 times 9409 is <|python_start|>69*9409<|python_end|><|output_start|>649221<|output_end|>649221.⏎ #### 649221
+   math/arithmetic · cut off before '####' · reference 79 · extracted -89: To find the value that is left, we subtract 892 from 971.⏎ 971 - 892 = <|python_start|>971-892<|python_end|><| … ython_start|>971-892<|python_end|><|output_start|>79<|output_end|>79.⏎ 971 minus 892 is <|python_start|>971-89
+   math/arithmetic · no '####' marker · reference 31 · extracted 60: You can use the following code to solve this problem:⏎ ⏎ ```python⏎ def minus_60(num):⏎     num = num - 60⏎    … s the difference of the two values. By subtracting 60 from the result, we get the number that is less than 60.
+   math/gsm8k_easy · wrong answer after '####' · reference 28 · extracted 31: Let x be the number of books Fawn has.⏎ Anne has 12 fewer books than Fawn, so Anne has x - 12 books.⏎ Sofie ha …  3x = 97.⏎ Dividing both sides by 3, we get x = 31.⏎ Therefore, Fawn has 31 books.⏎ #### 31⏎ The answer is: 31

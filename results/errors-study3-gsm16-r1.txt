@@ -1,0 +1,29 @@
+== error analysis of sft:study3-gsm16-r1: score 27.49 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 1 (1.1%), cut off at 512 tokens 4, median length 80 tokens
+   outcomes: a test failed (wrong result) 31 · exception: TypeError 26 · syntax error 19 · cut off at 512 tokens 4 · exception: IndexError 3 · exception: NameError 2 · exception: OverflowError 1 · exception: ZeroDivisionError 1 · exception: ValueError 1 · correct 1 · exception: RecursionError 1 · exception: AttributeError 1
+code/python_math (200 problems): correct 124 (62.0%), cut off at 512 tokens 1, median length 127 tokens
+   outcomes: correct 124 · a test failed (wrong result) 74 · syntax error 1 · cut off at 512 tokens 1
+math/arithmetic (200 problems): correct 23 (11.5%), cut off at 512 tokens 8, median length 84 tokens
+   outcomes: wrong answer after '####' 170 · correct 23 · cut off before '####' 7
+   calculator: used in 4 of 200 problems (4 calls); correct when used 4/4, when not used 19/196; in 0 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 52 (35.4%), cut off at 512 tokens 0, median length 98 tokens
+   outcomes: wrong answer after '####' 95 · correct 52
+   calculator: used in 7 of 147 problems (20 calls); correct when used 0/7, when not used 52/140; in 1 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · exception: TypeError: ```python⏎ def remove_splchar(S):⏎     for m in range(S):⏎         if m + 1 <= S:⏎             return m⏎     return result⏎ ```
+   code/mbpp_easy · exception: OverflowError: ```python⏎ import math ⏎ def first_Digit(n) : ⏎     fact = 1⏎     for i in range(2,n + 1) : ⏎         fact = f …  int(fact / 10) ⏎     while (fact >= 10) : ⏎         fact = int(fact / 10) ⏎     return math.floor(fact) ⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def replace_list(l1, l2):⏎     result = l1 + l2⏎     return result⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def pos_count(pos_nums):⏎     count = 0⏎     for i in range(len(pos_nums)):⏎         if(pos_nums[i] > pos_nums[i + 1]):⏎             count += 1⏎     return count⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def kth_element(arr,n):⏎     if    return 0:⏎         return n⏎     if (n <= 1):⏎         return n⏎ …        return arr[mid - 1]⏎     if (arr[mid] == arr[mid - 1]):⏎         return arr[mid - 1]⏎     return n⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def cube_Sum(n): ⏎     sum = 0                                                                      …                                                                                                               
+   code/mbpp_easy · exception: ZeroDivisionError: ```python⏎ def count_odd(nums):⏎   count_odd = 0⏎   for i in range(len(nums)):⏎     if nums[i] % i == 0:⏎       count_odd += 1⏎   return count_odd⏎ ```
+   code/mbpp_easy · exception: ValueError: ```python⏎ def find_tuples(test_list, K):⏎   res = [(key, temp) for key, temp in test_list]⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def hexagonal_num(n): ⏎ 	if(n == 0 or n == 1): ⏎ 		return 6⏎ 	return hexagonal_num(n) ⏎ def hexagonal_num(n): ⏎ 	if(n == 0 or n == 1): ⏎ 		return 6⏎ 	return hexagonal_num(n) ⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def add_pairwise(test_tup):⏎   res = -1⏎   for sub in test_tup:⏎     if (sub1 == sub+1 and res == sub+1):⏎       res = res + 1⏎     else:⏎       res = res - 1⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def drop_empty(dict): ⏎ 	drop = dict.empty()⏎ 	return drop⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Curtis had 211 cherry.⏎     George get hold of some cherry.⏎   …  211⏎     cherry_George = 65⏎     ⏎     result = cherry_George - cherry_Curtis⏎     ⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Joshua get hold of 4 bags of Press . how many Press in each ba … gs = 4⏎     ⏎    press_per_bag = total_press / bags⏎     ⏎     result =press_per_bag⏎ ⏎     return result⏎ ```
+   code/python_math · cut off at 512 tokens: ```python⏎ def solution() -> int:⏎     """⏎     Latrice wants to share some blueberry among 14 friends.⏎       …                                                                                                               
+   math/arithmetic · wrong answer after '####' · reference 3330 · extracted 2700: To find the value of 90 times 37, we need to multiply 37 by 90.⏎ 37 * 90 = 2700⏎ So, 90 times 37 is equal to 2700.⏎ #### 2700⏎ The answer is: 2700
+   math/arithmetic · cut off before '####' · reference 610 · extracted 61: To solve this problem, we need to determine the value of 61, which represents the number of times 61 is multip …  multiplied to get the number of times 10: 61 * 10 = 610⏎ 610 / 10 = 61⏎ 61 is multiplied to get the number of
+   math/gsm8k_easy · wrong answer after '####' · reference 12 · extracted 11: David wants to buy 16 bolts, and each bolt costs $0.03, so he will spend 16 * $0.03 = $0.12 on bolts.⏎ David started with $12.48 and spent $0.12, so he has $12.48 - $0.12 = $11 left.⏎ #### 11⏎ The answer is: 11

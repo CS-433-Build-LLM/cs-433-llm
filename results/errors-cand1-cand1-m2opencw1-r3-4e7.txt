@@ -1,0 +1,27 @@
+== error analysis of rl:cand1-cand1-m2opencw1-r3-4e7: score 47.58 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 4 (4.4%), cut off at 512 tokens 6, median length 84 tokens
+   outcomes: a test failed (wrong result) 23 · syntax error 21 · exception: TypeError 18 · exception: NameError 12 · cut off at 512 tokens 6 · correct 4 · exception: IndexError 2 · exception: UnboundLocalError 2 · exception: ModuleNotFoundError 2 · exception: AttributeError 1
+code/python_math (200 problems): correct 150 (75.0%), cut off at 512 tokens 0, median length 130 tokens
+   outcomes: correct 150 · a test failed (wrong result) 48 · syntax error 2
+math/arithmetic (200 problems): correct 98 (49.0%), cut off at 512 tokens 11, median length 89 tokens
+   outcomes: correct 98 · wrong answer after '####' 91 · cut off before '####' 10 · cut off, no number 1
+   calculator: used in 185 of 200 problems (381 calls); correct when used 97/185, when not used 1/15; in 76 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 91 (61.9%), cut off at 512 tokens 0, median length 101 tokens
+   outcomes: correct 91 · wrong answer after '####' 56
+   calculator: used in 137 of 147 problems (293 calls); correct when used 85/137, when not used 6/10; in 6 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · syntax error: ```python⏎ import re⏎ def remove_splchar(string):⏎     bar = re.sub('\b+', '', string)⏎     if bar == '\b+':⏎  … urn ' '.join(list(re.sub('\b+', '', string)))⏎     else:⏎         return (" ' + str(bar) +'\b+', string))⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def intersection_nested_lists(lists, n):⏎     result = []⏎     for l in lists:⏎         if l not in lists:⏎             result.append(l)⏎     return result⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def dif_Square(n): ⏎     s = int(d) ⏎     for i in range(1,n + 1): ⏎         if (s[i] != s[i - 1]): ⏎             return False⏎     if (s[0] == s[0 - 1]): ⏎         return True⏎     return False⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def check_type(test_type):⏎   res = []⏎   for ele in test_type:⏎     if ele in test_type:⏎       res.append(ele)⏎     res = res.append(ele)⏎   return (res) ⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def large_product(list1,list2): ⏎ 	product = [] ⏎ 	for i in list1: ⏎ 		product[i] = 1⏎ 		for j in l … product[h] = 1⏎ 			for l in range(l): ⏎ 				product[l] = 1⏎ 			for h in range(h): ⏎ 				product[h] = 1⏎ 			for
+   code/mbpp_easy · exception: TypeError: ```python⏎ def find_Average_Of_Cube(n) : ⏎     c = [0] * (n + 1) ⏎     res = float(' '.join(list(map(lambda x: int(x))))) ⏎     for i in range(len(c)): ⏎         c[i] = c[i] + 1⏎     return (res) ⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def move_first(n_list):⏎     m = [n_list[0] for i in range(n_list.count(n_list))]⏎     x = [ i for i in n_list if i != m[0]]⏎     x.extend(a)⏎     return (x)⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def last_Digit(n) : ⏎     str = '0' * str + ''; ⏎     for i in range(1,int(n)) : ⏎         if (str[i] == str[i] + ''): ⏎             str[i] = '0'; ⏎     return str[n] ⏎ ```
+   code/mbpp_easy · exception: ModuleNotFoundError: ```python⏎ from specified_element import groupby ⏎ def specified_element(list1, L):⏎     s = [ That for s in list1 if s[0] != s[1]]⏎     return list(s)⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Elizabeth has 102 Marbles.⏎     Johnny gave him 36 more.⏎      …     ⏎     increase = marbles_elizabeth - marbles_johnny⏎     ⏎     result = increase⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Albert had 24 lychee.⏎     Leonard offered him some more.⏎     …  lychee_ offered = lychee_final - lychee_initial⏎     ⏎     result = lychee_ offered⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 3330 · extracted 13: To find 90 times 37, we need to multiply 90 by 37.⏎ 90 times 37 is equal to 90 * 37.⏎ 90 times 37 is equal to  … t|>1170/90<|python_end|><|output_start|>13.0<|output_end|>13.⏎ Therefore, 90 times 37 is equal to 13.⏎ #### 13
+   math/arithmetic · cut off before '####' · reference 450 · extracted 15: ⏎ ⏎ To find 30 times 15, we need to multiply 30 by 15.⏎ ⏎ 30 times 15 is equal to 450.⏎ ⏎ So, 30 times 15 is e … 0 times 15 is equal to 450 * 15.⏎ ⏎ 450 times 15 is equal to 450 * 15.⏎ ⏎ 450 times 15 is equal to 450 * 15.⏎ 
+   math/arithmetic · cut off, no number · reference 32 · extracted None: ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎  … ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ 
+   math/gsm8k_easy · wrong answer after '####' · reference 28 · extracted 31: Let x be the number of books Fawn has.⏎ Anne has 12 fewer books than Fawn, so Anne has x - 12 books.⏎ Sofie ha …  3x = 97.⏎ Dividing both sides by 3, we get x = 31.⏎ Therefore, Fawn has 31 books.⏎ #### 31⏎ The answer is: 31

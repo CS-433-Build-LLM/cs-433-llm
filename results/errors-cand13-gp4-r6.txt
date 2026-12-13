@@ -1,0 +1,27 @@
+== error analysis of sft:cand13-gp4-r6: score 46.14 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 11 (12.1%), cut off at 512 tokens 5, median length 90 tokens
+   outcomes: a test failed (wrong result) 43 · exception: TypeError 16 · correct 11 · syntax error 7 · cut off at 512 tokens 5 · exception: NameError 3 · exception: IndexError 2 · exception: RecursionError 2 · exception: AttributeError 2
+code/python_math (200 problems): correct 149 (74.5%), cut off at 512 tokens 1, median length 132 tokens
+   outcomes: correct 149 · a test failed (wrong result) 50 · cut off at 512 tokens 1
+math/arithmetic (200 problems): correct 98 (49.0%), cut off at 512 tokens 31, median length 92 tokens
+   outcomes: correct 98 · wrong answer after '####' 63 · cut off before '####' 23 · no '####' marker 16
+   calculator: used in 161 of 200 problems (791 calls); correct when used 98/161, when not used 0/39; in 42 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 72 (49.0%), cut off at 512 tokens 1, median length 104 tokens
+   outcomes: wrong answer after '####' 74 · correct 72 · cut off before '####' 1
+   calculator: used in 120 of 147 problems (300 calls); correct when used 60/120, when not used 12/27; in 10 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def intersection_nested_lists(list1,list2):⏎     result = []⏎     for a in list1:⏎         for b in …              result.extend(list1)⏎             else:⏎                 result.append(b)⏎     return result⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def replace_list(lst1,lst2):⏎         res_list = []⏎         for i in range(len(lst1)):⏎            … ist.append(lst1[i])⏎             else:⏎                 res_list.append(lst2[i])⏎         return res_list⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def dif_Square(n) : ⏎     if (n matcherelem()) : ⏎         return True⏎     square = int(n matcherelem()) ⏎     if (square===n) : ⏎         return True⏎     else : ⏎         return False⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def large_product(list1,list2,x):⏎     large_product = []⏎     for el in list1:⏎         if (el > l … l > list2):⏎             large_product.append(el)⏎             list1.remove(el)⏎     return large_product⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def find_Average_Of_Cube(n): ⏎     snake_case = [] ⏎     for i in range(1,n + 1): ⏎         snake_c …                                                                                                               
+   code/mbpp_easy · exception: RecursionError: ```python⏎ import re⏎ def remove_lowercase(string):⏎     string = re.sub(r'[^a-zA-Z0-9]', '', string)⏎     str … ?!^)', '', string)⏎     return string⏎ def remove_lowercase(string):⏎     return remove_lowercase(string)⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def count_odd(list1):⏎     first_odd = list1[0] ⏎     first_index = 0⏎     last_odd = list1[-1]⏎    … st_odd = last_odd - 1⏎     count = sum([1 for i in range(first_index, last_index + 1)])⏎     return count⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def multiple_to_single(l):⏎     m = l[0]⏎     for x in l:⏎         m = m.replace(x, f"{x}{x}")  ⏎     return m⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Grace wants to share some strawberry among 21 friendsIf each f …     john_strawberries = total_strawberries / 2⏎     ⏎     result = john_strawberries⏎ ⏎     return result⏎ ```
+   code/python_math · cut off at 512 tokens: ```python⏎ def solution() -> int:⏎     """⏎     Elba had 1 Banana.⏎     Elia accorded him some more.⏎     Now  …      ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎  
+   math/arithmetic · wrong answer after '####' · reference 3330 · extracted 90: To find 90 times 37, we need to multiply 90 by 37.⏎ 90 times 37 is 90 * 1 = <|python_start|>90*1<|python_end|><|output_start|>90<|output_end|>90.⏎ #### 90
+   math/arithmetic · cut off before '####' · reference 6693 · extracted 69: To find 69 times 97, we need to multiply 69 by 97.⏎ 69 * 97 = <|python_start|>69*97<|python_end|><|output_star … * 97 = <|python_start|>69*97<|python_end|><|output_start|>6693<|output_end|>6693⏎ 69 * 97 = <|python_start|>69
+   math/arithmetic · no '####' marker · reference -56 · extracted 0: To find the value of 42 minus 98, we can use the following code:⏎ ⏎ ```python⏎ def find_value(num, target):⏎   … to handle the case where the `num` and `target` values are not equal, which is why we return `0` in this case.
+   math/gsm8k_easy · wrong answer after '####' · reference 60 · extracted 180: James takes 10 minutes to read 3 pages of his book, so he reads 3/10 = 1/10 of a page per minute.⏎ He reads 18 … ) = <|python_start|>18/(1/10)<|python_end|><|output_start|>180.0<|output_end|>180.0 minutes reading.⏎ #### 180
+   math/gsm8k_easy · cut off before '####' · reference 25 · extracted 0.00078125: If Marcy makes 50000 candles, and 5% of them also have a defect that makes them smell like wet dog, then there … mell like wet dog that are smell like wet dog that are smell like wet dog that are smell like wet dog that are

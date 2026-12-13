@@ -1,0 +1,260 @@
+
+== combo4-combo4-p4-r1-4e7
+arithmetic by type (right; used the calculator; the right result among its results):
+   2-digit +         24/39 (62%)    used 34/39 (87%)    had it 32/39 (82%)
+   2-digit -         8/37 (22%)     used 12/37 (32%)    had it 11/37 (30%)
+   2-digit x         28/43 (65%)    used 33/43 (77%)    had it 30/43 (70%)
+   3-digit +         14/35 (40%)    used 21/35 (60%)    had it 18/35 (51%)
+   3-digit -         10/33 (30%)    used 18/33 (55%)    had it 17/33 (52%)
+   1-digit, 2 steps  7/13 (54%)     used 10/13 (77%)    had it 7/13 (54%)
+arithmetic outcomes: call, right answer 84 · no call, wrong 65 · first call right, then lost 19 · first call right, only one call, answer still wrong 13 · calls, never the right result 12 · no call, right 7
+arithmetic answers start with (times, right, used the calculator):
+    32  11  14  To find N minus
+    16  12  14  To find N times
+    16  12  16  To find the value
+    15  12  14  We want to find
+    14   3   5  The expression for sum
+    13   4   6  The expression for this
+    12   1   1  We can define a
+     8   4   5  We need to find
+     7   4   7  The problem states that
+     6   4   5  N times N is
+     5   0   0  You can solve this
+     4   1   4  The sum of the
+     3   1   3  We can calculate the
+     3   1   1  We can use the
+gsm8k_easy: calculator calls in 137/147 (93%), right 88/137 (64%) · raw <<...>> text in 0/147 (0%), right 0/0 · neither in 10/147 (7%), right 5/10 (50%)
+
+== combo4-combo4-p4-r2-4e7
+arithmetic by type (right; used the calculator; the right result among its results):
+   2-digit +         18/39 (46%)    used 33/39 (85%)    had it 29/39 (74%)
+   2-digit -         16/37 (43%)    used 32/37 (86%)    had it 29/37 (78%)
+   2-digit x         29/43 (67%)    used 40/43 (93%)    had it 38/43 (88%)
+   3-digit +         16/35 (46%)    used 33/35 (94%)    had it 29/35 (83%)
+   3-digit -         6/33 (18%)     used 19/33 (58%)    had it 18/33 (55%)
+   1-digit, 2 steps  8/13 (62%)     used 13/13 (100%)   had it 11/13 (85%)
+arithmetic outcomes: call, right answer 91 · first call right, then lost 55 · no call, wrong 28 · calls, never the right result 16 · first call right, only one call, answer still wrong 6 · a later call right, then lost 2 · no call, right 2
+arithmetic answers start with (times, right, used the calculator):
+    50  21  47  We need to add
+    32  22  31  To find N times
+    26  15  24  We need to find
+    16   5  16  To find N minus
+    13   0   0  We can set up
+    11   5   9  The expression that is
+     8   5   8  To find the value
+     7   3   7  You can calculate the
+     6   3   5  N times N is
+     5   2   5  N plus N is
+     5   2   5  N minus N is
+     4   0   1  You can write a
+     2   1   0  You can define a
+     1   1   1  To find the N
+gsm8k_easy: calculator calls in 130/147 (88%), right 79/130 (61%) · raw <<...>> text in 0/147 (0%), right 0/0 · neither in 17/147 (12%), right 8/17 (47%)
+
+== combo4-combo4-wise-r1-4e7
+arithmetic by type (right; used the calculator; the right result among its results):
+   2-digit +         18/39 (46%)    used 36/39 (92%)    had it 34/39 (87%)
+   2-digit -         10/37 (27%)    used 14/37 (38%)    had it 14/37 (38%)
+   2-digit x         33/43 (77%)    used 40/43 (93%)    had it 39/43 (91%)
+   3-digit +         20/35 (57%)    used 35/35 (100%)   had it 31/35 (89%)
+   3-digit -         6/33 (18%)     used 17/33 (52%)    had it 17/33 (52%)
+   1-digit, 2 steps  8/13 (62%)     used 13/13 (100%)   had it 11/13 (85%)
+arithmetic outcomes: call, right answer 93 · first call right, then lost 44 · no call, wrong 43 · calls, never the right result 9 · first call right, only one call, answer still wrong 5 · a later call right, then lost 4 · no call, right 2
+arithmetic answers start with (times, right, used the calculator):
+    44  27  44  To find the value
+    36   4   6  You can solve this
+    28  24  27  To find N times
+    26   9  26  To find the sum
+    20   8  18  To find N minus
+     5   1   4  We need to add
+     5   5   5  The sum of the
+     4   3   3  To add N to
+     3   0   0  We can solve this
+     3   2   3  To find N plus
+     3   0   0  We can write a
+     3   1   2  We know that N
+     3   3   3  We can write this
+     3   3   1  N times N is
+gsm8k_easy: calculator calls in 142/147 (97%), right 93/142 (65%) · raw <<...>> text in 0/147 (0%), right 0/0 · neither in 5/147 (3%), right 2/5 (40%)
+
+== combo4-combo4-wise-r2-4e7
+arithmetic by type (right; used the calculator; the right result among its results):
+   2-digit +         31/39 (79%)    used 38/39 (97%)    had it 37/39 (95%)
+   2-digit -         19/37 (51%)    used 28/37 (76%)    had it 28/37 (76%)
+   2-digit x         38/43 (88%)    used 43/43 (100%)   had it 43/43 (100%)
+   3-digit +         22/35 (63%)    used 33/35 (94%)    had it 30/35 (86%)
+   3-digit -         25/33 (76%)    used 33/33 (100%)   had it 32/33 (97%)
+   1-digit, 2 steps  6/13 (46%)     used 12/13 (92%)    had it 10/13 (77%)
+arithmetic outcomes: call, right answer 141 · first call right, then lost 35 · no call, wrong 13 · calls, never the right result 7 · first call right, only one call, answer still wrong 3 · a later call right, then lost 1
+arithmetic answers start with (times, right, used the calculator):
+    57  42  57  To find N minus
+    36  31  36  To find N times
+    17  10  17  To find the value
+    13  11  13  We need to add
+    12  10  10  To find the sum
+    12   7  12  We add N to
+     9   0   0  You can write a
+     8   6   8  N plus N is
+     8   6   8  To find N plus
+     6   6   6  N times N is
+     6   6   6  To add N to
+     2   1   2  N minus N is
+     2   2   2  You add N to
+     2   1   2  N * N -
+gsm8k_easy: calculator calls in 137/147 (93%), right 89/137 (65%) · raw <<...>> text in 0/147 (0%), right 0/0 · neither in 10/147 (7%), right 4/10 (40%)
+
+== combo4-p4-r1
+arithmetic by type (right; used the calculator; the right result among its results):
+   2-digit +         6/39 (15%)     used 14/39 (36%)    had it 14/39 (36%)
+   2-digit -         3/37 (8%)      used 9/37 (24%)     had it 7/37 (19%)
+   2-digit x         11/43 (26%)    used 18/43 (42%)    had it 18/43 (42%)
+   3-digit +         6/35 (17%)     used 13/35 (37%)    had it 12/35 (34%)
+   3-digit -         2/33 (6%)      used 9/33 (27%)     had it 6/33 (18%)
+   1-digit, 2 steps  6/13 (46%)     used 6/13 (46%)     had it 4/13 (31%)
+arithmetic outcomes: no call, wrong 126 · call, right answer 29 · first call right, then lost 25 · calls, never the right result 8 · first call right, only one call, answer still wrong 5 · no call, right 5 · a later call right, then lost 2
+arithmetic answers start with (times, right, used the calculator):
+    37   3   7  To find N minus
+    26   1   5  We can use the
+    24   3  15  To find the value
+    21   6  10  To find N times
+    14   0   1  The expression for the
+    13   7  12  The sum of the
+    11   0   1  We need to find
+    11   0   0  We can define a
+     6   1   1  The equation for the
+     4   1   2  The problem states that
+     3   1   2  N times N is
+     3   1   1  We can represent N
+     2   2   2  To find the sum
+     2   2   2  The expression for adding
+gsm8k_easy: calculator calls in 115/147 (78%), right 61/115 (53%) · raw <<...>> text in 0/147 (0%), right 0/0 · neither in 32/147 (22%), right 14/32 (44%)
+
+== combo4-p4-r2
+arithmetic by type (right; used the calculator; the right result among its results):
+   2-digit +         10/39 (26%)    used 31/39 (79%)    had it 27/39 (69%)
+   2-digit -         7/37 (19%)     used 23/37 (62%)    had it 22/37 (59%)
+   2-digit x         13/43 (30%)    used 38/43 (88%)    had it 36/43 (84%)
+   3-digit +         11/35 (31%)    used 32/35 (91%)    had it 31/35 (89%)
+   3-digit -         7/33 (21%)     used 18/33 (55%)    had it 18/33 (55%)
+   1-digit, 2 steps  1/13 (8%)      used 12/13 (92%)    had it 9/13 (69%)
+arithmetic outcomes: first call right, then lost 84 · call, right answer 47 · no call, wrong 44 · calls, never the right result 11 · a later call right, then lost 10 · no call, right 2 · first call right, only one call, answer still wrong 2
+arithmetic answers start with (times, right, used the calculator):
+    36   9  27  To find N minus
+    34  11  32  To find N times
+    28   9  27  We need to add
+    26  11  22  The expression that is
+    21   1   4  We can set up
+    11   2  10  To find the value
+     6   1   5  N minus N is
+     6   1   6  We know that N
+     5   1   3  N times N is
+     5   0   5  The expression for the
+     4   0   0  We can define a
+     2   0   1  The expression that represents
+     2   0   2  N plus N is
+     2   0   0  You can write a
+gsm8k_easy: calculator calls in 119/147 (81%), right 63/119 (53%) · raw <<...>> text in 0/147 (0%), right 0/0 · neither in 28/147 (19%), right 12/28 (43%)
+
+== start-combo4-p4-r1
+arithmetic by type (right; used the calculator; the right result among its results):
+   2-digit +         6/39 (15%)     used 14/39 (36%)    had it 14/39 (36%)
+   2-digit -         3/37 (8%)      used 9/37 (24%)     had it 7/37 (19%)
+   2-digit x         11/43 (26%)    used 18/43 (42%)    had it 18/43 (42%)
+   3-digit +         6/35 (17%)     used 13/35 (37%)    had it 12/35 (34%)
+   3-digit -         2/33 (6%)      used 9/33 (27%)     had it 6/33 (18%)
+   1-digit, 2 steps  6/13 (46%)     used 6/13 (46%)     had it 4/13 (31%)
+arithmetic outcomes: no call, wrong 126 · call, right answer 29 · first call right, then lost 25 · calls, never the right result 8 · first call right, only one call, answer still wrong 5 · no call, right 5 · a later call right, then lost 2
+arithmetic answers start with (times, right, used the calculator):
+    37   3   7  To find N minus
+    26   1   5  We can use the
+    24   3  15  To find the value
+    21   6  10  To find N times
+    14   0   1  The expression for the
+    13   7  12  The sum of the
+    11   0   1  We need to find
+    11   0   0  We can define a
+     6   1   1  The equation for the
+     4   1   2  The problem states that
+     3   1   2  N times N is
+     3   1   1  We can represent N
+     2   2   2  To find the sum
+     2   2   2  The expression for adding
+gsm8k_easy: calculator calls in 115/147 (78%), right 61/115 (53%) · raw <<...>> text in 0/147 (0%), right 0/0 · neither in 32/147 (22%), right 14/32 (44%)
+
+== start-combo4-p4-r2
+arithmetic by type (right; used the calculator; the right result among its results):
+   2-digit +         10/39 (26%)    used 31/39 (79%)    had it 27/39 (69%)
+   2-digit -         7/37 (19%)     used 23/37 (62%)    had it 22/37 (59%)
+   2-digit x         13/43 (30%)    used 38/43 (88%)    had it 36/43 (84%)
+   3-digit +         11/35 (31%)    used 32/35 (91%)    had it 31/35 (89%)
+   3-digit -         7/33 (21%)     used 18/33 (55%)    had it 18/33 (55%)
+   1-digit, 2 steps  1/13 (8%)      used 12/13 (92%)    had it 9/13 (69%)
+arithmetic outcomes: first call right, then lost 84 · call, right answer 47 · no call, wrong 44 · calls, never the right result 11 · a later call right, then lost 10 · no call, right 2 · first call right, only one call, answer still wrong 2
+arithmetic answers start with (times, right, used the calculator):
+    36   9  27  To find N minus
+    34  11  32  To find N times
+    28   9  27  We need to add
+    26  11  22  The expression that is
+    21   1   4  We can set up
+    11   2  10  To find the value
+     6   1   5  N minus N is
+     6   1   6  We know that N
+     5   1   3  N times N is
+     5   0   5  The expression for the
+     4   0   0  We can define a
+     2   0   1  The expression that represents
+     2   0   2  N plus N is
+     2   0   0  You can write a
+gsm8k_easy: calculator calls in 119/147 (81%), right 63/119 (53%) · raw <<...>> text in 0/147 (0%), right 0/0 · neither in 28/147 (19%), right 12/28 (43%)
+
+== start-combo4-wise-r1
+arithmetic by type (right; used the calculator; the right result among its results):
+   2-digit +         11/39 (28%)    used 30/39 (77%)    had it 29/39 (74%)
+   2-digit -         3/37 (8%)      used 10/37 (27%)    had it 8/37 (22%)
+   2-digit x         11/43 (26%)    used 35/43 (81%)    had it 34/43 (79%)
+   3-digit +         7/35 (20%)     used 32/35 (91%)    had it 29/35 (83%)
+   3-digit -         1/33 (3%)      used 7/33 (21%)     had it 7/33 (21%)
+   1-digit, 2 steps  3/13 (23%)     used 9/13 (69%)     had it 6/13 (46%)
+arithmetic outcomes: first call right, then lost 74 · no call, wrong 71 · call, right answer 30 · calls, never the right result 10 · a later call right, then lost 7 · no call, right 6 · first call right, only one call, answer still wrong 2
+arithmetic answers start with (times, right, used the calculator):
+    62  12  47  To find the value
+    50   3  13  To find N minus
+    32   8  26  To find N times
+    27   5  26  To find the sum
+     9   1   0  We can use the
+     4   1   4  The sum of the
+     3   1   3  N * N =
+     2   0   0  You can solve this
+     2   1   0  N times N is
+     2   1   2  N * N -
+     1   1   1  If we divide N
+     1   1   1  To find N plus
+     1   0   0  The product of N
+     1   0   0  The expression for the
+gsm8k_easy: calculator calls in 127/147 (86%), right 62/127 (49%) · raw <<...>> text in 0/147 (0%), right 0/0 · neither in 20/147 (14%), right 11/20 (55%)
+
+== start-combo4-wise-r2
+arithmetic by type (right; used the calculator; the right result among its results):
+   2-digit +         9/39 (23%)     used 38/39 (97%)    had it 36/39 (92%)
+   2-digit -         13/37 (35%)    used 35/37 (95%)    had it 32/37 (86%)
+   2-digit x         15/43 (35%)    used 42/43 (98%)    had it 42/43 (98%)
+   3-digit +         13/35 (37%)    used 33/35 (94%)    had it 30/35 (86%)
+   3-digit -         13/33 (39%)    used 30/33 (91%)    had it 30/33 (91%)
+   1-digit, 2 steps  3/13 (23%)     used 12/13 (92%)    had it 9/13 (69%)
+arithmetic outcomes: first call right, then lost 103 · call, right answer 66 · calls, never the right result 11 · no call, wrong 10 · first call right, only one call, answer still wrong 6 · a later call right, then lost 4
+arithmetic answers start with (times, right, used the calculator):
+    68  25  63  To find N minus
+    35  12  34  To find N times
+    35  12  34  To find the value
+    27   9  25  To find the sum
+     9   4   9  To find N plus
+     6   1   6  N times N is
+     6   0   6  N plus N is
+     2   1   2  N minus N is
+     2   0   2  N * N -
+     2   0   2  We need to find
+     1   0   1  N * N +
+     1   0   1  To find the difference
+     1   1   1  N * N is
+     1   0   1  We need to add
+gsm8k_easy: calculator calls in 131/147 (89%), right 75/131 (57%) · raw <<...>> text in 0/147 (0%), right 0/0 · neither in 16/147 (11%), right 8/16 (50%)

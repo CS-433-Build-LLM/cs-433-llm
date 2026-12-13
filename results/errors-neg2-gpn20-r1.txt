@@ -1,0 +1,29 @@
+== error analysis of sft:neg2-gpn20-r1: score 46.45 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 13 (14.3%), cut off at 512 tokens 12, median length 78 tokens
+   outcomes: a test failed (wrong result) 34 · exception: TypeError 16 · correct 13 · cut off at 512 tokens 12 · exception: IndexError 4 · syntax error 3 · exception: ValueError 3 · timeout 2 · exception: RecursionError 1 · exception: AttributeError 1 · exception: ZeroDivisionError 1 · no find_exponentio() defined 1
+code/python_math (200 problems): correct 156 (78.0%), cut off at 512 tokens 1, median length 129 tokens
+   outcomes: correct 156 · a test failed (wrong result) 43 · cut off at 512 tokens 1
+math/arithmetic (200 problems): correct 85 (42.5%), cut off at 512 tokens 43, median length 112 tokens
+   outcomes: correct 85 · wrong answer after '####' 77 · cut off before '####' 38
+   calculator: used in 132 of 200 problems (741 calls); correct when used 81/132, when not used 4/68; in 46 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 75 (51.0%), cut off at 512 tokens 3, median length 104 tokens
+   outcomes: correct 75 · wrong answer after '####' 69 · cut off before '####' 3
+   calculator: used in 121 of 147 problems (295 calls); correct when used 64/121, when not used 11/26; in 4 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def intersection_nested_lists(list1,list2):⏎     result = []⏎     for item in list1:⏎         if item in list2:⏎             result.append(item)⏎     return result⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def first_Digit(num):⏎         first_digit = int(str(num)[0])⏎         if (first_digit == num):⏎             return 0    ⏎         else:⏎             return int(num)[0]⏎             ⏎     return -1    ⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def replace_list(l1, l2):⏎     new_l1 = []⏎     new_l2 = []⏎     for i in range(len(l1)):⏎          … l2[i])⏎     new_l1 = new_l1[:] + new_l2[:]⏎     new_l2 = new_l2[:] + new_l1[:]⏎     return new_l1, new_l2⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def tuple_to_int(num1):⏎     result = int(num1)⏎     if (result > 0):⏎         return result⏎     else:⏎         return num1⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def find_Average_Of_Cube(n) : ⏎     sum = 0                                                         …                                                                                                               
+   code/mbpp_easy · exception: RecursionError: ```python⏎ import re⏎ def remove_uppercase(text): ⏎ 	res = re.sub(r'(?<!^)(.*)(?=[A-Z])', '', text) ⏎ 	return res ⏎ def remove_uppercase(text): ⏎ 	return remove_uppercase(text).lower()⏎ ```
+   code/mbpp_easy · exception: ValueError: ```python⏎ def find_tuples(test_list, k):⏎   res = [(x, y) for x, y in test_list if x % k == 0 and y % k == 0]⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def check_value(dict,values):⏎     result = all(v in d for v in values.values())⏎     if not result:⏎         return False⏎     return result == result[0]⏎ ```
+   code/mbpp_easy · exception: ZeroDivisionError: ```python⏎ def is_Sum_Of_Powers_Of_Two(num): ⏎     if (num == 0): ⏎         return True; ⏎     powers = [0] *  …         i += 1; ⏎         i += 1; ⏎     sum_Of_Powers = sum(powers) ⏎     return sum_Of_Powers % 2 == 1; ⏎ ```
+   code/mbpp_easy · timeout: ```python⏎ def check(num): ⏎     if (num < 0): ⏎         return False⏎     temp = num        ⏎     while (temp … mp = temp / 2⏎         if (temp == num): ⏎             return True⏎         temp = num ⏎     return False⏎ ```
+   code/mbpp_easy · no find_exponentio() defined: ```python⏎ def exponentiation(test_tup1, test_tup2):⏎   res = tuple(x ** 2 for x in test_tup1 + test_tup2)⏎   return (res) ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Grace wants to share some strawberry among 21 friends.⏎     If …  = 21 * 14⏎     john_strawberry = total_strawberry / 2⏎     result = john_strawberry⏎ ⏎     return result⏎ ```
+   code/python_math · cut off at 512 tokens: ```python⏎ def solution() -> int:⏎     """⏎     Ronald had some Press.⏎     Doreatha took 44 from him.⏎     No …    ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎    
+   math/arithmetic · wrong answer after '####' · reference 6693 · extracted 343: To find the value of 69 times 97, we need to multiply 69 by 97.⏎ We can do this by dividing 69 by 1 (the numbe … d by 1 is 69.⏎ So, 69 times 97 is 69 * 97 = 343.⏎ Therefore, 69 times 97 is 343.⏎ #### 343⏎ The answer is: 343
+   math/arithmetic · cut off before '####' · reference 143 · extracted 60: To find the sum of 83 and 60, we add 83 and 60 together.⏎ 83 + 60 = <|python_start|>83+60<|python_end|><|outpu … output_end|>143⏎ 83 + 60 = <|python_start|>83+60<|python_end|><|output_start|>143<|output_end|>143⏎ 83 + 60 = 
+   math/gsm8k_easy · wrong answer after '####' · reference 60 · extracted 2: James takes 10 minutes to read 3 pages of his book, so he reads 3/10 = 1/10 of a page per minute.⏎ If he reads … ames spends 1 + 1 = <|python_start|>1+1<|python_end|><|output_start|>2<|output_end|>2 minutes reading.⏎ #### 2
+   math/gsm8k_easy · cut off before '####' · reference 10 · extracted 5: The first venue charges a flat fee of $200, which is not possible since it's not possible for the cost to be i … 5⏎ Multiplying both sides by $5, we get:⏎ (number of guests) x $5 = ($200 - $5 x (number of guests)) / $5⏎ Sim

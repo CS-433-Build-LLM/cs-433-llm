@@ -1,0 +1,26 @@
+== error analysis of rl:mild2-mild2-w1311-r6-4e7: score 55.08 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 13 (14.3%), cut off at 512 tokens 6, median length 79 tokens
+   outcomes: a test failed (wrong result) 39 · syntax error 13 · correct 13 · exception: TypeError 12 · cut off at 512 tokens 6 · exception: IndexError 3 · exception: NameError 3 · exception: ValueError 1 · exception: KeyError 1
+code/python_math (200 problems): correct 158 (79.0%), cut off at 512 tokens 0, median length 127 tokens
+   outcomes: correct 158 · a test failed (wrong result) 39 · syntax error 3
+math/arithmetic (200 problems): correct 133 (66.5%), cut off at 512 tokens 11, median length 70 tokens
+   outcomes: correct 133 · wrong answer after '####' 59 · cut off before '####' 5 · no '####' marker 3
+   calculator: used in 175 of 200 problems (465 calls); correct when used 129/175, when not used 4/25; in 22 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 89 (60.5%), cut off at 512 tokens 0, median length 106 tokens
+   outcomes: correct 89 · wrong answer after '####' 58
+   calculator: used in 138 of 147 problems (315 calls); correct when used 86/138, when not used 3/9; in 5 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · syntax error: ```python⏎ import re⏎ def remove_splchar(text):⏎  for char in text:⏎  if char.isalnum():⏎     text = re.sub(r'[^a-zA-Z0-9]', '', text)⏎  return text⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def first_Digit(n) : ⏎                                                                              …                                                                                                               
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def replace_list(l1,l2):⏎     new_l1 = [x for x in l1 if x != l2]⏎     new_l2 = [x for x in l2 if x != l1]⏎     return new_l1 + new_l2⏎ ```
+   code/mbpp_easy · exception: ValueError: ```python⏎ def large_product(list1,list2,n):⏎     if len(list1) != len(list2):⏎         raise ValueError("The  … n list1[:n] for n in list2[:n]]⏎     else:⏎         return [int(x) for x in list1[n:] for n in list2[:n]]⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def insert_element(arr,l,o):⏎  n = len(arr)⏎  o = n - 1⏎  temp = []⏎  res = []⏎  for i in range(n): … r[i+1]⏎         arr[i+1] = o⏎         res.append(arr)⏎     else:⏎         res.append(arr)⏎     return res⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def Find_Min(arr):⏎     min = arr[0]⏎     i = 1⏎     while (i < len(arr)):⏎         if (arr[i] < ar … = arr[i]⏎             i += 1⏎         else:⏎             min = arr[i]⏎             i += 1⏎     return min⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def count_integer(nums):⏎     count = 0⏎     for num in nums:⏎         if numisdigit():⏎             count += 1⏎     return count⏎ ```
+   code/mbpp_easy · exception: KeyError: ```python⏎ def merge_dictionaries_three(dict1,dict2,dict3):⏎   merged_dict = dict((dict1["R"], dict2["B"], dict3["P"]))⏎   return merged_dict⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Elizabeth has 102 Marbles.⏎     Johnny gave him 36 more.⏎      … fference = marbles_elizabeth - marbles_johnny⏎     ⏎     result = marbles_difference⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Kimberly had 18 quince.⏎     Kimberly giveed him some more.⏎   …    Moved =OK -Created⏎         returnMoved⏎     ⏎     result = count_quince(180, 18)⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 450 · extracted 30: To find 30 times 15, we need to multiply 15 by 30.⏎ 30 times 15 is equal to 450.⏎ So, 30 times 15 is equal to  … rt|>450/15<|python_end|><|output_start|>30.0<|output_end|>30.⏎ Therefore, 30 times 15 is equal to 30.⏎ #### 30
+   math/arithmetic · cut off before '####' · reference -51 · extracted 95: To find the value of 44, we need to subtract 95 from 44.⏎ 44 - 95 = <|python_start|>44-95<|python_end|><|outpu …                                                                                                               
+   math/arithmetic · no '####' marker · reference 3168 · extracted 88: To find the value of 36 times 88, we can multiply 88 by 36.⏎ ⏎ Here is the implementation:⏎ ⏎ ```python⏎ def m … hich shifts it to the right by `i` places.⏎ - Finally, it returns the value of `result`, which is 36 times 88.
+   math/gsm8k_easy · wrong answer after '####' · reference 60 · extracted 28: James takes 10 minutes to read 3 pages of his book, so he reads 3/3 = <|python_start|>3/3<|python_end|><|outpu … l of 10 + 18 = <|python_start|>10+18<|python_end|><|output_start|>28<|output_end|>28 minutes reading.⏎ #### 28

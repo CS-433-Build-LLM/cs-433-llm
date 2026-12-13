@@ -1,0 +1,31 @@
+== error analysis of rl:rl-pilot-1: score 17.35 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 3 (3.3%), cut off at 512 tokens 0, median length 51 tokens
+   outcomes: a test failed (wrong result) 53 · exception: TypeError 17 · syntax error 13 · correct 3 · exception: NameError 2 · exception: RecursionError 1 · exception: IndexError 1 · no sumofFactors() defined 1
+code/python_math (200 problems): correct 71 (35.5%), cut off at 512 tokens 2, median length 107 tokens
+   outcomes: a test failed (wrong result) 124 · correct 71 · cut off at 512 tokens 2 · syntax error 1 · exception: NameError 1 · exception: AttributeError 1
+math/arithmetic (200 problems): correct 19 (9.5%), cut off at 512 tokens 7, median length 46 tokens
+   outcomes: no '####' marker 168 · correct 19 · cut off before '####' 7 · wrong answer after '####' 6
+   calculator: used in 34 of 200 problems (48 calls); correct when used 14/34, when not used 5/166; in 6 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 31 (21.1%), cut off at 512 tokens 3, median length 73 tokens
+   outcomes: wrong answer after '####' 111 · correct 31 · no '####' marker 2 · cut off before '####' 2 · cut off, no number 1
+   calculator: used in 143 of 147 problems (321 calls); correct when used 30/143, when not used 1/4; in 4 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · syntax error: ```python⏎ def intersection_nested_lists(list1,list2):⏎     result = [[x for x in list1 if not all(x in list2 for not in list1)]⏎     return result⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def first_Digit(n) :  ⏎     if (n < 10) :  ⏎         return 1⏎     elif (n <= 11) :  ⏎         return n ⏎     else : ⏎         return first_Digit ⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def replace_list(lst1,lst2):⏎     return list(replace_list(lst1, lst2))⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def large_product(list1,list2):⏎     result = large_product(list1, list2)⏎     return result⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def smallest_num(list):  ⏎     res = 1⏎     for i in list: ⏎         if list[i] <= 1: ⏎             res = i + 1⏎     return res ⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ import math⏎ def volume_cube(side):⏎   volume = cube(side)⏎   return volume⏎ ```
+   code/mbpp_easy · no sumofFactors() defined: ```python⏎ def factors(n) :  ⏎     factors = [n] ⏎     for i in range(2, n + 1) :  ⏎         if (i % 2 == 0) : ⏎             factors[i] = factors[i + 1] ⏎     return 26 ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     '''⏎     Bonnie had some raspberry.⏎     Vanessa took 18 from him.⏎     … rry = 80⏎     Bonnie_raspberry = initial_raspberry * 18⏎     result = Bonnie_raspberry⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     '''⏎     Renee had some Biscuit.⏎     Helen took 20 from him.⏎     Now  … '⏎     total_ Biscuit = 20⏎     Eugene_initial = 49⏎     ⏎     result = Eugene_initial⏎     return result⏎ ```
+   code/python_math · exception: NameError: ```python⏎ def solution() -> int:⏎     '''⏎     Manuel had 174 kiwi.⏎     Daria gripped some kiwi.⏎     Now Ma … did Daria grippeds?⏎     '''⏎     kiwi = 174⏎     kiwi = kiwis - 96⏎     result = kiwi⏎     return result⏎ ```
+   code/python_math · cut off at 512 tokens: ```python⏎ def solution() -> int:⏎     '''⏎     Laurence had some watermelon.⏎     Joann gave him 3 more.⏎     … ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎ 
+   code/python_math · exception: AttributeError: ```python⏎ def solution() -> int:⏎     '''⏎     Stanley had 279 Beg.⏎     Susan grabbed some Beg.⏎     Now Sta … y did Susan grabbeds?⏎     '''⏎     Beg = 53⏎     Beg.now = 53 - 279⏎     result = Beg⏎     return result⏎ ```
+   math/arithmetic · no '####' marker · reference 3330 · extracted 3: To find 90 times 37, we can start by dividing 90 by 37, which gives us 9. This means 90 ÷ 37 = 3. Therefore, 90 times 37 equals 3.
+   math/arithmetic · cut off before '####' · reference 148 · extracted 762: To find the sum of the two numbers, we can use the formula for the sum of an arithmetic series: ⏎ ⏎ (a + b) +  … 62 + 762 = 762 + 762 = 762 + 762 = 762 + 762 = 762 + 762 = 762 + 762 = 762 + 762 = 762 + 762 = 762 + 762 = 762
+   math/arithmetic · wrong answer after '####' · reference 7410 · extracted 1482: 78 times 95 equals <|python_start|>78*95<|python_end|><|output_start|>7410<|output_end|>7410.⏎ You can also ex … 0 divided by 5 equals <|python_start|>7410/5<|python_end|><|output_start|>1482.0<|output_end|>1482.⏎ #### 1482
+   math/gsm8k_easy · wrong answer after '####' · reference 12 · extracted 11: The bin has 16 x 0.03 = $<|python_start|>16*0.03<|python_end|><|output_start|>0.48<|output_end|>0.48 left.⏎ Da … start|>12-0.48<|python_end|><|output_start|>11.52<|output_end|>11.52 left after paying for the bolts.⏎ #### 11
+   math/gsm8k_easy · no '####' marker · reference 9 · extracted 18: To find the minimum number of points she must score on the third test, we need to find the points that Jane mu … <|output_start|>18<|output_end|>18 points⏎ ⏎ So, Jane must score 18 points on the third test to pass the test.
+   math/gsm8k_easy · cut off before '####' · reference 3 · extracted 10.0:  management percentage of 50 employees is 20/100 * 50 employees = <|python_start|>20/100*50<|python_end|><|out …                                                                                                               
+   math/gsm8k_easy · cut off, no number · reference 25 · extracted None: Heather's razor's razor's razor's razor's razor's razor's razor's razor's razor's razor's razor's razor's razo …  razor's razor's razor's razor's razor's razor's razor's razor's razor's razor's razor's razor's razor's razor

@@ -1,0 +1,25 @@
+== error analysis of sft:mild2-w1311-r9: score 43.39 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 13 (14.3%), cut off at 512 tokens 7, median length 86 tokens
+   outcomes: a test failed (wrong result) 45 · correct 13 · exception: TypeError 13 · cut off at 512 tokens 7 · syntax error 4 · exception: NameError 4 · exception: IndexError 2 · exception: AttributeError 2 · exception: ValueError 1
+code/python_math (200 problems): correct 152 (76.0%), cut off at 512 tokens 0, median length 131 tokens
+   outcomes: correct 152 · a test failed (wrong result) 48
+math/arithmetic (200 problems): correct 74 (37.0%), cut off at 512 tokens 64, median length 111 tokens
+   outcomes: correct 74 · wrong answer after '####' 68 · cut off before '####' 58
+   calculator: used in 141 of 200 problems (1066 calls); correct when used 71/141, when not used 3/59; in 60 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 68 (46.3%), cut off at 512 tokens 3, median length 107 tokens
+   outcomes: wrong answer after '####' 76 · correct 68 · cut off before '####' 3
+   calculator: used in 122 of 147 problems (319 calls); correct when used 58/122, when not used 10/25; in 9 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ import re⏎ def remove_splchar(text):⏎  for char in re.split('[^\w\s]', text):⏎     if not char.isalnum():⏎         return text⏎     return ''.join(char for char in text if char != '\\')⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def dif_Square(n) : ⏎     mat = [] ⏎     for i in range(1, n + 1) : ⏎         for j in range(i + 1, …           mat[i] = mat[j] - 1⏎     if mat == n : ⏎         return True⏎     else : ⏎         return False⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def pos_count([1,-2,3,-4]) : ⏎     count = 0⏎     for i in range(1,len([1,-2,3,-4]) + 1) : ⏎         if (i > 0 and i % i != 0) : ⏎             count += 1⏎     return count ⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def large_product(nums1, nums2,a,b):⏎     large_products = []⏎     for x in nums1:⏎         large_p … ducts.append(x * a)⏎     for x in nums2:⏎         large_products.append(x * b)⏎     return large_products⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def move_first(num_list):⏎     a = [0] * num_list[0]⏎     b = [0] * num_list[1]⏎     c = [0] * num_ …           f[i] = num_list[j]⏎             g[i] = num_list[j]⏎             h[i] = num_list[j]⏎             i +=
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def check_tuplex(tuplex,value): ⏎     tuplex = tuplex.split(value) ⏎     return any(map(lambda x: x == value, tuplex))⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def count_odd(list1):⏎     first_odd = next((el for el in list1 if el%2==0),-1)⏎     last_odd = next((el for el in list1 if el%2!=0),-1)⏎     count = last_oddcount(list1)⏎     return count⏎ ```
+   code/mbpp_easy · exception: ValueError: ```python⏎ def find_tuples(test_list, K):⏎   res = [(key, value) for key, value in test_list if key % K == 0]⏎   return (res) ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Elizabeth has 102 Marbles.⏎     Johnny gave him 36 more.⏎      …     marbles_increase = marbles_after - marbles_before⏎     result = marbles_increase⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 450 · extracted 202500: To find 30 times 15, we need to multiply 15 by 30.⏎ 30 * 15 = <|python_start|>30*15<|python_end|><|output_star … 00⏎ 13500 * 15 = <|python_start|>13500*15<|python_end|><|output_start|>202500<|output_end|>202500⏎ #### 202500
+   math/arithmetic · cut off before '####' · reference 6693 · extracted 97: To find the value of 69 times 97, we need to multiply 69 by 97.⏎ 69 * 97 = <|python_start|>69*97<|python_end|> … tput_end|>6693⏎ 69 * 97 = <|python_start|>69*97<|python_end|><|output_start|>6693<|output_end|>6693⏎ 69 * 97 =
+   math/gsm8k_easy · wrong answer after '####' · reference 60 · extracted 19: James takes 10 minutes to read 3 pages of his book, so he reads 3/10 = 1/10 of a page per minute.⏎ He reads 18 … he spends 10 minutes reading.⏎ In total, James spends 9 + 10 = 19 minutes reading.⏎ #### 19⏎ The answer is: 19
+   math/gsm8k_easy · cut off before '####' · reference 28 · extracted 12: Let's assign variables to each person's number of books.⏎ Let A represent the number of books that Anne has.⏎  … e A = F - 12.⏎ Substituting A = A + 25 into the equation A = F - 12, we have A = F - 12.⏎ Substituting A = A +

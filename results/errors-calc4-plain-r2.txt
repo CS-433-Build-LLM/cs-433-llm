@@ -1,0 +1,31 @@
+== error analysis of sft:calc4-plain-r2: score 41.87 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 5 (5.5%), cut off at 512 tokens 9, median length 76 tokens
+   outcomes: a test failed (wrong result) 35 · exception: TypeError 20 · syntax error 9 · cut off at 512 tokens 9 · correct 5 · exception: UnboundLocalError 3 · exception: NameError 3 · exception: RecursionError 2 · exception: IndexError 1 · no all_unique() defined 1 · exception: re.error 1 · exception: ZeroDivisionError 1 · exception: AttributeError 1
+code/python_math (200 problems): correct 153 (76.5%), cut off at 512 tokens 1, median length 132 tokens
+   outcomes: correct 153 · a test failed (wrong result) 44 · exception: NameError 1 · syntax error 1 · cut off at 512 tokens 1
+math/arithmetic (200 problems): correct 73 (36.5%), cut off at 512 tokens 26, median length 94 tokens
+   outcomes: wrong answer after '####' 103 · correct 73 · cut off before '####' 24
+   calculator: used in 154 of 200 problems (352 calls); correct when used 72/154, when not used 1/46; in 51 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 72 (49.0%), cut off at 512 tokens 0, median length 108 tokens
+   outcomes: wrong answer after '####' 75 · correct 72
+   calculator: used in 145 of 147 problems (355 calls); correct when used 72/145, when not used 0/2; in 12 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · syntax error: ```python⏎ import re⏎ def remove_splchar(text):⏎  list = re.sub('\s+', '',text)⏎  remove_splchar = list[-1] for i in list]⏎  return remove_splchar⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def intersection_nested_lists(list1,list2,list3):⏎     result = []⏎     for l in list1 and l in list2:⏎         result.append(l)⏎     return result⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def first_Digit(n) :  ⏎     fact = 1⏎     for i in range(2,n + 1) : ⏎         fact = fact * 10⏎     … while(fact >= 10) : ⏎         fact = fact - 10⏎     while(fact >= 10) : ⏎         fact = fact - 10⏎     while(
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def replace_list(list1,list2):⏎     result = []⏎     for x in list1:⏎         result.append(x)⏎     return result ⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def find_Average_Of_Cube(n): ⏎     side = [0] * (n + 1) ⏎     cube = [0] * (side[0] + 1) ⏎     for  …  in range(1,n + 1): ⏎         cube[i] = cube[i - 1] ⏎         cube[i] = cube[i - 2] ⏎     return cube[n] ⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def smallest_num(list1):⏎     min = min(list1[0] for list1 in list1)⏎     for i in list1:⏎         if i < min:⏎             min = i⏎     return min⏎ ```
+   code/mbpp_easy · no all_unique() defined: ```python⏎ def res_unique(nums):⏎     res = list(map(eambur, nums))⏎     return (res) ⏎ ```
+   code/mbpp_easy · exception: re.error: ```python⏎ import re ⏎ def remove_uppercase(string):⏎     temp = re.sub('[A-Z][^A-Z]', r'\1 \2', string)⏎     if temp.isupper():⏎         return '$'⏎     else:⏎         return '$'⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def check_tuplex(test_tuplex,value):⏎   res = check_tuplex(value, test_tuplex)⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def filter_oddnumbers(nums):⏎     oddnumbers = [f1 for f in nums if num%2!=0]⏎     for x in oddnumbers:⏎         if x % 2!=0:⏎             oddnumbers.append(x)⏎     return oddnumbers⏎ ```
+   code/mbpp_easy · exception: ZeroDivisionError: ```python⏎ def sum_even_and_even_index(even_nums):⏎     even_sum = 0⏎     for i in range(len(even_nums)):⏎     … m % i == 0:⏎             even_sum += i⏎         else:⏎             even_sum += i + 2⏎     return even_sum⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def multiple_to_single(num):⏎         if num.is_integer():⏎             return num⏎         else:⏎             return multiple_to_single(num) + multiple_to_single(num - 1)⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Curtis had 211 cherry.⏎     George get hold of some cherry.⏎   …  211⏎     cherry_george = 65⏎     ⏎     result = cherry_george - cherry_curtis⏎     ⏎ ⏎     return result⏎ ```
+   code/python_math · exception: NameError: ```python⏎ def solution() -> int:⏎     """⏎     Eugene had some Biscuit.⏎     Helen took 20 from him.⏎     Now … tial = Biscuit_final + Biscuit_Helen_took⏎     ⏎     result = Biscuit_Eugene_initial⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Linda had 25 orange.⏎     Regina accorded him some more.⏎      …  regina_ accorded = linda_final - linda_initial⏎     ⏎     result = regina_ accorded⏎ ⏎     return result⏎ ```
+   code/python_math · cut off at 512 tokens: ```python⏎ def solution() -> int:⏎     """⏎     Mignon had some Beg.⏎     James gave him 4 more.⏎     Now Mign … ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎ 
+   math/arithmetic · wrong answer after '####' · reference 143 · extracted 66: 83 plus 60 is equal to 83 plus 60.⏎ To find 83 plus 60, we can add 83 to 60.⏎ 83 plus 60 is equal to 60 + 83.⏎ …  66, we can multiply 66 by 1.⏎ 66 * 1 = 66.⏎ Therefore, 83 plus 60 is equal to 66.⏎ #### 66⏎ The answer is: 66
+   math/arithmetic · cut off before '####' · reference 882 · extracted 484: 484 plus 398 is 484 plus 398.⏎ To find 484 plus 398, we can add 484 to 398.⏎ 484 plus 398 is 484 plus 398.⏎ 48 … s 398 is 484 plus 398.⏎ 484 plus 398 is 484 plus 398.⏎ 484 plus 398 is 484 plus 398.⏎ 484 plus 398 is 484 plus
+   math/gsm8k_easy · wrong answer after '####' · reference 28 · extracted 49: Let's start by finding the number of books that Anne has. If Anne has 12 fewer books than Fawn, then Anne has  … then Sofie has 24 + 25 = <|python_start|>24+25<|python_end|><|output_start|>49<|output_end|>49 books.⏎ #### 49

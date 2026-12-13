@@ -1,0 +1,30 @@
+== error analysis of sft:wise1-wise-r2: score 43.11 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 2 (2.2%), cut off at 512 tokens 11, median length 83 tokens
+   outcomes: a test failed (wrong result) 32 · exception: TypeError 22 · cut off at 512 tokens 11 · syntax error 6 · exception: NameError 5 · exception: IndexError 3 · timeout 2 · correct 2 · exception: RecursionError 2 · exception: AttributeError 2 · exception: ValueError 1 · exception: re.error 1 · exception: UnboundLocalError 1 · exception: MemoryError 1
+code/python_math (200 problems): correct 168 (84.0%), cut off at 512 tokens 0, median length 129 tokens
+   outcomes: correct 168 · a test failed (wrong result) 31 · exception: NameError 1
+math/arithmetic (200 problems): correct 65 (32.5%), cut off at 512 tokens 16, median length 91 tokens
+   outcomes: wrong answer after '####' 123 · correct 65 · cut off before '####' 12
+   calculator: used in 160 of 200 problems (444 calls); correct when used 62/160, when not used 3/40; in 56 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 79 (53.7%), cut off at 512 tokens 0, median length 103 tokens
+   outcomes: correct 79 · wrong answer after '####' 68
+   calculator: used in 111 of 147 problems (263 calls); correct when used 63/111, when not used 16/36; in 5 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · syntax error: ```python⏎ def remove_splchar(string):⏎     for char in string:⏎         if char == 'A':⏎             return 'A';⏎         else:⏎             return('A') ⏎     ⏎     return '''⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def intersection_nested_lists(list1,list2):⏎     result = list1[list2]⏎     return result⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def first_Digit(n) : ⏎     if (n % 10 == 0) : ⏎         return 0; ⏎     fac = 1; ⏎     for i in range(1,n + 1) : ⏎         fac = (fac * i) % 100; ⏎     return (fac) ⏎ ```
+   code/mbpp_easy · timeout: ```python⏎ def dif_Square(n) : ⏎     if (n < 0) : ⏎         return False⏎     x = 0; y = 0; ⏎     while (x**2  …  ((x**2 + y**2) == n) : ⏎             return True⏎         x = x + 1⏎         y = y + 1⏎     return False⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def kth_element(arr,n):⏎                                                                            …                                                                                                               
+   code/mbpp_easy · exception: IndexError: ```python⏎ def smallest_num(list): ⏎     smallest = [0 for i in list] ⏎     for i in list: ⏎         if i <= 0 …  ⏎             smallest[i] = 0; ⏎         else: ⏎             smallest[i] = i; ⏎     return smallest[1]; ⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def remove_uppercase(test_str):⏎   res = 'cstyoravoitshos'⏎   for idx in range(0, len(test_str)):⏎  … r[idx].isupper():⏎       res = cstyoravoitshos⏎     else:⏎       res = 'cstyoravoitshos'⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def cube_Sum(n) : ⏎     sum = 0; ⏎     for i in range(1,n + 1) : ⏎         sum = sum + (2 * i)  ⏎     return sum; ⏎ def cube_Sum(n) : ⏎     sum = cube_Sum(n) ⏎     return sum; ⏎ ```
+   code/mbpp_easy · exception: ValueError: ```python⏎ from collections import defaultdict⏎ def freq_element(list1):⏎     return dict()⏎     ⏎ def freq_element(list1):⏎     return(dict(list1))⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ import re⏎ def split_lowerstring(str):⏎     lowercase_letters = re.findall('\b', str)⏎     higherca … _letters_in_lowercase = round(highercase_letters_in_lowercase)⏎     return lowercase_letters_in_lowercase⏎ ```
+   code/mbpp_easy · exception: re.error: ```python⏎ import re⏎ def find_char(text):⏎   for char in re.finditer(r"\d{4}\b{1,2}\b{1,2}", text):⏎     return (re.finditer(r"\d{4}\b{1,2}\b{1,2}", text))⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def power(x,y): ⏎     if x > y: ⏎         return x; ⏎     power = power(x,y) ⏎     return power; ⏎ ```
+   code/mbpp_easy · exception: MemoryError: ```python⏎ def sum_negativenum(nums):⏎     if nums.count(nums)>0:⏎         return 0⏎     negative_nums = [num  … ⏎         if nums[0] < nums[1]:⏎             negative_nums.append(num)⏎     return sum(negativenum(nums))⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Curtis had 211 cherry.⏎     George get hold of some cherry.⏎   … ry_got_ofs = George_cherry - Curtis_cherry⏎     ⏎     result = George_cherry_got_ofs⏎ ⏎     return result⏎ ```
+   code/python_math · exception: NameError: ```python⏎ def solution() -> int:⏎     """⏎     Lauren had some orange.⏎     Michele gave him 2 more.⏎     Now …  ⏎     orange_before = orange_now - orange_mheight⏎     ⏎     result = orange_before⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 450 · extracted 3900: If we want to find 30 times 15, we need to multiply 30 by 15.⏎ 30 times 15 is equal to 450.⏎ So, we need to mu … imes 15, we need to multiply 1350 by 30.⏎ 1350 x 30 = 3900.⏎ So, we have 3900.⏎ #### 3900⏎ The answer is: 3900
+   math/arithmetic · cut off before '####' · reference 1479 · extracted 17: To find 87 times 17, we need to multiply 87 by 17.⏎ 87 x 17 = 87 x 17⏎ 87 x 17 = 87 x 17⏎ 87 x 17 = 87 x 17⏎ 8 …  x 17 = 87 x 17⏎ 87 x 17 = 87 x 17⏎ 87 x 17 = 87 x 17⏎ 87 x 17 = 87 x 17⏎ 87 x 17 = 87 x 17⏎ 87 x 17 = 87 x 17
+   math/gsm8k_easy · wrong answer after '####' · reference 12 · extracted 11: David wants to buy 16 bolts at $0.03 each, so the total cost of the bolts is 16 * $0.03 = $1.⏎ David has $12.4 … $12.48 - $1 = $11 left.⏎ Therefore, David has $11 left after paying for the bolts.⏎ #### 11⏎ The answer is: 11

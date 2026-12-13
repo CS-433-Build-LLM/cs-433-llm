@@ -1,0 +1,27 @@
+== error analysis of sft:soup3-t4-r2: score 44.98 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 15 (16.5%), cut off at 512 tokens 4, median length 75 tokens
+   outcomes: a test failed (wrong result) 45 · correct 15 · exception: TypeError 14 · exception: IndexError 4 · cut off at 512 tokens 3 · syntax error 3 · exception: NameError 2 · exception: AttributeError 2 · exception: RecursionError 2 · no multiply_num() defined 1
+code/python_math (200 problems): correct 151 (75.5%), cut off at 512 tokens 0, median length 129 tokens
+   outcomes: correct 151 · a test failed (wrong result) 49
+math/arithmetic (200 problems): correct 67 (33.5%), cut off at 512 tokens 85, median length 138 tokens
+   outcomes: cut off before '####' 74 · correct 67 · wrong answer after '####' 57 · no '####' marker 2
+   calculator: used in 188 of 200 problems (2068 calls); correct when used 67/188, when not used 0/12; in 116 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 80 (54.4%), cut off at 512 tokens 4, median length 103 tokens
+   outcomes: correct 80 · wrong answer after '####' 63 · cut off before '####' 4
+   calculator: used in 129 of 147 problems (347 calls); correct when used 73/129, when not used 7/18; in 7 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def intersection_nested_lists(list1,list2):⏎     result = []⏎     for item in list1:⏎         if is … intersection_nested_lists(item,list2))⏎         else:⏎             result.append(item)⏎     return result⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def first_Digit(n): ⏎     temp = [] ⏎     for i in range(0,n): ⏎         temp.append(i)             …                                                                                                               
+   code/mbpp_easy · exception: IndexError: ```python⏎ def replace_list(l1, l2):⏎     res1 = [l1[i] for i in l2]⏎     return res1⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def tuple_to_int(test_tup):⏎   res = int(test_tup, 2)⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def check_type(test_tup):⏎   res = all(type(ele) == type(idx) for ele in test_tup)⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def find_tuples(test_list, K):⏎   res = [(ele, ele) for ele in test_list if ele.divisible(K)]⏎   return (res) ⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def sum_series(n): ⏎ 	sum = 0⏎ 	i = 0⏎ 	while (i <= n): ⏎ 		sum += i ⏎ 		i += 1⏎ 		if (i == 0): ⏎ 	 … le (i <= n): ⏎ 			sum += i ⏎ 			i += 1⏎ 			if (i == 0): ⏎ 			sum = 0⏎ 			sum += 1⏎ 			i += 1⏎ 	return sum⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def hexagonal_num(n): ⏎ 	if (n == 0): ⏎ 		return 0⏎ 	return (hexagonal_num(n - 1) + 1) ⏎ def hexagonal_num(n): ⏎ 	if (n == 1): ⏎ 		return 6⏎ 	return (hexagonal_num(n - 2) + 1) ⏎ ```
+   code/mbpp_easy · no multiply_num() defined: ```python⏎ import math⏎ ⏎ def math_isclose(nums, rel_tol=0.001):⏎     return math.isclose(nums, rel_tol=rel_tol)⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Richard had 292 Flower.⏎     Erica clasped some Flower.⏎     N … 0⏎     Erica_clasped = Erica_original - Richard_original⏎     result = Erica_clasped⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 450 · extracted 6750: To find 30 times 15, we can multiply 15 by 30.⏎ 15 * 30 = <|python_start|>15*30<|python_end|><|output_start|>4 … put_end|>450⏎ 450 * 15 = <|python_start|>450*15<|python_end|><|output_start|>6750<|output_end|>6750⏎ #### 6750
+   math/arithmetic · cut off before '####' · reference 6693 · extracted 69: To find the value of 69, we need to multiply 69 by 97.⏎ 69 * 97 = <|python_start|>69*97<|python_end|><|output_ … * 97 = <|python_start|>69*97<|python_end|><|output_start|>6693<|output_end|>6693⏎ 69 * 97 = <|python_start|>69
+   math/arithmetic · no '####' marker · reference 56 · extracted 112: You can define a function called `0plus56` that takes an integer `n` as input and returns the result of adding … nd operand to the first operand. In this case, `n` is 56 and the result is the sum of 56 and 56, which is 112.
+   math/gsm8k_easy · wrong answer after '####' · reference 60 · extracted 180: James reads 3 pages of his book in 10 minutes, so he reads 3/10 = 1/10 of a page per minute.⏎ He reads 18 page … 0 = <|python_start|>18/(1/10)<|python_end|><|output_start|>180.0<|output_end|>180.0 minutes reading.⏎ #### 180
+   math/gsm8k_easy · cut off before '####' · reference 25 · extracted 0: The cost of one pack of razors is $4.00, and they are on sale for buy one get one free, so for 2 packs, she wi … on_end|><|output_start|>0<|output_end|>0.00.⏎ The cost of 2 packs of razors is $0.00 x 2 = $<|python_start|>0*

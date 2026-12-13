@@ -1,0 +1,297 @@
+
+== start-wise1-half-r1
+arithmetic by type (right; used the calculator; the right result among its results):
+   2-digit +         10/39 (26%)    used 25/39 (64%)    had it 21/39 (54%)
+   2-digit -         4/37 (11%)     used 26/37 (70%)    had it 7/37 (19%)
+   2-digit x         12/43 (28%)    used 30/43 (70%)    had it 17/43 (40%)
+   3-digit +         10/35 (29%)    used 22/35 (63%)    had it 20/35 (57%)
+   3-digit -         2/33 (6%)      used 23/33 (70%)    had it 2/33 (6%)
+   1-digit, 2 steps  2/13 (15%)     used 5/13 (38%)     had it 1/13 (8%)
+arithmetic outcomes: no call, wrong 66 · calls, never the right result 63 · call, right answer 37 · first call right, then lost 27 · no call, right 3 · first call right, only one call, answer still wrong 3 · a later call right, then lost 1
+arithmetic answers start with (times, right, used the calculator):
+   100  25  59  To find the value
+    70   9  52  To find the number
+    18   3  14  To find the sum,
+     5   3   1  If we know that
+     3   0   3  To find the sum
+     1   0   1  If we add N
+     1   0   1  If we add the
+     1   0   0  The answer is: N
+     1   0   0  If we need to
+gsm8k_easy: calculator calls in 118/147 (80%), right 53/118 (45%) · raw <<...>> text in 0/147 (0%), right 0/0 · neither in 29/147 (20%), right 7/29 (24%)
+
+== start-wise1-m2opencw1-r1
+arithmetic by type (right; used the calculator; the right result among its results):
+   2-digit +         14/39 (36%)    used 29/39 (74%)    had it 25/39 (64%)
+   2-digit -         9/37 (24%)     used 29/37 (78%)    had it 17/37 (46%)
+   2-digit x         28/43 (65%)    used 40/43 (93%)    had it 39/43 (91%)
+   3-digit +         16/35 (46%)    used 31/35 (89%)    had it 30/35 (86%)
+   3-digit -         3/33 (9%)      used 29/33 (88%)    had it 6/33 (18%)
+   1-digit, 2 steps  2/13 (15%)     used 12/13 (92%)    had it 2/13 (15%)
+arithmetic outcomes: call, right answer 68 · calls, never the right result 51 · first call right, then lost 47 · no call, wrong 26 · no call, right 4 · first call right, only one call, answer still wrong 4
+arithmetic answers start with (times, right, used the calculator):
+   110  38  99  To find the value
+    48  24  46  To find the sum
+    12   2   5  We need to find
+    10   2   8  If we multiply N
+     4   0   4  To find the total
+     4   1   3  We know that the
+     3   0   2  First, we need to
+     3   1   1  We know that N
+     2   1   0  The equation for the
+     1   1   1  N * N *
+     1   0   0  If we add N
+     1   1   0  If we want to
+     1   1   1  N minus N is
+gsm8k_easy: calculator calls in 130/147 (88%), right 68/130 (52%) · raw <<...>> text in 0/147 (0%), right 0/0 · neither in 17/147 (12%), right 6/17 (35%)
+
+== start-wise1-m2opencw1-r2
+arithmetic by type (right; used the calculator; the right result among its results):
+   2-digit +         9/39 (23%)     used 35/39 (90%)    had it 34/39 (87%)
+   2-digit -         6/37 (16%)     used 25/37 (68%)    had it 7/37 (19%)
+   2-digit x         18/43 (42%)    used 29/43 (67%)    had it 26/43 (60%)
+   3-digit +         6/35 (17%)     used 34/35 (97%)    had it 31/35 (89%)
+   3-digit -         7/33 (21%)     used 27/33 (82%)    had it 12/33 (36%)
+   1-digit, 2 steps  3/13 (23%)     used 9/13 (69%)     had it 4/13 (31%)
+arithmetic outcomes: first call right, then lost 61 · calls, never the right result 45 · call, right answer 44 · no call, wrong 36 · first call right, only one call, answer still wrong 5 · no call, right 5 · a later call right, then lost 4
+arithmetic answers start with (times, right, used the calculator):
+    77  11  67  First, we need to
+    39  12  26  If we want to
+    29   9  23  The value of N
+    16   7  13  To find N times
+     9   0   7  To find N minus
+     8   3   8  The total number of
+     4   1   2  If N * N
+     3   2   3  The sum of the
+     3   1   3  If we add N
+     2   0   0  The number of times
+     2   0   2  To find the value
+     2   0   2  The product of N
+     1   1   1  The total of the
+     1   0   0  The equation is already
+gsm8k_easy: calculator calls in 120/147 (82%), right 64/120 (53%) · raw <<...>> text in 0/147 (0%), right 0/0 · neither in 27/147 (18%), right 11/27 (41%)
+
+== start-wise1-wise-r1
+arithmetic by type (right; used the calculator; the right result among its results):
+   2-digit +         12/39 (31%)    used 36/39 (92%)    had it 36/39 (92%)
+   2-digit -         3/37 (8%)      used 33/37 (89%)    had it 10/37 (27%)
+   2-digit x         25/43 (58%)    used 37/43 (86%)    had it 36/43 (84%)
+   3-digit +         14/35 (40%)    used 34/35 (97%)    had it 33/35 (94%)
+   3-digit -         5/33 (15%)     used 32/33 (97%)    had it 9/33 (27%)
+   1-digit, 2 steps  3/13 (23%)     used 10/13 (77%)    had it 4/13 (31%)
+arithmetic outcomes: first call right, then lost 60 · call, right answer 59 · calls, never the right result 53 · no call, wrong 15 · a later call right, then lost 7 · first call right, only one call, answer still wrong 3 · no call, right 3
+arithmetic answers start with (times, right, used the calculator):
+   127  42 117  To find the value
+    51  14  51  To find the sum
+     7   2   6  To find the sum,
+     5   1   4  If we multiply N
+     3   0   0  We know that the
+     2   0   2  First, we need to
+     2   2   0  If we want to
+     1   1   1  N * N *
+     1   0   0  N * N is
+     1   0   1  If we add the
+gsm8k_easy: calculator calls in 117/147 (80%), right 69/117 (59%) · raw <<...>> text in 0/147 (0%), right 0/0 · neither in 30/147 (20%), right 14/30 (47%)
+
+== start-wise1-wise-r2
+arithmetic by type (right; used the calculator; the right result among its results):
+   2-digit +         11/39 (28%)    used 36/39 (92%)    had it 32/39 (82%)
+   2-digit -         2/37 (5%)      used 25/37 (68%)    had it 6/37 (16%)
+   2-digit x         30/43 (70%)    used 34/43 (79%)    had it 33/43 (77%)
+   3-digit +         14/35 (40%)    used 34/35 (97%)    had it 33/35 (94%)
+   3-digit -         7/33 (21%)     used 21/33 (64%)    had it 9/33 (27%)
+   1-digit, 2 steps  1/13 (8%)      used 10/13 (77%)    had it 4/13 (31%)
+arithmetic outcomes: call, right answer 62 · first call right, then lost 50 · calls, never the right result 42 · no call, wrong 37 · a later call right, then lost 3 · no call, right 3 · first call right, only one call, answer still wrong 3
+arithmetic answers start with (times, right, used the calculator):
+    49   8  30  To find N minus
+    40   8  32  First, we need to
+    31  24  27  To find N times
+    31  11  29  To find the value
+    14   0  14  If we add N
+    12   6   7  If we want to
+    11   5  11  To find N plus
+     5   2   4  To find the sum
+     5   1   5  If N * N
+     1   0   1  If we multiply N
+     1   0   0  If N times N
+gsm8k_easy: calculator calls in 111/147 (76%), right 63/111 (57%) · raw <<...>> text in 0/147 (0%), right 0/0 · neither in 36/147 (24%), right 16/36 (44%)
+
+== wise1-m2opencw1-r1
+arithmetic by type (right; used the calculator; the right result among its results):
+   2-digit +         14/39 (36%)    used 29/39 (74%)    had it 25/39 (64%)
+   2-digit -         9/37 (24%)     used 29/37 (78%)    had it 17/37 (46%)
+   2-digit x         28/43 (65%)    used 40/43 (93%)    had it 39/43 (91%)
+   3-digit +         16/35 (46%)    used 31/35 (89%)    had it 30/35 (86%)
+   3-digit -         3/33 (9%)      used 29/33 (88%)    had it 6/33 (18%)
+   1-digit, 2 steps  2/13 (15%)     used 12/13 (92%)    had it 2/13 (15%)
+arithmetic outcomes: call, right answer 68 · calls, never the right result 51 · first call right, then lost 47 · no call, wrong 26 · no call, right 4 · first call right, only one call, answer still wrong 4
+arithmetic answers start with (times, right, used the calculator):
+   110  38  99  To find the value
+    48  24  46  To find the sum
+    12   2   5  We need to find
+    10   2   8  If we multiply N
+     4   0   4  To find the total
+     4   1   3  We know that the
+     3   0   2  First, we need to
+     3   1   1  We know that N
+     2   1   0  The equation for the
+     1   1   1  N * N *
+     1   0   0  If we add N
+     1   1   0  If we want to
+     1   1   1  N minus N is
+gsm8k_easy: calculator calls in 130/147 (88%), right 68/130 (52%) · raw <<...>> text in 0/147 (0%), right 0/0 · neither in 17/147 (12%), right 6/17 (35%)
+
+== wise1-m2opencw1-r2
+arithmetic by type (right; used the calculator; the right result among its results):
+   2-digit +         9/39 (23%)     used 35/39 (90%)    had it 34/39 (87%)
+   2-digit -         6/37 (16%)     used 25/37 (68%)    had it 7/37 (19%)
+   2-digit x         18/43 (42%)    used 29/43 (67%)    had it 26/43 (60%)
+   3-digit +         6/35 (17%)     used 34/35 (97%)    had it 31/35 (89%)
+   3-digit -         7/33 (21%)     used 27/33 (82%)    had it 12/33 (36%)
+   1-digit, 2 steps  3/13 (23%)     used 9/13 (69%)     had it 4/13 (31%)
+arithmetic outcomes: first call right, then lost 61 · calls, never the right result 45 · call, right answer 44 · no call, wrong 36 · first call right, only one call, answer still wrong 5 · no call, right 5 · a later call right, then lost 4
+arithmetic answers start with (times, right, used the calculator):
+    77  11  67  First, we need to
+    39  12  26  If we want to
+    29   9  23  The value of N
+    16   7  13  To find N times
+     9   0   7  To find N minus
+     8   3   8  The total number of
+     4   1   2  If N * N
+     3   2   3  The sum of the
+     3   1   3  If we add N
+     2   0   0  The number of times
+     2   0   2  To find the value
+     2   0   2  The product of N
+     1   1   1  The total of the
+     1   0   0  The equation is already
+gsm8k_easy: calculator calls in 120/147 (82%), right 64/120 (53%) · raw <<...>> text in 0/147 (0%), right 0/0 · neither in 27/147 (18%), right 11/27 (41%)
+
+== wise1-wise1-half-r1-4e7
+arithmetic by type (right; used the calculator; the right result among its results):
+   2-digit +         21/39 (54%)    used 20/39 (51%)    had it 20/39 (51%)
+   2-digit -         1/37 (3%)      used 4/37 (11%)     had it 1/37 (3%)
+   2-digit x         21/43 (49%)    used 23/43 (53%)    had it 18/43 (42%)
+   3-digit +         9/35 (26%)     used 11/35 (31%)    had it 10/35 (29%)
+   3-digit -         0/33 (0%)      used 1/33 (3%)      had it 0/33 (0%)
+   1-digit, 2 steps  1/13 (8%)      used 2/13 (15%)     had it 1/13 (8%)
+arithmetic outcomes: no call, wrong 135 · call, right answer 49 · calls, never the right result 11 · no call, right 4 · first call right, then lost 1
+arithmetic answers start with (times, right, used the calculator):
+   108  38  45  To find the value
+    57   1   2  To find the absolute
+    15  13  14  To find the sum,
+     5   0   0  To we we need
+     3   0   0  Simknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknownknown
+     3   0   0  Simpoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppoppop
+     2   0   0  To find the number
+     1   0   0  To find the the
+     1   1   0  If we we want
+     1   0   0  If we have four
+     1   0   0  Simknowncercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercercer
+     1   0   0  We we know that
+     1   0   0  If we we we
+     1   0   0  we know that the
+gsm8k_easy: calculator calls in 131/147 (89%), right 73/131 (56%) · raw <<...>> text in 0/147 (0%), right 0/0 · neither in 16/147 (11%), right 2/16 (12%)
+
+== wise1-wise1-m2opencw1-r1-4e7
+arithmetic by type (right; used the calculator; the right result among its results):
+   2-digit +         31/39 (79%)    used 36/39 (92%)    had it 35/39 (90%)
+   2-digit -         3/37 (8%)      used 32/37 (86%)    had it 5/37 (14%)
+   2-digit x         30/43 (70%)    used 40/43 (93%)    had it 35/43 (81%)
+   3-digit +         33/35 (94%)    used 34/35 (97%)    had it 34/35 (97%)
+   3-digit -         3/33 (9%)      used 33/33 (100%)   had it 4/33 (12%)
+   1-digit, 2 steps  5/13 (38%)     used 12/13 (92%)    had it 4/13 (31%)
+arithmetic outcomes: call, right answer 101 · calls, never the right result 69 · first call right, then lost 14 · no call, wrong 9 · no call, right 4 · first call right, only one call, answer still wrong 2 · a later call right, then lost 1
+arithmetic answers start with (times, right, used the calculator):
+   107  34 104  To find the value
+    33  30  33  To find the sum
+    16  11  16  We need to find
+    12  12  12  To find the sum,
+     7   7   6  We want to find
+     4   1   3  If we multiply N
+     3   2   2  The equation for the
+     2   2   1  The equation for this
+     2   1   2  N * N is
+     2   1   0  If N times N
+     2   1   2  If N * N
+     1   0   1  The total number of
+     1   1   0  If we want to
+     1   1   1  The sum of the
+gsm8k_easy: calculator calls in 140/147 (95%), right 88/140 (63%) · raw <<...>> text in 0/147 (0%), right 0/0 · neither in 7/147 (5%), right 2/7 (29%)
+
+== wise1-wise1-m2opencw1-r2-4e7
+arithmetic by type (right; used the calculator; the right result among its results):
+   2-digit +         21/39 (54%)    used 36/39 (92%)    had it 33/39 (85%)
+   2-digit -         7/37 (19%)     used 35/37 (95%)    had it 15/37 (41%)
+   2-digit x         38/43 (88%)    used 40/43 (93%)    had it 39/43 (91%)
+   3-digit +         12/35 (34%)    used 33/35 (94%)    had it 30/35 (86%)
+   3-digit -         5/33 (15%)     used 32/33 (97%)    had it 10/33 (30%)
+   1-digit, 2 steps  6/13 (46%)     used 12/13 (92%)    had it 7/13 (54%)
+arithmetic outcomes: call, right answer 87 · calls, never the right result 54 · first call right, then lost 42 · no call, wrong 10 · first call right, only one call, answer still wrong 3 · no call, right 2 · a later call right, then lost 2
+arithmetic answers start with (times, right, used the calculator):
+    60  13  59  The value of N
+    39  16  35  First, we need to
+    22   5  21  The equation is: N
+    15  15  15  The number is N
+    14  11  12  To find N times
+    10   6  10  The sum of the
+     8   5   8  The equation for this
+     6   1   4  The equation is already
+     5   4   5  The product of N
+     3   3   3  The product of the
+     3   3   3  The equation is: Nx
+     2   2   2  The total number of
+     2   0   2  To find N minus
+     2   1   1  If N * N
+gsm8k_easy: calculator calls in 138/147 (94%), right 87/138 (63%) · raw <<...>> text in 0/147 (0%), right 0/0 · neither in 9/147 (6%), right 7/9 (78%)
+
+== wise1-wise1-wise-r1-4e7
+arithmetic by type (right; used the calculator; the right result among its results):
+   2-digit +         28/39 (72%)    used 36/39 (92%)    had it 35/39 (90%)
+   2-digit -         3/37 (8%)      used 32/37 (86%)    had it 5/37 (14%)
+   2-digit x         30/43 (70%)    used 37/43 (86%)    had it 33/43 (77%)
+   3-digit +         25/35 (71%)    used 34/35 (97%)    had it 31/35 (89%)
+   3-digit -         5/33 (15%)     used 33/33 (100%)   had it 6/33 (18%)
+   1-digit, 2 steps  6/13 (46%)     used 11/13 (85%)    had it 6/13 (46%)
+arithmetic outcomes: call, right answer 95 · calls, never the right result 66 · first call right, then lost 17 · no call, wrong 15 · first call right, only one call, answer still wrong 4 · no call, right 2 · a later call right, then lost 1
+arithmetic answers start with (times, right, used the calculator):
+   116  38 104  To find the value
+    67  49  67  To find the sum,
+     6   3   3  We know that the
+     2   1   1  If we want to
+     1   1   1  The product of N
+     1   0   1  If we add N
+     1   1   1  We need to find
+     1   1   1  If we add the
+     1   1   1  We know that N
+     1   1   1  If we multiply N
+     1   1   1  If N * N
+     1   0   0  The equation for the
+     1   0   1  The expression for the
+gsm8k_easy: calculator calls in 138/147 (94%), right 89/138 (64%) · raw <<...>> text in 0/147 (0%), right 0/0 · neither in 9/147 (6%), right 3/9 (33%)
+
+== wise1-wise1-wise-r2-4e7
+arithmetic by type (right; used the calculator; the right result among its results):
+   2-digit +         19/39 (49%)    used 36/39 (92%)    had it 33/39 (85%)
+   2-digit -         12/37 (32%)    used 33/37 (89%)    had it 15/37 (41%)
+   2-digit x         39/43 (91%)    used 42/43 (98%)    had it 41/43 (95%)
+   3-digit +         22/35 (63%)    used 33/35 (94%)    had it 33/35 (94%)
+   3-digit -         12/33 (36%)    used 33/33 (100%)   had it 18/33 (55%)
+   1-digit, 2 steps  8/13 (62%)     used 12/13 (92%)    had it 9/13 (69%)
+arithmetic outcomes: call, right answer 111 · calls, never the right result 40 · first call right, then lost 29 · no call, wrong 10 · a later call right, then lost 7 · first call right, only one call, answer still wrong 2 · no call, right 1
+arithmetic answers start with (times, right, used the calculator):
+    56  20  52  To find N minus
+    37  34  37  To find N times
+    33  12  32  To find the value
+    25  10  22  First, we need to
+    19  18  19  To find the sum
+    10   5   9  To find N plus
+     5   3   5  If N * N
+     4   4   4  If we want to
+     3   2   3  The sum of the
+     2   1   2  If we add N
+     2   1   1  If N times N
+     1   0   0  The product of the
+     1   0   1  Adding N to both
+     1   1   1  If N is the
+gsm8k_easy: calculator calls in 138/147 (94%), right 88/138 (64%) · raw <<...>> text in 0/147 (0%), right 0/0 · neither in 9/147 (6%), right 6/9 (67%)

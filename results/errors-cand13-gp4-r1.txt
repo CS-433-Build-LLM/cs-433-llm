@@ -1,0 +1,28 @@
+== error analysis of sft:cand13-gp4-r1: score 46.08 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 8 (8.8%), cut off at 512 tokens 5, median length 84 tokens
+   outcomes: a test failed (wrong result) 47 · exception: TypeError 21 · correct 8 · cut off at 512 tokens 5 · exception: NameError 3 · syntax error 3 · exception: ZeroDivisionError 1 · timeout 1 · exception: AttributeError 1 · exception: RecursionError 1
+code/python_math (200 problems): correct 154 (77.0%), cut off at 512 tokens 0, median length 130 tokens
+   outcomes: correct 154 · a test failed (wrong result) 44 · syntax error 2
+math/arithmetic (200 problems): correct 95 (47.5%), cut off at 512 tokens 33, median length 101 tokens
+   outcomes: correct 95 · wrong answer after '####' 79 · cut off before '####' 25 · no '####' marker 1
+   calculator: used in 175 of 200 problems (939 calls); correct when used 91/175, when not used 4/25; in 74 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 75 (51.0%), cut off at 512 tokens 4, median length 104 tokens
+   outcomes: correct 75 · wrong answer after '####' 69 · cut off before '####' 3
+   calculator: used in 127 of 147 problems (322 calls); correct when used 67/127, when not used 8/20; in 9 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ import re⏎ def remove_splchar(text):⏎     ignore_to_remove = re.search(r'[^a-zA-Z0-9]', text)⏎     if ignore_to_remove:⏎         return text.replace('\u0026', '')⏎     else:⏎         return text⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def first_Digit(n): ⏎     s = str(n)                                                                …                                                                                                               
+   code/mbpp_easy · exception: TypeError: ```python⏎ def replace_list(l1, l2):⏎         return [x[:-1] for x in l1] + [x[-1:] for x in l2]⏎         return l1 + [x[:-1] for x in l2]  ⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def move_first(num_list): ⏎     a = [0 for i in range(num_list.count(i))] ⏎     x = [ i for i in num_list if i != num_list[0]] ⏎     x.extend(a)  ⏎     return (x) ⏎ ```
+   code/mbpp_easy · exception: ZeroDivisionError: ```python⏎ def find_tuples(test_list, N):⏎   res = [(i, j) for i in range(N) for j in range(N) if (i % j == 0)]⏎   return (res) ⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ from heapq import heappush, heappop() ⏎ def heap_queue_smallest(numbers,n):⏎   smallest_num = float … ))⏎   while smallest_num!= float('inf'):⏎     smallest_num = heappop(heap, (i, i))⏎   return smallest_num⏎ ```
+   code/mbpp_easy · timeout: ```python⏎ def swap_numbers(num1,num2):⏎     while(num1!=num2):⏎         num1, num2 = num1, num2⏎     return (num1, num2)⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def find_exponentio(test_tup1, test_tup2):⏎   res = tuple()⏎   for exp, val in zip(test_tup1, test_tup2):⏎     res = res.setdefault(exp, 1)⏎     res = res.setdefault(val, 1)⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def hexagonal_num(n): ⏎ 	if (n == 0): ⏎ 		return 0⏎ 	return ((2 * hexagonal_num(n - 1)) + (2 * hexagonal_num(n - 2))) ⏎ 	return ((2 * hexagonal_num(n - 1)) + (2 * hexagonal_num(n - 2))) ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Bonnie had some raspberry.⏎     Vanessa took 18 from him.⏎     … nitially = raspberry_total - raspberry_taken⏎     ⏎     result = raspberry_initially⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Joshua get hold of 4 bags of Press . how many Press in each ba …  4⏎     ⏎    press_per_bag = total_press / num_bags⏎     ⏎     result =press_per_bag⏎ ⏎     return result⏎ ```
+   math/arithmetic · cut off before '####' · reference -56 · extracted 98: To find the value of 42 minus 98, we need to subtract 98 from 42.⏎ 42 - 98 = <|python_start|>42-98<|python_end … nus 98 is 42.⏎ 42 minus 98 is 42.⏎ 42 minus 98 is 42.⏎ 42 minus 98 is 42.⏎ 42 minus 98 is 42.⏎ 42 minus 98 is 
+   math/arithmetic · wrong answer after '####' · reference 1480 · extracted 2152: To find the sum of the numbers, we add the two numbers together: 672 + 808 = <|python_start|>672+808<|python_e …  numbers: 1480 + 672 = <|python_start|>1480+672<|python_end|><|output_start|>2152<|output_end|>2152⏎ #### 2152
+   math/arithmetic · no '####' marker · reference 79 · extracted 2: Let's start by defining the function 2 plus 77.⏎ ⏎ ```python⏎ def 2plus77(n):⏎     result = n + 2⏎     return  … y in the variable'result', it means that we need to add 2 more times the input number to get the final result.
+   math/gsm8k_easy · wrong answer after '####' · reference 60 · extracted 5.3999999999999995: James takes 10 minutes to read 3 pages of his book, so he reads 10/3 = <|python_start|>10/3<|python_end|><|out … |><|output_start|>5.3999999999999995<|output_end|>5.3999999999999995 minutes reading.⏎ #### 5.3999999999999995
+   math/gsm8k_easy · cut off before '####' · reference 10 · extracted 20: The first venue charges a flat fee of $200, regardless of how many guests attend. So, the cost per guest is $2 …  = $20/guests = $20/guests = $20/guests = $20/guests = $20/guests = $20/guests = $20/guests = $20/guests = $20

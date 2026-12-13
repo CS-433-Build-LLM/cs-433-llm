@@ -1,0 +1,26 @@
+== error analysis of sft:calc4-words-r2: score 36.91 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 2 (2.2%), cut off at 512 tokens 6, median length 88 tokens
+   outcomes: a test failed (wrong result) 32 · exception: TypeError 21 · syntax error 19 · cut off at 512 tokens 6 · exception: NameError 5 · exception: IndexError 4 · correct 2 · exception: RecursionError 1 · no find_exponentio() defined 1
+code/python_math (200 problems): correct 155 (77.5%), cut off at 512 tokens 0, median length 132 tokens
+   outcomes: correct 155 · a test failed (wrong result) 45
+math/arithmetic (200 problems): correct 42 (21.0%), cut off at 512 tokens 17, median length 123 tokens
+   outcomes: no '####' marker 137 · correct 42 · cut off before '####' 14 · wrong answer after '####' 7
+   calculator: used in 94 of 200 problems (193 calls); correct when used 37/94, when not used 5/106; in 15 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 69 (46.9%), cut off at 512 tokens 3, median length 110 tokens
+   outcomes: wrong answer after '####' 75 · correct 69 · cut off before '####' 3
+   calculator: used in 115 of 147 problems (265 calls); correct when used 60/115, when not used 9/32; in 8 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · exception: IndexError: ```python⏎ def remove_splchar(S):⏎     count = 0⏎     for i in range(1,100):⏎         if S[i] == ' ':⏎             count += 1⏎         else:⏎             count += 1⏎     result = count⏎ ⏎     return result⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def intersection_nested_lists(lists1, lists2, lists3):⏎     result = []⏎     for l in lists1, l in lists2, l in lists3]⏎     return result⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def first_Digit(n): ⏎     digit = '0%'⏎     for i in range(len(n)): ⏎         if (n[i] == '0'): ⏎             digit = str(n[i]) ⏎             break; ⏎     return digit; ⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def dif_Square(n): ⏎     s = [sqrt(n) for n in range(1,n + 1)] ⏎     for i in range(1,n + 1): ⏎         if (s[i] - s[i]) % i == 0: ⏎             return False⏎     return True⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def pos_count(nums):⏎     n = len(nums)⏎     if n < 1:⏎         return 0⏎     pos = 1⏎     for i in range(n):⏎         pos = pos + 1⏎     return ((pos - 1) | n - 1) ⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def smallest_num(nums):⏎                                                                            …                                                                                                               
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def diameter_circle(r):⏎     pi=3.14159⏎     r=diameter_circle(r)⏎     circumference = pi*r⏎     return_circumference⏎ ```
+   code/mbpp_easy · no find_exponentio() defined: ```python⏎ def find_exponentiation(test_tup1, test_tup2):⏎   res = (test_tup1 / test_tup2) ** 2⏎   return (res) ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Bethany had some Pen.⏎     James took 34 from him.⏎     Now Be … _taken = 34⏎     pen_remaining = pen_initial - pen_taken⏎     result = pen_remaining⏎ ⏎     return result⏎ ```
+   math/arithmetic · cut off before '####' · reference 450 · extracted 1: To find the product of 30 and 15, we can think of it as adding 30 together 15 times: 30 + 30 + 30 + 30 + 30 +  …                                                                                                               
+   math/arithmetic · no '####' marker · reference 1980 · extracted 96: To find the product of 30 and 66, we can think of it as adding 30 together 66 times: 30 + 30 + 30 + 30 + 30 +  … case, we get the same result: 30 + 66 = <|python_start|>30+66<|python_end|><|output_start|>96<|output_end|>96.
+   math/arithmetic · wrong answer after '####' · reference 966 · extracted 990: To find the sum of 897 and 69, we can pair the two adjacent terms in this calculation. This approach can be th … ers together: 966 + 24 = <|python_start|>966+24<|python_end|><|output_start|>990<|output_end|>990.⏎ ⏎ #### 990
+   math/gsm8k_easy · wrong answer after '####' · reference 60 · extracted 12: James reads 3 pages of his book in 10 minutes, so he reads 3/10 = 1/2 pages per minute.⏎ He reads 18 pages of  … spends 18/(1/2) = 12 minutes reading.⏎ Therefore, James spends 12 minutes reading.⏎ #### 12⏎ The answer is: 12
+   math/gsm8k_easy · cut off before '####' · reference 4800 · extracted 1200: The price of a gold Jewell is 4/5 times as much as the price of a diamond Jewell, so the price of a gold Jewel …                                                                                                               

@@ -1,0 +1,30 @@
+== error analysis of sft:sft-rerun-2: score 6.15 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 0 (0.0%), cut off at 512 tokens 8, median length 80 tokens
+   outcomes: exception: TypeError 27 · a test failed (wrong result) 25 · syntax error 24 · cut off at 512 tokens 8 · exception: NameError 3 · exception: AttributeError 2 · exception: ImportError 1 · exception: RecursionError 1
+code/python_math (200 problems): correct 40 (20.0%), cut off at 512 tokens 28, median length 130 tokens
+   outcomes: a test failed (wrong result) 124 · correct 40 · cut off at 512 tokens 28 · syntax error 5 · exception: UnboundLocalError 2 · exception: NameError 1
+math/arithmetic (200 problems): correct 1 (0.5%), cut off at 512 tokens 41, median length 157 tokens
+   outcomes: no '####' marker 159 · cut off before '####' 40 · correct 1
+   calculator: used in 1 of 200 problems (7 calls); correct when used 0/1, when not used 1/199; in 0 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 6 (4.1%), cut off at 512 tokens 16, median length 122 tokens
+   outcomes: wrong answer after '####' 115 · cut off before '####' 16 · no '####' marker 10 · correct 6
+   calculator: used in 141 of 147 problems (539 calls); correct when used 5/141, when not used 1/6; in 7 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def multiply_int(num1,num2):⏎     if num1 == 1:⏎         return 0⏎     elif num2 == 2:⏎         return 1⏎     elif num1 == 3:⏎         return 2 * (num1 * num2)⏎     else:⏎         return 1⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def find_exponentio(test_tup1, test_tup2):⏎   res = tuple(i**2 for i in range(0, len(test_tup1), test_tup2))⏎   return (res) ⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def get_equal(test_tup1, test_tup2):⏎   res = set()⏎   for ele in test_tup1:⏎     if ele == 0:⏎     … = (ele + 1 for ele in test_tup1) / 2⏎       res = (ele + 1 for ele in test_tup2) / 2⏎       return (res) ⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def index_on_inner_list(filter(lambda x: (x[0] >= 'Greyson Fulton', list(filter(lambda x: (x[0] >=  … ilter(lambda x: (x[0] >= 'Brady Kent', list(filter(lambda x: (x[0] >= 'Brady Kent', list(filter(lambda x: (x[0
+   code/mbpp_easy · exception: NameError: ```python⏎ def big_sum(array):⏎     total = 0⏎     for i in range(0, arr[sum]):⏎         total += i⏎     return total⏎ ```
+   code/mbpp_easy · exception: ImportError: ```python⏎ from itertools import insert⏎ def insert_element(list1):⏎     return list(list1)[0]⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def extract_symmetric(test_list):⏎   res = set()⏎   for sub in test_list:⏎     res = set()⏎     for key, value in res.items():⏎       res = res[key]⏎       res = sub[key]⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def diff_consecutivenums(nums):⏎     if not nums:⏎         return [sum(x - nums) for x in nums for  … ):⏎         return [sum(x - nums) for x in nums]⏎     else:⏎         return [sum(x - nums) for x in nums]⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Kurtis had 211 cherry.⏎     George get hold of some cherry.⏎   … tis * 0.5⏎     George_curtis = George_curtis * 0.5⏎     ⏎     result = George_curtis⏎ ⏎     return result⏎ ```
+   code/python_math · cut off at 512 tokens: ```python⏎ def solution() -> int:⏎     '''⏎     Clifford had 163 kiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiw … iwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiw
+   code/python_math · exception: UnboundLocalError: ```python⏎ def solution() -> int:⏎     """⏎     Luis had 19 lime . He chop each lime into 15 slices.⏎     How  … ces_per_lime_slices / lime_slices_per_lime⏎     result = lime_slices_per_lime_slices⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     '''⏎     Jessica had 8 quarters in her bank.⏎     Her sister borrowed 3 of her quarters . Her sister How many quarters does Jessica have now ?
+   code/python_math · exception: NameError: ```python⏎ def solution() -> int:⏎     '''⏎     Anne weighs 67 pounds.⏎     Douglas weighs 52 pounds.⏎     How … = weight_douglas / 2⏎     weight_douglas = weight_dglas * 3⏎     result = weight_dglas⏎     return result⏎ ```
+   math/arithmetic · cut off before '####' · reference 3330 · extracted 10: To find the 90-second time, we need to find the time it takes for the 90-second burst of energy to reach the t … gy to reach the target by multiplying the time it takes for the burst of energy to reach the target by 100: 10
+   math/arithmetic · no '####' marker · reference 397 · extracted 0: The equation 709 - 312 = 0 is a fundamental concept in mathematics, and it has far-reaching implications in va … mathematics, and its connections to number theory, algebraic geometry, and number theory are vast and diverse.
+   math/gsm8k_easy · wrong answer after '####' · reference 80 · extracted 220: Let X be the amount of money withheld from Sally’s wage.⏎ Sally’s bank account holds $200.⏎ She has received n …  Thus, X = $200 - 420 = $<|python_start|>200-420<|python_end|><|output_start|>-220<|output_end|>-220⏎ #### 220
+   math/gsm8k_easy · cut off before '####' · reference 60 · extracted 6: James reads 18/3 = <|python_start|>18/3<|python_end|><|output_start|>6.0<|output_end|>6.0 pages of his book in … 1 hour and then decides to go to bed.⏎ He reads 6.0 pages in 1 hour and then decides to go to bed.⏎ He reads 6
+   math/gsm8k_easy · no '####' marker · reference 40 · extracted 20: If Courtney attended the concert and reported that Courtney had made the mistake of overstating the number of  … means that overstating the number of people in attendance was 20% of the total number of people in attendance.

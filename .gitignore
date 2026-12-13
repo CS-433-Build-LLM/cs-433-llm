@@ -2,7 +2,6 @@
 __pycache__/
 *.pyc
 wandb/
-results/
 submission*/
 .env
 .DS_Store
@@ -16,7 +15,8 @@ submission*/
 *.safetensors
 *.parquet
 *.arrow
-# per-problem outputs of the error analyses (experiments/README.md)
+# per-problem outputs of the error analyses (experiments/README.md); results/ is tracked: the official
+# evaluations and error summaries of every reported run (results/README.md)
 /analysis/
 # logs and notebook state
 *.log

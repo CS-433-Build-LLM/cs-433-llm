@@ -1,0 +1,26 @@
+== error analysis of sft:calc4-one-r1: score 36.52 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 2 (2.2%), cut off at 512 tokens 7, median length 90 tokens
+   outcomes: a test failed (wrong result) 31 · exception: TypeError 26 · syntax error 16 · cut off at 512 tokens 7 · exception: NameError 6 · correct 2 · exception: re.error 1 · no Sort() defined 1 · exception: IndexError 1
+code/python_math (200 problems): correct 148 (74.0%), cut off at 512 tokens 1, median length 131 tokens
+   outcomes: correct 148 · a test failed (wrong result) 50 · cut off at 512 tokens 1 · syntax error 1
+math/arithmetic (200 problems): correct 35 (17.5%), cut off at 512 tokens 26, median length 124 tokens
+   outcomes: wrong answer after '####' 140 · correct 35 · cut off before '####' 25
+   calculator: used in 102 of 200 problems (240 calls); correct when used 33/102, when not used 2/98; in 43 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 77 (52.4%), cut off at 512 tokens 0, median length 111 tokens
+   outcomes: correct 77 · wrong answer after '####' 70
+   calculator: used in 122 of 147 problems (285 calls); correct when used 70/122, when not used 7/25; in 6 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · syntax error: ```python⏎ import re⏎ def remove_splchar(string):⏎  flag = re.sub('[\W_]+', '', string) # remove the charlist for left side⏎    return flag⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def intersection_nested_lists(nums):⏎     result = []⏎     for n in nums:⏎         result.append(intersection(n, n))⏎     return result⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def first_Digit(n) :  ⏎                   ⏎                         ⏎                          ⏎    …                                                                                                               
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def replace_list(nums1,nums2):⏎     result = [nums1[i] for i in range(len(nums1))]⏎     return result⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def pos_count(nums):⏎     count = 0⏎     for i in range(len(nums)):⏎         if (sorted(nums)== num_count):⏎             count = count + 1⏎     return count⏎ ```
+   code/mbpp_easy · exception: re.error: ```python⏎ import re⏎ def remove_uppercase(text):⏎         return (re.sub('[\A_]+', '',text))⏎         return  text⏎ ```
+   code/mbpp_easy · no Sort() defined: ```python⏎ def sort(list): ⏎     test_list.sort()  ⏎     return  list(test_list) ⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def check_Consecutive(list1): ⏎     cut = [0] * len(list1) ⏎     for i in list1: ⏎         if i % 2 … ut[i + 1] ⏎             cut[i] = cut[i + 2] ⏎     if cut[i] == 1: ⏎         return True⏎     return False⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Curtis had 211 cherry.⏎     George get hold of some cherry.⏎   … rtis = 211⏎     cherry_george = 65⏎     ⏎     result = cherry_george - cherry_curtis⏎ ⏎     return result⏎ ```
+   code/python_math · cut off at 512 tokens: ```python⏎ def solution() -> int:⏎     """⏎     Lorraine had some Biscuit.⏎     Larry took 88 from him.⏎     N … dBeforeLorraineHadBeforeLorraineHadBeforeLorraineHadBeforeLorraineHadBeforeLorraineHadBeforeLorraineHadBeforeL
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Dwight had some apricot.⏎     Monika took 17 from him.⏎     No …  originally = apricotDwight + apricotMonatook⏎     result = apricotDwight originally⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 3330 · extracted 90: Let's assume the value of x is 90.⏎ According to the problem, the value of x is 90.⏎ To find the value of 90,  …  = <|python_start|>2700/2700<|python_end|><|output_start|>1.0<|output_end|>1.⏎ So, 90 is equal to 90.⏎ #### 90
+   math/arithmetic · cut off before '####' · reference 8439 · extracted 87: Let's assume the value of x is 87.⏎ The value of 87 is 87.⏎ To find the value of 87, we can multiply 87 by 87. … 87.⏎ 87 is equal to 87.⏎ 87 is equal to 87.⏎ 87 is equal to 87.⏎ 87 is equal to 87.⏎ 87 is equal to 87.⏎ 87 is
+   math/gsm8k_easy · wrong answer after '####' · reference 60 · extracted 4000000000: James takes 10 minutes to read 3 pages of his book, so he reads 10/3 = <|python_start|>10/3<|python_end|><|out … 000000000006<|output_end|>5.400000000000006 minutes reading.⏎ #### 4,000,000,000⏎ The answer is: 4,000,000,000

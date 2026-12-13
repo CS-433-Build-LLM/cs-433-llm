@@ -1,0 +1,28 @@
+== error analysis of rl:crl1-cand10-gp4-r4-4e7: score 49.20 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 9 (9.9%), cut off at 512 tokens 2, median length 71 tokens
+   outcomes: a test failed (wrong result) 40 · exception: TypeError 14 · syntax error 12 · correct 9 · exception: AttributeError 6 · exception: NameError 4 · cut off at 512 tokens 2 · exception: IndexError 1 · exception: RecursionError 1 · exception: ZeroDivisionError 1 · timeout 1
+code/python_math (200 problems): correct 150 (75.0%), cut off at 512 tokens 0, median length 127 tokens
+   outcomes: correct 150 · a test failed (wrong result) 46 · syntax error 4
+math/arithmetic (200 problems): correct 115 (57.5%), cut off at 512 tokens 6, median length 66 tokens
+   outcomes: correct 115 · wrong answer after '####' 46 · no '####' marker 33 · cut off before '####' 6
+   calculator: used in 154 of 200 problems (234 calls); correct when used 113/154, when not used 2/46; in 22 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 80 (54.4%), cut off at 512 tokens 0, median length 107 tokens
+   outcomes: correct 80 · wrong answer after '####' 67
+   calculator: used in 139 of 147 problems (320 calls); correct when used 77/139, when not used 3/8; in 3 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def intersection_nested_lists(list1,list2):⏎     result = []⏎     for element in list1:⏎         if … ection_nested_lists(element,list2))⏎         else:⏎             result.append(element)⏎     return result⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def replace_list(lst1,lst2):⏎     result = [lst1[i] if i < len(lst2) else lst2[i] for i in range(len(lst1))]⏎     return result⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def dif_Square(n): ⏎     define dif_SquareAndYouterSo = [Sieve of Eratosthenes(n)] ⏎     for square …     if n.is_integer(Sieve(n)) and n.is_integer(n) and n != 0: ⏎             return True⏎     return False⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def check_type(test_tup):⏎   res = not any(map(lambda ele: ele.dtype, test_tup))⏎   return (True) ⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def large_product(list1,list2,a):⏎     largest_product = max(list1, list2, a)⏎     for x, y in zip(list1, list2):⏎         if x > y:⏎             largest_product = x⏎     return largest_product⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ import re ⏎ def remove_lowercase(input): ⏎ 	output = re.sub('[^a-z0-9]', '', input) ⏎ 	return output ⏎ def remove_lowercase(input): ⏎ 	output = remove_lowercase(input) ⏎ 	print(output) ⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def index_on_inner_list(list1,inner_list):⏎     result = [(ele for sublist, ele in enumerate(list1)) for ele in sublist]⏎     return result⏎ ```
+   code/mbpp_easy · exception: ZeroDivisionError: ```python⏎ def last_Digit(n): ⏎     last = n ⏎     for i in range(0,n): ⏎         if (n % i == 0): ⏎             last = i ⏎     return last⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def big_sum(nums):⏎                                                                                 …                                                                                                               
+   code/mbpp_easy · timeout: ```python⏎ def sumofFactors(n): ⏎     res = 1⏎     while n % 2 == 0: ⏎         n = n * 2 ⏎     for i in range(3,int(n ** 0.5) + 1): ⏎         if n % i == 0: ⏎             res = i ⏎     return res ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Elizabeth has 102 Marbles.⏎     Johnny gave him 36 more.⏎      … s_increase = marbles_johnny - marbles_elizabeth⏎     ⏎     result = marbles_increase⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Elba had 1 Banana.⏎     Elia accorded him some more.⏎     Now  … ⏎     ⏎    Umbols = 1⏎     ⏎     accorded =/els -Umbols⏎     ⏎     result = accorded⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 6693 · extracted 69: To find 69 times 97, we need to multiply 69 by 97.⏎ Dividing 69 by 97 gives us 69/97 = <|python_start|>69/97<| … tart|>97*0.711340206185567<|python_end|><|output_start|>69.0<|output_end|>69.⏎ So, 69 times 97 is 69.⏎ #### 69
+   math/arithmetic · no '####' marker · reference 79 · extracted 892: To find 971 minus 892, we can use the following code:⏎ ⏎ ```python⏎ def 971 minus 892:⏎     ⏎     number1 = 97 … ber2 = 892⏎     ⏎     result = number1 - number2⏎     ⏎     ⏎     result = 971 - 892⏎ ⏎     return result⏎ ```
+   math/arithmetic · cut off before '####' · reference -56 · extracted 1: To find 6 minus 62, we can use the following algorithm:⏎ ⏎ 1. Start with the following code:⏎ ⏎ ```python⏎ def …  62) + 1` and returns it.⏎ ⏎ The algorithm works as follows:⏎ ⏎ 1. Start with the following code:⏎ ⏎ ```python
+   math/gsm8k_easy · wrong answer after '####' · reference 38 · extracted 6: If Brett is currently 14 years old, in four years he will be 14 + 4 = <|python_start|>14+4<|python_end|><|outp … ng both sides by 3, we find that x = 6.⏎ Therefore, Angela is currently 6 years old.⏎ #### 6⏎ The answer is: 6

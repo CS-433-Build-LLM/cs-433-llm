@@ -1,0 +1,32 @@
+== error analysis of sft:study1-mmqa100-r1: score 18.63 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 2 (2.2%), cut off at 512 tokens 7, median length 73 tokens
+   outcomes: a test failed (wrong result) 38 · exception: TypeError 22 · syntax error 9 · cut off at 512 tokens 7 · exception: NameError 5 · exception: AttributeError 3 · correct 2 · exception: UnboundLocalError 2 · exception: RecursionError 1 · no count_charac() defined 1 · exception: KeyError 1
+code/python_math (200 problems): correct 83 (41.5%), cut off at 512 tokens 5, median length 124 tokens
+   outcomes: a test failed (wrong result) 110 · correct 83 · cut off at 512 tokens 5 · syntax error 1 · exception: UnboundLocalError 1
+math/arithmetic (200 problems): correct 14 (7.0%), cut off at 512 tokens 9, median length 73 tokens
+   outcomes: no '####' marker 177 · correct 14 · cut off before '####' 9
+   calculator: used in 0 of 200 problems (0 calls); correct when used 0/0, when not used 14/200; in 0 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 35 (23.8%), cut off at 512 tokens 2, median length 101 tokens
+   outcomes: wrong answer after '####' 108 · correct 35 · no '####' marker 2 · cut off before '####' 1 · cut off, no number 1
+   calculator: used in 13 of 147 problems (44 calls); correct when used 3/13, when not used 32/134; in 2 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ import re⏎ def remove_splchar(text):⏎         return re.sub(r'\W+', '', text)⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def first_Digit(n): ⏎     if (n <= 0): ⏎         return 0; ⏎     str = n; ⏎     while (str != 0): ⏎         str = str + str.replace('.', ''); ⏎         str = str + '.'; ⏎     return str; ⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def tuple_to_int(test_tup):⏎   res = int(''.join(map(int, test_tup))⏎                               …                                                                                                               
+   code/mbpp_easy · exception: NameError: ```python⏎ def dif_Square(n): ⏎     if (n < 0): ⏎         return True⏎     diff = abs(n - (n + 1) * 2) ⏎     return diff > 0 and diff_Square(diff) ⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def large_product(list1,list2):⏎     large_product = 1⏎     for x in list1:⏎         large_product *= x⏎     return large_product⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def insert_element(list, element):⏎     insert_element(list, element)⏎     return list⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def remove_uppercase(string: str)  ⏎   result = string.split()⏎   return result⏎ ```
+   code/mbpp_easy · no count_charac() defined: ```python⏎ import re⏎ def count_char_count(s):⏎  for char in s:⏎         if char.isalnum():⏎             return char⏎         else:⏎             return 0⏎ ```
+   code/mbpp_easy · exception: KeyError: ```python⏎ def merge_dictionaries_three(dict1,dict2,dict3):⏎     merged_dict = dict()⏎     for key, value in d … ged_dict[key] = value⏎         else:⏎             merged_dict[key] = dict3[value]⏎     return merged_dict⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def drop_empty(dict1):⏎     list=list(dict1)⏎     empty_dict = dict1⏎     return list⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     '''⏎     Elinor wants to share some kiwi among 15 friends.⏎     If each … end = 8⏎     kiwi_per_friend = kiwi_per_friend / friends⏎     result = kiwi_per_friend⏎     return result⏎ ```
+   code/python_math · cut off at 512 tokens: ```python⏎ def solution() -> int:⏎     """⏎     Joseph had some lemon.⏎     Dylan took 45 from him.⏎     Now J …     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎   
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Joan has 47 green and 48 red marbles.⏎     Fred took 24 of Joan 's green marbles . How many green marbles does Joan now have ?
+   code/python_math · exception: UnboundLocalError: ```python⏎ def solution() -> int:⏎     """⏎     Jerome had 209 strawberry.⏎     Janet grabbed some strawberry. … erries / num_jerome_jerome_strawberries⏎     result = num_jerome_jerome_strawberries⏎ ⏎     return result⏎ ```
+   math/arithmetic · no '####' marker · reference 3330 · extracted 27720: To find 90 times 37, we can use the multiplication property of multiplication. Multiplying 37 by 90 gives us 37 * 90 = 27,720. This means that 90 times 37 equals 27,720.⏎ ⏎ So, 90 times 37 equals 27,720.
+   math/arithmetic · cut off before '####' · reference 1479 · extracted 17: To find 87 times 17, we can use the multiplication property of multiplication. Let's start by multiplying 17 b … 87 = 17 * 87 = 17 * 87 = 17 * 87 = 17 * 87 = 17 * 87 = 17 * 87 = 17 * 87 = 17 * 87 = 17 * 87 = 17 * 87 = 17 * 
+   math/gsm8k_easy · wrong answer after '####' · reference 12 · extracted 6: David wants to buy 16 bolts from the hardware store, and each bolt costs $0.03, so the total cost of the bolts … .40.⏎ He has $12.48, so after paying for the bolts, he has $12.48 - $2.40 = $6 left.⏎ #### 6⏎ The answer is: 6
+   math/gsm8k_easy · cut off before '####' · reference 4 · extracted 5: The regular price of popcorn is $20.⏎ The soda costs $1 extra, so the total cost of the popcorn is $20 + $1 =  … e total cost of the soda is $3 + $1 = $5.⏎ You can buy a movie ticket for $32 and get one popcorn for $5.⏎ So,
+   math/gsm8k_easy · no '####' marker · reference 12 · extracted 60: To find the probability of winning both tickets, we need to calculate the probability of winning both tickets  … th tickets is 6.67% * 100 = 60%.⏎ ⏎ Therefore, the probability of winning both tickets is 60% or 0.60, or 60%.
+   math/gsm8k_easy · cut off, no number · reference 4 · extracted None: ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎  … ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ 

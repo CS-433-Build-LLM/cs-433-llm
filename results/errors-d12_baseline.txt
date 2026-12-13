@@ -1,0 +1,32 @@
+== error analysis of sft:d12_baseline: score 5.27 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 0 (0.0%), cut off at 512 tokens 7, median length 75 tokens
+   outcomes: a test failed (wrong result) 32 · exception: TypeError 29 · syntax error 16 · cut off at 512 tokens 7 · exception: RecursionError 2 · exception: ZeroDivisionError 1 · exception: KeyError 1 · no Sort() defined 1 · exception: IndexError 1 · exception: AttributeError 1
+code/python_math (200 problems): correct 33 (16.5%), cut off at 512 tokens 29, median length 134 tokens
+   outcomes: a test failed (wrong result) 127 · correct 33 · cut off at 512 tokens 29 · syntax error 6 · exception: UnboundLocalError 4 · exception: NameError 1
+math/arithmetic (200 problems): correct 1 (0.5%), cut off at 512 tokens 55, median length 162 tokens
+   outcomes: no '####' marker 145 · cut off before '####' 54 · correct 1
+   calculator: used in 0 of 200 problems (0 calls); correct when used 0/0, when not used 1/200; in 0 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 6 (4.1%), cut off at 512 tokens 16, median length 113 tokens
+   outcomes: wrong answer after '####' 113 · cut off before '####' 16 · no '####' marker 12 · correct 6
+   calculator: used in 137 of 147 problems (466 calls); correct when used 6/137, when not used 0/10; in 8 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def multiply_int(x,y):⏎     if x * y == 0:⏎         return x * y == 0⏎     elif x * y == 1:⏎         return x * y == 1⏎     else:⏎         return x * y == 0⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def filter_oddnumbers(num1,num2,num3):⏎     odd = []⏎     for num1 in range(1, num1 + 1):⏎         if num2 in odd:⏎             odd += 1⏎     return odd⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def get_equal(test_tup1, test_tup2):⏎   res = set()⏎   for ele in test_tup1:⏎     if ele == 0:⏎     … = (ele + 1 for ele in test_tup1) / 2⏎       res = (ele + 1 for ele in test_tup2) / 2⏎       return (res) ⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def index_on_inner_list(filter(lambda x: (x[0] >= 'Greyson Fulton', list(filter(lambda x: (x[0] >=  … ilter(lambda x: (x[0] >= 'Brady Kent', list(filter(lambda x: (x[0] >= 'Brady Kent', list(filter(lambda x: (x[0
+   code/mbpp_easy · exception: ZeroDivisionError: ```python⏎ def first_Digit(n): ⏎     for i in range(0, n) : ⏎         if (n % i == 0): ⏎             break; ⏎         if (n % i == 0): ⏎             return i ⏎         i += 1; ⏎     return 0; ⏎ ```
+   code/mbpp_easy · exception: KeyError: ```python⏎ def drop_empty(dict1):⏎     list = {}⏎     for i, value in enumerate(dict1):⏎         list[value] = dict1[0]⏎     return list⏎ ```
+   code/mbpp_easy · no Sort() defined: ```python⏎ def sort_list(input_list):⏎     a = len(input_list)⏎     b = len(input_list)⏎     return a⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def multiple_to_single(nums):⏎     result = [i for i, num in enumerate(nums) if num in multiple_to_single(nums)]⏎     return result⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def replace_list(lst1, lst2):⏎     list1 = []⏎     for i in range(len(lst1) - 1):⏎         if lst1[i] == lst2[i]:⏎             list1.append(lst1[i])⏎     return list1⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def string_to_tuple(string):⏎     tuple = (string.encode('utf-8')).hexdigest()⏎     return tuple⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Kurtis had 211 cherry.⏎     George get hold of some cherry.⏎   … is_curtis * 0.5⏎     George_curtis = George_curtis * 0.5⏎     result = George_curtis⏎ ⏎     return result⏎ ```
+   code/python_math · cut off at 512 tokens: ```python⏎ def solution() -> int:⏎     '''⏎     Clifford had 163 kiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiw … iwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiwiw
+   code/python_math · exception: UnboundLocalError: ```python⏎ def solution() -> int:⏎     '''⏎     Timothy had some quince.⏎     Amy took 18 from him.⏎     Now T … otal_total = quince_total_total_total / 2⏎     result = quince_total_total_total_total⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     '''⏎     Jessica had 8 quarters in her bank.⏎     Her sister borrowed 3 of her quarters . Her sister How many quarters does Jessica have now ?
+   code/python_math · exception: NameError: ```python⏎ def solution() -> int:⏎     '''⏎     Dora had 186 papaya.⏎     Hugo lay hold of some papaya.⏎     N … papaya_dora_dora_dora = papaya_dora_dora - 77⏎     result = papaya_dora_dora_dora_dora⏎     return result⏎ ```
+   math/arithmetic · no '####' marker · reference 3330 · extracted 2.5: To find the 90 times 37, we can use the formula for the sum of an infinite geometric series, which is given by … (1 - 37) = 90 / 37 = 2.5.⏎ ⏎ Therefore, the 90 times 37 is 2.5 times the sum of the infinite geometric series.
+   math/arithmetic · cut off before '####' · reference 1479 · extracted 17: To find the 87 times 17, we need to find the number of times the number of times the number of times the numbe …  number of times the number of times the number of times the number of times the number of times the number of
+   math/gsm8k_easy · wrong answer after '####' · reference 80 · extracted 220: Let X be the amount of money withheld from Sally’s wage.⏎ Sally’s bank account holds $200.⏎ She has received n … Thus, X = $200 - $420 = $<|python_start|>200-420<|python_end|><|output_start|>-220<|output_end|>-220⏎ #### 220
+   math/gsm8k_easy · cut off before '####' · reference 60 · extracted 7.0: James reads 18/3 = <|python_start|>18/3<|python_end|><|output_start|>6.0<|output_end|>6.0 pages of his book be … He reads a total of 7.0 pages in the morning and 3.0 pages in the afternoon.⏎ He reads a total of 7.0 pages in
+   math/gsm8k_easy · no '####' marker · reference 40 · extracted 20: If Courtney attended the concert and reported that Courtney had made the mistake of overstating the number of  … means that overstating the number of people in attendance was 20% of the total number of people in attendance.

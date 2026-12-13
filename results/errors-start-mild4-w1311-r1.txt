@@ -1,0 +1,26 @@
+== error analysis of sft:mild4-w1311-r1: score 42.40 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 13 (14.3%), cut off at 512 tokens 8, median length 89 tokens
+   outcomes: a test failed (wrong result) 43 · exception: TypeError 17 · correct 13 · cut off at 512 tokens 8 · exception: IndexError 3 · syntax error 3 · exception: NameError 2 · exception: ZeroDivisionError 1 · exception: RecursionError 1
+code/python_math (200 problems): correct 153 (76.5%), cut off at 512 tokens 0, median length 130 tokens
+   outcomes: correct 153 · a test failed (wrong result) 47
+math/arithmetic (200 problems): correct 61 (30.5%), cut off at 512 tokens 96, median length 265 tokens
+   outcomes: cut off before '####' 75 · correct 61 · wrong answer after '####' 61 · no '####' marker 3
+   calculator: used in 158 of 200 problems (2260 calls); correct when used 57/158, when not used 4/42; in 92 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 71 (48.3%), cut off at 512 tokens 6, median length 104 tokens
+   outcomes: correct 71 · wrong answer after '####' 70 · cut off before '####' 6
+   calculator: used in 126 of 147 problems (332 calls); correct when used 63/126, when not used 8/21; in 10 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · exception: TypeError: ```python⏎ def intersection_nested_lists(list1,list2):⏎     result = []⏎     for item in list1:⏎         if it …             result.extend(list1[item])⏎         else:⏎             result.append(item)⏎     return result⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def first_Digit(num): ⏎     if (num == 0): ⏎         return 0⏎     if (num == int(num)): ⏎         return num; ⏎     if (num == float(num)): ⏎         return num; ⏎     return first_Digit(num); ⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def replace_list(lst1,lst2):⏎     new_lst1 = [lst[-1]] + lst[:-1] + lst[1:]⏎     new_lst2 = [lst[-1]] + lst[:-1] + lst[1:]⏎     return new_lst1, new_lst2⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def check_type(test_tup):⏎   res = False⏎   for ele in test_tup:⏎     if not isinstance(ele, tuple) … e):⏎         res = False⏎         break⏎   if (res) % 1 != 0:⏎     res = True⏎     for ele in test_tup:⏎      
+   code/mbpp_easy · exception: ZeroDivisionError: ```python⏎ def find_tuples(test_list, N):⏎   res = [(i, j) for i in range(N) for j in range(N) if (i % j) == 0]⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def Find_Min(lst): ⏎     s = [] ⏎     i = 0⏎     while i < len(lst): ⏎         if lst[i] < lst[i +  … ]) ⏎             i += 1⏎         else: ⏎             s.append(lst[i]) ⏎             i += 1⏎     return s ⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def count_Occurrence(test_tup, K):⏎   res = 0⏎   for ele in test_tup:⏎     if ele == K:⏎       res += 1⏎   if (res == 0):⏎       break⏎   else:⏎       break⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def power(x,y): ⏎ 	if (y == 0): ⏎ 		return 1⏎ 	else: ⏎ 		return x*power(x,y-1) ⏎ def power_of_one(x … e_recursive(x,y): ⏎ 	return power(x,y) ⏎ def power_of_one_recursive_recursive(x,y): ⏎ 	return power(x,y) ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Elizabeth has 102 Marbles.⏎     Johnny gave him 36 more.⏎      … s_increase = marbles_elizabeth - marbles_johnny⏎     ⏎     result = marbles_increase⏎ ⏎     return result⏎ ```
+   math/arithmetic · cut off before '####' · reference 3330 · extracted 1: To find 90 times 37, we need to multiply 37 by 90.⏎ Let's find 90 times 37 by dividing 37 by 90.⏎ 90 times 37  … 2 by 1.⏎ 1.72 divided by 1 is 1.72.⏎ Therefore, 90 times 37 is equal to 1.72 * 90.⏎ To find 1.72, we divide 1.
+   math/arithmetic · wrong answer after '####' · reference -56 · extracted 100: To find the value of 42 minus 98, we can use the following formula:⏎ 42 minus 98 = 42 - 98⏎ To solve for the v … tion:⏎ 42 - 98 + 98 = 42 - 98 + 98⏎ 42 = 100⏎ Therefore, the value of 42 is 100.⏎ #### 100⏎ The answer is: 100
+   math/arithmetic · no '####' marker · reference 610 · extracted 10: To find 61 times 10, we can use the following algorithm:⏎ ⏎ 1. Initialize a variable `total` to store the sum  … m 1 to 10, adding each number to the `total` variable. Finally, it returns the `total` variable as the result.
+   math/gsm8k_easy · wrong answer after '####' · reference 60 · extracted 5.3999999999999995: James takes 10 minutes to read 3 pages of his book, so he reads 10/3 = <|python_start|>10/3<|python_end|><|out … |><|output_start|>5.3999999999999995<|output_end|>5.3999999999999995 minutes reading.⏎ #### 5.3999999999999995
+   math/gsm8k_easy · cut off before '####' · reference 10 · extracted 0.0002: The first venue charges a flat fee of $200, so the cost per guest is $200 / 50 guests = $<|python_start|>200/5 … thon_start|>0.01/50<|python_end|><|output_start|>0.0002<|output_end|>0.0002 per guest.⏎ The second venue needs

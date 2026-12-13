@@ -1,0 +1,30 @@
+== error analysis of sft:study9-rsgmf-r1: score 32.64 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 3 (3.3%), cut off at 512 tokens 7, median length 65 tokens
+   outcomes: a test failed (wrong result) 37 · exception: TypeError 17 · syntax error 14 · exception: NameError 8 · cut off at 512 tokens 7 · correct 3 · exception: IndexError 1 · exception: OverflowError 1 · exception: UnboundLocalError 1 · exception: RecursionError 1 · exception: ZeroDivisionError 1
+code/python_math (200 problems): correct 139 (69.5%), cut off at 512 tokens 2, median length 128 tokens
+   outcomes: correct 139 · a test failed (wrong result) 56 · cut off at 512 tokens 2 · exception: NameError 2 · syntax error 1
+math/arithmetic (200 problems): correct 38 (19.0%), cut off at 512 tokens 6, median length 78 tokens
+   outcomes: wrong answer after '####' 155 · correct 38 · no '####' marker 4 · cut off before '####' 3
+   calculator: used in 82 of 200 problems (162 calls); correct when used 28/82, when not used 10/118; in 31 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 57 (38.8%), cut off at 512 tokens 0, median length 89 tokens
+   outcomes: wrong answer after '####' 90 · correct 57
+   calculator: used in 22 of 147 problems (48 calls); correct when used 8/22, when not used 49/125; in 1 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ import re⏎ def remove_splchar(string):⏎   return (re.sub('\s+', '', string))⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def intersection_nested_lists(list1,list2): ⏎ 	given = [list1 for l in list1 if l in list2]⏎ 	for e … nstance(ele, tuple): ⏎ 			given[ele] == list1[ele] ⏎ 		else: ⏎ 			given[ele] == list1[2] ⏎ 	return lists ⏎ ```
+   code/mbpp_easy · exception: OverflowError: ```python⏎ import math ⏎ def first_Digit(n) : ⏎     fact = 1⏎     for i in range(2,n + 1) : ⏎         fact = f …  int(fact / 10) ⏎     while (fact >= 10) : ⏎         fact = int(fact / 10) ⏎     return math.floor(fact) ⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def pos_count(nums):⏎     positive_numbers = list(filter(lambda x: (x>0 or x<0))⏎     return positive_numbers⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def filter_evennumbers(nums):⏎     lambda x: x%2==0⏎     lambda y: y%2==0⏎     lambda z: (nums[x]%2 … 0)     ⏎     lambda y: (nums[z]%2==0)     ⏎     lambda x: (nums[z]%2==0)     ⏎     lambda y: (nums[z]%2==0)   
+   code/mbpp_easy · exception: TypeError: ```python⏎ def large_product(val1,val2): ⏎ 	res = [i for i in list1 for j in list1 if (len(res) == 1)] ⏎ 	for  … le in val2: ⏎ 		res[ele] = 2⏎ 	for ele in list2: ⏎ 		res[ele] = max(res[ele], res[ele]) ⏎ 	return res[-1]⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def multiply_int(n, x):⏎         int1 = x * n⏎         int2 = y * x⏎         if (int1 >= int2):⏎             return int1⏎         else:⏎             return int2⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def sum_even_and_even_index(list_):⏎     even_numbers = list_.count(even_numbers)⏎     even_numbers … i == 0) and (even_numbers_result[i] == 0):⏎             even_numbers += 1⏎     return even_numbers_result⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ import math ⏎ def find_Divisor(n,d): ⏎     if (n == 0 or d == 0): ⏎         return 1⏎     if (n % 2 …  2) + 1) % 2 == 0: ⏎         return 2⏎     if (n == 1): ⏎         return 1⏎     return find_Divisor(n,d) ⏎ ```
+   code/mbpp_easy · exception: ZeroDivisionError: ```python⏎ def hexagonal_num(n): ⏎ 	n = n + 1⏎ 	sum = 0⏎ 	while (sum <= n): ⏎ 		if (n%i == 0): ⏎ 			sum = sum + i ⏎ 			sum = sum + i ⏎ 			sum = sum + i ⏎ 			sum = sum + i ⏎ 			n = n + 1⏎ 	return (n / 2) ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Bonnie had some raspberry.⏎     Vanessa took 18 from him.⏎     … vanessa = 18⏎     ⏎     result = initial_raspberry_Bonnie - raspberry_Bonnie_vanessa⏎ ⏎     return result⏎ ```
+   code/python_math · cut off at 512 tokens: ```python⏎ def solution() -> int:⏎     """⏎     Joshua get hold of 4 bags of Press                             …                                                                                                               
+   code/python_math · exception: NameError: ```python⏎ def solution() -> int:⏎     """⏎     Katherine has 86 Marbles.⏎     Melissa gave him 164 more.⏎     … es_katherine = marbles_kitchen + marbles_melissa⏎     ⏎     result = marbles_kitchen⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Cheri had 193 cherry.⏎     Michele grasped some cherry.⏎     N … ele_Cheri = cherry_Cheri - cherry_ Michele⏎     ⏎     result = cherry_ Michele_Cheri⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 3330 · extracted 27000: Let's assume the first term is 37 dollars.⏎ The second term is 37 + 37 = 64 dollars.⏎ The third term is 64 + 6 … 56 + 256 = 300 dollars.⏎ Therefore, 90 times 37 is 90 * 300 = 27000 dollars.⏎ #### 27000⏎ The answer is: 27000
+   math/arithmetic · cut off before '####' · reference -67 · extracted 84: We know that the number of problems is 84.⏎ We can set up an equation to represent the relationship between th …  we can solve for "the number of problems".⏎ So, 84 = x * (the number of problems).⏎ To find the value of "the
+   math/arithmetic · no '####' marker · reference 656 · extracted 887: The answer is: 887
+   math/gsm8k_easy · wrong answer after '####' · reference 12 · extracted 9: The total cost of the bolts is 16 * $0.03 = $6.24⏎ David had $12.48 and paid $6.24 for the bolts, so he has $12.48 - $6.24 = $9.00 left.⏎ #### 9⏎ The answer is: 9

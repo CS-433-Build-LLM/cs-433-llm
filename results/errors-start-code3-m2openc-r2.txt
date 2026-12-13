@@ -1,0 +1,26 @@
+== error analysis of sft:code3-m2openc-r2: score 40.19 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 3 (3.3%), cut off at 512 tokens 5, median length 77 tokens
+   outcomes: a test failed (wrong result) 27 · exception: TypeError 27 · syntax error 18 · exception: NameError 6 · cut off at 512 tokens 5 · exception: ZeroDivisionError 3 · correct 3 · exception: IndexError 1 · exception: ValueError 1
+code/python_math (200 problems): correct 165 (82.5%), cut off at 512 tokens 0, median length 132 tokens
+   outcomes: correct 165 · a test failed (wrong result) 33 · syntax error 2
+math/arithmetic (200 problems): correct 52 (26.0%), cut off at 512 tokens 21, median length 77 tokens
+   outcomes: wrong answer after '####' 129 · correct 52 · cut off before '####' 19
+   calculator: used in 158 of 200 problems (437 calls); correct when used 48/158, when not used 4/42; in 59 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 72 (49.0%), cut off at 512 tokens 3, median length 106 tokens
+   outcomes: correct 72 · wrong answer after '####' 72 · cut off before '####' 3
+   calculator: used in 117 of 147 problems (287 calls); correct when used 56/117, when not used 16/30; in 7 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ import re⏎ def remove_splchar(string):⏎  string = re.sub('[\s]+', '', string) ⏎  return string⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def intersection_nested_lists(lists,list_size):⏎     result = []⏎     for l in lists:⏎         if len(l) == 1:⏎             result.append(l)⏎     return result⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def filter_evennumbers(nums):⏎     result = [i for i in range(len(nums)) if len(list(filter(lambda x: (x%2 == 0) , nums))]⏎     return result⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def kth_element(arr, n):⏎     s = set(arr)⏎     if (n == 0):⏎         return 0;⏎     if (n == 1):⏎  … d + s) / 2) ⏎     if (arr[mid] == 1):⏎         return 1; ⏎     mid = int((mid + s) / 2) ⏎     if (arr[mid] == 
+   code/mbpp_easy · exception: ZeroDivisionError: ```python⏎ def find_Average_Of_Cube(n) : ⏎     m = n ⏎     np = 0 ⏎     for i in range(1,n + 1) : ⏎         fo …  ⏎                 m = j * i ⏎                 n = j * i ⏎     average = (m + n) / n ⏎     return average⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def swap_numbers(nums, meaning):⏎     temp = number(nums)⏎     if temp in meaning:⏎         return 0⏎     temp = number(temp, meaning)⏎     return temp⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def extract_symmetric(test_list):⏎   res = []⏎   for sub in test_list:⏎     if res and res[-1] == sub[0]:⏎       res[-1] = sub[0]⏎     elif res[1] == sub[0]:⏎       res[1] = sub[0]⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: ValueError: ```python⏎ from itertools import combinations ⏎ def specified_element(test_list, check_list):⏎   res = [list(x) for x in test_list for a, b in combinations(x, 1) if not b]⏎   return (res) ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Elizabeth has 102 Marbles.⏎     Johnny gave him 36 more.⏎      … s_increase = marbles_johnny - marbles_elizabeth⏎     ⏎     result = marbles_increase⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Joshua get hold of 4 bags of Press.⏎     how many Press in eac …  4⏎     ⏎    press_per_bag = total_press / num_bags⏎     ⏎     result =press_per_bag⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 3330 · extracted 299700: To find 90 times 37, we need to multiply 90 by 37.⏎ 90 x 37 = <|python_start|>90*37<|python_end|><|output_star … wer.⏎ 3330 x 90 = <|python_start|>3330*90<|python_end|><|output_start|>299700<|output_end|>299700⏎ #### 299700
+   math/arithmetic · cut off before '####' · reference 6693 · extracted 97: To find 69 times 97, we need to multiply 69 by 97.⏎ 69 x 97 = 69 x 97⏎ 69 x 97 = 69 x 97⏎ 69 x 97 = 69 x 97⏎ 6 …  x 97 = 69 x 97⏎ 69 x 97 = 69 x 97⏎ 69 x 97 = 69 x 97⏎ 69 x 97 = 69 x 97⏎ 69 x 97 = 69 x 97⏎ 69 x 97 = 69 x 97
+   math/gsm8k_easy · wrong answer after '####' · reference 750 · extracted 480: The average car can go 120 Miles per hour.⏎ The 2nd fastest car is 5 times faster than the average car, so it  …  1.25 = <|python_start|>600/1.25<|python_end|><|output_start|>480.0<|output_end|>480 miles per hour.⏎ #### 480
+   math/gsm8k_easy · cut off before '####' · reference 50 · extracted 1125: In April, Elvis wants to save twice as much daily in the second half as he saves in the first half.⏎ Let's say … $1125 / 2 - $x = $1125 / 2 - $x = $1125 / 2 - $x = $1125 / 2 - $x = $1125 / 2 - $x = $1125 / 2 - $x = $1125 / 

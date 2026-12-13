@@ -1,0 +1,27 @@
+== error analysis of sft:neg1-neg60-r1: score 39.36 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 3 (3.3%), cut off at 512 tokens 5, median length 82 tokens
+   outcomes: a test failed (wrong result) 37 · exception: TypeError 19 · syntax error 18 · cut off at 512 tokens 5 · correct 3 · exception: NameError 3 · exception: UnboundLocalError 2 · timeout 2 · no is_Sum_Of_Powers_Of_Two() defined 1 · exception: ValueError 1
+code/python_math (200 problems): correct 153 (76.5%), cut off at 512 tokens 1, median length 129 tokens
+   outcomes: correct 153 · a test failed (wrong result) 43 · syntax error 3 · cut off at 512 tokens 1
+math/arithmetic (200 problems): correct 56 (28.0%), cut off at 512 tokens 23, median length 113 tokens
+   outcomes: wrong answer after '####' 125 · correct 56 · cut off before '####' 19
+   calculator: used in 147 of 200 problems (464 calls); correct when used 54/147, when not used 2/53; in 48 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 73 (49.7%), cut off at 512 tokens 1, median length 110 tokens
+   outcomes: wrong answer after '####' 74 · correct 73
+   calculator: used in 119 of 147 problems (315 calls); correct when used 64/119, when not used 9/28; in 15 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ import re⏎ def remove_splchar(string):⏎  string1 = re.sub('[\W_]+', '', string1)⏎  return string1⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def intersection_nested_lists(list1,list2):⏎     result = []⏎     for ele in list1:⏎         if not isinstance(ele, tuple):⏎             result.append(ele)⏎     return result⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def filter_evennumbers(nums):⏎     result = [i for i in nums if nums % 2 == 0]⏎     return result⏎ ```
+   code/mbpp_easy · timeout: ```python⏎ def find_Average_Of_Cube(n) : ⏎     n = 1⏎     total = 0⏎     while(n*(n+1)*(n+2)!= n*(n+1)) : ⏎         total = total + n ⏎     average = total/n ⏎     return average ⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def check_tuplex(tuplex, tuplex.count(tuplex)):⏎   if(tuplex == "r" or tuplex == "e" or tuplex == "u" or tuplex == "f" or tuplex == "tuplex"):⏎     return True⏎   else:⏎     return False⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def cube_Sum(n): ⏎     sum = 0                                                                      …                                                                                                               
+   code/mbpp_easy · no is_Sum_Of_Powers_Of_Two() defined: ```python⏎ def is_Sum_Of_Powers_Of_2(n): ⏎     sum = 0⏎     for i in range(0,n) : ⏎         for j in range(i + … sum += i ⏎     if (sum == sum_Of_Powers_Of_2(n)): ⏎         return True⏎     else: ⏎         return False⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def get_equal(test_list):⏎   res = all(lstabs(r) == lstabs(n))⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: ValueError: ```python⏎ def specified_element(test_list, short_list):⏎   res = 0⏎   for key, val in test_list:⏎     res = res + key⏎   return (res) ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Elizabeth has 102 Marbles.⏎     Johnny gave him 36 more.⏎      … s_increase = marbles_elizabeth - marbles_johnny⏎     ⏎     result = marbles_increase⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Fred had some Flower.⏎     Bobby took 78 from him.⏎     Now Fr … y⏎         return num_fred_initial⏎     ⏎     result = calculate_initial(98, 78, 98)⏎ ⏎     return result⏎ ```
+   code/python_math · cut off at 512 tokens: ```python⏎ def solution() -> int:⏎     """⏎     Mignon had some Beg.⏎     James gave him 4 more.⏎     Now Mign … ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎ 
+   math/arithmetic · wrong answer after '####' · reference 3330 · extracted 3616100: To find 90 times 37, we need to multiply 90 by 37.⏎ 90 times 37 is equal to 90 * 37 = <|python_start|>90*37<|p … 6 * 3,000 = <|python_start|>3616100<|python_end|><|output_start|>3616100<|output_end|>36,16100.⏎ #### 36,16100
+   math/arithmetic · cut off before '####' · reference 6693 · extracted 97: To find the value of 69 times 97, we need to multiply 69 by 97.⏎ Let's multiply 69 by 97:⏎ 69 * 97 = 69 * 97 * …  291⏎ 1 / 291 = 69 * 97 * 1 / 291⏎ 1 / 291 = 69 * 97 * 1 / 291⏎ 1 / 291 = 69 * 97 * 1 / 291⏎ 1 / 291 = 69 * 97
+   math/gsm8k_easy · wrong answer after '####' · reference 12 · extracted 7: David wants to buy 16 bolts at $0.03 each, so the total cost of the bolts is 16 * $0.03 = $1. ⏎ David has $12. … has $12.48 - $1 = $7 left.⏎ Therefore, David has $7 left after paying for the bolts.⏎ #### 7⏎ The answer is: 7

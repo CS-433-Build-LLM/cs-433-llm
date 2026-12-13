@@ -1,0 +1,32 @@
+== error analysis of rl:mild4-mild4-w1311-r7-4e7: score 51.75 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 11 (12.1%), cut off at 512 tokens 7, median length 82 tokens
+   outcomes: a test failed (wrong result) 39 · exception: TypeError 12 · correct 11 · syntax error 10 · cut off at 512 tokens 7 · exception: NameError 4 · exception: UnboundLocalError 2 · exception: IndexError 2 · exception: AttributeError 1 · exception: RecursionError 1 · exception: ModuleNotFoundError 1 · exception: ZeroDivisionError 1
+code/python_math (200 problems): correct 154 (77.0%), cut off at 512 tokens 1, median length 128 tokens
+   outcomes: correct 154 · a test failed (wrong result) 39 · syntax error 6 · cut off at 512 tokens 1
+math/arithmetic (200 problems): correct 112 (56.0%), cut off at 512 tokens 16, median length 81 tokens
+   outcomes: correct 112 · no '####' marker 50 · wrong answer after '####' 23 · cut off before '####' 13 · cut off, no number 2
+   calculator: used in 137 of 200 problems (331 calls); correct when used 111/137, when not used 1/63; in 15 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 91 (61.9%), cut off at 512 tokens 1, median length 99 tokens
+   outcomes: correct 91 · wrong answer after '####' 55 · cut off before '####' 1
+   calculator: used in 141 of 147 problems (316 calls); correct when used 88/141, when not used 3/6; in 4 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · syntax error: ```python⏎ import re⏎ def remove_splchar(text):⏎  for c in text:⏎  if re.match(r'\w', c):⏎  return re.sub(r'\\', '', c)⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def intersection_nested_lists(list1,list2):⏎     result = []⏎     for element in list1:⏎         if … ection_nested_lists(element,list2))⏎         else:⏎             result.append(element)⏎     return result⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def first_Digit(n): ⏎         int = int(str(n))  ⏎         while (int > 0): ⏎             digit = int - 1 ⏎             int = int = str(digit) ⏎         return int ⏎    ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def replace_list(lst1,lst2):⏎     res = [lst[lst1[0]]] + [lst[lst2[0]]]⏎     return res⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def tuple_to_int(test_tup):⏎   res = int(test_tup, base=2)⏎   return (res) ⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def move_first(num):⏎     a = [num[0]]⏎     b = [num[-1]]⏎     c = [num[-2]]⏎     d = [b[0]]* (len( … append(i[-1])⏎         i.append(i[-1])⏎         i.append(i[-1])⏎         i.append(i[-1])⏎         i.append(i[-
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def Find_Min(lst):⏎     no_of_list = len(lst)⏎     no_of_list.sort()  ⏎     for i in range(no_of_li … i] < lst[i+1]:⏎             no_of_list.remove(i)⏎         else:⏎             break⏎     return no_of_list⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def split_two_parts(lst, x):⏎     length = len(lst)⏎     if length == 1:⏎         return lst, [x]⏎     else:⏎         return lst[:length], [x] + split_two_parts(lst[length:], x)⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def chkList(list): ⏎     for i in range(len(list)): ⏎         if (list[i] != list[i+1]): ⏎             return False⏎     return True⏎ ```
+   code/mbpp_easy · exception: ModuleNotFoundError: ```python⏎ import list⏎ ⏎ def array_3d(*args):⏎     arr = [[*args] for _ in range(3)]⏎     return arr⏎ ```
+   code/mbpp_easy · exception: ZeroDivisionError: ```python⏎ def check(n): ⏎     if (n < 2): ⏎         return False⏎     i = 0⏎     while (i < n): ⏎         if (n % i == 0): ⏎             return False⏎         i += 1⏎     return True⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Curtis had 211 cherry.⏎     George get hold of some cherry.⏎   … herry = 211⏎     George_cherry = 65⏎     ⏎     result = George_cherry -Curtis_cherry⏎ ⏎     return result⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Elizabeth has 102 Marbles.⏎     Johnny gave him 36 more.⏎      …      ⏎     increase = marbles_elizabeth - marbles_jubny⏎     ⏎     result = increase⏎ ⏎     return result⏎ ```
+   code/python_math · cut off at 512 tokens: ```python⏎ def solution() -> int:⏎     """⏎     Kimberly had 18 quince.⏎     Kimberly giveed him some more.⏎   …                                                                                                               
+   math/arithmetic · no '####' marker · reference 1480 · extracted 15: You define a function called "add" that takes two parameters: "a" and "b" and returns their sum. ⏎ ⏎ ```python … , "a" and "b". It calculates their sum and returns it. The result is then printed using the "print" statement.
+   math/arithmetic · wrong answer after '####' · reference -51 · extracted 95: To find 44 minus 95, we can subtract 95 from 44.⏎ 44 - 95 = <|python_start|>44-95<|python_end|><|output_start| … 4 = <|python_start|>51+44<|python_end|><|output_start|>95<|output_end|>95⏎ So, 95 is 95 less than 44.⏎ #### 95
+   math/arithmetic · cut off before '####' · reference 153 · extracted 89: You can create an equation to represent this situation:⏎ ⏎ ```python⏎ def add_64(num1, num2):⏎     num1 = num1 …                                                                                                               
+   math/arithmetic · cut off, no number · reference 97 · extracted None: You have given the following code:⏎ ⏎ ```python⏎ def plus(x):⏎     return x + <|python_start|>+<|python_end|>< … *+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+*+
+   math/gsm8k_easy · wrong answer after '####' · reference 60 · extracted 54: James takes 10 minutes to read 3 pages of his book before he goes to bed.⏎ So, he spends 10/3 = <|python_start … spends 18 * 3 = <|python_start|>18*3<|python_end|><|output_start|>54<|output_end|>54 minutes reading.⏎ #### 54
+   math/gsm8k_easy · cut off before '####' · reference 5 · extracted 3: Let c be the number of chickens.⏎ Since all animals have 2 legs each, the total number of legs for chickens is …                                                                                                               

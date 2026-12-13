@@ -1,0 +1,30 @@
+== error analysis of sft:calc5-plain-r2: score 41.12 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 5 (5.5%), cut off at 512 tokens 7, median length 88 tokens
+   outcomes: a test failed (wrong result) 30 · exception: TypeError 17 · syntax error 15 · exception: NameError 8 · cut off at 512 tokens 7 · correct 5 · exception: IndexError 3 · exception: AttributeError 3 · exception: re.error 1 · exception: KeyError 1 · no specified_element() defined 1
+code/python_math (200 problems): correct 161 (80.5%), cut off at 512 tokens 0, median length 127 tokens
+   outcomes: correct 161 · a test failed (wrong result) 37 · syntax error 1 · exception: NameError 1
+math/arithmetic (200 problems): correct 59 (29.5%), cut off at 512 tokens 21, median length 119 tokens
+   outcomes: wrong answer after '####' 120 · correct 59 · cut off before '####' 17 · no '####' marker 2 · cut off, no number 2
+   calculator: used in 157 of 200 problems (505 calls); correct when used 58/157, when not used 1/43; in 64 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 72 (49.0%), cut off at 512 tokens 0, median length 104 tokens
+   outcomes: wrong answer after '####' 75 · correct 72
+   calculator: used in 143 of 147 problems (346 calls); correct when used 72/143, when not used 0/4; in 5 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ import re⏎ def remove_splchar():⏎         result = re.sub('\b+', '', '\b+', '', '\b+', '', '\b+', ' … ', '\b+', '', '\b+', '', '\b+', '', '\b+', '', '\b+', '', '\b+', '', '\b+', '', '\b+', '', '\b+', '', '\b+', '
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def intersection_nested_lists(list1,list2): ⏎     result = []⏎     for l in list1: ⏎         result … st1: ⏎         result.append(n) ⏎     for ele in list1: ⏎         result.append(ele) ⏎     return result ⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def replace_list(nums, m, n):⏎     result = []⏎     for x in nums:⏎         result.append(x)⏎     return result⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def opposite_Signs(n1,n2): ⏎ 	signs = [0] * (n1 + n2) ⏎ 	signs[0] = 1⏎ 	signs[1] = 0⏎ 	for i in ran …  n1): ⏎ 		signs[i] =signs[i] + 1⏎ 		for j in range(2, n2): ⏎ 			signs[j] =signs[j] - 1⏎ 		returnsigns[n1]⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def all_unique(nums):⏎     for i in nums):⏎         if nums[i] == i:⏎             return False⏎     return True⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def find_tuples(test_list, K):⏎   res = [ele for sub in test_list for ele in (sub % k)]⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: re.error: ```python⏎ import re⏎ def find_char(S):⏎     result = re.sub('[\A-Z]+[a-z]+$', r'\1_\2', S) ⏎     return result⏎ ```
+   code/mbpp_easy · exception: KeyError: ```python⏎ def extract_symmetric(test_list):⏎   res = {}⏎   for sub in test_list:⏎     if res[sub[1]].is_integ … eger():⏎       res[sub[1]].extend(sub[2:])⏎     else:⏎       res[sub[1]].extend(sub[2:])⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def find_exponentio(test_tup1, test_tup2):⏎   res = tuple(map(int, test_tup1.split(', '))) ⏎   for ele in test_tup1.split(', '):⏎     res *= ele ⏎   return (res) ⏎ ```
+   code/mbpp_easy · no specified_element() defined: ```python⏎ from itertools import combinations⏎ def nCr(n,r):⏎     n = len(list)⏎     for i in range(0, n + 1): …       if n[i] in combination(i - 1):⏎             n[i - 1] = n[i - 2]⏎     return list(combinations(n,r))⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Bridget has 59 Marbles.⏎     James gave him 117 more.⏎     How … es_added = James_marbles - Bridget_marbles⏎     ⏎     result = Bridget_marbles_added⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Joshua get hold of 4 bags of Press . how many Press in each ba …     ⏎    press_in_each_bag = total_press / bags⏎     ⏎     result =press_in_each_bag⏎ ⏎     return result⏎ ```
+   code/python_math · exception: NameError: ```python⏎ def solution() -> int:⏎     '''⏎     Samuel had some toy.⏎     Walter gave him 4 more.⏎     Now Sam …      ⏎     toy_initial = (final - toy_given) / 2⏎     ⏎     result = toy_initial⏎     ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 3330 · extracted 810: To find 90 times 37, we need to divide 90 by 37.⏎ 90 divided by 37 is 9.⏎ So, 90 times 37 is 9.⏎ To find 90, w … 0 = <|python_start|>9*90<|python_end|><|output_start|>810<|output_end|>810.⏎ So, 90 times 37 is 810.⏎ #### 810
+   math/arithmetic · cut off before '####' · reference 1479 · extracted 17: To find 87 times 17, we need to find the value of 87 and subtract it from 87.⏎ 87 times 17 is equal to 87 divi …  divided by 17.⏎ 87 divided by 17 is equal to 87 divided by 17.⏎ 87 divided by 17 is equal to 87 divided by 17
+   math/arithmetic · no '####' marker · reference 73 · extracted 95: To find 51 plus 22, we need to add 51 to 22 and then subtract 22 from 51.⏎ 51 + 22 = <|python_start|>51+22<|py … ut_end|>73⏎ 73 + 22 = <|python_start|>73+22<|python_end|><|output_start|>95<|output_end|>95⏎ The answer is: 95
+   math/arithmetic · cut off, no number · reference 207 · extracted None: Let's say the number of times the number of times the number of times the number of times the number of times  …  times the number of times the number of times the number of times the number of times the number of times the
+   math/gsm8k_easy · wrong answer after '####' · reference 38 · extracted 50: In four years, Brett will be 14 + 4 = <|python_start|>14+4<|python_end|><|output_start|>18<|output_end|>18 yea … is currently 54 - 4 = <|python_start|>54-4<|python_end|><|output_start|>50<|output_end|>50 years old.⏎ #### 50

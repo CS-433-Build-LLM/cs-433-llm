@@ -1,0 +1,31 @@
+== error analysis of rl:wise1-wise1-m2opencw1-r2-4e7: score 48.01 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 1 (1.1%), cut off at 512 tokens 11, median length 82 tokens
+   outcomes: a test failed (wrong result) 23 · exception: TypeError 19 · syntax error 18 · cut off at 512 tokens 11 · exception: NameError 10 · exception: UnboundLocalError 2 · exception: IndexError 2 · exception: re.error 1 · exception: ValueError 1 · exception: AttributeError 1 · exception: ZeroDivisionError 1 · correct 1 · exception: RecursionError 1
+code/python_math (200 problems): correct 165 (82.5%), cut off at 512 tokens 1, median length 131 tokens
+   outcomes: correct 165 · a test failed (wrong result) 32 · syntax error 2 · cut off at 512 tokens 1
+math/arithmetic (200 problems): correct 89 (44.5%), cut off at 512 tokens 4, median length 90 tokens
+   outcomes: wrong answer after '####' 107 · correct 89 · cut off before '####' 4
+   calculator: used in 188 of 200 problems (371 calls); correct when used 87/188, when not used 2/12; in 47 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 94 (63.9%), cut off at 512 tokens 3, median length 103 tokens
+   outcomes: correct 94 · wrong answer after '####' 50 · cut off before '####' 3
+   calculator: used in 138 of 147 problems (314 calls); correct when used 87/138, when not used 7/9; in 1 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · syntax error: ```python⏎ def remove_splchar(string):⏎  flag = [[:-1] for ! in range(len(string))⏎     if len(string)>0:⏎     …     if word in not alphanumeric and len(string)>0:⏎             flag[word] = len(string)⏎     return flag⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def first_Digit(n) :  ⏎     ans = [];  ⏎     for i in range(len(n)):  ⏎         if (n[i] == '0'): ⏎             ans.append('0')  ⏎     return ans ⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def dif_Square(s): ⏎     square = 1⏎     while(square <= s): ⏎         square = square * s ⏎     if(square == s): ⏎         return True⏎     return False⏎ ```
+   code/mbpp_easy · exception: re.error: ```python⏎ import re ⏎ def remove_lowercase(string): ⏎     she = re.sub('(\)([A-Z])', r'\1 \2', string) ⏎     return she ⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def move_first(num):⏎     would = [num[0] for i in range(num.count(num[0]))]⏎     moved = [(num[0]) … ", ((num[0])", ((num[0])", ((num[0])", ((num[0])", ((num[0])", ((num[0])", ((num[0])", ((num[0])", ((num[0])",
+   code/mbpp_easy · exception: NameError: ```python⏎ def max_Product(arr): ⏎     for i in range(0, l): ⏎         if (arr[i] > arr[i - 1]): ⏎             return i ⏎     return -1⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def multiply_int( num1, num2):⏎     int = int(num1[0] * num2[0])⏎     return int⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def find_tuples(test_list, K):⏎   res = []⏎   for sub in test_list:⏎     if res and res[-1] == sub[0]:⏎       res[-1] = sub[0]⏎     res[-1] = list(map(int, res))⏎   return (str(res))⏎ ```
+   code/mbpp_easy · exception: ValueError: ```python⏎ from collections import defaultdict⏎ def freq_element(list1):⏎         return dict()⏎     ⏎ def freq_element(list2):⏎         return(dict(list2))⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ import re ⏎ def find_char(string): ⏎     for word in re.find: ⏎         if word not in string: ⏎             return word ⏎     return "None"⏎ ```
+   code/mbpp_easy · exception: ZeroDivisionError: ```python⏎ def is_Sum_Of_Powers_Of_Two(n): ⏎     sum = 0  ⏎     for i in range(0,n) : ⏎         if (n % i == 0): ⏎             sum += i ⏎     if (sum == 0): ⏎         return True⏎     return False⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def find_angle(a,b): ⏎     angle = 180 - angle ⏎     return angle ⏎ def find_angle(a,b): ⏎     return find_angle(a,b)⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Richard had 292 Flower.⏎     Erica clasped some Flower.⏎     N … d⏎         return eras_claspeds⏎     ⏎     result = calculate_eras_claspeds(292, 40)⏎ ⏎     return result⏎ ```
+   code/python_math · cut off at 512 tokens: ```python⏎ def solution() -> int:⏎     '''⏎     Susan pick up 5 bags of Pen .⏎     how many Pen in each bag?⏎  …                                                                                                               
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Dorothy wants to dispense 75 Biscuits among 28 friends.⏎     H … ach_friend_gets = total_ biscuits / num_friends⏎     ⏎     result = each_friend_gets⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 6693 · extracted 69: To find 69 times 97, we need to multiply 69 by 97.⏎ We can do this by dividing 69 by 97, which equals 3.⏎ So,  …  So, 69 times 97 is equal to 69 x 97.⏎ Therefore, 69 times 97 is equal to 69 x 97.⏎ #### 69⏎ The answer is: 69
+   math/arithmetic · cut off before '####' · reference 10 · extracted 22: The sum of the numbers is 9 + 6 + 7 = <|python_start|>9+6+7<|python_end|><|output_start|>22<|output_end|>22.⏎  …                                                                                                               
+   math/gsm8k_easy · wrong answer after '####' · reference 750 · extracted 480: The average car can go 120 Miles per hour.⏎ The 2nd fastest car is 5 times faster than the average car, so it  …  1.25 = <|python_start|>600/1.25<|python_end|><|output_start|>480.0<|output_end|>480 Miles per hour.⏎ #### 480
+   math/gsm8k_easy · cut off before '####' · reference 6 · extracted 3: Benny threw 2 pieces of bologna at each red balloon, so he threw a total of 2 x 58 = <|python_start|>2*58<|pyt …                                                                                                               

@@ -1,0 +1,28 @@
+== error analysis of sft:code8-gp4-r2: score 42.59 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 8 (8.8%), cut off at 512 tokens 1, median length 83 tokens
+   outcomes: a test failed (wrong result) 43 · exception: TypeError 16 · syntax error 9 · correct 8 · exception: NameError 5 · exception: AttributeError 3 · exception: ValueError 2 · exception: RecursionError 2 · exception: ZeroDivisionError 1 · timeout 1 · cut off at 512 tokens 1
+code/python_math (200 problems): correct 159 (79.5%), cut off at 512 tokens 0, median length 128 tokens
+   outcomes: correct 159 · a test failed (wrong result) 41
+math/arithmetic (200 problems): correct 58 (29.0%), cut off at 512 tokens 25, median length 104 tokens
+   outcomes: wrong answer after '####' 83 · correct 58 · no '####' marker 38 · cut off before '####' 21
+   calculator: used in 127 of 200 problems (535 calls); correct when used 56/127, when not used 2/73; in 38 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 78 (53.1%), cut off at 512 tokens 6, median length 109 tokens
+   outcomes: correct 78 · wrong answer after '####' 65 · cut off before '####' 4
+   calculator: used in 127 of 147 problems (317 calls); correct when used 69/127, when not used 9/20; in 5 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · exception: TypeError: ```python⏎ import re⏎ def remove_splchar(text):⏎         char_counts = {}⏎         for x in text:⏎             …        else:⏎                 char_counts[x] += 1⏎         return re.sub('[^a-zA-Z0-9]', '', char_counts)⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def intersection_nested_lists(list1,list2):⏎     result = []⏎     for element in list1:⏎         if …              result.append(element)⏎         else:⏎             result.append(element)⏎     return result⏎ ```
+   code/mbpp_easy · exception: ZeroDivisionError: ```python⏎ def first_Digit(n) :  ⏎     c = 0⏎     for i in range(0,n) :  ⏎         if (n % i == 0) : ⏎             c = i  ⏎     return c  ⏎ ```
+   code/mbpp_easy · exception: ValueError: ```python⏎ def tuple_to_int(test_tup):⏎   res = int('.'.join(str(ele) for ele in test_tup))⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def check_type(test_tup):⏎   res = any(map(lambda ele: ele.dtype, test_tup))⏎   return (res) ⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def max_Product(arr): ⏎     max = 0⏎     for i in range(len(arr)): ⏎         for j in range(i + 1, len(arr)): ⏎             if (arr[i] * arr[j]) > max : ⏎                 max = = = arr[i] ⏎     return max⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def filter_oddnumbers(oddnumbers):⏎     oddnumbers_list = list(filter(lambda x: x % 2 == 1, odds))⏎     return oddnumbers_list⏎ ```
+   code/mbpp_easy · timeout: ```python⏎ def Find_Min(list): ⏎     sum = 0⏎     i = 0⏎     while (i < len(list)): ⏎         sum += i ⏎       …      sum -= list[j] ⏎                 i += 1⏎             else: ⏎                 break ⏎     return sum ⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def big_sum(nums):⏎             max_val = max(nums)⏎             min_val = min(nums)⏎             r …  max_val + min_val⏎             return (res) ⏎         ⏎ def big_sum(nums):⏎         return big_sum(nums)⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def drop_empty(dict1):⏎     new_dict = {}⏎     for key in dict1:⏎         if key not in new_dict:⏎  …                                                                                                               
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Curtis had 211 cherry.⏎     George get hold of some cherry.⏎   … erry = 211⏎     curtis_now = 65⏎     ⏎     result = curtis_now - curtis_cherry⏎     ⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 450 · extracted 150: To find 30 times 15, we can multiply 15 by 30.⏎ 30 times 15 is equal to 450.⏎ So, 30 times 15 is equal to 450. …  30.⏎ 450 divided by 30 is equal to 15.⏎ Therefore, 30 times 15 is equal to 150.⏎ #### 150⏎ The answer is: 150
+   math/arithmetic · cut off before '####' · reference 6693 · extracted 69: To find the value of 69 times 97, we can use the following formula:⏎ 69 * 97 = 69 * 102⏎ Dividing both sides b … 69 = 69 * 10⏎ Dividing both sides by 10, we get:⏎ 69 = 69 * 10⏎ Dividing both sides by 10, we get:⏎ 69 = 69 * 
+   math/arithmetic · no '####' marker · reference 79 · extracted 892: To find the value of 971 minus 892, we can use the following Python function:⏎ ⏎ ```python⏎ def nine_times(n): … which is 971 minus 892. The `print` statement then displays the value of `nine_times`, which is 971 minus 892.
+   math/gsm8k_easy · wrong answer after '####' · reference 60 · extracted 18: James takes 10 minutes to read 3 pages of his book, so he reads 3/3 = <|python_start|>3/3<|python_end|><|outpu … ends 18/1 = <|python_start|>18/1<|python_end|><|output_start|>18.0<|output_end|>18.0 minutes reading.⏎ #### 18
+   math/gsm8k_easy · cut off before '####' · reference 10 · extracted 20: The first venue charges a flat fee of $200, regardless of how many guests attend. So, the cost per guest at th … he first venue).⏎ Dividing both sides of the equation by $20, we get:⏎ (number of guests at the first venue) =

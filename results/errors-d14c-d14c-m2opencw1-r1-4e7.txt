@@ -1,0 +1,31 @@
+== error analysis of rl:d14c-d14c-m2opencw1-r1-4e7: score 43.34 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 0 (0.0%), cut off at 512 tokens 10, median length 88 tokens
+   outcomes: a test failed (wrong result) 21 · exception: TypeError 20 · syntax error 19 · exception: NameError 13 · cut off at 512 tokens 10 · exception: IndexError 2 · exception: UnboundLocalError 1 · exception: re.error 1 · exception: AttributeError 1 · no Sort() defined 1 · exception: KeyError 1 · exception: RecursionError 1
+code/python_math (200 problems): correct 156 (78.0%), cut off at 512 tokens 1, median length 129 tokens
+   outcomes: correct 156 · a test failed (wrong result) 40 · syntax error 3 · cut off at 512 tokens 1
+math/arithmetic (200 problems): correct 71 (35.5%), cut off at 512 tokens 30, median length 113 tokens
+   outcomes: wrong answer after '####' 105 · correct 71 · cut off before '####' 24
+   calculator: used in 172 of 200 problems (465 calls); correct when used 70/172, when not used 1/28; in 57 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 88 (59.9%), cut off at 512 tokens 1, median length 101 tokens
+   outcomes: correct 88 · wrong answer after '####' 58 · cut off before '####' 1
+   calculator: used in 139 of 147 problems (314 calls); correct when used 84/139, when not used 4/8; in 4 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ import re⏎ def remove_splchar(string):⏎     s = re.sub('\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\ … \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+   code/mbpp_easy · exception: IndexError: ```python⏎ def intersection_nested_lists(list1,list2):⏎     tmp = list(map(list1.__contains__,list2)) ⏎     ne … for a in list1: ⏎         if a != list1[a]: ⏎             nested_list1.append(a)⏎     return nested_list1⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def first_Digit(n) : ⏎     fact = 1⏎     for i in range(2,n + 1) : ⏎         fact = fact * i ⏎      … 10) ⏎             ⏎     while (fact >= 10) : ⏎         fact = int(fact / 10) ⏎         ⏎     return math ⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def replace_list(l1, l2):⏎     result = [l1[i] for i in range(len(l1))]⏎     return result⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def tuple_to_int(n):⏎         if int(n)==0:⏎             return 1⏎         int=n⏎         for i in range(1, int+1):⏎             if int[i]==i:⏎                 return i⏎         return  int⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def filter_evennumbers(nums):⏎     result = list(filter(lambda x: (x%2 == 0) and (nums[i]%2 == 0), nums)))⏎     return result⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def smallest_num(list_list):⏎     smallest_num = min(len(list_list))⏎     return smallest_num⏎ ```
+   code/mbpp_easy · exception: re.error: ```python⏎ import re⏎ def split_lowerstring(text):⏎         patterns = '[A-Z][^A-z]+[\A_]\1_\2'⏎         if re.search(patterns, text):⏎                 return ''⏎         else:⏎                 return ''⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ import re ⏎ def find_char(string):⏎     charlist = re.find('\w+',string)⏎     charlist += charlist[:-3]⏎     return charlist ⏎ ```
+   code/mbpp_easy · no Sort() defined: ```python⏎ def sorting(list1):⏎     sorted = sorted(list1, key = lambda x: x['a'])⏎     return sorted⏎ ```
+   code/mbpp_easy · exception: KeyError: ```python⏎ def drop_empty(dict):⏎         empty = {}⏎         for i in dict.values():⏎             empty[i] = empty[i]⏎             empty[i] = empty[i]⏎         return empty⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def power(A,B): ⏎ 	power = 81⏎ 	for i in range(0,B): ⏎ 		power = power(A,i) ⏎ 	return power ⏎ def p … f (A == 0 and B == 0): ⏎ 		return 0⏎ 	if (A == 1 and B == 0): ⏎ 		return power(A,B) ⏎ 	return power(A,B) ⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Curtis had 211 cherry.⏎     George get hold of some cherry.⏎   … erence =CurtisCurrentcherry -CurtisInitialcherry⏎     ⏎     result =cherryDifference⏎ ⏎     return result⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Elizabeth has 102 Marbles.⏎     Johnny gave him 36 more.⏎      … s_increase = marbles_johnny - marbles_elizabeth⏎     ⏎     result = marbles_increase⏎ ⏎     return result⏎ ```
+   code/python_math · cut off at 512 tokens: ```python⏎ def solution() -> int:⏎     """⏎     Randy had 288 Doll.⏎     Nathan grabbed some Doll.⏎     Now Ra …  ⏎         ⏎         ⏎         ⏎         ⏎         ⏎         ⏎         ⏎         ⏎         ⏎         ⏎        
+   math/arithmetic · cut off before '####' · reference 143 · extracted 2400: ⏎ ⏎ First, we need to find the common denominator of 83 and 60. The common denominator is 83 and 60, which is  … 00 = 83 *  + 2400 = 83 *  + 2400 = 83 *  + 2400 = 83 *  + 2400 = 83 *  + 2400 = 83 *  + 2400 = 83 *  + 2400 = 
+   math/arithmetic · wrong answer after '####' · reference -56 · extracted 98: To find 42 minus 98, we need to subtract 98 from 42.⏎ 42 - 98 = <|python_start|>42-98<|python_end|><|output_st … |python_start|>42+56<|python_end|><|output_start|>98<|output_end|>98⏎ So, 42 minus 98 is equal to 98.⏎ #### 98
+   math/gsm8k_easy · wrong answer after '####' · reference 28 · extracted 50: Let x represent the number of books Fawn has.⏎ Anne has 12 fewer books than Fawn, so Anne has x - 12 books.⏎ S … 3x = 150.⏎ Dividing both sides by 3, we get x = 50.⏎ Therefore, Fawn has 50 books.⏎ #### 50⏎ The answer is: 50
+   math/gsm8k_easy · cut off before '####' · reference 160 · extracted 4: Sandra ordered four times as many red roses as white carnations, so she ordered 4 * white carnations = red ros …  * red roses = 4 * white - 5 * red roses = 4 * white - 5 * red roses = 4 * white - 5 * red roses = 4 * white -

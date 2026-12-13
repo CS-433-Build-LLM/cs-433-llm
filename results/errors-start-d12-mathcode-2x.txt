@@ -1,0 +1,27 @@
+== error analysis of sft:d12-mathcode-2x: score 31.87 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 1 (1.1%), cut off at 512 tokens 9, median length 83 tokens
+   outcomes: a test failed (wrong result) 32 · exception: TypeError 18 · syntax error 16 · cut off at 512 tokens 9 · exception: NameError 5 · exception: AttributeError 3 · exception: UnboundLocalError 3 · exception: IndexError 2 · exception: ValueError 1 · exception: re.error 1 · correct 1
+code/python_math (200 problems): correct 152 (76.0%), cut off at 512 tokens 0, median length 127 tokens
+   outcomes: correct 152 · a test failed (wrong result) 48
+math/arithmetic (200 problems): correct 11 (5.5%), cut off at 512 tokens 35, median length 140 tokens
+   outcomes: wrong answer after '####' 155 · cut off before '####' 34 · correct 11
+   calculator: used in 2 of 200 problems (4 calls); correct when used 0/2, when not used 11/198; in 1 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 66 (44.9%), cut off at 512 tokens 3, median length 105 tokens
+   outcomes: wrong answer after '####' 78 · correct 66 · cut off before '####' 3
+   calculator: used in 5 of 147 problems (14 calls); correct when used 4/5, when not used 62/142; in 0 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · syntax error: ```python⏎ def remove_splchar(string):⏎     char = ' '.join(replace(' ', ' ').replace(' ', ').replace(' ', ').replace(' ', ').split(' '))⏎     return char⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def intersection_nested_lists(list1,list2):⏎     result = []⏎     for l in list1:⏎         result.append(l)⏎     return result⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def tuple_to_int(tup):⏎     result = tuple(int(num) for num in tup.replace('...', '').replace('...', '').replace('...', '').split(', '))⏎     return result⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def large_product(list1,list2):⏎     temp = list(set(list1))⏎     a = list(set(list2))⏎     if temp … set(temp.issubset(temp.issubset(temp.issubset(temp.issubset(temp.issubset(temp.issubset(temp.issubset(temp.iss
+   code/mbpp_easy · exception: TypeError: ```python⏎ def smallest_num(nums):⏎     if (sorted(nums)== nums):⏎         return nums[0]⏎     left_num = nums … = 0):⏎             left_num = nums[i]⏎         else:⏎             left_num = nums[i]⏎     return left_num⏎ ```
+   code/mbpp_easy · exception: ValueError: ```python⏎ def insert_element(list,test_tup):⏎   res = dict()⏎   for key, val in test_tup:⏎     res[key] = [ele for ele in val] ⏎     res[key] = list[res] ⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: re.error: ```python⏎ import re⏎ def remove_lowercase(string):⏎   string = re.sub('[\wA-Z]+', r'\1_\2', string)⏎   return string⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def move_first(num_list):⏎     first_position = first(num_list[0])⏎     for i in range(num_list):⏎  …            first_position += 1⏎         else:⏎             first_position -= 1⏎     return first_position⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def find_tuples(test_list, K):⏎   res = []⏎   for sub in test_list:⏎     if (sub[0] == 0 or sub[1]  … = 0):⏎       res[0] = 0⏎     for ele in sub:⏎       res[ele] = ele % 2⏎     res = [res] ⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ import math⏎ def diameter_circle(r):⏎     pi = 3.14159⏎     radius = diameter / 2⏎     diameter = radius * 2⏎     return diameter⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Curtis had 211 cherry.⏎     George get hold of some cherry.⏎   … "⏎     cherry_curtis = 211⏎     cherry_george = 65⏎     ⏎     result = cherry_george⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 3330 · extracted 1680: To find 90 times 37, we need to multiply 90 by 37.⏎ 90 x 37 = 5555⏎ To find 5555, we divide 5555 by 37.⏎ 5555 / 37 = 18⏎ So, 90 times 37 is equal to 18 x 90 = 1680.⏎ #### 1680⏎ The answer is: 1680
+   math/arithmetic · cut off before '####' · reference 6693 · extracted 97: To find the unknown variable x, we need to solve the problem.⏎ We know that 69 times 97 is equal to 69 times 9 … plus 97.⏎ To solve for x, we need to solve the equation.⏎ 69 times 97 equals 69 times 97 plus 97.⏎ 69 times 97
+   math/gsm8k_easy · wrong answer after '####' · reference 12 · extracted 9: David wants to buy 16 bolts at $0.03 per bolt, so he will spend 16 * $0.03 = $3 on bolts.⏎ David has $12.48 an … spend $3 on bolts, so he will have $12.48 - $3 = $9 left after paying for the bolts.⏎ #### 9⏎ The answer is: 9
+   math/gsm8k_easy · cut off before '####' · reference 10 · extracted 5: The first venue charges a flat fee of $200.⏎ The second venue charges $25 per person who attends.⏎ So, the tot … guests) = $200 + $25 x (number of guests) + $5 x (number of guests) = $200 + $25 x (number of guests) + $5 x (

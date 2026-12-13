@@ -1,0 +1,30 @@
+== error analysis of sft:calc4-combo-r1: score 36.43 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 3 (3.3%), cut off at 512 tokens 6, median length 80 tokens
+   outcomes: a test failed (wrong result) 32 · exception: TypeError 25 · syntax error 15 · cut off at 512 tokens 6 · exception: NameError 4 · correct 3 · exception: re.error 2 · exception: RecursionError 2 · exception: AttributeError 1 · no array_3d() defined 1
+code/python_math (200 problems): correct 154 (77.0%), cut off at 512 tokens 1, median length 128 tokens
+   outcomes: correct 154 · a test failed (wrong result) 42 · syntax error 2 · exception: NameError 1 · cut off at 512 tokens 1
+math/arithmetic (200 problems): correct 37 (18.5%), cut off at 512 tokens 13, median length 142 tokens
+   outcomes: no '####' marker 129 · correct 37 · wrong answer after '####' 22 · cut off before '####' 12
+   calculator: used in 144 of 200 problems (503 calls); correct when used 37/144, when not used 0/56; in 25 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 69 (46.9%), cut off at 512 tokens 3, median length 106 tokens
+   outcomes: wrong answer after '####' 75 · correct 69 · cut off before '####' 3
+   calculator: used in 144 of 147 problems (375 calls); correct when used 69/144, when not used 0/3; in 13 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · exception: re.error: ```python⏎ import re⏎ def remove_splchar(S):⏎     result = re.sub('[\A_]+', '', S) ⏎     return result⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def intersection_nested_lists(list1):⏎     result = []⏎     for l in list1:⏎         result.append(l)⏎     return result⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def first_Digit(n) :  ⏎     """⏎     first_Digit(n) :=  ⏎     for i in range(2,n + 1) : ⏎         i … irst_Digit(i) := i ⏎             ⏎     return ("The firstDigit number is " + str(first_Digit(n)) + " ")) ⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def replace_list(nums1,nums2):⏎     result = [nums1[i] for i in range(len(nums1)) \⏎                …                                                                                                               
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def dif_Square(n) : ⏎     if (n^2 == n+1) : ⏎         return False⏎     for i in range(0, n) : ⏎    …  : ⏎             if (j^2 == n+1) : ⏎                 return True⏎                 break⏎     return False⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def filter_evennumbers(nums):⏎     result = [i for i in nums if len(nums)%2==0 for j in nums if len(nums)%2==1]⏎     return list(filter_evennumbers(result)) ⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def check_type(test_tup):⏎   res = all(ele in data_type(test_tup) for ele in test_tup)⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def check_tuplex(tuplex,tuplex_value):⏎     tuplex = tuplex.value⏎     if tuplex.is_integer():⏎         return True⏎     else:⏎         return False⏎ ```
+   code/mbpp_easy · no array_3d() defined: ```python⏎ def mid_conv_3d(x, y, z):⏎     if x == y:⏎         return (x + y) // 2⏎     else:⏎         return (mid_conv_3d(x, y, z) - mid_conv_3d(x, y))⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Bonnie had some raspberry.⏎     Vanessa took 18 from him.⏎     …    Bonnie_initial = Bonnie_initial - Vanessa_took⏎     ⏎     result = Bonnie_initial⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Rhonda had 147 Doll.⏎     Geneva take hold of some Doll.⏎      … = 12⏎     ⏎    Geneva_doll = total_doll - rhonda_doll⏎     ⏎     result =Geneva_doll⏎ ⏎     return result⏎ ```
+   code/python_math · exception: NameError: ```python⏎ def solution() -> int:⏎     """⏎     Myrtle had 145 raspberry.⏎     Clara took 81 from him.⏎     No … tleRemain = raspberryIrtle - raspberryClara⏎     ⏎     result = raspberryIrtleRemain⏎ ⏎     return result⏎ ```
+   code/python_math · cut off at 512 tokens: ```python⏎ def solution() -> int:⏎     """⏎     Lorraine had some Biscuit.⏎     Larry took 88 from him.⏎     N … BiscuitLorraine - 88⏎     BiscuitLorraine = BiscuitLorraine - 88⏎     BiscuitLorraine = BiscuitLorraine - 88⏎ 
+   math/arithmetic · no '####' marker · reference 3330 · extracted 5400: To find the product of 90 and 37, we can think of it as adding 90 together 37 times: 90 + 90 + 90 + 90 + 37 +  … we get the same result: 1800 x 3 = <|python_start|>1800*3<|python_end|><|output_start|>5400<|output_end|>5400.
+   math/arithmetic · wrong answer after '####' · reference 1338 · extracted 1986: To solve this problem, we need to translate the given statement into an equation. We know that 628 + 710 = <|p … ython_start|>1358+628<|python_end|><|output_start|>1986<|output_end|>1986 is a multiple of 10 by 6.⏎ #### 1986
+   math/arithmetic · cut off before '####' · reference 125 · extracted 58: To solve this problem, we need to translate the given statement into an equation. We know that 67 equals 97. T … utput_start|>116<|output_end|>116.⏎ Now, we can subtract 58 from both sides of the equation to get 116 - 58 = 
+   math/gsm8k_easy · wrong answer after '####' · reference 60 · extracted 70: James takes 10 minutes to read 3 pages of his book, so he reads 3/10 = <|python_start|>3/10<|python_end|><|out … 0.0+10 = <|python_start|>60.0+10<|python_end|><|output_start|>70.0<|output_end|>70.0 minutes reading.⏎ #### 70
+   math/gsm8k_easy · cut off before '####' · reference 110 · extracted 2: On Monday, Tanya teaches 4 classes for 5 hours, so she earns 4 * $15 = $<|python_start|>4*5<|python_end|><|out … 5<|python_end|><|output_start|>30<|output_end|>30.⏎ On Sunday, she teaches 2 classes for 2 hours, so she earns

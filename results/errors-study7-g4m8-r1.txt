@@ -1,0 +1,29 @@
+== error analysis of sft:study7-g4m8-r1: score 28.78 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 1 (1.1%), cut off at 512 tokens 3, median length 61 tokens
+   outcomes: a test failed (wrong result) 28 · syntax error 26 · exception: TypeError 19 · exception: NameError 8 · cut off at 512 tokens 3 · exception: UnboundLocalError 3 · no find_Average_Of_Cube() defined 1 · exception: ValueError 1 · exception: KeyError 1 · correct 1
+code/python_math (200 problems): correct 121 (60.5%), cut off at 512 tokens 6, median length 129 tokens
+   outcomes: correct 121 · a test failed (wrong result) 69 · cut off at 512 tokens 6 · syntax error 4
+math/arithmetic (200 problems): correct 39 (19.5%), cut off at 512 tokens 34, median length 86 tokens
+   outcomes: wrong answer after '####' 128 · correct 39 · cut off before '####' 22 · cut off, no number 11
+   calculator: used in 164 of 200 problems (571 calls); correct when used 37/164, when not used 2/36; in 75 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 50 (34.0%), cut off at 512 tokens 2, median length 94 tokens
+   outcomes: wrong answer after '####' 95 · correct 50 · cut off before '####' 2
+   calculator: used in 147 of 147 problems (406 calls); correct when used 50/147, when not used 0/0; in 7 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def remove_splchar(string):⏎   ⏎   ⏎   ⏎   ⏎   ⏎   ⏎   ⏎   ⏎   ⏎   ⏎   ⏎   ⏎   ⏎   ⏎   ⏎   ⏎   ⏎    … ⏎   ⏎   ⏎   ⏎   ⏎   ⏎   ⏎   ⏎   ⏎   ⏎   ⏎   ⏎   ⏎   ⏎   ⏎   ⏎   ⏎   ⏎   ⏎   ⏎   ⏎   ⏎   ⏎   ⏎   ⏎   ⏎   ⏎   ⏎ 
+   code/mbpp_easy · exception: TypeError: ```python⏎ def intersection_nested_lists(list1,list2):⏎     result = list1.count()⏎     return result⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def tuple_to_int(test_tup):⏎   res = int(test_tup[0])⏎   return (res) ⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def pos_count(pos): ⏎     take = pos_count(pos) ⏎     x = take : ⏎     return (x) ⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def check_type(test_tup):⏎   res = test_type == test_type⏎   return (res) ⏎ ```
+   code/mbpp_easy · no find_Average_Of_Cube() defined: ```python⏎ def find_Average_Of_Cubes(n): ⏎ 	dp = [0] * (n + 1) ⏎ 	dp[0] = 0⏎ 	for i in range(1, n): ⏎ 		dp[i]  … 0] = max(dp[i] + 1, ⏎ 						dp[i]) ⏎ 			else: ⏎ 				dp[i] = max(dp[i] + 1, ⏎ 						dp[i]) ⏎ 	return dp[n]⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def Find_Min(lst): ⏎     max = max(len(x) for x in lst )⏎     return (x) ⏎ ```
+   code/mbpp_easy · exception: ValueError: ```python⏎ def get_equal(test_tup):⏎   res = all(tuple(x - y for x, y in test_tup))⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: KeyError: ```python⏎ def remove_matching_tuple(test_list, ord_list):⏎   temp = dict(test_list)⏎   res = [(key, temp[key]) for key in ord_list]⏎   return (res) ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Curtis had 211 cherry.⏎     George get hold of some cherry.⏎   …  cherry_george_hold = cherry_george - cherry_curtis⏎     result = cherry_george_hold⏎ ⏎     return result⏎ ```
+   code/python_math · cut off at 512 tokens: ```python⏎ def solution() -> int:⏎     """⏎     Joyce had 238 Banana.⏎     Stephen get hold of some Banana.⏎   … |python_start|>91-91<|python_end|><|output_start|>0<|output_end|>0 Banana⏎     ⏎     Banana_Stephen_Stephen = 
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Joshua get hold of 4 bags of Press . how many Press in each ba …  4⏎     ⏎    press_per_bag = total_press / num_bags⏎     ⏎     result =press_per_bag⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 3330 · extracted 185: Let x be the number of times 37 is multiplied to get 37x.⏎ 37x * x = 90 * x⏎ 37x^2 = 90x⏎ 37x^2 = 90⏎ x^2 = 30 … nd|>5⏎ 37 times 5 is 37 * 5 = <|python_start|>37*5<|python_end|><|output_start|>185<|output_end|>185⏎ #### 185
+   math/arithmetic · cut off before '####' · reference 6693 · extracted 97: Let x be the number of times the first term is included in the sequence.⏎ The second term is included in the s …  97*69⏎ x = 97*69⏎ 69x = 97*69⏎ x = 97*69⏎ 69x = 97*69⏎ x = 97*69⏎ 69x = 97*69⏎ x = 97*69⏎ 69x = 97*69⏎ x = 97
+   math/arithmetic · cut off, no number · reference 39 · extracted None: Let x be the number of ways to defdefine the number of ways to define the number of ways to define the number  … r of ways to return the number of ways to return the number of ways to return the number of ways to return the
+   math/gsm8k_easy · wrong answer after '####' · reference 12 · extracted 0: David has $12.48 and wants to buy 16 bolts, so he has $12.48 - $12.48 = $<|python_start|>12.48-12.48<|python_end|><|output_start|>0.0<|output_end|>0.0 left.⏎ #### 0
+   math/gsm8k_easy · cut off before '####' · reference 25 · extracted 0: Heather's razors come 4 to a pack and cost $4.00 a pack so they cost 4*4 = $<|python_start|>4*4<|python_end|>< … ice so they cost 2-2 = $<|python_start|>2-2<|python_end|><|output_start|>0<|output_end|>0⏎ The razors have a $

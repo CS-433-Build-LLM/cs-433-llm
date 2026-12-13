@@ -1,0 +1,30 @@
+== error analysis of sft:combo3-p2-r2: score 41.98 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 5 (5.5%), cut off at 512 tokens 7, median length 87 tokens
+   outcomes: a test failed (wrong result) 55 · exception: TypeError 10 · cut off at 512 tokens 6 · correct 5 · exception: RecursionError 5 · syntax error 5 · exception: re.error 1 · exception: AttributeError 1 · exception: KeyError 1 · exception: NameError 1 · exception: ValueError 1
+code/python_math (200 problems): correct 160 (80.0%), cut off at 512 tokens 2, median length 132 tokens
+   outcomes: correct 160 · a test failed (wrong result) 37 · cut off at 512 tokens 2 · syntax error 1
+math/arithmetic (200 problems): correct 71 (35.5%), cut off at 512 tokens 36, median length 125 tokens
+   outcomes: wrong answer after '####' 100 · correct 71 · cut off before '####' 27 · no '####' marker 2
+   calculator: used in 143 of 200 problems (715 calls); correct when used 67/143, when not used 4/57; in 57 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 69 (46.9%), cut off at 512 tokens 2, median length 104 tokens
+   outcomes: wrong answer after '####' 76 · correct 69 · cut off before '####' 2
+   calculator: used in 125 of 147 problems (296 calls); correct when used 59/125, when not used 10/22; in 10 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def intersection_nested_lists(list1,list2):⏎     result = []⏎     for l in list1:⏎         for n in list2:⏎             if l in result:⏎                 result.append(l)⏎     return result⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def first_Digit(n): ⏎     if (n == 0): return 0;⏎     if (n == 1): return 1; ⏎     return first_Digit(int(n));  ⏎     return first_Digit(); ⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def replace_list(l1, l2):⏎     result = []⏎     for l in l1:⏎         result.append(l[-1])⏎     for l in l2:⏎         result.append(l[:-1])⏎     return result⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ import re⏎ def remove_uppercase(input_str):⏎     return re.sub(r'[^A-Z]', '', input_str)⏎           …                                                                                                               
+   code/mbpp_easy · exception: re.error: ```python⏎ import re⏎ def find_char(S):⏎   c = re.compile(r'\b\w{3,4}\b')⏎   m = re.compile(r'\b\w{5,4}\b')⏎   s = m.sub('', S)⏎   return s⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ import math⏎ def round_num(num,x):⏎     if x% == 0:⏎         return math.floor(num / x)⏎     else:⏎         return math.ceil(num / x)⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ import math⏎ def volume_cube(side):⏎     volume = math.sum(side ** 3)⏎     return volume⏎ ```
+   code/mbpp_easy · exception: KeyError: ```python⏎ def merge_dictionaries_three(dict1,dict2,dict3):⏎     result = {}⏎     for key in dict1:⏎         i …      for key in dict3:⏎         if key in dict2:⏎             result[key] = dict3[key]⏎     return result⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ import heapq as hq⏎ def heap_assending(nums):⏎     heapq.heapify(nums)  ⏎     end = len(nums) - 1⏎  … while end >= 0 and nums[end] < nums[0]:⏎         heapq.heapify(nums)  ⏎         end -= 1⏎     return nums⏎ ```
+   code/mbpp_easy · exception: ValueError: ```python⏎ def string_to_tuple(str1):⏎     result = tuple(map(int, str1)) ⏎     return result⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Elizabeth has 102 Marbles.⏎     Johnny gave him 36 more.⏎      … s_increase = marbles_johnny - marbles_elizabeth⏎     ⏎     result = marbles_increase⏎ ⏎     return result⏎ ```
+   code/python_math · cut off at 512 tokens: ```python⏎ def solution() -> int:⏎     """⏎     Timothy had some quince.⏎     Amy took 18 from him.⏎     Now T … mothy_timothy_timothy_timothy_timothy_timothy_timothy_timothy_timothy_timothy_timothy_timothy_timothy_timothy_
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Carol has 57 Marbles.⏎     Hope gave him 170 more.⏎     How ma …      total_marbles = marbles_carol + marbles_ hope⏎     ⏎     result = total_marbles⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 1980 · extracted 145200000: To find 30 times 66, we need to multiply 66 by 30.⏎ Dividing 66 by 30, we get 66/30 = <|python_start|>66/30<|p … thon_start|>2.2*66<|python_end|><|output_start|>145.20000000000002<|output_end|>145,200,000.⏎ #### 145,200,000
+   math/arithmetic · cut off before '####' · reference 1479 · extracted 17: To find 87 times 17, we need to multiply 17 by 87.⏎ Dividing 17 by 87 gives us 1.⏎ So, 1 times 17 is equal to  … s 17.⏎ Therefore, 17 times 17 is equal to 17 times 17.⏎ To find 17, we divide 17 by 17 and then multiply by 17
+   math/arithmetic · no '####' marker · reference 80 · extracted 48: The problem can be solved by multiplying 8 by 5 and then adding the result to the original value.⏎ 8 * 5 = <|p … 40 / 5 = <|python_start|>240/5<|python_end|><|output_start|>48.0<|output_end|>48.0⏎ 48 = 48⏎ The answer is: 48
+   math/gsm8k_easy · wrong answer after '####' · reference 60 · extracted 70: James reads 18 pages of his book, and it takes him 10 minutes to read 3 pages, so he spends 18/3 * 10 = <|pyth … ds 60.0 + 10 = <|python_start|>60+10<|python_end|><|output_start|>70<|output_end|>70 minutes reading.⏎ #### 70
+   math/gsm8k_easy · cut off before '####' · reference 6 · extracted 2: Dolly has two books, so she has 2 books.⏎ Dolly has one book, so she has 1 book.⏎ Dolly has two books, so she  … ooks.⏎ Dolly has two books, so she has 2 books.⏎ Dolly has two books, so she has 2 books.⏎ Dolly has two books

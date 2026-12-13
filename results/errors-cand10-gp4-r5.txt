@@ -1,0 +1,30 @@
+== error analysis of sft:cand10-gp4-r5: score 40.29 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 10 (11.0%), cut off at 512 tokens 6, median length 87 tokens
+   outcomes: a test failed (wrong result) 50 · correct 10 · exception: TypeError 8 · syntax error 8 · cut off at 512 tokens 6 · exception: IndexError 4 · exception: AttributeError 2 · exception: RecursionError 1 · exception: NameError 1 · exception: ValueError 1
+code/python_math (200 problems): correct 138 (69.0%), cut off at 512 tokens 1, median length 128 tokens
+   outcomes: correct 138 · a test failed (wrong result) 59 · cut off at 512 tokens 1 · exception: NameError 1 · syntax error 1
+math/arithmetic (200 problems): correct 63 (31.5%), cut off at 512 tokens 46, median length 139 tokens
+   outcomes: correct 63 · wrong answer after '####' 56 · cut off before '####' 43 · no '####' marker 38
+   calculator: used in 112 of 200 problems (682 calls); correct when used 62/112, when not used 1/88; in 39 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 73 (49.7%), cut off at 512 tokens 1, median length 104 tokens
+   outcomes: correct 73 · wrong answer after '####' 73 · cut off before '####' 1
+   calculator: used in 125 of 147 problems (316 calls); correct when used 64/125, when not used 9/22; in 11 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ import re⏎ def remove_splchar(text):⏎         result = re.sub(r'[^a-zA-Z0-9\s]', '', text)⏎         return result⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def intersection_nested_lists(list1,list2):⏎     result = []⏎     for element in list1:⏎         if … st1, list2):⏎                 result.extend(intersection_nested_lists(list2, sublist))⏎     return result⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def large_product(list1,list2):⏎     temp=list1[0]⏎     for i in list2:⏎         temp=list1[i]⏎     …   return temp⏎     list1.sort(reverse=True)⏎     list2.sort(reverse=True)⏎     return list1[1] * list2[1]⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def kth_element(arr, n):⏎ 	nums = [0] * (n + 1)⏎ 	for i in range(0, 2 * n):⏎ 		nums[i] = (arr[i] - nums[i - 1]) / (n - 1)⏎ 	return nums[n - 1]⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def insert_element(arr,element):⏎     lst.insert(element, arr)⏎     return lst⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def cube_Sum(n) : ⏎     j = 0⏎     sm = 0⏎     for i in range(1,n + 1) : ⏎         j = 2*i          …                                                                                                               
+   code/mbpp_easy · syntax error: ```python⏎ def neg_nos($list1):⏎     temp = list($list1)⏎     neg_nos = [x for x in temp if x > 0]⏎     return (neg_nos)⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def add_pairwise(test_tup):⏎   res = tuple()⏎   for i in range(0, len(test_tup) - 1):⏎     if test_tup[i] != test_tup[i + 1]:⏎       res.append((test_tup[i], test_tup[i + 1]))⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: ValueError: ```python⏎ def remove_matching_tuple(test_list, test_tup):⏎   res = []⏎   for tup in test_list:⏎     if tup[0] … ]⏎     elif tup[0] in test_tup:⏎       del tup[1]⏎     else:⏎       test_tup.remove(tup)⏎   return (res) ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Curtis had 211 cherry.⏎     George get hold of some cherry.⏎   … now = 65⏎     george_cherry = curtis_now - curtis_cherry⏎     result = george_cherry⏎ ⏎     return result⏎ ```
+   code/python_math · cut off at 512 tokens: ```python⏎ def solution() -> int:⏎     """⏎     Elaine had some raspberry.⏎     Arthur took 79 from him.⏎      …    ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎    
+   code/python_math · exception: NameError: ```python⏎ def solution() -> int:⏎     """⏎     Elba had 1 Banana.⏎     Elia accorded him some more.⏎     Now  … 01⏎     ⏎     accordion = elba_banjoacos - banjoacacos⏎     ⏎     result = accordion⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Randy had 286 Biscuit.⏎     Gary gripped some Biscuit.⏎     No …  = 286⏎     RandyGripped = 88⏎     ⏎     result = RandyGripped - Randy biscuit⏎     ⏎ ⏎     return result⏎ ```
+   math/arithmetic · cut off before '####' · reference 6693 · extracted 97: To find 69 times 97, we need to multiply 97 by 69.⏎ The multiplication operator in Python gives us the product … 97.⏎ 69 divided by 1 is equal to 69.⏎ So, 69 times 97 is equal to 69 * 97.⏎ To find 69 times 97, we can divide
+   math/arithmetic · no '####' marker · reference 79 · extracted 100: To find 971 minus 892, we can use the following code:⏎ ⏎ ```python⏎ def find_971_892(num1, num2):⏎     return  … sult of subtracting `num1` and `num2` from 100. This value is computed using the `(num1 - num2) * 100` syntax.
+   math/arithmetic · wrong answer after '####' · reference 1338 · extracted 9521: We know that 628 plus 710 is equal to 10231.⏎ To find the value of 628, we can subtract 710 from 10231.⏎ 10231 … |>10231-710<|python_end|><|output_start|>9521<|output_end|>9521⏎ So, 628 plus 710 is equal to 9521.⏎ #### 9521
+   math/gsm8k_easy · wrong answer after '####' · reference 38 · extracted 50: If Brett is 14 years old, in four years he will be 14 + 4 = <|python_start|>14+4<|python_end|><|output_start|> … y, Angela is 54 - 4 = <|python_start|>54-4<|python_end|><|output_start|>50<|output_end|>50 years old.⏎ #### 50
+   math/gsm8k_easy · cut off before '####' · reference 3 · extracted 2: A robe takes 2 bolts of blue fiber and half that much white fiber, so it takes 2/2 = <|python_start|>2/2<|pyth … put_start|>0.5<|output_end|>0.5 of a bolt of blue fiber.⏎ It takes 1.0/2 = <|python_start|>1.0/2<|python_end|>

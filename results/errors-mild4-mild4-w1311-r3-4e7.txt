@@ -1,0 +1,29 @@
+== error analysis of rl:mild4-mild4-w1311-r3-4e7: score 48.74 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 14 (15.4%), cut off at 512 tokens 4, median length 71 tokens
+   outcomes: a test failed (wrong result) 34 · syntax error 16 · correct 14 · exception: TypeError 12 · exception: IndexError 4 · cut off at 512 tokens 4 · exception: NameError 3 · exception: ValueError 2 · exception: UnboundLocalError 1 · exception: AttributeError 1
+code/python_math (200 problems): correct 154 (77.0%), cut off at 512 tokens 0, median length 127 tokens
+   outcomes: correct 154 · a test failed (wrong result) 42 · syntax error 4
+math/arithmetic (200 problems): correct 80 (40.0%), cut off at 512 tokens 10, median length 98 tokens
+   outcomes: correct 80 · no '####' marker 71 · wrong answer after '####' 36 · cut off before '####' 9 · no number at all 4
+   calculator: used in 112 of 200 problems (209 calls); correct when used 76/112, when not used 4/88; in 17 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 92 (62.6%), cut off at 512 tokens 3, median length 102 tokens
+   outcomes: correct 92 · wrong answer after '####' 52 · cut off before '####' 3
+   calculator: used in 139 of 147 problems (314 calls); correct when used 90/139, when not used 2/8; in 4 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · exception: TypeError: ```python⏎ def intersection_nested_lists(list1,list2):⏎     result = [[] for _ in range(len(list1))]⏎     for  …          result[i].append(list1[i])⏎         else:⏎             result[i] = [list1[i]]⏎     return result⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def replace_list(l1,l2):⏎     temp = l2[0]⏎     l1[len(l1) - 1] = l1[len(l1) -  - 1]⏎     l2[len(l2) - 1] = l2[len(l2) -  - 1]⏎     return l1[:-1] + l2[:-1]⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def tuple_to_int(test_tup):⏎  res = int(test_tup,                                                   …                                                                                                               
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def pos_count(nums):⏎     count = 0⏎     for i in range(len(nums)):⏎         if (i > 0 and nums[i] >= 0):⏎             count += 1⏎     return count⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def filter_evennumbers(numbers):⏎  list = list(filter(lambda x: (x % 2 == 0), numbers))⏎  return list⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def remove_uppercase(text):⏎    HereHere's how you could do it:⏎ ⏎ ```python⏎ def remove_uppercase( … ing. In this case, the substring is the empty string `'u'` and the replacement string is an empty string `''`.
+   code/mbpp_easy · exception: NameError: ```python⏎ def find_tuples(test_list, K):⏎   res = [(ele for sub in test_list for ele in sub if ele % K == 0) for ele in sub]⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: ValueError: ```python⏎ def diff_consecutivenums(nums):⏎         a, b = nums⏎         diff = a - b⏎         return diff⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def drop_empty(dict): ⏎     for key, value in dict.items():⏎         if value: ⏎             dict = dict.setdefault(key, value) ⏎     return dict⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Richard had 292 Flower.⏎     Erica clasped some Flower.⏎     N … rd = 292⏎     flowers_erica = 40⏎     ⏎     result = flowers_erica - flowers_richard⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     John had 92 Car.⏎     Velma took 11 from him.⏎     Now How man … ⏎     car_ Velma = 11⏎     ⏎     car_john -= car_ Velma⏎     ⏎     result = car_john⏎ ⏎     return result⏎ ```
+   math/arithmetic · no number at all · reference 143 · extracted None: You can create a Python function that calculates the sum of two numbers by adding them together.⏎ ⏎ Here's how …  x + y⏎ ```⏎ ⏎ This function calculates the sum of two numbers by adding them together using the `+` operator.
+   math/arithmetic · wrong answer after '####' · reference -56 · extracted 98: To find the value of 42 minus 98, we can subtract 98 from both sides of the equation.⏎ 42 minus 98 = 42 - 98⏎  …  we multiply both sides of the equation by -1.⏎ 42 = 98⏎ So, the value of x is 98.⏎ #### 98⏎ The answer is: 98
+   math/arithmetic · no '####' marker · reference 148 · extracted 18: You can create a Python function that calculates the sum of two numbers by adding them together.⏎ ⏎ Here's how … umbers(74, 18)⏎ print(result)⏎ ```⏎ ⏎ This will output `74 + 18`, which is the sum of 74 and 18, respectively.
+   math/arithmetic · cut off before '####' · reference 116 · extracted 63: You can use the following code to solve the problem:⏎ ⏎ ```python⏎ def add_63(num):⏎     return num + 63⏎ ⏎ re … lt)  # Output: []⏎ ⏎ result = add_63([])⏎ print(result)  # Output: []⏎ ⏎ result = add_63([])⏎ print(result)  #
+   math/gsm8k_easy · wrong answer after '####' · reference 28 · extracted 22: Let x be the number of books Fawn has.⏎ Anne has 12 fewer books than Fawn, so Anne has x - 12 books.⏎ Sofie ha …  3x = 66.⏎ Dividing both sides by 3, we get x = 22.⏎ Therefore, Fawn has 22 books.⏎ #### 22⏎ The answer is: 22
+   math/gsm8k_easy · cut off before '####' · reference 10 · extracted 200: The first venue charges a flat fee of $200.⏎ The second venue charges $25 per person who attends, but it estim … 200 / (number of guests)) = $5.⏎ Multiplying both sides of the equation by (number of guests), we get: 200 = $

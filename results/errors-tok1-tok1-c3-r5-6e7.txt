@@ -1,0 +1,31 @@
+== error analysis of rl:tok1-tok1-c3-r5-6e7: score 56.69 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 9 (9.9%), cut off at 512 tokens 4, median length 77 tokens
+   outcomes: a test failed (wrong result) 31 · syntax error 21 · exception: TypeError 10 · correct 9 · exception: AttributeError 5 · cut off at 512 tokens 4 · exception: NameError 4 · exception: IndexError 2 · exception: UnboundLocalError 2 · exception: ValueError 1 · exception: RecursionError 1 · timeout 1
+code/python_math (200 problems): correct 159 (79.5%), cut off at 512 tokens 0, median length 129 tokens
+   outcomes: correct 159 · a test failed (wrong result) 35 · syntax error 6
+math/arithmetic (200 problems): correct 155 (77.5%), cut off at 512 tokens 8, median length 66 tokens
+   outcomes: correct 155 · wrong answer after '####' 33 · cut off before '####' 8 · no '####' marker 3 · no number at all 1
+   calculator: used in 189 of 200 problems (359 calls); correct when used 154/189, when not used 1/11; in 31 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 88 (59.9%), cut off at 512 tokens 2, median length 104 tokens
+   outcomes: correct 88 · wrong answer after '####' 57 · cut off before '####' 2
+   calculator: used in 140 of 147 problems (313 calls); correct when used 86/140, when not used 2/7; in 4 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · syntax error: ```python⏎ import re⏎ def remove_splchar(text):⏎  string = ''.join(re.findall(r'[^a-zA-Z0-9]', text))⏎  return(''.join([''.'' for c in string if c != alphanumeric]))⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def intersection_nested_lists(list1,list2):⏎     result = []⏎     for item in list1:⏎         if it … sult.append(item)⏎         elif item in list1:⏎             result.append(list1[item])⏎     return result⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def first_Digit(n): ⏎                                                                               …                                                                                                               
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def dif_Square(n): ⏎     return n.sub(abs, n) ⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def check_type(test_tup):⏎   res = all(isinstance(ele, data_type) for ele in test_tup)⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: ValueError: ```python⏎ def large_product(list1,list2,n):⏎     import sys ⏎     if len(list1) > n or len(list2) > n:⏎       … xsize ⏎     for i in range(0, len(list1), n):⏎         product = list1[i] * list2[i] ⏎     return product⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def insert_element(lst, element):⏎     new_list = []⏎     for el in lst:⏎         new_list.append(element)⏎     return new_list⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def find_Max_Num(digits):⏎     max = max(digits)⏎     for i in range(len(digits)):⏎         if digi …     break⏎         elif digits[i] < digits[i - 1]:⏎             max = max(max, digits[i])⏎     return max⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def index_on_inner_list(list1, inner_list, index):⏎  list.sort(key=lambda x: x[inner_list.index(x)])⏎  return list⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def last_Digit(n): ⏎     if (n == 0): ⏎         return 0; ⏎     if (n == 1): ⏎         return n; ⏎     res = last_Digit(n) ⏎     return (res) ⏎ ```
+   code/mbpp_easy · timeout: ```python⏎ def find_even_pair(arr):⏎   i = 0⏎   while i < len(arr):⏎     if (arr[i] % 2) % 2 == 0:⏎       j =  …      if (arr[i] % 2) % 2 == 1:⏎         arr[i], arr[j] = arr[j], arr[i]⏎       i += 1⏎   return arr[::-1]⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Bryan had some kiwi.⏎     Ray took 55 from him.⏎     Now Bryan …   kiwi_R = 55⏎     kiwi_B_incipient = kiwi_B - kiwi_R⏎     result = kiwi_B_incipient⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Eugene had some Biscuit.⏎     Helen took 20 from him.⏎     Now … _B biscuit = final_B biscuit + taken_B biscuit⏎     ⏎     result = initial_B biscuit⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 6693 · extracted 461817: To find 69 times 97, we need to multiply 69 by 97.⏎ Dividing 69 by 1, we get 69.⏎ So, 69 times 97 is 69 * 97 = … 7 is 69 * 6693 = <|python_start|>69*6693<|python_end|><|output_start|>461817<|output_end|>461817.⏎ #### 461817
+   math/arithmetic · cut off before '####' · reference 148 · extracted 74: To find 74 plus 74, we add 74 and 74 together.⏎ 74 + 74 = <|python_start|>74+74<|python_end|><|output_start|>1 …  + 74 = <|python_start|>74+74<|python_end|><|output_start|>148<|output_end|>148⏎ 74 + 74 = <|python_start|>74+
+   math/arithmetic · no number at all · reference 7 · extracted None: You are correct that this problem is a programming problem. It implies that you have already included an `in`  …  `args` and `kwargs` with a space. The result of the function call is then printed using the `print` function.
+   math/arithmetic · no '####' marker · reference -51 · extracted 52: One minus 52 is -52.⏎ To find 1 minus 52, we take the following code:⏎ ⏎ ```python⏎ def one_minus_52(n):⏎      … s the sum of `n` and `52`. The `return` statement then returns this value, which is the expression `-52 + 52`.
+   math/gsm8k_easy · wrong answer after '####' · reference 60 · extracted 180: James takes 10 minutes to read 3 pages of his book, so he reads 3/10 = 1/10 of a page per minute.⏎ He reads 18 … 10) = <|python_start|>18/(1/10)<|python_end|><|output_start|>180.0<|output_end|>180 minutes to read.⏎ #### 180
+   math/gsm8k_easy · cut off before '####' · reference 10 · extracted 100: The first venue charges a flat fee of $200, regardless of how many guests attend. So, the cost per guest at th … racting $100 from both sides, we get:⏎ N = ($100 + $25N) / $25 - $100.⏎ Simplifying the right side, we get:⏎ N

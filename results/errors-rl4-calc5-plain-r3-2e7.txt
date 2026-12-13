@@ -1,0 +1,26 @@
+== error analysis of rl:rl4-calc5-plain-r3-2e7: score 43.71 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 4 (4.4%), cut off at 512 tokens 6, median length 79 tokens
+   outcomes: a test failed (wrong result) 34 · exception: TypeError 20 · syntax error 14 · cut off at 512 tokens 6 · exception: NameError 6 · correct 4 · exception: IndexError 3 · exception: UnboundLocalError 2 · timeout 1 · exception: ZeroDivisionError 1
+code/python_math (200 problems): correct 166 (83.0%), cut off at 512 tokens 0, median length 128 tokens
+   outcomes: correct 166 · a test failed (wrong result) 34
+math/arithmetic (200 problems): correct 62 (31.0%), cut off at 512 tokens 29, median length 113 tokens
+   outcomes: wrong answer after '####' 114 · correct 62 · cut off before '####' 24
+   calculator: used in 151 of 200 problems (585 calls); correct when used 59/151, when not used 3/49; in 71 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 83 (56.5%), cut off at 512 tokens 4, median length 100 tokens
+   outcomes: correct 83 · wrong answer after '####' 60 · cut off before '####' 4
+   calculator: used in 147 of 147 problems (542 calls); correct when used 83/147, when not used 0/0; in 3 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · syntax error: ```python⏎ import re⏎ def remove_splchar(string):⏎     left = re.sub('(\.[0]*[1] + ' ', string)⏎     right = re.sub('(\.[0]*[1] + ' ', string)⏎     return left, right⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def intersection_nested_lists(lists, nested, count):⏎     element = []⏎     if lists:⏎         retu …    count = 0⏎     for ele in lists:⏎         if ele in element:⏎             count += 1⏎     return count⏎ ```
+   code/mbpp_easy · timeout: ```python⏎ import math ⏎ def first_Digit(n) : ⏎     fact = 1⏎     for i in range(2,int(math.sqrt(n)) + 1) : ⏎  … % 10 == 0) : ⏎             fact = fact / 10 ⏎             fact = fact * 10 ⏎     return math.floor(fact) ⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def replace_list(lst1, lst2):⏎     return [lst1[i] - lst2[i] for i in range(len(lst1))]⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def tuple_to_int(test_tup):⏎   res = tuple(int(n) for n in test_tup) ⏎   return (res) ⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def filter_evennumbers(nums):⏎     first_even = len(list(filter_evennumbers(nums, nums)))⏎     seco … ums)))⏎     lighteenth_even = len(list(filter_evennumbers(nums, nums)))⏎     lighteenth_even = len(list(filter
+   code/mbpp_easy · exception: NameError: ```python⏎ def check_type(test_tup):⏎   res = all(ele in Kctob for ele in test_tup)⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ import re⏎ def find_char(string):⏎   text = re.compile(r".*[A-Z]$")⏎   r = re.sub(r"(\b\w)[a-z])", r)⏎   return r⏎ ```
+   code/mbpp_easy · exception: ZeroDivisionError: ```python⏎ import sys ⏎ def round_num(num,multip) : ⏎     fn = 0⏎     m = 0⏎     while (fn <= num) : ⏎         … 1⏎             m += 1⏎         else: ⏎             n = (num // m) + 1⏎             m += 1⏎     return fn ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Elizabeth has 102 Marbles.⏎     Johnny gave him 36 more.⏎      … rbles_initial + marbles_received⏎     ⏎     result = marbles_final - marbles_initial⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 3330 · extracted 37: To find 90 times 37, we need to multiply 90 by 37.⏎ This is equivalent to 90 * 37 = <|python_start|>90*37<|pyt …  = <|python_start|>3330/90<|python_end|><|output_start|>37.0<|output_end|>37.⏎ So, 90 times 37 is 37.⏎ #### 37
+   math/arithmetic · cut off before '####' · reference 79 · extracted 892: ⏎ ⏎ 971 minus 892 is equal to 971 minus 892.⏎ ⏎ So, 971 minus 892 is equal to 971 minus 892.⏎ ⏎ 971 minus 892  …  to 971 minus 892.⏎ ⏎ 971 minus 892 is equal to 971 minus 892.⏎ ⏎ 971 minus 892 is equal to 971 minus 892.⏎ ⏎ 
+   math/gsm8k_easy · cut off before '####' · reference 28 · extracted 12: Let A be the number of books that Sofie has.⏎ Anne has A-<|python_start|>+25<|python_end|><|output_start|>25<| … <|python_end|><|python_start|>A+12<|python_end|><|python_end|><|python_start|>A+12<|python_end|><|python_end|>
+   math/gsm8k_easy · wrong answer after '####' · reference 163 · extracted 57: Candice had 23 post-it notes remaining after purchasing the package at work, so she purchased 80 - 23 = <|pyth … urchased 57 x 1 = <|python_start|>57*1<|python_end|><|output_start|>57<|output_end|>57 post-it notes.⏎ #### 57

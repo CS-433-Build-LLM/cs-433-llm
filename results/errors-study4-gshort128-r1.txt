@@ -1,0 +1,32 @@
+== error analysis of sft:study4-gshort128-r1: score 28.71 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 3 (3.3%), cut off at 512 tokens 3, median length 68 tokens
+   outcomes: a test failed (wrong result) 32 · exception: TypeError 21 · syntax error 13 · exception: NameError 7 · exception: AttributeError 5 · cut off at 512 tokens 3 · correct 3 · exception: RecursionError 2 · exception: UnboundLocalError 2 · no find_Average_Of_Cube() defined 1 · no chkList() defined 1 · exception: ValueError 1
+code/python_math (200 problems): correct 136 (68.0%), cut off at 512 tokens 1, median length 128 tokens
+   outcomes: correct 136 · a test failed (wrong result) 62 · cut off at 512 tokens 1 · syntax error 1
+math/arithmetic (200 problems): correct 15 (7.5%), cut off at 512 tokens 37, median length 129 tokens
+   outcomes: wrong answer after '####' 147 · cut off, no number 20 · cut off before '####' 17 · correct 15 · no '####' marker 1
+   calculator: used in 15 of 200 problems (35 calls); correct when used 4/15, when not used 11/185; in 5 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 53 (36.1%), cut off at 512 tokens 1, median length 95 tokens
+   outcomes: wrong answer after '####' 93 · correct 53 · cut off before '####' 1
+   calculator: used in 11 of 147 problems (40 calls); correct when used 0/11, when not used 53/136; in 3 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · exception: NameError: ```python⏎ def remove_splchar(S):⏎     for char in string:⏎         if char not in string:⏎             return 'Error: there is no string to remove'⏎     return (S - 1) * 100⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def intersection_nested_lists(list1,list2):⏎     result = []⏎     for l in list1:⏎         result.append(l)⏎     return result⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def filter_evennumbers(array_nums):⏎     filter_evennumbers = len(filter(lambda x: (x%2 == 0) , array_nums))⏎     result = filter_evennumbers⏎     return result⏎ ```
+   code/mbpp_easy · no find_Average_Of_Cube() defined: ```python⏎ def find_Average_Of_Cubes(n): ⏎     total = 0⏎     for i in range(1,n + 1): ⏎         total = total + i * 2⏎     average = total / n ⏎     return average ⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ import itertools⏎ def insert_element(list1, ele):⏎     return (insert(ele) for ele in list1 if ele in ele):⏎     return (insert(ele) == None)⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def all_unique(n):⏎     return all_unique(n)⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def move_first(num_list):⏎     last_num = num_list[0]⏎     first_num = num_list[1]⏎     move_first  … e_fifth_num = last_num[num_list[17]]⏎     move_fifth_num = last_num[num_list[18]]⏎     move_fifth_num = last_n
+   code/mbpp_easy · exception: AttributeError: ```python⏎ from collections import defaultdict ⏎ def freq_element(test_list):⏎   res = defaultdict(int)⏎   for … dict = dict()⏎   for key in res:⏎     res_dict[key] = len(list(set(res[key])))⏎   return (str(res_dict)) ⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def last_Digit(n): ⏎     last_Digit = last_Digit(n) ⏎     return last_Digit ⏎ ```
+   code/mbpp_easy · no chkList() defined: ```python⏎ def chList(li): ⏎     size = len(li) ⏎     temp = [ele for sub in Ali] ⏎     if (ele != sub): ⏎     … es = False⏎         temp[i] = sub[i] ⏎         if (temp[i] == res): ⏎             break ⏎     return res ⏎ ```
+   code/mbpp_easy · exception: ValueError: ```python⏎ def string_to_tuple(test_str):⏎   res = tuple(map(int, test_str.split(', ')))⏎   return (res) ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Curtis had 211 cherry.⏎     George get hold of some cherry.⏎   … rtis = 211⏎     cherry_George = 65⏎     ⏎     result = cherry_George - cherry_Curtis⏎ ⏎     return result⏎ ```
+   code/python_math · cut off at 512 tokens: ```python⏎ def solution() -> int:⏎     """⏎     Dora had 186 papaya.⏎     Hugo lay hold of some papaya.⏎     N … ug_hug_hug_hug_hug_hug_hug_hug_hug_hug_hug_hug_hug_hug_hug_hug_hug_hug_hug_hug_hug_hug_hug_hug_hug_hug_hug_hug
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Joshua get hold of 4 bags of Press . how many Press in each ba … gs = 4⏎     ⏎    press_per_bag = total_press / bags⏎     ⏎     result =press_per_bag⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 3330 · extracted 12931: Let's represent the number of times 37 is multiplied to get 37 * 37 = 1175.⏎ So, 1175 is multiplied to get 1175 * 37 = 12931.⏎ Therefore, 90 times 37 is 12931.⏎ #### 12931⏎ The answer is: 12931
+   math/arithmetic · cut off, no number · reference 143 · extracted None: Let's represent the number of digits in the number of number of digits in the number of number of digits in th …  number of number of number of number of number of number of number of number of number of number of number of
+   math/arithmetic · cut off before '####' · reference 4324 · extracted 46: Let's assume the number of times 94 is multiplied to get 46 times.⏎ So, 46 times x 94 = 46 * 94⏎ 46x = 46 * 94 … ⏎ 46x = 46 * 94⏎ 46x = 46 * 94⏎ 46x = 46 * 94⏎ 46x = 46 * 94⏎ 46x = 46 * 94⏎ 46x = 46 * 94⏎ 46x = 46 * 94⏎ 46x
+   math/arithmetic · no '####' marker · reference 35 · extracted -608: To solve this problem, we need to determine the value of 648.⏎ Let's break down the information given:⏎ - 648: … : 40 - 648 = -<|python_start|>40-648<|python_end|><|output_start|>-608<|output_end|>- 648⏎ The answer is: -608
+   math/gsm8k_easy · wrong answer after '####' · reference 12 · extracted 11: David wants to buy 16 bolts at $0.03 each, so he will spend 16 * $0.03 = $0.12 on bolts.⏎ David has $12.48, so after buying the bolts, he will have $12.48 - $0.12 = $11.52 left.⏎ #### 11⏎ The answer is: 11
+   math/gsm8k_easy · cut off before '####' · reference 10 · extracted 25: The first venue charges a flat fee of $200, so the cost per person is $200 / 2 = $100.⏎ The second venue charg … or food for the second venue is also $25.⏎ The first venue needs to be equal in cost, so the cost for food for

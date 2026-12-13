@@ -1,0 +1,29 @@
+== error analysis of rl:rl5-calc2-m2open-r2-8e7: score 51.81 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 1 (1.1%), cut off at 512 tokens 9, median length 85 tokens
+   outcomes: syntax error 28 · exception: TypeError 21 · a test failed (wrong result) 18 · cut off at 512 tokens 9 · exception: NameError 8 · exception: IndexError 3 · exception: RecursionError 1 · exception: ValueError 1 · correct 1 · exception: UnboundLocalError 1
+code/python_math (200 problems): correct 148 (74.0%), cut off at 512 tokens 0, median length 127 tokens
+   outcomes: correct 148 · a test failed (wrong result) 50 · exception: NameError 1 · syntax error 1
+math/arithmetic (200 problems): correct 135 (67.5%), cut off at 512 tokens 19, median length 81 tokens
+   outcomes: correct 135 · wrong answer after '####' 51 · cut off before '####' 13 · cut off, no number 1
+   calculator: used in 177 of 200 problems (386 calls); correct when used 131/177, when not used 4/23; in 35 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 95 (64.6%), cut off at 512 tokens 4, median length 105 tokens
+   outcomes: correct 95 · wrong answer after '####' 50 · cut off before '####' 2
+   calculator: used in 138 of 147 problems (316 calls); correct when used 91/138, when not used 4/9; in 5 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · syntax error: ```python⏎ def remove_splchar(string):⏎     count = 0⏎     for i in range(len(string)):⏎         if(string[i]  …    count += 1⏎     if(count > 0):⏎         return (" ',count - 0)⏎     else:⏎         return (" ',count )⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def intersection_nested_lists(list1,list2): ⏎     result = list1[len(list1)] ⏎     for ele in list1: ⏎         if not isinstance(ele, tuple): ⏎             result += Define ⏎     return result ⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def first_Digit(n) : ⏎                 ⏎                       ⏎                 return  "None"⏎     ⏎ def first_Digit(n) : ⏎                 ⏎                 return  "Yes"⏎     ⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def tuple_to_int(test_tup):⏎   res = int((ele) for ele in test_tup) ⏎   res_str = str(res) ⏎   res_ … res_str:⏎     if ele != res_int:⏎       res_str = res_str.reverse(ele) ⏎     res = res_str⏎   return res ⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def kth_element(arr, n):⏎ 	ans = 0⏎ 	val = 0⏎ 	for i in range(n):⏎ 		ans += arr[i]⏎ 		val += Input(arr, n) - 1⏎ 	return ans ⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def all_unique(nums):⏎         return all_unique(nums)⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def count_odd(nums):⏎     DefAccordingPrDefDefine(nums) accidentallyfound DefDefDefine(my inheritan … nheritance - function) fruits DefDefine(my inheritance - function) fruits DefDefine(my inheritance - function)
+   code/mbpp_easy · exception: ValueError: ```python⏎ def count_integer(num_list): ⏎     ind_list = [int(x) for x in num_list] ⏎     for i in ind_list: ⏎         if (i != num_list[0]): ⏎             ind_list[i].extend(i)  ⏎     return ind_list ⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def reverse_vowels(sdict):⏎         sorted = sorted(dict)⏎         reverse_vowels = sorted[:-1] + sorted[-1] - sorted[:-2] + sorted[-1]⏎         return reverse_vowels⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Curtis had 211 cherry.⏎     George get hold of some cherry.⏎   …  211⏎     cherry_george = 65⏎     ⏎     result = cherry_george - cherry_curtis⏎     ⏎ ⏎     return result⏎ ```
+   code/python_math · exception: NameError: ```python⏎ def solution() -> int:⏎     """⏎     Leslie had 160 Bread.⏎     Katharine clutched some Bread.⏎     …    ⏎     bread_clutched = bread_start - bread_end⏎     ⏎     result = bread_clutched⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Carol has 57 Marbles.⏎     Hope gave him 170 more.⏎     How ma …      total_marbles = marbles_carol + marbles_ hope⏎     ⏎     result = total_marbles⏎ ⏎     return result⏎ ```
+   math/arithmetic · cut off before '####' · reference -56 · extracted -98: ⏎ ⏎ We know that 42 minus 98 is equal to 42 minus 98. ⏎ ⏎ Let's represent the value of x. ⏎ ⏎ So, 42 - 98 = 42 … 42 - 98. ⏎ ⏎ Simplifying again, we get -84 = -98 - 98. ⏎ ⏎ Simplifying again, we get -84 = -98. ⏎ ⏎ Therefore,
+   math/arithmetic · wrong answer after '####' · reference 8439 · extracted 89: The number of times that is equal to 87.⏎ Let's call the number of times that is x.⏎ So, 87 is equal to x.⏎ An … tput_end|>0.8969072164948454.⏎ The value of x is approximately 0.8969072164948454.⏎ #### 89⏎ The answer is: 89
+   math/arithmetic · cut off, no number · reference 72 · extracted None: ⏎ ⏎ If we let x represent the number of times we multiply the number of times we divide the number of number o …  number of number of number of number of number of number of number of number of number of number of number of
+   math/gsm8k_easy · wrong answer after '####' · reference 60 · extracted 6: James takes 10 minutes to read 3 pages of his book, so he reads 10/3 = <|python_start|>10/3<|python_end|><|out … n_end|><|output_start|>6.0<|output_end|>6 minutes to read.⏎ Therefore, James spends 6 minutes reading.⏎ #### 6
+   math/gsm8k_easy · cut off before '####' · reference 2325 · extracted 13665: The total number of cookies made so far is 7995 + 2595 + 3075 = <|python_start|>7995+2595+3075<|python_end|><| …                                                                                                               

@@ -1,0 +1,30 @@
+== error analysis of rl:neg2-neg2-gpn20-r1-4e7: score 53.69 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 10 (11.0%), cut off at 512 tokens 8, median length 82 tokens
+   outcomes: a test failed (wrong result) 35 · exception: TypeError 15 · syntax error 11 · correct 10 · cut off at 512 tokens 8 · exception: NameError 5 · exception: IndexError 2 · exception: ModuleNotFoundError 1 · exception: UnboundLocalError 1 · exception: ValueError 1 · exception: AttributeError 1 · no find_exponentio() defined 1
+code/python_math (200 problems): correct 155 (77.5%), cut off at 512 tokens 3, median length 127 tokens
+   outcomes: correct 155 · a test failed (wrong result) 38 · syntax error 4 · cut off at 512 tokens 3
+math/arithmetic (200 problems): correct 126 (63.0%), cut off at 512 tokens 15, median length 75 tokens
+   outcomes: correct 126 · wrong answer after '####' 58 · cut off before '####' 11 · no '####' marker 5
+   calculator: used in 179 of 200 problems (460 calls); correct when used 126/179, when not used 0/21; in 37 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 93 (63.3%), cut off at 512 tokens 0, median length 105 tokens
+   outcomes: correct 93 · wrong answer after '####' 54
+   calculator: used in 140 of 147 problems (314 calls); correct when used 90/140, when not used 3/7; in 2 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · exception: ModuleNotFoundError: ```python⏎ import re⏎ def remove_splchar(text):⏎     import reimal⏎     result = re.sub(r'[^a-zA-Z0-9]', '', text)⏎     return result⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def intersection_nested_lists(list1,list2):⏎     result = []⏎     for element in list1:⏎         if … (element, list):⏎             result.extend(intersection_nested_lists(element, list2))⏎     return result⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def first_Digit(num):⏎                                                                              …                                                                                                               
+   code/mbpp_easy · syntax error: ```python⏎ def filter_evennumbers(filter):⏎  return list(filter(lambda x: (x % 2 == 0) and x % 2 == 0),filter))⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def large_product(list1,list2,n):⏎     largest_product = []⏎     for i in range(len(list1)):⏎       … if product > largest_product[n]:⏎             largest_product.append(product)⏎     return largest_product⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def insert_element(nums, e):⏎     new_list = []⏎     for x in nums:⏎         new_list.append(e*x)⏎     return new_list⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def find_Max_Num(n): ⏎     if (len(str(max(n)))<2): ⏎         return⏎     max = int("".join(str(digit) for digit in str(n))) ⏎     return max ⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def count_odd(list1):⏎     number = len(list1)⏎     count = 0⏎     for i in range(1,n):⏎         if list1[i] % 2 != 0:⏎             count += 1⏎     return count⏎ ```
+   code/mbpp_easy · exception: ValueError: ```python⏎ def find_tuples(test_list, k):⏎   res = [(i, j) for i, j in test_list if i % k == 0 and j % k == 0]⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ import math⏎ def round_num(num,m):⏎     rounded_num = round(num / m) * math.piple(m, (num - math.ce …  Finally, the `round` function is used again to round the number to the nearest multiple of the specified `m`.
+   code/mbpp_easy · no find_exponentio() defined: ```python⏎ def exponent_inom(test_tup1, test_tup2):⏎   res = tuple(i**ele for i in (a, b, c, d, e, f, g, h, i))⏎   return (res) ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Elizabeth has 102 Marbles.⏎     Johnny gave him 36 more.⏎      … s_increase = marbles_johnny - marbles_elizabeth⏎     ⏎     result = marbles_increase⏎ ⏎     return result⏎ ```
+   code/python_math · cut off at 512 tokens: ```python⏎ def solution() -> int:⏎     """⏎     Eugene had some Biscuit.⏎     Helen took 20 from him.⏎     Now … ount of Amount of Amount of Amount of Amount of Amount of Amount of Amount of Amount of Amount of Amount of Am
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Joshua get hold of 4 bags of Press . how many Press in each ba … gs = 4⏎     ⏎    press_per_bag = total_press / bags⏎     ⏎     result =press_per_bag⏎ ⏎     return result⏎ ```
+   math/arithmetic · cut off before '####' · reference 3330 · extracted 37: To find 90 times 37, we need to multiply 90 by 37.⏎ 90 times 37 is equal to 90 * 37 = <|python_start|>90*37<|p …                                                                                                               
+   math/arithmetic · wrong answer after '####' · reference -56 · extracted 154: To find 42 minus 98, we can use the following set:⏎ 42 - 98 = <|python_start|>42-98<|python_end|><|output_star … n_start|>98+56<|python_end|><|output_start|>154<|output_end|>154⏎ ⏎ Therefore, 42 minus 98 is 154.⏎ ⏎ #### 154
+   math/arithmetic · no '####' marker · reference -27 · extracted 36: To find 9 minus 36, we can use the following expression: 9 - 36.⏎ ⏎ Here is the implementation:⏎ ⏎ ```python⏎  … It is enclosed in parentheses and the operator `"""`. Therefore, the expression will be evaluated as `9 - 36`.
+   math/gsm8k_easy · wrong answer after '####' · reference 60 · extracted 180: James takes 10 minutes to read 3 pages of his book, so he reads 3/10 = 1/10 of a page per minute.⏎ He reads 18 … ) = <|python_start|>18/(1/10)<|python_end|><|output_start|>180.0<|output_end|>180.0 minutes reading.⏎ #### 180

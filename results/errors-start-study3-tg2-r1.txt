@@ -1,0 +1,29 @@
+== error analysis of sft:study3-tg2-r1: score 33.11 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 2 (2.2%), cut off at 512 tokens 7, median length 84 tokens
+   outcomes: a test failed (wrong result) 29 · exception: TypeError 28 · syntax error 15 · cut off at 512 tokens 7 · exception: NameError 5 · correct 2 · no find_Average_Of_Cube() defined 1 · exception: AttributeError 1 · exception: IndexError 1 · exception: KeyError 1 · exception: UnboundLocalError 1
+code/python_math (200 problems): correct 146 (73.0%), cut off at 512 tokens 0, median length 130 tokens
+   outcomes: correct 146 · a test failed (wrong result) 53 · syntax error 1
+math/arithmetic (200 problems): correct 22 (11.0%), cut off at 512 tokens 11, median length 111 tokens
+   outcomes: wrong answer after '####' 168 · correct 22 · cut off before '####' 5 · cut off, no number 5
+   calculator: used in 40 of 200 problems (81 calls); correct when used 9/40, when not used 13/160; in 22 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 68 (46.3%), cut off at 512 tokens 1, median length 104 tokens
+   outcomes: wrong answer after '####' 78 · correct 68 · cut off before '####' 1
+   calculator: used in 9 of 147 problems (22 calls); correct when used 2/9, when not used 66/138; in 1 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def remove_splchar(string):⏎     for i in range(len(string)):⏎         if(string[i] == ' '):⏎             return i⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def intersection_nested_lists(lists):⏎     element = []⏎     for l in lists:⏎         if l not in lists:⏎             element.append(l)⏎     return element⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def filter_evennumbers(nums):⏎     result = [(x - y for x in zip(*nums[i]) for i in range(nums[i])]⏎     return result⏎ ```
+   code/mbpp_easy · no find_Average_Of_Cube() defined: ```python⏎ def find_Average_Of_Cubes(n): ⏎     if (n == 0): return 0⏎     for i in range(1,n + 1): ⏎         s … i) / (2 * 3 * 4 * 5 * 6 * 7 * 8 * 9 * 7) ⏎         return sum⏎     ⏎     return find_Average_Of_Cubes(n) ⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def insert_element(list, L):⏎     s = []⏎     for i in list:⏎         if l in L:⏎             s.append(i)⏎     return s⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def remove_uppercase(test_str):⏎   cst = ''⏎   res = ''⏎   for idx in range(0, len(test_str)):⏎     if test_str[idx].isuppercase():⏎       cst = cst + 1⏎   return (cst) ⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def check_tuplex(tuplex,value):                                                                     …                                                                                                               
+   code/mbpp_easy · exception: IndexError: ```python⏎ def big_sum(arr): ⏎     num = len(arr) ⏎     if (num < 0): ⏎         return 0⏎     for i in range(n … urn 1⏎     for i in range(num): ⏎         if (arr[i] > arr[i + 1]): ⏎             return i ⏎     return 0⏎ ```
+   code/mbpp_easy · exception: KeyError: ```python⏎ def remove_matching_tuple(test_list, ord_list):⏎   temp = dict(test_list)⏎   res = [(key, temp[key]) for key in ord_list]⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def even_Power_Sum(n): ⏎     sum = 0; ⏎     for i in range(1,n + 1): ⏎         j = 2*i; ⏎         sm = sm*j; ⏎         sum = sum + (j*j*j*j); ⏎     return sm; ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Curtis had 211 cherry.⏎     George get hold of some cherry.⏎   …  211⏎     cherry_George = 65⏎     ⏎     result = cherry_George - cherry_Curtis⏎     ⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Joshua get hold of 4 bags of Press . how many Press in each ba …  4⏎     ⏎    press_per_bag = total_press / num_bags⏎     ⏎     result =press_per_bag⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 3330 · extracted 9999: To find the value of 90 times 37, we need to multiply 90 by 37.⏎ 90 * 37 = 9999⏎ So, 9999 is the value of 90 t … ation by 90, we get 9999 / 90 = 37.⏎ Therefore, 90 times 37 is 90 * 37 = 9999.⏎ #### 9999⏎ The answer is: 9999
+   math/arithmetic · cut off before '####' · reference 52 · extracted 97: To find the value of 971, we need to subtract 919 from 971.⏎ 971 is the number we are trying to find, so we su … ubtract 971 from 971.⏎ 971 - 971 = 100⏎ So, 100 is the number we are trying to find, which is 971.⏎ To find 97
+   math/arithmetic · cut off, no number · reference -51 · extracted None: Let's represent the number of people in the group as "x".⏎ According to the given information, the number of p …  when "x" is equal to "x", and "x", when "x" is equal to "x", and "x", when "x" is equal to "x", and "x", when
+   math/gsm8k_easy · wrong answer after '####' · reference 12 · extracted 11: David has $12.48 and wants to buy 16 bolts, so he needs to pay 16 * $0.03 = $0.48 for the bolts.⏎ To find out  … to pay: $12.48 - $0.48 = $11.00⏎ David has $11.00 left after paying for the bolts.⏎ #### 11⏎ The answer is: 11
+   math/gsm8k_easy · cut off before '####' · reference 16 · extracted 960: If the car in the fast lane traveled at 60 miles/hour, and the car traveled for a total of 480 miles, then the … 60 miles / 1/2 = 960 miles / 1/2 = 960 miles / 1/2 = 960 miles / 1/2 = 960 miles / 1/2 = 960 miles / 1/2 = 960

@@ -1,0 +1,29 @@
+== error analysis of sft:cand15-gp4-r1: score 47.30 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 13 (14.3%), cut off at 512 tokens 6, median length 75 tokens
+   outcomes: a test failed (wrong result) 45 · correct 13 · syntax error 9 · exception: TypeError 9 · cut off at 512 tokens 6 · exception: NameError 4 · exception: ValueError 1 · timeout 1 · exception: UnboundLocalError 1 · exception: ZeroDivisionError 1 · exception: RecursionError 1
+code/python_math (200 problems): correct 158 (79.0%), cut off at 512 tokens 2, median length 128 tokens
+   outcomes: correct 158 · a test failed (wrong result) 40 · cut off at 512 tokens 2
+math/arithmetic (200 problems): correct 83 (41.5%), cut off at 512 tokens 40, median length 104 tokens
+   outcomes: correct 83 · wrong answer after '####' 78 · cut off before '####' 29 · no '####' marker 10
+   calculator: used in 163 of 200 problems (1183 calls); correct when used 81/163, when not used 2/37; in 61 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 80 (54.4%), cut off at 512 tokens 3, median length 105 tokens
+   outcomes: correct 80 · wrong answer after '####' 64 · cut off before '####' 3
+   calculator: used in 123 of 147 problems (334 calls); correct when used 71/123, when not used 9/24; in 5 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ import re⏎ def remove_splchar(text):⏎     result = re.sub('[^a-zA-Z0-9\s]', '', text)⏎     return result⏎ ```
+   code/mbpp_easy · exception: ValueError: ```python⏎ def tuple_to_int(tup):⏎     x, y = tup⏎     result = int(x)*x + int(y)⏎     return result⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def check_type(test_tup):⏎   res = all(type(ele) == type(sub) for ele in test_tup)⏎   return (res) ⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def large_product(list1,list2,n):⏎     result = [el for el in list1 if el >= 0 and el <= 0 and el > … lt = [el for el in list2 if el >= 0 and el <= 1] ⏎     elif (n >= 10 and n <= 1):⏎         result = [el for el
+   code/mbpp_easy · syntax error: ```python⏎ def max_Product(arr): ⏎     arr_len = len(arr) ⏎     max_pair = [None] * arr_len) ⏎     for i in ra …   max_pair[i] = arr[j] ⏎                 max_pair[i] = max(max_pair[i], arr[j]) ⏎     return max_pair[0] ⏎ ```
+   code/mbpp_easy · timeout: ```python⏎ def find_Max_Num(test_list):⏎   res = 0⏎   for i in test_list:⏎     if (i % 100!= 0):⏎       res = res + i⏎     res = res * (10 ** res)⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def find_tuples(test_list, K):⏎   res = [(ele, K) for idx, ele in enumerate(test_list) if (ele % K != 0)]⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def swap_numbers(x, y):⏎     xy = xy⏎     xy = x - y⏎     xy = x + y⏎     return (x,y)⏎ ```
+   code/mbpp_easy · exception: ZeroDivisionError: ```python⏎ import math⏎ def find_Divisor(num, divisor): ⏎     count = 0⏎     for i in range(num): ⏎         if …     if (num > 1 and (num == 2 and divisor == 2)): ⏎         return (num) ⏎     return (num / divisor) + 1⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def hexagonal_num(n): ⏎ 	return int(hexagonal_num(n - 1) + 2) ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Elizabeth has 102 Marbles.⏎     Johnny gave him 36 more.⏎      … s_increase = marbles_Johnny - marbles_Elizabeth⏎     ⏎     result = marbles_increase⏎ ⏎     return result⏎ ```
+   code/python_math · cut off at 512 tokens: ```python⏎ def solution() -> int:⏎     """⏎     Elaine had some raspberry.⏎     Arthur took 79 from him.⏎      …    ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎    
+   math/arithmetic · wrong answer after '####' · reference 6693 · extracted 103: To find the value of 69 times 97, we need to multiply 69 by 97.⏎ Dividing 69 by 1, we get 69.⏎ To find the val … times 97 is 69 * 1.5 = <|python_start|>69*1.5<|python_end|><|output_start|>103.5<|output_end|>103.5.⏎ #### 103
+   math/arithmetic · cut off before '####' · reference 116 · extracted 63: To find the value of 53 plus 63, we add 53 and 63 together.⏎ 53 + 63 = <|python_start|>53+63<|python_end|><|ou … output_end|>116⏎ 53 + 63 = <|python_start|>53+63<|python_end|><|output_start|>116<|output_end|>116⏎ 53 + 63 = 
+   math/arithmetic · no '####' marker · reference 95 · extracted 2: You can create a Python function that takes in a number and adds it to another number, like this:⏎ ⏎ ```python … e two numbers, which is stored in the variable `result`. The function then returns the result of the addition.
+   math/gsm8k_easy · wrong answer after '####' · reference 28 · extracted 50: Let's assign variables to represent the number of books each person has.⏎ Let x represent the number of books  … x = 100.⏎ Dividing both sides by 2, we have x = 50.⏎ Therefore, Fawn has 50 books.⏎ #### 50⏎ The answer is: 50
+   math/gsm8k_easy · cut off before '####' · reference 10 · extracted 200: The first venue charges $200, regardless of how many guests attend, so the cost per person is $200/guest = $<| …  = $<|python_start|>200/guest<|python_end|> 200/guest = $<|python_start|>200/guest<|python_end|> 200/guest = $

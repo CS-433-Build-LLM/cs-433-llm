@@ -1,0 +1,27 @@
+== error analysis of sft:calc4-combo-r2: score 34.54 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 3 (3.3%), cut off at 512 tokens 3, median length 77 tokens
+   outcomes: a test failed (wrong result) 40 · exception: TypeError 24 · syntax error 11 · exception: NameError 6 · cut off at 512 tokens 3 · correct 3 · exception: IndexError 2 · exception: RecursionError 1 · exception: UnboundLocalError 1
+code/python_math (200 problems): correct 140 (70.0%), cut off at 512 tokens 0, median length 129 tokens
+   outcomes: correct 140 · a test failed (wrong result) 56 · syntax error 3 · exception: NameError 1
+math/arithmetic (200 problems): correct 44 (22.0%), cut off at 512 tokens 23, median length 134 tokens
+   outcomes: no '####' marker 119 · correct 44 · cut off before '####' 21 · wrong answer after '####' 16
+   calculator: used in 131 of 200 problems (281 calls); correct when used 44/131, when not used 0/69; in 29 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 63 (42.9%), cut off at 512 tokens 0, median length 106 tokens
+   outcomes: wrong answer after '####' 84 · correct 63
+   calculator: used in 142 of 147 problems (359 calls); correct when used 61/142, when not used 2/5; in 10 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ import re⏎ def remove_splchar(text):⏎   return (re.sub('\s+', '',text))⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def intersection_nested_lists(lists):⏎     result = []⏎     for l in lists:⏎         result.append(l)⏎     return result⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def dif_Square(n) : ⏎     if (n < 1) : ⏎         return False⏎     sqrt(n) = [sqrt(n)]*sqrt(n) ⏎    … qrt(n) : ⏎             return False⏎     if (sqrt(i) := sqrt(n) : ⏎         return True⏎     return False⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def pos_count(nums):⏎     count = 0⏎     for i in range(len(nums)):⏎         if nums[i] == nums[i + 1]:⏎             count += 1⏎     return count⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def filter_evennumbers(nums):⏎     result = [ifilter(lambda x: (x%2 == 0) , nums)]⏎     return result⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ import re⏎ def find_char(test_str):⏎   res = re.findall('\b\w{4,}}'\b', '\1 \2', '\3 \2', '\4 \3',  … \25', '\24', '\25', '\24', '\25', '\24', '\25', '\24', '\25', '\24', '\25', '\24', '\25', '\24', '\25', '\24',
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def hexagonal_num(n): ⏎ 	hex = 0⏎ 	n = 0⏎ 	i = 1⏎ 	while i <= n: ⏎ 		if (hex % 6 == 0): ⏎ 			if (he …  (n == 1): ⏎ 					hex = (n / 6) ⏎ 				else: ⏎ 					hex = (n / 6) ⏎ 					i += 1⏎ 	return hexagonal_num(n) ⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def remove_matching_tuple(test_tup1, test_tup2):⏎   res = []⏎   for ele in test_tup1, ele in test_tup2:⏎     if not ele:⏎       res.append(ele)⏎   return (res) ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Curtis had 211 cherry.⏎     George get hold of some cherry.⏎   … "⏎     cherry_Curtis = 211⏎     cherry_George = 65⏎     ⏎     result = cherry_George⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Joshua get hold of 4 bags of Press . how many Press in each ba … gs = 4⏎     ⏎    press_per_bag = total_press / bags⏎     ⏎     result =press_per_bag⏎ ⏎     return result⏎ ```
+   code/python_math · exception: NameError: ```python⏎ def solution() -> int:⏎     """⏎     Lorraine had some Biscuit.⏎     Larry took 88 from him.⏎     N … dBeforeLarryLarryLarryTook - 88⏎     result = BiscuitLorraineHadBeforeLarryLarryTook⏎ ⏎     return result⏎ ```
+   math/arithmetic · no '####' marker · reference 6693 · extracted 6624: To find the product of 69 and 97, one approach is to use the distributive property of multiplication over addi … tart|>69*(97-1)<|python_end|><|output_start|>6624<|output_end|>6624.⏎ ⏎ So, the result of 69 times 97 is 6624.
+   math/arithmetic · cut off before '####' · reference 1980 · extracted 2: To find the product of 30 and 66, we can think of it as adding 30 together 66 times: 30 + 30 + 30 + 30 + 30 +  … .25.⏎ ⏎ Then, if we distribute the 11.25 in terms of dividing by 2, we get 11.25 / 2 = <|python_start|>11.25/2
+   math/arithmetic · wrong answer after '####' · reference -51 · extracted 175905: To solve this, we need to find a common denominator for 10 and 100, which is 40. ⏎ ⏎ We convert 44 to 40 by di … 76000 - 95 = <|python_start|>176000-95<|python_end|><|output_start|>175905<|output_end|>175905.⏎ ⏎ #### 175905
+   math/gsm8k_easy · wrong answer after '####' · reference 12 · extracted 120: David wants to buy 16 bolts at $0.03 each, so the total cost of the bolts is 16 * $0.03 = $<|python_start|>16* … 2.48 - $0.48 = $<|python_start|>12.48-0.48<|python_end|><|output_start|>12.0<|output_end|>12.0 left.⏎ #### 120

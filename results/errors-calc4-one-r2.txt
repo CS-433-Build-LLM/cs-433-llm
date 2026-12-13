@@ -1,0 +1,27 @@
+== error analysis of sft:calc4-one-r2: score 37.81 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 5 (5.5%), cut off at 512 tokens 3, median length 91 tokens
+   outcomes: a test failed (wrong result) 35 · exception: TypeError 24 · syntax error 12 · exception: NameError 6 · correct 5 · cut off at 512 tokens 3 · exception: RecursionError 2 · exception: IndexError 1 · exception: ZeroDivisionError 1 · exception: AttributeError 1 · no Sort() defined 1
+code/python_math (200 problems): correct 163 (81.5%), cut off at 512 tokens 0, median length 130 tokens
+   outcomes: correct 163 · a test failed (wrong result) 37
+math/arithmetic (200 problems): correct 21 (10.5%), cut off at 512 tokens 25, median length 123 tokens
+   outcomes: wrong answer after '####' 154 · cut off before '####' 22 · correct 21 · cut off, no number 3
+   calculator: used in 65 of 200 problems (161 calls); correct when used 18/65, when not used 3/135; in 20 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 79 (53.7%), cut off at 512 tokens 0, median length 102 tokens
+   outcomes: correct 79 · wrong answer after '####' 68
+   calculator: used in 118 of 147 problems (268 calls); correct when used 67/118, when not used 12/29; in 5 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ import re⏎ def remove_splchar(S):⏎     result = re.sub(' +', ' ', S) ⏎     for i in range(len(S)):⏎         if S[i] != ' ' and S[i] == '0':⏎             result.append(' ')⏎     return result⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def intersection_nested_lists(list1,list2,list3):⏎     result = [el for pair in zip(list1, list2, list3) for el in pair]⏎     return result⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def tuple_to_int(test_tup):⏎   res = int((test_tup[0]*test_tup[1])/int(⏎                            …                                                                                                               
+   code/mbpp_easy · exception: IndexError: ```python⏎ def pos_count(nums):⏎     import math ⏎     count = 0⏎     for i in range(len(nums)):⏎         if(nums[i] != nums[i+1]):⏎             count += 1⏎     return count⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def find_Average_Of_Cube(n): ⏎    ubes = [1] * (n + 1) * (n + 2) * (n + 3) ⏎     for i in range(1,  …      if (ubes[i] == cubes[j]): ⏎                ubes[i] = cubes[j] + 1⏎     return sum(ubes) / len(ubes) ⏎ ```
+   code/mbpp_easy · exception: ZeroDivisionError: ```python⏎ def opposite_Signs(x,y):⏎     temp = x ⏎     while (temp > 0):⏎         if (temp % 0 == 0):⏎        …       else:⏎             temp = temp // 0 + 1⏎     if (temp == 0):⏎         return False⏎     return True⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def substract_elements(test_tup1, test_tup2):⏎   res = tuple(tuple(a - b for a, b in zip(tup1, test_tup2)))⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def sort_mixed_list(test_list):⏎   res = list(map(sorted, test_list.split(', ')))⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def diff_consecutivenums(nums):⏎     result = [diff_consecutivenums(nums) for a, b in zip(nums[:-1], nums[1:])]⏎     return result⏎ ```
+   code/mbpp_easy · no Sort() defined: ```python⏎ def sort(list):⏎     temp = list(map(sorted,list))⏎     return temp⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Curtis had 211 cherry.⏎     George get hold of some cherry.⏎   … rtis = 211⏎     cherry_george = 65⏎     ⏎     result = cherry_george - cherry_curtis⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 3330 · extracted 1: Let's assume the number of apples is 37.⏎ According to the given information, the number of apples is 90 times … he equation, we get 990 = 990.⏎ Therefore, the value of the unknown variable x is 1.⏎ #### 1⏎ The answer is: 1
+   math/arithmetic · cut off before '####' · reference 143 · extracted 1: Let's represent the number of 1 dollar bills as x.⏎ The number of 1 dollar bills is 1.⏎ The number of 1 dollar … f 1 dollar bills is 1.⏎ The number of 1 dollar bills is 1.⏎ The number of 1 dollar bills is 1.⏎ The number of 
+   math/arithmetic · cut off, no number · reference 110 · extracted None: Let's represent the number of apples as "x".⏎ The number of apples that are "apples" is "x".⏎ The number of ap … that are "apples" is "x" ".⏎ The number of apples that are "apples" is "x" ".⏎ The number of apples that are "
+   math/gsm8k_easy · wrong answer after '####' · reference 60 · extracted 36: James reads 3 pages of his book in 10 minutes, so he reads 3/10 = 1/2 pages per minute.⏎ He reads 18 pages of  …  18*2 = <|python_start|>18/(1/2)<|python_end|><|output_start|>36.0<|output_end|>36.0 minutes reading.⏎ #### 36

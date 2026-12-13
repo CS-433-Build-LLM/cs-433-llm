@@ -1,0 +1,24 @@
+== error analysis of sft:code1-easy-r2: score 33.77 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 3 (3.3%), cut off at 512 tokens 7, median length 78 tokens
+   outcomes: a test failed (wrong result) 40 · syntax error 15 · exception: TypeError 13 · exception: NameError 9 · cut off at 512 tokens 7 · correct 3 · exception: AttributeError 2 · exception: UnboundLocalError 2
+code/python_math (200 problems): correct 149 (74.5%), cut off at 512 tokens 0, median length 128 tokens
+   outcomes: correct 149 · a test failed (wrong result) 49 · syntax error 2
+math/arithmetic (200 problems): correct 18 (9.0%), cut off at 512 tokens 23, median length 111 tokens
+   outcomes: wrong answer after '####' 160 · cut off before '####' 22 · correct 18
+   calculator: used in 1 of 200 problems (3 calls); correct when used 0/1, when not used 18/199; in 0 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 71 (48.3%), cut off at 512 tokens 0, median length 102 tokens
+   outcomes: wrong answer after '####' 76 · correct 71
+   calculator: used in 3 of 147 problems (5 calls); correct when used 2/3, when not used 69/144; in 0 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · syntax error: ```python⏎ def remove_splchar(text):⏎     result = (text[0] + (text[1]) - ((text[0] + (text[1])) * 0.01)⏎     return result⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def intersection_nested_lists(list1,list2):⏎     result = [el for pair in zip(list1, list2) for el in pair]⏎     return result⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def replace_list(list1,list2):⏎     result = [replace_list('replace_list('1, 2), '', '', '', '', '' …  '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '
+   code/mbpp_easy · exception: NameError: ```python⏎ def tuple_to_int(test_tup):⏎   res = int((sub[0]) * (sub[1]) if sub[0] >= 1 else sub[1])⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def dif_Square(squares):⏎     result = squares(squares)⏎     return result⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ from collections import defaultdict⏎ def freq_element(test_list):⏎   res = defaultdict(int)⏎   for sub in test_list:⏎     res[sub[1]].append(sub[0])⏎   return (str(res)) ⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def count_charac(str1):⏎     count = 0⏎     for char in str1:⏎         count += 1⏎     if (char == "char"):⏎         return None⏎     return (count) ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Curtis had 211 cherry.⏎     George get hold of some cherry.⏎   … eorges_cherry = curtis_cherry_now - curtis_cherry⏎     ⏎     result = georges_cherry⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     '''⏎     Susie had 108 Book.⏎     Agnes gripped some Book.⏎     Now Sus …  65⏎     ⏎     gripped_book = Agnes_book - susie_book⏎     ⏎     result = gripped_book⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 3330 · extracted 45: To find the value of 90 times 37, we need to multiply 90 by 37 and then divide by 90.⏎ 90 * 37 = 4050⏎ So, 90  … mes 37 = 4050⏎ Dividing by 90 gives us 4050 / 90 = 45⏎ Therefore, 90 times 37 = 45⏎ #### 45⏎ The answer is: 45
+   math/arithmetic · cut off before '####' · reference 6693 · extracted 69: To find the value of 69 times 97, we need to multiply 69 by 97 and then divide by 97.⏎ 69 * 97 = 69 * 97⏎ 69 * … 7 = 69 * 97⏎ 69 * 97 = 69 * 97⏎ 69 * 97 = 69 * 97⏎ 69 * 97 = 69 * 97⏎ 69 * 97 = 69 * 97⏎ 69 * 97 = 69 * 97⏎ 69
+   math/gsm8k_easy · wrong answer after '####' · reference 12 · extracted 9: David wants to buy 16 bolts at a cost of $0.03 each, so the total cost of the bolts is 16 * $0.03 = $3.60.⏎ Da … s $12.48 and he wants to buy the bolts, so he will have $12.48 - $3.60 = $9.38 left.⏎ #### 9⏎ The answer is: 9

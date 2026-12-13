@@ -1,0 +1,27 @@
+== error analysis of rl:rl8-code3-m2openc-r2-4e7: score 47.43 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 2 (2.2%), cut off at 512 tokens 16, median length 91 tokens
+   outcomes: a test failed (wrong result) 26 · exception: TypeError 21 · cut off at 512 tokens 16 · syntax error 15 · exception: NameError 7 · correct 2 · exception: ZeroDivisionError 1 · exception: AttributeError 1 · exception: IndexError 1 · exception: ValueError 1
+code/python_math (200 problems): correct 165 (82.5%), cut off at 512 tokens 0, median length 131 tokens
+   outcomes: correct 165 · a test failed (wrong result) 33 · syntax error 2
+math/arithmetic (200 problems): correct 93 (46.5%), cut off at 512 tokens 11, median length 66 tokens
+   outcomes: wrong answer after '####' 98 · correct 93 · cut off before '####' 7 · cut off, no number 2
+   calculator: used in 189 of 200 problems (338 calls); correct when used 91/189, when not used 2/11; in 46 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 86 (58.5%), cut off at 512 tokens 2, median length 106 tokens
+   outcomes: correct 86 · wrong answer after '####' 61
+   calculator: used in 135 of 147 problems (298 calls); correct when used 81/135, when not used 5/12; in 5 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ import re⏎ def remove_splchar(string):⏎  string = re.sub('[\s]+', '', string) ⏎  return string⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def intersection_nested_lists(lists):⏎     result = [list(x) for x in lists]⏎     return result⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def tuple_to_int(test_tup):⏎   res = tuple(int(num) for num in test_tup) if num != 0 and num > 1 else int(num) ⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: ZeroDivisionError: ```python⏎ def dif_Square(n):  ⏎     if (n <= 1): ⏎         return False⏎     i = 0⏎     while (i <= 2): ⏎     …  0): ⏎             return False⏎         i += 1⏎     if (n <= 1): ⏎         return True⏎     return False⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def pos_count(nums):⏎     count = 0⏎     for i in nums:⏎         if ((i <= nums) and ((i <= nums) a … d (i <= nums) and (i <= nums) and (i <= nums) and (i <= nums)):⏎             count += 1⏎     return count⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def kth_element(arr, n):⏎     s = set(arr)⏎     if (n < 1):⏎         return None⏎     mid = len(s)  … urn 1⏎     mid = len(mid) // 2⏎     if (arr[mid] == arr[low]):⏎         return 2⏎     mid = len(mid) // 2⏎    
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def find_tuples(test_list, K):⏎   res = all(map(int, test_list.split(', '))) ⏎   for ele in test_list:⏎     if ele in test_list:⏎       res = res + ele⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def count_charac(string):⏎     count_charac = 0⏎     for i in range(len(string)):⏎         if(string[i] != string[i + 1]):⏎             count_charac += 1⏎     return count_charac⏎ ```
+   code/mbpp_easy · exception: ValueError: ```python⏎ def string_to_tuple(str1):⏎     result = tuple(map(int, str1.split(', '))) ⏎     return result⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Bethany had some Pen.⏎     James took 34 from him.⏎     Now Be … itial + 34⏎     ⏎     pen_initial = pen_initial - 41⏎     ⏎     result = pen_initial⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Joshua get hold of 4 bags of Press.⏎     how many Press in eac …  4⏎     ⏎    press_per_bag = total_press / num_bags⏎     ⏎     result =press_per_bag⏎ ⏎     return result⏎ ```
+   math/arithmetic · cut off before '####' · reference 450 · extracted 15: ⏎ ⏎ If we want to find 30 times 15, we need to multiply 30 by 15.⏎ ⏎ 30 times 15 is equal to 450.⏎ ⏎ So, 30 ti … ⏎ ⏎ 450 = 450.⏎ ⏎ Therefore, 30 times 15 is equal to 450.⏎ ⏎ 450 = 450.⏎ ⏎ Therefore, 30 times 15 is equal to 
+   math/arithmetic · wrong answer after '####' · reference -56 · extracted 98: The value of 98 is 98.⏎ To find the value of 42 minus 98, we subtract 98 from 42.⏎ 42 - 98 = <|python_start|>4 … ly, we add 56 to 98.⏎ 42 + 56 = <|python_start|>42+56<|python_end|><|output_start|>98<|output_end|>98⏎ #### 98
+   math/arithmetic · cut off, no number · reference 32 · extracted None: The information given about the value of the right-hand sides of the sides of the sides of the sides of the si …  sides of the sides of the sides of the sides of the sides of the sides of the sides of the sides of the sides
+   math/gsm8k_easy · wrong answer after '####' · reference 60 · extracted 70: James reads 18 pages of his book, and it takes him 10 minutes to read 3 pages, so he spends 18/3 * 10 = <|pyth … thon_start|>60+10<|python_end|><|output_start|>70<|output_end|>70 minutes reading.⏎ #### 70⏎ The answer is: 70

@@ -1,0 +1,28 @@
+== error analysis of rl:rl8-code3-m2openc-r3-4e7: score 54.44 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 1 (1.1%), cut off at 512 tokens 8, median length 92 tokens
+   outcomes: syntax error 29 · a test failed (wrong result) 25 · exception: TypeError 15 · cut off at 512 tokens 8 · exception: NameError 6 · exception: AttributeError 4 · correct 1 · exception: IndexError 1 · exception: RecursionError 1 · exception: KeyError 1
+code/python_math (200 problems): correct 175 (87.5%), cut off at 512 tokens 0, median length 130 tokens
+   outcomes: correct 175 · a test failed (wrong result) 23 · syntax error 2
+math/arithmetic (200 problems): correct 125 (62.5%), cut off at 512 tokens 10, median length 77 tokens
+   outcomes: correct 125 · wrong answer after '####' 66 · cut off before '####' 5 · cut off, no number 4
+   calculator: used in 187 of 200 problems (355 calls); correct when used 125/187, when not used 0/13; in 37 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 98 (66.7%), cut off at 512 tokens 3, median length 104 tokens
+   outcomes: correct 98 · wrong answer after '####' 46 · cut off before '####' 3
+   calculator: used in 138 of 147 problems (313 calls); correct when used 95/138, when not used 3/9; in 1 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · exception: TypeError: ```python⏎ import re⏎ def remove_splchar(string):⏎     for i in range(len(string)):⏎         if len(string)[i] != string[i] + ' ':⏎             return ' '⏎     return 'None'⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def first_Digit(n) :  ⏎     fact = 1⏎     for i in range(2, int(n ** 0. ) + 1) : ⏎         fact = fact * i     ⏎     while (fact % 10!= 0) : ⏎         fact = fact / 10    ⏎     return math.floor(fact) ⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def replace_list(nums1,nums2):⏎    replace_list = [nums1, nums2]⏎    replace_list.sort()⏎    return replace_list⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def check_type(test_tup):⏎   res = all(ele in sub) for ele in test_tup ⏎   return (res) ⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ import re⏎ def remove_uppercase(text):⏎         import re⏎         str = re.sub('(\ ")',' ', str)⏎  …                                                                                                               
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def find_tuples(test_list, K):⏎   res = [ele for ele in test_list if not ele.is_integer() for ele in K]⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ import heapq as hq⏎ def heap_queue_smallest(nums,n):⏎   smallest_nums = hq.nlargest(n, nums)⏎   return smallest_nums[n]⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def hexagonal_num(n): ⏎ 	hex = [3 * i for i in range(1, n+1)] ⏎ 	for i in range(len(hex)): ⏎ 		if hexagonal_num(i) in hexagonal_num(i + 2): ⏎ 			hex[i] = hexagonal_num(i)  ⏎ 	return hexagonal_num(n)⏎ ```
+   code/mbpp_easy · exception: KeyError: ```python⏎ def drop_empty(dict):⏎     emptied = {}⏎     for item in dict:⏎         emptied[item] = emptied[item]⏎         emptied[item] = emptied[item-1]⏎     return emptied⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Richard had 292 Flower.⏎     Erica clasped some Flower.⏎     N …  Erica_Classted = Erica_Flowers - Richard_Flowers⏎     ⏎     result = Erica_Classted⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     '''⏎     Timothy had 22 lime.⏎     Yulanda bestowed him some more.⏎     …    ⏎    Yulanda_lime = total_lime - timothy_lime⏎     ⏎     result =Yulanda_lime⏎     ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 3330 · extracted 90: The value of 1 part is <|python_start|>1*.37<|python_end|><|output_start|>0.37<|output_end|>0.37.⏎ The value o … 7 parts is 33.3 / 0.37 = <|python_start|>33.3/0.37<|python_end|><|output_start|>90.0<|output_end|>90.⏎ #### 90
+   math/arithmetic · cut off, no number · reference 882 · extracted None: The equation for this is:  +  +  = <|python_start|> + <|python_end|><|python_end|>  = <|python_start|> + <|pyt …                                                                                                               
+   math/arithmetic · cut off before '####' · reference 1001 · extracted 1158: The equation for this is: 844 + 157 = <|python_start|>844+157<|python_end|><|output_start|>1001<|output_end|>1 …                                                                                                               
+   math/gsm8k_easy · wrong answer after '####' · reference 750 · extracted 480: The average car can go 120 Miles per hour.⏎ The 2nd fastest car is 5 times faster than the average car, so it  …  1.25 = <|python_start|>600/1.25<|python_end|><|output_start|>480.0<|output_end|>480 Miles per hour.⏎ #### 480
+   math/gsm8k_easy · cut off before '####' · reference 10 · extracted 20: The first venue charges a flat fee of $200.⏎ The second venue charges $25 per person who attends.⏎ The cost of … 200.⏎ The cost of the second venue is $200 + $5 * 40 = $200 + $200 = $200.⏎ So, the two venues cost $200 + $20

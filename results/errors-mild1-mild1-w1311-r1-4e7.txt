@@ -1,0 +1,30 @@
+== error analysis of rl:mild1-mild1-w1311-r1-4e7: score 57.31 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 9 (9.9%), cut off at 512 tokens 6, median length 83 tokens
+   outcomes: a test failed (wrong result) 39 · syntax error 14 · exception: TypeError 11 · correct 9 · cut off at 512 tokens 6 · exception: IndexError 3 · exception: NameError 2 · exception: RecursionError 2 · exception: re.error 1 · exception: AttributeError 1 · no volume_cone() defined 1 · exception: ValueError 1 · exception: ImportError 1
+code/python_math (200 problems): correct 162 (81.0%), cut off at 512 tokens 0, median length 127 tokens
+   outcomes: correct 162 · a test failed (wrong result) 37 · syntax error 1
+math/arithmetic (200 problems): correct 157 (78.5%), cut off at 512 tokens 11, median length 62 tokens
+   outcomes: correct 157 · wrong answer after '####' 38 · cut off before '####' 5
+   calculator: used in 195 of 200 problems (606 calls); correct when used 155/195, when not used 2/5; in 37 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 88 (59.9%), cut off at 512 tokens 3, median length 105 tokens
+   outcomes: correct 88 · wrong answer after '####' 56 · cut off before '####' 3
+   calculator: used in 139 of 147 problems (359 calls); correct when used 87/139, when not used 1/8; in 7 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ import re⏎ def remove_splchar(text):⏎  for char in text:⏎     if not re.search(r'[^a-zA-Z0-9]', char):⏎         return text⏎  return text⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def first_Digit(n): ⏎     res = 1⏎     while ((n) > 0): ⏎         n = n[::] ⏎         if ((n % 10) == 0): ⏎             res = res * 10 + (n % 10) ⏎         else: ⏎             break ⏎     return res ⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def dif_Square(n): ⏎     square = [True for i in range(n + 1)] ⏎     for i in range(1, n + 1): ⏎    … nge(1, n + 1): ⏎         if ((i - j) ** 2 == i j): ⏎             square[i] = False⏎     return square[n] ⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def kth_element(arr,n):⏎ 	i = 0⏎ 	j = 0⏎ 	d = 0⏎ 	while (i < n):⏎ 		if (arr[i] == arr[j]):⏎ 			d =  … 1⏎ 		while (j < n):⏎ 			d = d + 1⏎ 			j = j + 1⏎ 		else:⏎ 			d = d - 1⏎ 			k = i⏎ 			continue⏎ 		return k⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def move_first(num_list):⏎ 	def move_first(num_list):⏎ 		n = num_list[0]⏎ 		m = num_list[0]⏎ 		last …  			m = num_list[last_index]⏎ 			last_index = m % len(last_index)⏎ 			last_index = m % len(last_index)⏎ 			m =
+   code/mbpp_easy · exception: re.error: ```python⏎ import re⏎ def remove_uppercase(text):⏎     text = re.sub(r"\upper", "", text)⏎     return text⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ import heapq⏎ def heap_queue_smallest(nums,n):⏎   smallest_integers = []⏎   heapq.heappush(heap,(nu … n:⏎       smallest_integers.append(num)⏎       heapq.heappush(heap,(nums, i))⏎   return smallest_integers⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def sum_series(n):⏎     i = 0⏎     while i < n:⏎         curr_sum = n + i⏎         i += 1⏎         next_i = i + 1⏎         sum_series(curr_sum)⏎         i += 1⏎     return sum_series(n)⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ import re⏎ def text_lowercase_underscore(text):⏎  string = re.sub(r'[^a-zA-Z0-9]', '', text)⏎  return string.lower().strip().false⏎ ```
+   code/mbpp_easy · no volume_cone() defined: ```python⏎ import math⏎ ⏎ def math_isclose(volume_cone, x, y):⏎     pi = 3.14159⏎     volume = (1/3) * math.radvol((x, y), pi)⏎     return volume⏎ ```
+   code/mbpp_easy · exception: ValueError: ```python⏎ def get_equal(test_list):⏎   res = len([t for t, count in test_list if len(t) == len(t[0])])⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: ImportError: ```python⏎ from sys import (list, tuple) ⏎ def rotate_left(list, left, right):⏎     result = list[right:] ⏎     for i in range(left, right):⏎         result[i] = list[i] ⏎     return result⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Elizabeth has 102 Marbles.⏎     Johnny gave him 36 more.⏎      … bles_increase = marbles_elizabeth - marbles_jny⏎     ⏎     result = marbles_increase⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Alma had 19 peach.⏎     Virginia accorded him some more.⏎      …  maria_re accorded = alma_final - alma_initial⏎     ⏎     result = maria_re accorded⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference -56 · extracted 42: To find 42 minus 98, we need to subtract 98 from 42.⏎ 42 minus 98 is 42 - 98.⏎ To find 42 minus 98, we subtrac … ⏎ Adding 98 to both sides, we get 42 = 98.⏎ Therefore, 42 minus 98 is equal to 42.⏎ #### 42⏎ The answer is: 42
+   math/arithmetic · cut off before '####' · reference 610 · extracted 6100: To find 61 times 10, we need to multiply 10 by 61.⏎ 10 * 61 = <|python_start|>10*61<|python_end|><|output_star … 6100<|output_end|>6100.⏎ 6100 is equal to <|python_start|>6100<|python_end|><|output_start|>6100<|output_end|>
+   math/gsm8k_easy · wrong answer after '####' · reference 28 · extracted 23: Let x be the number of books Fawn has.⏎ Anne has 12 fewer books than Fawn, so Anne has x - 12 books.⏎ Sofie ha …  3x = 97.⏎ Dividing both sides by 3, we get x = 23.⏎ Therefore, Fawn has 23 books.⏎ #### 23⏎ The answer is: 23
+   math/gsm8k_easy · cut off before '####' · reference 12 · extracted 3: The first lottery ticket has a 20% chance of winning, so the probability of winning is 20/100 = <|python_start … **************************************************************************************************************

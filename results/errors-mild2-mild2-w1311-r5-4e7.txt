@@ -1,0 +1,31 @@
+== error analysis of rl:mild2-mild2-w1311-r5-4e7: score 53.58 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 7 (7.7%), cut off at 512 tokens 9, median length 79 tokens
+   outcomes: a test failed (wrong result) 35 · syntax error 16 · exception: TypeError 14 · cut off at 512 tokens 9 · correct 7 · exception: ValueError 3 · exception: IndexError 2 · exception: NameError 2 · exception: ModuleNotFoundError 1 · exception: AttributeError 1 · exception: RecursionError 1
+code/python_math (200 problems): correct 155 (77.5%), cut off at 512 tokens 1, median length 128 tokens
+   outcomes: correct 155 · a test failed (wrong result) 42 · exception: NameError 1 · cut off at 512 tokens 1 · syntax error 1
+math/arithmetic (200 problems): correct 129 (64.5%), cut off at 512 tokens 22, median length 70 tokens
+   outcomes: correct 129 · wrong answer after '####' 48 · cut off before '####' 18 · no '####' marker 5
+   calculator: used in 188 of 200 problems (828 calls); correct when used 128/188, when not used 1/12; in 51 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 95 (64.6%), cut off at 512 tokens 1, median length 107 tokens
+   outcomes: correct 95 · wrong answer after '####' 51 · cut off before '####' 1
+   calculator: used in 142 of 147 problems (330 calls); correct when used 93/142, when not used 2/5; in 6 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · syntax error: ```python⏎ import re⏎ def remove_splchar(text):⏎  for char in re.sub(r'[^a-zA-Z0-9]', '', text):⏎  return text.replace(char, '')⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def intersection_nested_lists(list1,list2):⏎     result = []⏎     for item in list1:⏎         if it …             result.extend(list1[item])⏎         else:⏎             result.append(item)⏎     return result⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def first_Digit(n): ⏎                                                                               …                                                                                                               
+   code/mbpp_easy · exception: IndexError: ```python⏎ def replace_list(lst1,lst2):⏎     res_list = [lst1[:-len(lst2)]] ⏎     for i in range(len(lst1)):⏎         res_list[i] = lst2[i]⏎     return res_list⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def tuple_to_int(test_tup):⏎   res = int(test_tup[1])⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: ValueError: ```python⏎ def find_tuples(test_list, K):⏎   res = [(i, j) for (i, j) in test_list if (i % K == 0) and (i % j == 0)]⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: ModuleNotFoundError: ```python⏎ import math⏎ def round_num(num,m):⏎     import mathm⏎     n = float(str(num))⏎     m = float(m)⏎    … qual to the value of m.")⏎     quotient, remainder = divmod(n, m)⏎     return round(quotient * remainder)⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def median_numbers(n,m,num):⏎  sorted_numbers = sorted([n for n in range(n,m+1) if n%2==0])⏎  num.sort()⏎  if num % 2 != 0:⏎     return num[num//2]⏎  else:⏎     return (num[n//2 - 1] + (num[n//2] - 1))⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def last_Digit(n): ⏎     if (n == 0): ⏎         return 0⏎     last_digit = 1⏎     while (last_digit <= n): ⏎         last_digit = last_digit * 10 + digit ⏎     return last_digit ⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def hexagonal_num(n) : ⏎ 	if (n < 2) : ⏎ 		return 1⏎ 	return ((2 * hexagonal_num(n - 1)) // hexagonal_num(2)) ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Curtis had 211 cherry.⏎     George get hold of some cherry.⏎   … rtis = 211⏎     cherry_George = 65⏎     ⏎     result = cherry_George - cherry_Curtis⏎ ⏎     return result⏎ ```
+   code/python_math · exception: NameError: ```python⏎ def solution() -> int:⏎     """⏎     Bryan had some kiwi.⏎     Ray took 55 from him.⏎     Now Bryan …    kiwi_incipiently = kiwi_inciply + kiwi_taken⏎     ⏎     result = kiwi_incipiently⏎ ⏎     return result⏎ ```
+   code/python_math · cut off at 512 tokens: ```python⏎ def solution() -> int:⏎     """⏎     Ayanna had 118 Mango.⏎     Ernest gripped some Mango.⏎     Now …   ⏎      ⏎      ⏎      ⏎      ⏎      ⏎      ⏎      ⏎      ⏎      ⏎      ⏎      ⏎      ⏎      ⏎      ⏎      ⏎  
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     '''⏎     Aaron had 242 avocado.⏎     Catherine grasped some avocado.⏎   … rine_avocado - aaron_avocado = 0⏎     ⏎     result = catherine_avocado_Therefore⏎     ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 450 · extracted 1350: To find 30 times 15, we need to multiply 15 by 30.⏎ 30 times 15 is 450.⏎ So, 450 multiplied by 30 is 1350.⏎ Therefore, 30 times 15 is 1350.⏎ #### 1350⏎ The answer is: 1350
+   math/arithmetic · cut off before '####' · reference 35 · extracted 68: To find 683 minus 648, we can subtract 648 from 683.⏎ 683 - 648 = <|python_start|>683-648<|python_end|><|outpu …  648 = <|python_start|>683-648<|python_end|><|output_start|>35<|output_end|>35⏎ 683 - 648 = <|python_start|>68
+   math/arithmetic · no '####' marker · reference 31 · extracted 91: You can use the following code to solve this problem:⏎ ⏎ ```python⏎ def number_of_91_minus_60(num):⏎     if nu … on⏎ num = 91⏎ result = number_of_91_minus_60(num)⏎ assert result == 91, "The value of 91 minus 60 is 91."⏎ ```
+   math/gsm8k_easy · wrong answer after '####' · reference 28 · extracted 23: Let x be the number of books Fawn has.⏎ Anne has 12 fewer books than Fawn, so Anne has x - 12 books.⏎ Sofie ha …  3x = 97.⏎ Dividing both sides by 3, we get x = 23.⏎ Therefore, Fawn has 23 books.⏎ #### 23⏎ The answer is: 23
+   math/gsm8k_easy · cut off before '####' · reference 20 · extracted 7: If the blue rope was 7 centimeters shorter than the yellow rope, then the yellow rope was 7 +  = <|python_star …                                                                                                               

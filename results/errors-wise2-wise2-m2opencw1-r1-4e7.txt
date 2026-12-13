@@ -1,0 +1,28 @@
+== error analysis of rl:wise2-wise2-m2opencw1-r1-4e7: score 46.23 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 1 (1.1%), cut off at 512 tokens 8, median length 89 tokens
+   outcomes: exception: TypeError 28 · a test failed (wrong result) 22 · syntax error 19 · cut off at 512 tokens 8 · exception: NameError 7 · exception: AttributeError 2 · exception: re.error 1 · timeout 1 · correct 1 · exception: UnboundLocalError 1 · exception: IndexError 1
+code/python_math (200 problems): correct 163 (81.5%), cut off at 512 tokens 0, median length 127 tokens
+   outcomes: correct 163 · a test failed (wrong result) 36 · syntax error 1
+math/arithmetic (200 problems): correct 89 (44.5%), cut off at 512 tokens 20, median length 99 tokens
+   outcomes: wrong answer after '####' 91 · correct 89 · cut off before '####' 17 · cut off, no number 3
+   calculator: used in 185 of 200 problems (496 calls); correct when used 87/185, when not used 2/15; in 64 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 85 (57.8%), cut off at 512 tokens 0, median length 103 tokens
+   outcomes: correct 85 · wrong answer after '####' 62
+   calculator: used in 137 of 147 problems (304 calls); correct when used 82/137, when not used 3/10; in 5 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · exception: re.error: ```python⏎ import re⏎ def remove_splchar(string):⏎         lower = re.sub(r"\s+\)", r"\1 \2", string)⏎         upper = re.sub(r"\1+\2", string)⏎         return (lower, upper)⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def intersection_nested_lists(list1):⏎     result = tuple(map(list1intersection,list1)) ⏎     return result⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def first_Digit(n): ⏎     if (n == 0): ⏎         return 0⏎     sm = 0⏎     for i in range(2,int(n * 10) + 1): ⏎         if (n % i == 0): ⏎             sm = sm + (i) ⏎     return sm ⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def replace_list(actual_list,split_list):⏎   replace_list = [replace_list(x, y) for x, y in zip(actual_list,split_list)]⏎   return replace_list⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def tuple_to_int(test_tup):⏎   res = tuple(int(num) for num in test_tup.replace('(', '').replace(')', '').replace('...', '').split(', '))⏎   return (res) ⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def dif_Square(n): ⏎     square = [i * i ⏎     for i in range(1,n + 1): ⏎         if ((n % i == 0) and ((n / i == i) ** 2) + ((n / i) ** 2) == n ** 2): ⏎             square.append(i)  ⏎     return square⏎ ```
+   code/mbpp_easy · timeout: ```python⏎ def find_Average_Of_Cube(n): ⏎     n = 0⏎     while n <= 1: ⏎         is_cubed = (n * (n + 1)) ⏎    … d = (n * (n + 1)) ⏎             n += 1 ⏎         return is_cubed ⏎     average = find_Average_Of_Cube(2) ⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def split_lowerstring(str):⏎                                                                        …                                                                                                               
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def big_sum(arr):⏎     low = 0⏎     high = len(arr)⏎     for i in range(0,low):⏎         if arr[i] != arr[i - 1]:⏎             high = high - 1⏎             low = low + 1⏎     return arr[i]+max(arr[i])⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def adjacent_num_product(A) : ⏎     arr = [0] * len(A) ⏎     for i in range(len(A) - 1) : ⏎         …  A[i] == A[i + 2] : ⏎             arr[i] = A[i + 2] ⏎             arr[i] = arr[i] + 1⏎     return arr[i] ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Curtis had 211 cherry.⏎     George get hold of some cherry.⏎   … rtis = 211⏎     cherry_George = 65⏎     ⏎     result = cherry_George - cherry_Curtis⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Carol has 57 Marbles.⏎     Hope gave him 170 more.⏎     How ma …      marbles_total = marbles_carol + marbles_ hope⏎     ⏎     result = marbles_total⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 450 · extracted 13500: ⏎ ⏎ If we want to find 30 times 15, we need to multiply 30 by 15. ⏎ ⏎ 30 * 15 = <|python_start|>30*15<|python_ … *30<|python_end|><|output_start|>13500<|output_end|>13500. ⏎ ⏎ Therefore, 30 times 15 is 13500. ⏎ ⏎ #### 13500
+   math/arithmetic · cut off before '####' · reference 72 · extracted 224: ⏎ ⏎ First, we need to find the value of 10 plus 62. ⏎ ⏎ 10 + 62 = <|python_start|>10+62<|python_end|><|output_ … 214 + 10 = <|python_start|>214+10<|python_end|><|output_start|>224<|output_end|>224. ⏎ ⏎ So, 10 plus 62 is 224
+   math/arithmetic · cut off, no number · reference -34 · extracted None: ⏎ ⏎ The equation to represent the relationship between the number of terms is P = <|python_start|>Sub<|python_ … stfastfastfastfastfastfastfastfastfastfastfastfastfastfastfastfastfastfastfastfastfastfastfastfastfastfastfast
+   math/gsm8k_easy · wrong answer after '####' · reference 60 · extracted 70: James reads 3 pages of his book in 10 minutes, so he reads 3/10 = <|python_start|>3/10<|python_end|><|output_s … l of 10 + 60 = <|python_start|>10+60<|python_end|><|output_start|>70<|output_end|>70 minutes reading.⏎ #### 70

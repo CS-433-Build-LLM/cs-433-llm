@@ -1,0 +1,29 @@
+== error analysis of rl:cand1-cand1-m2opencw1-r2-4e7: score 46.97 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 4 (4.4%), cut off at 512 tokens 7, median length 78 tokens
+   outcomes: a test failed (wrong result) 26 · syntax error 24 · exception: TypeError 17 · cut off at 512 tokens 7 · exception: NameError 6 · correct 4 · exception: UnboundLocalError 3 · exception: ZeroDivisionError 1 · exception: re.error 1 · exception: IndexError 1 · exception: ImportError 1
+code/python_math (200 problems): correct 161 (80.5%), cut off at 512 tokens 0, median length 129 tokens
+   outcomes: correct 161 · a test failed (wrong result) 39
+math/arithmetic (200 problems): correct 74 (37.0%), cut off at 512 tokens 19, median length 126 tokens
+   outcomes: wrong answer after '####' 106 · correct 74 · cut off before '####' 16 · no '####' marker 3 · cut off, no number 1
+   calculator: used in 176 of 200 problems (446 calls); correct when used 71/176, when not used 3/24; in 77 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 97 (66.0%), cut off at 512 tokens 2, median length 101 tokens
+   outcomes: correct 97 · wrong answer after '####' 48 · cut off before '####' 2
+   calculator: used in 136 of 147 problems (324 calls); correct when used 89/136, when not used 8/11; in 2 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · exception: TypeError: ```python⏎ import re⏎ def remove_splchar(text):⏎  for index in range(re('\s+', '',text)):⏎     if re.search('\ …       return 'Found everything except alphanumeric characters'⏎     else:⏎         return 'Not matched!' ⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def intersection_nested_lists(lists, n):⏎     result = []⏎     for l in lists:⏎         if l not in lists:⏎             result.append((l, l+1))⏎     return result ⏎ ```
+   code/mbpp_easy · exception: ZeroDivisionError: ```python⏎ import math ⏎ def first_Digit(n): ⏎     sum = 0⏎     for i in range(int(math.sqrt(n) + 1)): ⏎         if n % i == 0: ⏎             sum = sum + str(i)      ⏎     return sum // 10 ⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def replace_list(lst1, lst2):⏎     result = [[0 for j in range(len(lst1)) for l in lst2] ⏎     return result  ⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def tuple_to_int(test_tup):⏎   res = int((re)[0] for i in range(num_tup))⏎   return (res) ⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ import re⏎ def remove_uppercase(test_str):⏎   temp = re.sub('(\w)([A-Z])', r', \⏎                   …                                                                                                               
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def multiply_int(n, x):⏎     int = int(x * n)⏎     return int⏎ ```
+   code/mbpp_easy · exception: re.error: ```python⏎ import re⏎ def find_char(S):⏎   four_char = re.sub('[\W_]+', '', S) ⏎   five_char = re.sub('[\]+', '', S) ⏎   three_char = re.sub('[\]+', '', S) ⏎   return (four_char, five_char, three_char)⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def count_charac(str1):⏎     count = 0⏎     for i in range(len(str1)):⏎         if str1[i] != str1[i + 1]:⏎             count += 1⏎     return count⏎ ```
+   code/mbpp_easy · exception: ImportError: ```python⏎ from sys import maxdict⏎ def min_val(option):⏎     result = max(option[0],option[1])⏎     return result⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Elizabeth has 102 Marbles.⏎     Johnny gave him 36 more.⏎      … s_increase = marbles_johnny - marbles_elizabeth⏎     ⏎     result = marbles_increase⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 3330 · extracted 90: We know that 90 times 37 is equal to 90 * 37.⏎ To find 90 times 37, we can multiply 90 by 37 and divide by 90. … 37<|python_end|><|output_start|>37<|output_end|>37.⏎ Therefore, 90 times 37 is equal to 90 * 37.⏎ #### 90 * 37
+   math/arithmetic · cut off before '####' · reference 6693 · extracted 69: We know that 69 times 97 is equal to 69 * 97.⏎ We can write this as an equation: 69 * 97 = 69 * 97.⏎ To solve  …  97 is equal to 69 * 97.⏎ Therefore, 69 times 97 is equal to 69 * 97.⏎ Therefore, 69 times 97 is equal to 69 *
+   math/arithmetic · no '####' marker · reference 116 · extracted 497: We need to add the numbers on the left side of the equation.⏎ 53 + 63 = <|python_start|>53+63<|python_end|><|o … |>444⏎ 444 + 53 = <|python_start|>444+53<|python_end|><|output_start|>497<|output_end|>497⏎ The answer is: 497
+   math/arithmetic · cut off, no number · reference 216 · extracted None: ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎  … ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ 
+   math/gsm8k_easy · wrong answer after '####' · reference 28 · extracted 7: Let x represent the number of books that Fawn has.⏎ Anne has 12 fewer books than Fawn, so Anne has x - 12 book …  get 3x = 35.⏎ Dividing both sides by 3, we get x = 7.⏎ Therefore, Fawn has 7 books.⏎ #### 7⏎ The answer is: 7
+   math/gsm8k_easy · cut off before '####' · reference 3 · extracted 486: Let's start by assigning variables to the number of cupcakes and brownies.⏎ Let C represent the number of cupc … 3C - 2) + 2x = 16.⏎ Simplifying the equation, we get: 486C -  4 + 2x = 16.⏎ Combining like terms, we get: 486C

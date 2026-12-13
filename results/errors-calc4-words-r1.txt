@@ -1,0 +1,31 @@
+== error analysis of sft:calc4-words-r1: score 38.51 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 4 (4.4%), cut off at 512 tokens 11, median length 87 tokens
+   outcomes: a test failed (wrong result) 27 · syntax error 16 · exception: TypeError 16 · cut off at 512 tokens 11 · exception: UnboundLocalError 4 · exception: NameError 4 · correct 4 · exception: RecursionError 2 · exception: ZeroDivisionError 2 · exception: IndexError 2 · exception: re.error 1 · no sum_even_and_even_index() defined 1 · exception: AttributeError 1
+code/python_math (200 problems): correct 152 (76.0%), cut off at 512 tokens 1, median length 130 tokens
+   outcomes: correct 152 · a test failed (wrong result) 44 · syntax error 3 · cut off at 512 tokens 1
+math/arithmetic (200 problems): correct 48 (24.0%), cut off at 512 tokens 14, median length 125 tokens
+   outcomes: no '####' marker 124 · correct 48 · wrong answer after '####' 14 · cut off before '####' 14
+   calculator: used in 128 of 200 problems (299 calls); correct when used 47/128, when not used 1/72; in 45 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 73 (49.7%), cut off at 512 tokens 0, median length 107 tokens
+   outcomes: wrong answer after '####' 74 · correct 73
+   calculator: used in 116 of 147 problems (270 calls); correct when used 63/116, when not used 10/31; in 7 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · exception: re.error: ```python⏎ import re⏎ def remove_splchar(string):⏎     result = re.sub(r'(\w)()', '\w)()', string)⏎     return result⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def intersection_nested_lists(list1,list2):⏎     result = []⏎     for n in list1:⏎         if n == 0:⏎             result.append(n)⏎     return result⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def first_Digit(n) :  ⏎     d = [0] * (n + 1)  ⏎     for i in range(2, n + 1) : ⏎         if (n % i …            d[i] = d[i + 1] + 0i  ⏎     if (d[0] == 0) : ⏎         return 1⏎     else : ⏎         return 0⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def replace_list(l1, l2):⏎     result = [l1[i] for i in range(len(l1)) for l1 in l1]⏎     return result⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def tuple_to_int(test_tup):⏎   res = int(num) - int(num%2)⏎   return (res) ⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def smallest_num(nums):⏎         smallest_num = 0⏎         for i in range(len(nums)):⏎              … um += 1⏎                                        for i in range(len(nums)):⏎                                   
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def all_unique(nums):⏎     res = all_unique(nums)⏎     return res⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def remove_uppercase(test_str):⏎   res = ' '.join(str)⏎   return (res) ⏎ ```
+   code/mbpp_easy · no sum_even_and_even_index() defined: ```python⏎ def sum_even_and_even_index_count(list1):⏎     even_sum = 0⏎     for i in list1:⏎         if i % 2  … 0:⏎             even_sum += i⏎     sum_even_and_even_index = even_sum⏎     return sum_even_and_even_index⏎ ```
+   code/mbpp_easy · exception: ZeroDivisionError: ```python⏎ def is_Sum_Of_Powers_Of_Two(n): ⏎     sum = 0⏎     for i in range(n): ⏎         if (n % i == 0): ⏎             sum += i ⏎     if (sum == n): ⏎         return True⏎     return False⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def chkList(nums):⏎     size = len(list(nums)) ⏎     temp = nums[0] ⏎     for i in range(size):⏎    …      temp = temp.__add__⏎     if (temp) == nums[0]:⏎         return True⏎     else:⏎         return False⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def extract_symmetric(test_list):⏎   res = []⏎   for sub in test_list:⏎     if res and res[-1] == s … 1] == sub[1]:⏎       res[-1] = sub[1]⏎     else:⏎       res.append([ele for ele in sub])⏎   return (res) ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Elizabeth has 102 Marbles.⏎     Johnny gave him 36 more.⏎      … es_elizabeth + marbles_johnny⏎     ⏎     result = marbles_elizabeth - marbles_johnny⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     John had 92 Car.⏎     Velma took 11 from him.⏎     Now How man …     ⏎     car_john_after = car_john - car_j Velma⏎     ⏎     result = car_john_after⏎ ⏎     return result⏎ ```
+   code/python_math · cut off at 512 tokens: ```python⏎ def solution() -> int:⏎     """⏎     Karen snap up 18 bags of blackcurrant                          …                                                                                                               
+   math/arithmetic · no '####' marker · reference 3330 · extracted 90: 90 times 37 equals 900. This is a basic multiplication problem that can be thought of in various ways, such as … result of the conversion rate must be the same as the inner product (or "difference") between the two options.
+   math/arithmetic · wrong answer after '####' · reference 116 · extracted 62: To solve this problem, we need to translate the given statement into an equation. We know that 53 + 63 = 105,  … end|><|output_start|>62<|output_end|>62. The number of additional terms of money, 53, is equal to 62.⏎ #### 62
+   math/arithmetic · cut off before '####' · reference 610 · extracted 61: To find the product of 61 and 10, we can think of it as adding 61 together 10 times: 61 + 61 + 61 + 61 + 61 +  … 61 + 61 + 61 + 61 + 61 + 61 + 61 + 61 + 61 + 61 + 61 + 61 + 61 + 61 + 61 + 61 + 61 + 61 + 61 + 61 + 61 + 61 + 
+   math/gsm8k_easy · wrong answer after '####' · reference 28 · extracted 20: Let's assume that Anne has x books.⏎ Since Sofie has 25 more books than Anne, Sofie has x + 25 books.⏎ Since A …  3x = 60.⏎ Dividing both sides by 3, we get x = 20.⏎ Therefore, Fawn has 20 books.⏎ #### 20⏎ The answer is: 20

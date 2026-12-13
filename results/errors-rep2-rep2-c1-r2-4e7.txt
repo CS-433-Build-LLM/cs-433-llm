@@ -1,0 +1,31 @@
+== error analysis of rl:rep2-rep2-c1-r2-4e7: score 56.44 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 9 (9.9%), cut off at 512 tokens 8, median length 84 tokens
+   outcomes: a test failed (wrong result) 44 · correct 9 · exception: TypeError 9 · cut off at 512 tokens 8 · syntax error 8 · exception: IndexError 3 · exception: NameError 3 · exception: ValueError 2 · exception: re.error 1 · exception: AttributeError 1 · no volume_cone() defined 1 · exception: RecursionError 1 · exception: ImportError 1
+code/python_math (200 problems): correct 158 (79.0%), cut off at 512 tokens 0, median length 128 tokens
+   outcomes: correct 158 · a test failed (wrong result) 39 · syntax error 2 · exception: NameError 1
+math/arithmetic (200 problems): correct 154 (77.0%), cut off at 512 tokens 8, median length 66 tokens
+   outcomes: correct 154 · wrong answer after '####' 43 · cut off before '####' 3
+   calculator: used in 196 of 200 problems (511 calls); correct when used 151/196, when not used 3/4; in 43 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 88 (59.9%), cut off at 512 tokens 3, median length 107 tokens
+   outcomes: correct 88 · wrong answer after '####' 56 · cut off before '####' 3
+   calculator: used in 138 of 147 problems (323 calls); correct when used 86/138, when not used 2/9; in 7 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ import re⏎ def remove_splchar(text):⏎  for char in text:⏎     if not re.search(r'[^a-zA-Z0-9]', char):⏎         return text⏎  return text⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def first_Digit(n): ⏎     res = 1⏎     while ((n) > 0): ⏎         n = n % 10                        …                                                                                                               
+   code/mbpp_easy · exception: IndexError: ```python⏎ def replace_list(l1,l2):⏎         res = []⏎         for i in range(len(l1)):⏎             if l1[i]  …               res.append(l1[i])⏎             else:⏎                 res.append(l2[i])⏎         return res⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def dif_Square(n): ⏎     square = [True for i in range(n + 1)] ⏎     for i in range(1, n + 1): ⏎         if ((i - j) ** 2 == i j): ⏎             square[i] = i ⏎     return square[n] ⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def move_first(num_list):⏎     a = [0] * len(num_list[0])⏎     x = [0] * len(num_list[0])⏎     for  … num_list)):⏎         a[i] = num_list[i][0] + [i][1]⏎         x[i] = num_list[i][0] - [i][1]⏎     return a⏎ ```
+   code/mbpp_easy · exception: re.error: ```python⏎ import re⏎ def remove_uppercase(text):⏎     text = re.sub(r"\upper", "", text)⏎     return text⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ import heapq⏎ def heap_queue_smallest(nums,n):⏎   smallest_integers = []⏎   heapq.heappush(heap,(nu … n:⏎       smallest_integers.append(num)⏎       heapq.heappush(heap,(nums, i))⏎   return smallest_integers⏎ ```
+   code/mbpp_easy · exception: ValueError: ```python⏎ def sort_mixed_list(ixed_list):⏎     list1 = sorted(ixed_list, key=lambda x: int(x))⏎     list2 = [''.join(map(str, x)) for x in list1]⏎     return list1, list2⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ import re⏎ def text_lowercase_underscore(text):⏎  string = re.sub(r'[^a-zA-Z0-9]', '', text)⏎  return string.lower().strip().false⏎ ```
+   code/mbpp_easy · no volume_cone() defined: ```python⏎ import math⏎ ⏎ def math_isclose(volume_cone, x, y):⏎     return (1.0) * ((x - x) / (2 * y) + (y - y … he given parameters. Then, it uses the formula for the volume of a sphere to calculate the volume of the cone.
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def hexagonal_num(n): ⏎ 	if n < 0: ⏎ 		return -1⏎ 	elif n == 0: ⏎ 		return 0⏎ 	else: ⏎ 		return (hexagonal_num(n) + hexagonal_num(n - 1)) ⏎ ```
+   code/mbpp_easy · exception: ImportError: ```python⏎ from sys import (list, tuple) ⏎ def rotate_left(list, left, right):⏎     result = list[right:] ⏎     for i in range(left, right):⏎         result[i] = list[i] ⏎     return result⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Richard had 292 Flower.⏎     Erica clasped some Flower.⏎     N … al_original = 292⏎     total_now = 40⏎     ⏎     result = total_now - total_original⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     John had 92 Car.⏎     Velma took 11 from him.⏎     Now How man …   ⏎     car_john_remain = car_john - car_j Velma⏎     ⏎     result = car_john_remain⏎ ⏎     return result⏎ ```
+   code/python_math · exception: NameError: ```python⏎ def solution() -> int:⏎     """⏎     Jimmy had 175 lime.⏎     Kevin gripped some lime.⏎     Now Jim … mmy_lime - 86⏎         return kevin_lime⏎     ⏎     result = calculate_grippeds(175)⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference -56 · extracted 56: To find 42 minus 98, we need to subtract 98 from 42.⏎ 42 - 98 = <|python_start|>42-98<|python_end|><|output_start|>-56<|output_end|>-56⏎ So, 42 minus 98 is equal to -56.⏎ #### 56
+   math/arithmetic · cut off before '####' · reference 142 · extracted 50: To find 50 plus 92, we need to add 50 to 92.⏎ 50 + 92 = <|python_start|>50+92<|python_end|><|output_start|>142 … 0 + 92 = <|python_start|>50+92<|python_end|><|output_start|>142<|output_end|>142⏎ 50 + 92 = <|python_start|>50
+   math/gsm8k_easy · wrong answer after '####' · reference 28 · extracted 23: Let x be the number of books Fawn has.⏎ Anne has 12 fewer books than Fawn, so Anne has x - 12 books.⏎ Sofie ha …  3x = 97.⏎ Dividing both sides by 3, we get x = 23.⏎ Therefore, Fawn has 23 books.⏎ #### 23⏎ The answer is: 23
+   math/gsm8k_easy · cut off before '####' · reference 10 · extracted 200: The first venue charges a flat fee of $200.⏎ The second venue charges $25 per person who attends, but they do  …  like terms, we get: $25 * number of guests = $25 * guests + $5 * guests - $200.⏎ Simplifying again, we get: $

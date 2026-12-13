@@ -1,0 +1,26 @@
+== error analysis of rl:code4-code4-m2openc-r3-4e7: score 46.90 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 1 (1.1%), cut off at 512 tokens 7, median length 82 tokens
+   outcomes: a test failed (wrong result) 28 · exception: TypeError 20 · syntax error 19 · exception: NameError 10 · cut off at 512 tokens 7 · exception: AttributeError 3 · exception: re.error 1 · exception: ValueError 1 · exception: UnboundLocalError 1 · correct 1
+code/python_math (200 problems): correct 149 (74.5%), cut off at 512 tokens 0, median length 126 tokens
+   outcomes: correct 149 · a test failed (wrong result) 45 · syntax error 6
+math/arithmetic (200 problems): correct 107 (53.5%), cut off at 512 tokens 12, median length 80 tokens
+   outcomes: correct 107 · wrong answer after '####' 81 · cut off before '####' 12
+   calculator: used in 184 of 200 problems (476 calls); correct when used 105/184, when not used 2/16; in 62 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 86 (58.5%), cut off at 512 tokens 0, median length 103 tokens
+   outcomes: correct 86 · wrong answer after '####' 61
+   calculator: used in 139 of 147 problems (319 calls); correct when used 81/139, when not used 5/8; in 7 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ import re⏎ def remove_splchar(string):⏎     result = re.sub('[\.]+', '', string)⏎     return result⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def intersection_nested_lists(lists):⏎     Nested_list = []⏎     for l in lists:⏎         Nested_list.append(l)⏎         Nested_list.append(lists)⏎     return lested_list⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def dif_Square(n): ⏎     if (n < 0): ⏎         return False⏎     sm = 0⏎     for i in range(1,n + 1 …  0)): ⏎             sm += i ⏎     if ((n == 0):): ⏎         return True⏎     else: ⏎         return False⏎ ```
+   code/mbpp_easy · exception: re.error: ```python⏎ import re⏎ def remove_uppercase(test_str):⏎   res = re.sub('[\A-Z][^A-Z]+', '', test_str)⏎   return res⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def check_tuplex(tuplex,value):  ⏎     tuplex.sort(key =len(tuplex))⏎     if (value == tuplex[0]):  ⏎         return True⏎     else: ⏎         return False⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def max_Product(arr): ⏎    ): ⏎     for i in arr: ⏎         product = i * i ⏎         if (product < …                                                                                                               
+   code/mbpp_easy · exception: NameError: ```python⏎ import heapq⏎ def heap_queue_smallest(nums,n):⏎     import heapq as hq⏎ def heap_queue_smallest(nums,n):⏎     smallest_integer = hq.nlargest(n, nums)⏎     return smallest_integer⏎ ```
+   code/mbpp_easy · exception: ValueError: ```python⏎ def chkList(n) : ⏎     size = len(n) ⏎     temp = '' ⏎     if size == int(temp): ⏎         return False⏎     else: ⏎         return True⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def Sort(list): ⏎     low= sorted(list) ⏎     mid= low + (mid + 1) // 2 ⏎     high= mid + 1 ⏎     r … b': ⏎             mid += 1 ⏎         else: ⏎             high += 1 ⏎         res = high ⏎     return res ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Curtis had 211 cherry.⏎     George get hold of some cherry.⏎   … rtis = 211⏎     cherry_George = 65⏎     ⏎     result = cherry_George - cherry_Curtis⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Joshua get hold of 4 bags of Press . how many Press in each ba …  4⏎     ⏎    press_per_bag = total_press / num_bags⏎     ⏎     result =press_per_bag⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 3330 · extracted 299700: To find 90 times 37, we need to multiply 90 by 37.⏎ 90 times 37 is equal to 90 * 37 = <|python_start|>90*37<|p … l to 90 * 3330 = <|python_start|>90*3330<|python_end|><|output_start|>299700<|output_end|>299700.⏎ #### 299700
+   math/arithmetic · cut off before '####' · reference 1480 · extracted 808: To find the value of 672 plus 808, we need to add the two numbers together.⏎ 672 + 808 = <|python_start|>672+8 … _end|>1480⏎ 672 + 808 = <|python_start|>672+808<|python_end|><|output_start|>1480<|output_end|>1480⏎ 672 + 808
+   math/gsm8k_easy · wrong answer after '####' · reference 28 · extracted 24: Let's start by assigning variables to the number of books each person has.⏎ Let A be the number of books Sofie …  = <|python_start|>24<|python_end|><|output_start|>24<|output_end|>24.⏎ Therefore, Fawn has 24 books.⏎ #### 24

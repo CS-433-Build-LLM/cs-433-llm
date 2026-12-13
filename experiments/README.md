@@ -64,8 +64,11 @@ The starter kit's baseline on 4 GPUs, and the data of every later study.
 
 | Job | Commit | Command (with `TAG` = the job name) |
 |---|---|---|
-| baseline-d12 | 983b90f | `TAG=d12_baseline bash runs/baseline.sh` (the starter kit's baseline; reconstructed, as the logs of the first jobs did not record their commands) |
-| data-mathcode | 983b90f | `python -m scripts.prepare_data --config configs/data/example_math_code.json --only fineweb,finemath,codeparrot && python -m scripts.prepare_data --config configs/data/sft_sources.json && python -m scripts.prepare_data --rl` (reconstructed) |
+| baseline-d12 | 983b90f | `TAG=d12_baseline bash runs/baseline.sh` (the starter kit's baseline, with the runner's default tag) |
+| sft-rerun-2 | 983b90f | `SKIP_PRETRAIN=1 TAG=d12_baseline SFT_TAG=sft-rerun-2 bash runs/baseline.sh` (the baseline's fine-tuning again, from the same base) |
+| eval-baseline-again | 983b90f | `torchrun --standalone --nproc_per_node=$NPROC -m scripts.evaluate -- --model sft:d12_baseline --output results/eval-baseline-again.json` |
+| errors-baseline | 983b90f | `launch="torchrun --standalone --nproc_per_node=$NPROC"; $launch -m scripts.evaluate -- --model sft:d12_baseline --output results/eval3-d12_baseline.json && $launch experiments/analysis/error_analysis.py --model sft:d12_baseline --out analysis/d12_baseline.jsonl --summary results/errors-d12_baseline.txt && $launch experiments/analysis/error_analysis.py --model sft:sft-rerun-2 --out analysis/sft-rerun-2.jsonl --summary results/errors-sft-rerun-2.txt` |
+| data-mathcode | 983b90f | `python -m scripts.prepare_data --config configs/data/example_math_code.json --only fineweb,finemath,codeparrot && python -m scripts.prepare_data --config configs/data/sft_sources.json && python -m scripts.prepare_data --rl` |
 
 ### Fine-tuning data screens on d12
 
@@ -73,9 +76,11 @@ Mixtures, sizes and settings of fine-tuning, each variant repeated (`experiments
 
 | Job | Commit | Command (with `TAG` = the job name) |
 |---|---|---|
-| study1 | 983b90f | `bash experiments/sft_batch.sh d12-mathcode experiments/configs/sft_study_1.txt` (reconstructed) |
-| study2 | 983b90f | `bash experiments/sft_batch.sh d12-mathcode experiments/configs/sft_study_2.txt 2` (reconstructed) |
-| rl-pilot-1 | 983b90f | `bash experiments/rl_run.sh d12-mathcode 1e7 1e7 --save-every 50` (reconstructed) |
+| study1 | 983b90f | `bash experiments/sft_batch.sh d12-mathcode experiments/configs/sft_study_1.txt 2` |
+| errors-study1 | 983b90f | `for m in study1-nosmol-r1 study1-mmqa100-r1 study1-tg300k-r1; do torchrun --standalone --nproc_per_node=$NPROC experiments/analysis/error_analysis.py --model sft:$m --out analysis/$m.jsonl --summary results/errors-$m.txt; done` |
+| study2 | 983b90f | `bash experiments/sft_batch.sh d12-mathcode experiments/configs/sft_study_2.txt 2` |
+| rl-pilot-1 | 983b90f | `bash experiments/rl_run.sh d12-mathcode 1e7 1e7 --save-every 50` |
+| rl-s2best-1 | 983b90f | `bash experiments/rl_run.sh study2-tgall-mmqa2-nosmol-r2 1e7 1e7 --save-every 50` |
 | rl-s2best-math | 983b90f | `bash experiments/rl_run.sh study2-tgall-mmqa2-nosmol-r2 2e7 0 --save-every 50` |
 | study3 | 983b90f | `bash experiments/sft_batch.sh d12-mathcode experiments/configs/sft_study_3.txt 2` |
 | errors-study3 | 983b90f | `for m in study3-gsm16-r1 study3-gsm64-r1 study3-b128-r1 study3-mmqa4-r1; do torchrun --standalone --nproc_per_node=$NPROC experiments/analysis/error_analysis.py --model sft:$m --out analysis/$m.jsonl --summary results/errors-$m.txt; done` |
@@ -98,7 +103,7 @@ d12 bases with other mixtures, lengths and learning-rate ends, then d14, d16 and
 
 | Job | Commit | Command (with `TAG` = the job name) |
 |---|---|---|
-| d12-mathcode | 983b90f | `launch="torchrun --standalone --nproc_per_node=$NPROC -m"; $launch scripts.base_train -- --depth=12 --max-seq-len=1024 --window-pattern=L --mixture=configs/mixtures/example_math_code.json --num-iterations=2520 --device-batch-size=32 --model-tag=$TAG --run=$WANDB_RUN && $launch scripts.chat_sft -- --model-tag=$TAG --mixture=gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1 --device-batch-size=32 --val-every=0 --save-every=25 --run=$WANDB_RUN && $launch scripts.evaluate -- --model sft:$TAG --output results/$TAG.json` (reconstructed: the baseline's pretraining and fine-tuning with the math and code mixture) |
+| d12-mathcode | 983b90f | `launch="torchrun --standalone --nproc_per_node=$NPROC -m"; $launch scripts.base_train -- --depth=12 --max-seq-len=1024 --window-pattern=L --mixture=configs/mixtures/example_math_code.json --num-iterations=2520 --device-batch-size=32 --model-tag=$TAG --run=$WANDB_RUN && $launch scripts.chat_sft -- --model-tag=$TAG --output-tag=$TAG --mixture=gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1 --device-batch-size=32 --val-every=0 --save-every=25 --run=$WANDB_RUN && $launch scripts.evaluate -- --model sft:$TAG --output results/$TAG.json` (the baseline's pretraining and fine-tuning with the math and code mixture) |
 | d12-mathcode-2x | 983b90f | `launch="torchrun --standalone --nproc_per_node=$NPROC -m"; $launch scripts.base_train -- --depth=12 --max-seq-len=1024 --window-pattern=L --mixture=configs/mixtures/example_math_code.json --num-iterations=5040 --device-batch-size=32 --model-tag=$TAG --run=$WANDB_RUN && $launch scripts.chat_sft -- --model-tag=$TAG --mixture=gsm8k:4,mbpp:8,tinygsm_all:1,metamathqa:2 --device-batch-size=32 --val-every=0 --save-every=-1 --run=$WANDB_RUN && $launch scripts.evaluate -- --model sft:$TAG --output results/$TAG.json` |
 | rl-d12x2-1 | 983b90f | `bash experiments/rl_run.sh d12-mathcode-2x 1e7 1e7 --save-every 50` |
 | d12-half | 983b90f | `launch="torchrun --standalone --nproc_per_node=$NPROC -m"; $launch scripts.base_train -- --depth=12 --max-seq-len=1024 --window-pattern=L --mixture=configs/mixtures/example_math_code.json --num-iterations=1260 --batch-size=512 --device-batch-size=32 --model-tag=$TAG --run=$WANDB_RUN && bash experiments/sft_batch.sh $TAG experiments/configs/sft_tg2b256.txt 2` |

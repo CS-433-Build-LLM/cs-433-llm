@@ -1,0 +1,27 @@
+== error analysis of sft:calc2-m2open-r3: score 39.77 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 2 (2.2%), cut off at 512 tokens 7, median length 86 tokens
+   outcomes: a test failed (wrong result) 34 · exception: TypeError 25 · syntax error 9 · cut off at 512 tokens 7 · exception: IndexError 5 · exception: NameError 5 · timeout 2 · correct 2 · exception: RecursionError 1 · exception: UnboundLocalError 1
+code/python_math (200 problems): correct 150 (75.0%), cut off at 512 tokens 0, median length 131 tokens
+   outcomes: correct 150 · a test failed (wrong result) 49 · syntax error 1
+math/arithmetic (200 problems): correct 59 (29.5%), cut off at 512 tokens 11, median length 105 tokens
+   outcomes: wrong answer after '####' 131 · correct 59 · cut off before '####' 10
+   calculator: used in 164 of 200 problems (313 calls); correct when used 55/164, when not used 4/36; in 57 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 77 (52.4%), cut off at 512 tokens 4, median length 106 tokens
+   outcomes: correct 77 · wrong answer after '####' 66 · cut off before '####' 4
+   calculator: used in 118 of 147 problems (279 calls); correct when used 66/118, when not used 11/29; in 7 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def remove_splchar(string):⏎   result = f'{remove(string)}\n{1,2}\n{2,1}\n{3,1}\n{1,2}\n{3,1}\n{1,2 … 2}\n{3,1}\n{1,2}\n{3,1}\n{1,2}\n{3,1}\n{1,2}\n{3,1}\n{1,2}\n{3,1}\n{1,2}\n{3,1}\n{1,2}\n{3,1}\n{1,2}\n{3,1}\n{
+   code/mbpp_easy · exception: TypeError: ```python⏎ def intersection_nested_lists(list1):⏎     result = []⏎     for l in list1:⏎         result.append(l)⏎     return result⏎ ```
+   code/mbpp_easy · timeout: ```python⏎ def first_Digit(n) :  ⏎     fact = 1⏎     for i in range(2,n + 1) : ⏎         fact = fact * i ⏎     …  10 == 0) : ⏎             fact = fact // 10 ⏎             fact = fact % 10 ⏎     return math.floor(fact) ⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def replace_list(nums1, nums2):⏎   replace_list(nums1, nums2)⏎   return replace_list(nums1, nums2)⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def dif_Square(n) : ⏎     if (n ** 2 == n ** 2) : ⏎         return False⏎     i = 1⏎     while (i < …         return False⏎         i += 1⏎     if (n ** 2 == n ** 2) : ⏎         return True⏎     return False⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def kth_element(arr, n):⏎     s = 0⏎     if (n == 0):⏎         return 0;⏎     if (arr[0] == arr[0]  … turn arr[mid] + 1; ⏎     if (arr[low] == arr[mid]):⏎         return arr[mid] + 1; ⏎     return arr[mid]; ⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def count_odd(nums):⏎   count_odd = 0⏎   for first in nums:⏎     count_odd += first⏎     for second in firsts:⏎       count_odd += second⏎     if (count_odd % 2!= 0):⏎       return 1⏎   return  count_odd⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def Find_Max(lst):  ⏎     max = max(len(x) for x in lst )⏎     if (x > max): ⏎         return x ⏎   …      for i in range(max): ⏎         if (i != max): ⏎             return x ⏎     return max(max, key=lst) ⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def math.⏎ def math.⏎ def math.⏎ def math.⏎ def isclose(volume_cone, unit_price):⏎     s = (unit_pr … e*(1/3)) + (unit_price*(1/3))⏎     area = (s*(s-1)*(s-2)*(s-3))/6⏎     volume = area*1⏎     return volume⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Elizabeth has 102 Marbles.⏎     Johnny gave him 36 more.⏎      … = marbles_original + marbles_given⏎     ⏎     result = marbles_total - marbles_given⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     John wants to split 244 Breads among 27 friends.⏎     How many …  breads_per_friend = total_breads / num_friends⏎     ⏎     result =breads_per_friend⏎ ⏎     return result⏎ ```
+   math/arithmetic · cut off before '####' · reference 3330 · extracted 90: To find the value of 90 times 37, we need to multiply 90 by 37.⏎ 90 times 37 is equal to 90 * 37.⏎ To find the … , 90 times 37 is equal to 111 * 37.⏎ To find the value of 3, we divide 111 by 37.⏎ 3 = 3.⏎ Therefore, 90 times
+   math/arithmetic · wrong answer after '####' · reference 450 · extracted 2700: If we let x be the number of times we want to find 15, then we can set up the equation 15x = 30 * 15.⏎ Dividin … 30 times 15 is 90 * 30 = <|python_start|>90*30<|python_end|><|output_start|>2700<|output_end|>2700.⏎ #### 2700
+   math/gsm8k_easy · wrong answer after '####' · reference 38 · extracted 6: In four years, Brett will be 14 + 4 = <|python_start|>14+4<|python_end|><|output_start|>18<|output_end|>18 yea … <|python_start|>6<|python_end|><|output_start|>6<|output_end|>6.⏎ So, Angela is currently 6 years old.⏎ #### 6
+   math/gsm8k_easy · cut off before '####' · reference 3 · extracted 30: Out of the 50 employees, 20% are management, so there are 50 * 0.20 = <|python_start|>50*0.20<|python_end|><|o …  be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to

@@ -1,0 +1,29 @@
+== error analysis of sft:cand10-gp4-r6: score 42.77 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 9 (9.9%), cut off at 512 tokens 3, median length 79 tokens
+   outcomes: a test failed (wrong result) 41 · exception: TypeError 16 · correct 9 · syntax error 7 · exception: IndexError 5 · cut off at 512 tokens 3 · timeout 2 · exception: AttributeError 2 · exception: NameError 2 · exception: RecursionError 2 · exception: ValueError 1 · exception: ImportError 1
+code/python_math (200 problems): correct 149 (74.5%), cut off at 512 tokens 0, median length 130 tokens
+   outcomes: correct 149 · a test failed (wrong result) 50 · syntax error 1
+math/arithmetic (200 problems): correct 70 (35.0%), cut off at 512 tokens 53, median length 143 tokens
+   outcomes: wrong answer after '####' 91 · correct 70 · cut off before '####' 39
+   calculator: used in 139 of 200 problems (1290 calls); correct when used 66/139, when not used 4/61; in 61 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 76 (51.7%), cut off at 512 tokens 5, median length 103 tokens
+   outcomes: correct 76 · wrong answer after '####' 66 · cut off before '####' 5
+   calculator: used in 124 of 147 problems (301 calls); correct when used 67/124, when not used 9/23; in 6 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · syntax error: ```python⏎ import re⏎ def remove_splchar(text):⏎  for sub in re.finditer('\w+',text):⏎         if not sub.isalnum():⏎             text = text.replace(sub, '')⏎     return text⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def intersection_nested_lists(list1,list2):⏎     result = []⏎     for i in range(min(list1,list2)): …          result.extend(list1[i:])⏎         else:⏎             result.append(list2[i:])⏎     return result⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def first_Digit(n): ⏎              ⏎                                                                …                                                                                                               
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def replace_list(l1,l2):⏎     temp = l1[-1] + l2[-1]⏎     l1 = [x for x in l1 if x != temp]⏎     l2 = [x for x in l2 if x != temp]⏎     l1 = list(set(l1))⏎     l2 = list(set(l2))⏎     return l1,l2⏎ ```
+   code/mbpp_easy · timeout: ```python⏎ def dif_Square(n) : ⏎     other_side = 0; ⏎     other_side += 1; ⏎     n = 0; ⏎     while n != 2: ⏎ …  ⏎             n = n - 1; ⏎     if (n != 2) : ⏎         return True; ⏎     else: ⏎         return False; ⏎ ```
+   code/mbpp_easy · exception: ValueError: ```python⏎ def large_product(list1,list2,n):⏎     temp = list1[0]⏎     list1_set = list1[1:] ⏎     list2_set = … list1_set[i] < list2_set[i]:⏎             list2_set.remove(list1_set[i])⏎     return list1_set, list2_set⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def find_Average_Of_Cube(n): ⏎     size = 1⏎     start = 1⏎     for i in range(1,n + 1): ⏎          …           return int(cube) ⏎         if cube.is_integer(): ⏎             return cube[0] ⏎     return None⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def smallest_num(nums):⏎     smallest = float('inf')⏎     i = 0⏎     while i < len(nums):⏎          … if nums[i] < nums[i + 1]:⏎                 nums[i] = nums[i + 1]⏎             i += 1⏎     return nums[-1]⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def remove_uppercase(text):⏎   return (re.sub(r"([a-z])", lambda m: m.group(1).upper(), text))⏎ ```
+   code/mbpp_easy · exception: ImportError: ```python⏎ from heapq import smallest, heappush, heappop⏎ def heap_queue_smallest(nums,n):⏎   smallest_nums = heappop(heap_qrt(nums), None)⏎   return smallest_nums⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def specified_element(row, x):⏎         if x == row[0]:⏎             return [row[0]]⏎         else:⏎             return [row[0]] + specified_element(row, x-1)⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Curtis had 211 cherry.⏎     George get hold of some cherry.⏎   … 5⏎     george_cherry = curtis_cherry_now - curtis_cherry⏎     result = george_cherry⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Joshua get hold of 4 bags of Press.⏎     how many Press in eac …   ⏎    presses_per_bag = total_presses / num_bags⏎     ⏎     result =presses_per_bag⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 3330 · extracted 299700: To find 90 times 37, we can multiply 37 by 90.⏎ 37 * 90 = <|python_start|>37*90<|python_end|><|output_start|>3 … 3330⏎ 3330 * 90 = <|python_start|>3330*90<|python_end|><|output_start|>299700<|output_end|>299700⏎ #### 299700
+   math/arithmetic · cut off before '####' · reference 143 · extracted 60: To find the value of 83 plus 60, we need to add the two numbers together.⏎ 83 + 60 = <|python_start|>83+60<|py … 3<|output_end|>143⏎ 83 + 60 = <|python_start|>83+60<|python_end|><|output_start|>143<|output_end|>143⏎ 83 + 60
+   math/gsm8k_easy · wrong answer after '####' · reference 28 · extracted 40: Let's start by assigning variables to the number of books each person has. Let's say Sofie has x books, Anne h … 3x = 120.⏎ Dividing both sides by 3, we get x = 40.⏎ Therefore, Fawn has 40 books.⏎ #### 40⏎ The answer is: 40
+   math/gsm8k_easy · cut off before '####' · reference 10 · extracted 1: The first venue charges a flat fee of $200, so the cost per guest is $200 / (number of guests) = $200 / (numbe …  + $5/guest per guest) * (1 + $5/guest per guest) * (1 + $5/guest per guest) * (1 + $5/guest per guest) * (1 +

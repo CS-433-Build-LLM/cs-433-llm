@@ -1,0 +1,31 @@
+== error analysis of rl:code5-code5-m2opencw1-r2-4e7: score 50.88 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 2 (2.2%), cut off at 512 tokens 3, median length 80 tokens
+   outcomes: a test failed (wrong result) 29 · syntax error 26 · exception: TypeError 17 · exception: NameError 6 · cut off at 512 tokens 3 · correct 2 · exception: UnboundLocalError 2 · exception: ValueError 2 · exception: re.error 1 · exception: AttributeError 1 · exception: ZeroDivisionError 1 · timeout 1
+code/python_math (200 problems): correct 154 (77.0%), cut off at 512 tokens 0, median length 129 tokens
+   outcomes: correct 154 · a test failed (wrong result) 43 · syntax error 3
+math/arithmetic (200 problems): correct 118 (59.0%), cut off at 512 tokens 9, median length 88 tokens
+   outcomes: correct 118 · wrong answer after '####' 74 · cut off before '####' 6 · cut off, no number 1 · no '####' marker 1
+   calculator: used in 179 of 200 problems (364 calls); correct when used 117/179, when not used 1/21; in 43 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 96 (65.3%), cut off at 512 tokens 0, median length 105 tokens
+   outcomes: correct 96 · wrong answer after '####' 50 · no '####' marker 1
+   calculator: used in 134 of 147 problems (311 calls); correct when used 89/134, when not used 7/13; in 3 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · exception: TypeError: ```python⏎ def intersection_nested_lists(lists):⏎     result = 0⏎     for l in lists:⏎         if l != lists[l]:⏎             result = result + l⏎     return result⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def first_Digit(n) : ⏎         return n  ⏎       ⏎     number = len(str(int(n)))) ⏎     first_Digit … ⏎             if (first_Digit == int(str(int(n)))) : ⏎                 return first_Digit ⏎     return n ⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def replace_list(lst1, lst2):⏎     res = [lst1[i] for i in range(len(lst1)) for lst2 in lst2]⏎     return res    ⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def check_type(test_tup):⏎   res = any(map(lambda ele: ele, test_tup))⏎   return (res) ⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def all_unique(test_list):⏎   res = all_unique(list(set(List)-set(List[List[List[List[List[List[Lis … [List[List[List[List[List[List[List[List[List[List[List[List[List[List[List[List[List[List[List[List[List[List
+   code/mbpp_easy · exception: re.error: ```python⏎ import re ⏎ def remove_lowercase(test_str):⏎   res = re.sub('(\.[0])(', ')', test_str)⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def move_first(num_list):⏎     a = [num_list[0] for _ in range(num_list.count(num_list[0]))]⏎     x = num_list[0]⏎     y = num_list[-1]⏎     x.extend(a)⏎     y.extend(a)⏎     return (x)⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def filter_oddnumbers(nums):⏎     frequency = [Foddnumbers(x) for x in nums if x % 2!= 0]⏎     return sorted(frequency, reverse=True)⏎ ```
+   code/mbpp_easy · exception: ValueError: ```python⏎ import math ⏎ def sum_series(n) : ⏎     total = 0⏎     i = 0⏎     while (n > 0) : ⏎         total = total + math.pow((n - i) * (n / 2), 0.5) ⏎         i = i + 1⏎     return total ⏎ ```
+   code/mbpp_easy · exception: ZeroDivisionError: ```python⏎ def is_Sum_Of_Powers_Of_Two(n): ⏎     sum = 0⏎     for i in range(0, (int)(n) + 1): ⏎         if (n % i == 0): ⏎             sum += i ⏎     return sum⏎ ```
+   code/mbpp_easy · timeout: ```python⏎ import math ⏎ def sumofFactors(n): ⏎     res = 0⏎     i = 2⏎     while (i * i <= n): ⏎         whil … r i in range(1,int(math.sqrt(n) + 1)): ⏎         if (n % i == 0): ⏎             sum += i ⏎     return sum⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Bridget has 59 Marbles.⏎     James gave him 117 more.⏎     How … ⏎     marbles_add = marbles_given - marbles_original⏎     ⏎     result = marbles_add⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Bryan had some kiwi.⏎     Ray took 55 from him.⏎     Now Bryan …  = 55⏎     ⏎    cipient_kiwi = bryan_kiwi - ray_kiwi⏎     ⏎     result =cipient_kiwi⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 450 · extracted 6750: ⏎ ⏎ If we want to find 30 times 15, we need to multiply 30 by 15. ⏎ ⏎ 30 * 15 = <|python_start|>30*15<|python_ … python_end|><|output_start|>6750<|output_end|>6750. ⏎ ⏎ Therefore, 30 times 15 is equal to 6750. ⏎ ⏎ #### 6750
+   math/arithmetic · cut off before '####' · reference -56 · extracted 98: The number is 42 minus 98.⏎ The number is 42.⏎ So, 42 is 42.⏎ But we also need to subtract 98 from 42.⏎ So, 42 … 2 minus 98.⏎ But we also need to subtract 98 from 42.⏎ So, 42 is 42 minus 98.⏎ But we also need to subtract 98
+   math/arithmetic · cut off, no number · reference 216 · extracted None: ⏎ ⏎ The product of the number and the product of the number and the product of the number and the product of t … ct of the number and the product of the number and the product of the number and the product of the number and
+   math/arithmetic · no '####' marker · reference -489 · extracted 787: The equation is: 298 - 787 = <|python_start|>298-787<|python_end|><|output_start|>-489<|output_end|>-489⏎ The  … 9 = - 298⏎ And the number that is left is: 298 = - 298⏎ So, 298 is: 298.⏎ And 787 is: 787.⏎ The answer is: 787
+   math/gsm8k_easy · wrong answer after '####' · reference 28 · extracted 31: Let x represent the number of books that Fawn has.⏎ Anne has 12 fewer books than Fawn, so Anne has x - 12 book … 3x = 108.⏎ Dividing both sides by 3, we get x = 31.⏎ Therefore, Fawn has 31 books.⏎ #### 31⏎ The answer is: 31
+   math/gsm8k_easy · no '####' marker · reference 147 · extracted 100: Let x represent the number of Pokemon caught by Adelwolfe⏎ Stan:13 less than 4*x⏎ Alex:5 more than Stan⏎ Total … ding both sides by 6, we get x=<|python_start|>100<|python_end|><|output_start|>100<|output_end|>100⏎ Stan:100

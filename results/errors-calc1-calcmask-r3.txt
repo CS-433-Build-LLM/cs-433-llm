@@ -1,0 +1,25 @@
+== error analysis of sft:calc1-calcmask-r3: score 33.84 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 2 (2.2%), cut off at 512 tokens 14, median length 95 tokens
+   outcomes: a test failed (wrong result) 37 · exception: TypeError 20 · cut off at 512 tokens 14 · syntax error 10 · exception: NameError 7 · correct 2 · exception: AttributeError 1
+code/python_math (200 problems): correct 150 (75.0%), cut off at 512 tokens 0, median length 130 tokens
+   outcomes: correct 150 · a test failed (wrong result) 49 · syntax error 1
+math/arithmetic (200 problems): correct 17 (8.5%), cut off at 512 tokens 26, median length 129 tokens
+   outcomes: wrong answer after '####' 158 · correct 17 · cut off before '####' 16 · cut off, no number 9
+   calculator: used in 11 of 200 problems (30 calls); correct when used 6/11, when not used 11/189; in 3 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 73 (49.7%), cut off at 512 tokens 6, median length 104 tokens
+   outcomes: correct 73 · wrong answer after '####' 68 · cut off before '####' 6
+   calculator: used in 97 of 147 problems (226 calls); correct when used 58/97, when not used 15/50; in 4 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def remove_splchar(string):⏎   alphanumeric_characters = len(string)⏎   string1 = len(string)⏎   st … = len(string)⏎   string53 = len(string)⏎   string54 = len(string)⏎   string53 = len(string)⏎   string52 = len(
+   code/mbpp_easy · exception: TypeError: ```python⏎ def intersection_nested_lists(list1,list2,list3):⏎     result = list(intersection(list1, list2, list3)) ⏎     return result⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def first_Digit(n) :  ⏎     if (n < 0) : ⏎         return 0⏎     for i in range(1,n + 1) : ⏎         if (n % i == 0) : ⏎             return i ⏎     return n ⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def tuple_to_int(test_tup):⏎   res = int(num) + int(num%2 > 0)⏎   for ele in test_tup:⏎     if ele:⏎       res = res * 2⏎     res = int(res)⏎   return (res) ⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ import re⏎ def remove_lowercase(test_str):⏎   res = 'KDeoALOklost'⏎    for sub in re.finditer('\d+' … s = 'KDeoALOklost'⏎     else:⏎       res = 'KDALOOOHLAJSI'⏎       res = 'KDALOOOHLAJSI'⏎    return (res) ⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def reverse_string_list(string):⏎         return len(string.split(" ")) ⏎         ⏎         for cha … char])) for char in string]⏎             new_list.append(new_list)⏎             ⏎         return new_list⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Curtis had 211 cherry.⏎     George get hold of some cherry.⏎   … = 65⏎     georges_cherry = curtis_total - curtis_cherry⏎     result = georges_cherry⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Joshua get hold of 4 bags of Press . how many Press in each ba … gs = 4⏎     ⏎    press_per_bag = total_press / bags⏎     ⏎     result =press_per_bag⏎ ⏎     return result⏎ ```
+   math/arithmetic · cut off before '####' · reference 6693 · extracted 69: To find the value of 69, we need to multiply 69 by 97.⏎ To find the value of 69, we multiply 69 by 97.⏎ 69 x 9 …  69 / 69 = 1⏎ So, 69 is equal to 1.⏎ To find the value of 69, we multiply 69 by 97.⏎ 69 x 97 = 69⏎ To find the
+   math/arithmetic · wrong answer after '####' · reference 1980 · extracted 145.2: Let's assume that 30 times 66 is equal to 30 * 66 = <|python_start|>30*66<|python_end|><|output_start|>1980<|o …  equal to 4356/30 = <|python_start|>4356/30<|python_end|><|output_start|>145.2<|output_end|>145.2.⏎ #### 145.2
+   math/arithmetic · cut off, no number · reference 1479 · extracted None: Let's represent the number of times we're looking for as "x".⏎ The equation for "x" is "x" which is "x" we're  … x" we're looking for "x" we're looking for "x" we're looking for "x" we're looking for "x" we're looking for "
+   math/gsm8k_easy · wrong answer after '####' · reference 12 · extracted 6: David wants to buy 16 bolts, and each bolt costs $0.03, so the total cost of the bolts is 16 * $0.03 = $<<16*0 … $8 = $<<12.48-8=>><<12.48-8=>>6 left.⏎ David has $6 left after paying for the bolts.⏎ #### 6⏎ The answer is: 6
+   math/gsm8k_easy · cut off before '####' · reference 4 · extracted 1: The cost of the super ticket is $20 and the cost of the soda is $1 for the soda, so the total cost of the supe … <12+1=>> $<<12+1=>> $<<12+1=>> $<<12+1=>> $<<12+1=>> $<<12+1=>> $<<12+1=>> $<<12+1=>> $<<12+1=>> $<<12+1=>> $<

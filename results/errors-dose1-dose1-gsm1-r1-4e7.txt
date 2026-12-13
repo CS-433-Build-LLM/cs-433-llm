@@ -1,0 +1,22 @@
+== error analysis of rl:dose1-dose1-gsm1-r1-4e7: score 23.07 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 0 (0.0%), cut off at 512 tokens 90, median length 512 tokens
+   outcomes: cut off at 512 tokens 90 · syntax error (no code block) 1
+code/python_math (200 problems): correct 0 (0.0%), cut off at 512 tokens 199, median length 512 tokens
+   outcomes: cut off at 512 tokens 199 · syntax error 1
+math/arithmetic (200 problems): correct 73 (36.5%), cut off at 512 tokens 147, median length 512 tokens
+   outcomes: cut off before '####' 86 · correct 73 · cut off, no number 35 · wrong answer after '####' 6
+   calculator: used in 105 of 200 problems (197 calls); correct when used 73/105, when not used 0/95; in 24 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 82 (55.8%), cut off at 512 tokens 27, median length 107 tokens
+   outcomes: correct 82 · wrong answer after '####' 42 · cut off before '####' 21 · cut off, no number 2
+   calculator: used in 125 of 147 problems (255 calls); correct when used 77/125, when not used 5/22; in 1 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ import re⏎ def remove_splchar(string):⏎  return(re.sub(' +','',suit peach','',',',',',',',',',',',' … ',',',',',',',',',',',',',',',',',',',',',',',',',',',',',',',',',',',',',',',',',',',',',',',',',',',',',',',
+   code/mbpp_easy · syntax error (no code block): def power(a,b):⏎     c =a **b⏎     return c⏎ ``off
+   code/python_math · cut off at 512 tokens: ```python⏎ def solution:⏎ -minute trays trays company company company company company company company company  … ompany company company company company company company company company company company company company company
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Chris had some plum.⏎     Joy took 16 from him.⏎     Now Chris … e first?⏎     """⏎     plum_in_the_first = 72 + 16⏎     result = plum_in_the_first⏎ ⏎     return result⏎ ``"⏎ 
+   math/arithmetic · cut off before '####' · reference 450 · extracted 30: To find 30 times 15, we multiply 30 by 15 and equals 450.⏎ So, 30 times 15 is equal to 450.⏎ Dividaring both s … esblesblesblesblesblesblesblesblesblesblesblesblesblesblesblesblesblesblesblesblesblesblesblesblesblesblesbles
+   math/arithmetic · cut off, no number · reference 148 · extracted None: To add the numbers together, we need to find a common denom.⏎ The least common multiple of ushes isbles),bles, … ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+   math/arithmetic · wrong answer after '####' · reference 51 · extracted 57: To find the value of (6 * 9), we need to multiply 6 by 9.⏎ 6 * 9 = <|python_start|>6*9<|python_end|><|output_s … Adding 3 to 54, we get 54 + 3 = <|python_start|>54+3<|python_end|><|output_start|>57<|output_end|>57.⏎ #### 57
+   math/gsm8k_easy · wrong answer after '####' · reference 28 · extracted 48: Let's assign variables to each person's books:⏎ S Sofie = Anne + 25⏎ Anne = Fawn - 12⏎ Together they have 85 b … riverriverriverriverriverriverriverriverriverriverriverriverriverriverriverriverriverriverriverriverriverriver
+   math/gsm8k_easy · cut off before '####' · reference 10 · extracted 200: The first venue charges a flat fee of $200, regardless of how many guests attend.⏎ So the cost per guest for t …  $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $ $
+   math/gsm8k_easy · cut off, no number · reference 147 · extracted None: Let's start by assign variables to the unmouthmakermakermindlishernaire negotiatedblesiers brothersnaireblesbl … esblesblesblesblesblesblesblesblesblesblesblesblesblesblesblesblesblesblesblesblesblesblesblesblesblesblesbles

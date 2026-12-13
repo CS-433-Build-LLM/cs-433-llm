@@ -1,0 +1,32 @@
+== error analysis of rl:soup3-soup3-t4-r1-4e7: score 56.00 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 7 (7.7%), cut off at 512 tokens 7, median length 72 tokens
+   outcomes: a test failed (wrong result) 35 · syntax error 16 · exception: TypeError 13 · cut off at 512 tokens 7 · correct 7 · exception: NameError 3 · exception: IndexError 2 · exception: ZeroDivisionError 2 · exception: KeyError 1 · exception: MemoryError 1 · exception: AttributeError 1 · exception: ValueError 1 · exception: UnboundLocalError 1 · exception: RecursionError 1
+code/python_math (200 problems): correct 154 (77.0%), cut off at 512 tokens 0, median length 130 tokens
+   outcomes: correct 154 · a test failed (wrong result) 42 · syntax error 4
+math/arithmetic (200 problems): correct 148 (74.0%), cut off at 512 tokens 13, median length 66 tokens
+   outcomes: correct 148 · wrong answer after '####' 31 · no '####' marker 11 · cut off before '####' 8 · cut off, no number 2
+   calculator: used in 176 of 200 problems (397 calls); correct when used 144/176, when not used 4/24; in 22 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 96 (65.3%), cut off at 512 tokens 0, median length 106 tokens
+   outcomes: correct 96 · wrong answer after '####' 51
+   calculator: used in 140 of 147 problems (322 calls); correct when used 93/140, when not used 3/7; in 5 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ import re⏎ def remove_splchar(text):⏎  string = ''.join(re.findall(r'[^a-zA-Z0-9]', text))⏎  return(string) ⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def intersection_nested_lists(list1,list2):⏎     result = []⏎     i, j = 0, 0⏎     while(i < len(li …     else:⏎             result.append(list2[j])⏎             i += 1⏎             j += 1⏎     return result⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def first_Digit(n): ⏎                                                                               …                                                                                                               
+   code/mbpp_easy · exception: KeyError: ```python⏎ def dif_Square(n): ⏎     mat = {i: j for i in range(n + 1) for j in range(i + 1, n + 1)}⏎     return mat[n] - mat[i]⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def large_product(list1,list2,n):⏎     if (len(list1) != len(list2)):⏎         raise ValueError("Th …  largest_product[i] = list1[i]⏎                 largest_product[j] = list2[j]⏎     return largest_product⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def kth_element(arr,n):⏎     if (n == 0 or n == 1):⏎         return arr[0]⏎     if (n == 0 or n == 1):⏎         return arr[-1]⏎     return arr[k - 1]⏎ ```
+   code/mbpp_easy · exception: MemoryError: ```python⏎ def move_first(nl):⏎     x = [0 for x in nl]⏎     y = [x[0]] ⏎     while x[0] < len(nl):⏎         x.append(x[0])⏎         y.append(y[-1])⏎     return list(zip(x, y))⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def remove_uppercase(text):⏎   string = text.lower()⏎   return string.stranslate(str.maketrans('', '', string))⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def check_tuplex(t,value): ⏎     for t_, val in zip(t, value): ⏎         if isinstance(val, t_) and val == value: ⏎             return True⏎     return False⏎ ```
+   code/mbpp_easy · exception: ZeroDivisionError: ```python⏎ def swap_numbers(n1,n2):⏎     temp1 = n1⏎     temp2 = n2⏎     n1 = temp1 // n2⏎     n2 = temp2 // n1⏎     return (n1,n2)⏎ ```
+   code/mbpp_easy · exception: ValueError: ```python⏎ def sort_mixed_list(list1):⏎     int1 = [int(x) for x in list1]⏎     str1 = [str(x) for x in list1]⏎     sorted_list = sorted(int1, key=lambda x: x, reverse=True)⏎     return sorted_list⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def Find_Max(lst):⏎     max = max(len(x) for x in lst)⏎     return max⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def power(x,y):⏎     if (x == 0) or (y == 0):⏎         return 1⏎     elif (x == 1) and (y == 1):⏎   …      elif (x == 3) and (y == 3):⏎         return x * power(x,y)⏎     else:⏎         return x * power(x,y)⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Victoria had 127 strawberry.⏎     Nancy get hold of some straw …  127⏎     nancy_strawberry = 34⏎     result = nancy_strawberry - victoria_strawberry⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     John had 92 Car.⏎     Velma took 11 from him.⏎     Now How man …   car_john_remaining = car_john - car_j Velma⏎     ⏎     result = car_john_remaining⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 1980 · extracted 66: To find 30 times 66, we need to multiply 66 by 30.⏎ Dividing 66 by 30 gives us 66/30 = <|python_start|>66/30<| … , 30 times 66 is 30 * 2.2 = <|python_start|>30*2.2<|python_end|><|output_start|>66.0<|output_end|>66.⏎ #### 66
+   math/arithmetic · cut off before '####' · reference 148 · extracted 74: To add 74 and 74, we need to add them together.⏎ 74 + 74 = <|python_start|>74+74<|python_end|><|output_start|> … _start|>74+74<|python_end|><|output_start|>148<|output_end|>148⏎ 74 + 74 = <|python_start|>74+74<|python_end|>
+   math/arithmetic · no '####' marker · reference 1454 · extracted 973: You can define a function called `481 + 973` that takes two arguments, `a` and `b`.⏎ ⏎ Here is the implementat …  - `add(a, b)` uses the `+` operator again to add `a` and `b`.⏎ - `add(a, b)` uses `a + b` to add `a` and `b`.
+   math/arithmetic · cut off, no number · reference 1484 · extracted None: You can define a function like this:⏎ ⏎ ```python⏎ def add____________________________________________________ … ______________________________________________________________________________________________________________
+   math/gsm8k_easy · wrong answer after '####' · reference 60 · extracted 70: James takes 10 minutes to read 3 pages of his book, so he reads 3/10 = <|python_start|>3/10<|python_end|><|out … l of 10 + 60 = <|python_start|>10+60<|python_end|><|output_start|>70<|output_end|>70 minutes reading.⏎ #### 70

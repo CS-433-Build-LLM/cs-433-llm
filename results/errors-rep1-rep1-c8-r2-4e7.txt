@@ -1,0 +1,25 @@
+== error analysis of rl:rep1-rep1-c8-r2-4e7: score 54.26 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 15 (16.5%), cut off at 512 tokens 7, median length 75 tokens
+   outcomes: a test failed (wrong result) 37 · correct 15 · exception: TypeError 15 · syntax error 10 · cut off at 512 tokens 7 · exception: AttributeError 3 · exception: NameError 3 · exception: RecursionError 1
+code/python_math (200 problems): correct 139 (69.5%), cut off at 512 tokens 1, median length 128 tokens
+   outcomes: correct 139 · a test failed (wrong result) 57 · syntax error 3 · cut off at 512 tokens 1
+math/arithmetic (200 problems): correct 141 (70.5%), cut off at 512 tokens 11, median length 58 tokens
+   outcomes: correct 141 · wrong answer after '####' 52 · cut off before '####' 7
+   calculator: used in 194 of 200 problems (452 calls); correct when used 140/194, when not used 1/6; in 50 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 89 (60.5%), cut off at 512 tokens 0, median length 104 tokens
+   outcomes: correct 89 · wrong answer after '####' 58
+   calculator: used in 139 of 147 problems (311 calls); correct when used 84/139, when not used 5/8; in 6 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def intersection_nested_lists(list1,list2):⏎     result = []⏎     for element in list1:⏎         if … ection_nested_lists(element,list2))⏎         else:⏎             result.append(element)⏎     return result⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def first_Digit(n): ⏎     temp = '' ⏎     res = 0⏎     while (n > 0): ⏎         res = res * 10 + n  …                                                                                                               
+   code/mbpp_easy · exception: TypeError: ```python⏎ def tuple_to_int(test_tup):⏎  res = int("".join(map(int, test_tup)))⏎  return (res) ⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def insert_element(lst, element):⏎     new_lst = []⏎     for x in lst:⏎         new_lst.append(x)⏎         element.insert(0, x)⏎     return new_lst⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def move_first(numList):⏎     n = len(numList)⏎     first = num[0]⏎     for i in range(1,n):⏎         first[i] = num[i - 1]⏎     return first⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ import re⏎ def remove_uppercase(text):⏎     text = re.sub(r'[^A-Z]', '', text)⏎     return text⏎ def remove_uppercase(text):⏎     return remove_uppercase(text)⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def find_tuples(test_list, K):⏎   res = [(i, j for j, ele in enumerate(ele) if ele % K == 0) for i in range(len(test_list))]⏎   return (res) ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Elizabeth has 102 Marbles.⏎     Johnny gave him 36 more.⏎      … s_increase = marbles_johnny - marbles_elizabeth⏎     ⏎     result = marbles_increase⏎ ⏎     return result⏎ ```
+   code/python_math · cut off at 512 tokens: ```python⏎ def solution() -> int:⏎     """⏎     Randy had 288 Doll.⏎     Nathan grabbed some Doll.⏎     Now Ra …                                                                                                               
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Elba had 1 Banana.⏎     Elia accorded him some more.⏎     Now  … 01⏎     ⏎     accorded_by_Elia =/eba_banana - 1⏎     ⏎     result = accorded_by_Elia⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference -56 · extracted 14: To find 42 minus 98, we need to subtract 98 from 42.⏎ 42 - 98 = <|python_start|>42-98<|python_end|><|output_st … _end|>-56⏎ So, 42 minus 56 is <|python_start|>42-56<|python_end|><|output_start|>-14<|output_end|>14.⏎ #### 14
+   math/arithmetic · cut off before '####' · reference -33 · extracted 20: To find 20 minus 53, we need to subtract 53 from 20.⏎ 20 - 53 = <|python_start|>20-53<|python_end|><|output_st … t_end|>-33⏎ So, 20 is equal to 20 minus 53.⏎ To find 20, we subtract 53 from 20.⏎ 20 - 53 = <|python_start|>20
+   math/gsm8k_easy · wrong answer after '####' · reference 60 · extracted 5.399999999997973: James takes 10 minutes to read 3 pages of his book, so he reads 10/3 = <|python_start|>10/3<|python_end|><|out … n_end|><|output_start|>5.399999999999973<|output_end|>5.3999999999973 minutes reading.⏎ #### 5.399999999997973

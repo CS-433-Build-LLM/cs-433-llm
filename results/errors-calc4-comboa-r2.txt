@@ -1,0 +1,28 @@
+== error analysis of sft:calc4-comboa-r2: score 35.25 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 3 (3.3%), cut off at 512 tokens 5, median length 94 tokens
+   outcomes: a test failed (wrong result) 34 · exception: TypeError 21 · syntax error 10 · exception: NameError 9 · cut off at 512 tokens 5 · exception: UnboundLocalError 3 · correct 3 · exception: re.error 2 · exception: IndexError 2 · exception: AttributeError 1 · timeout 1
+code/python_math (200 problems): correct 141 (70.5%), cut off at 512 tokens 0, median length 132 tokens
+   outcomes: correct 141 · a test failed (wrong result) 58 · syntax error 1
+math/arithmetic (200 problems): correct 46 (23.0%), cut off at 512 tokens 11, median length 98 tokens
+   outcomes: no '####' marker 141 · correct 46 · cut off before '####' 10 · wrong answer after '####' 3
+   calculator: used in 130 of 200 problems (218 calls); correct when used 46/130, when not used 0/70; in 10 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 65 (44.2%), cut off at 512 tokens 0, median length 103 tokens
+   outcomes: wrong answer after '####' 82 · correct 65
+   calculator: used in 128 of 147 problems (316 calls); correct when used 58/128, when not used 7/19; in 10 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · exception: TypeError: ```python⏎ def remove_splchar(string):⏎     for i in range(len(string)):⏎         if(string[i] == ' '):⏎             string[i] = '0'⏎         else:⏎             string[i] = '1'⏎             i += 1⏎     return string⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def intersection_nested_lists(list1,list2):⏎     result = [el for pair in zip(list1, list2) for el in pair]⏎     return result⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def first_Digit(n) :  ⏎     if (n == 0) :  ⏎         return 0;  ⏎     x = (n % 10) ⏎     y = (n % 1 …  ⏎     y = (n % 10) + 1;  ⏎     if (x == y) :  ⏎         return 1;  ⏎     x = (y % 10) ⏎     y = (n % 10) + 1;
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def replace_list(l1, l2):  ⏎     replace_list = [l1[i] for i in range(len(l1))]  ⏎     replace_list … l1[i])  ⏎     for i in range(len(l2)):  ⏎         replace_list.append(l2[i])  ⏎     return replace_list  ⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def tuple_to_int(tuple):⏎         int = tuple[int(tuple/5) for tuple in range(tuple)]⏎         retu … e[0] >= 1 and tuple[1] >= 2:⏎         int += 1⏎     else:⏎         int += 2⏎         ⏎         return int⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def filter_evennumbers(nums):⏎     result = [fool(x) for x in nums if x%2==0]⏎     return result⏎ ```
+   code/mbpp_easy · exception: re.error: ```python⏎ import re⏎ def remove_lowercase(test_str):⏎   res = re.sub('[\A-Z][^A-Z]', r'\1_\2', test_str.split(', '))⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def reverse_string_list(string):⏎         new_length = max(len(string) for l in string.split() if l … urn new_length⏎         for w in new_length:⏎             new_length[w] = l[w]⏎         return new_length⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def add_pairwise(test_tup):⏎   res = '7777'⏎   for i in range(0, len(test_tup)):⏎     if test_tup[i] == test_tup[i + 1]:⏎       res = '7777'⏎     else:⏎       res = '7777'⏎   return (res) ⏎ ```
+   code/mbpp_easy · timeout: ```python⏎ def even_Power_Sum(n): ⏎     sm = 0; ⏎     for i in range(n): ⏎         j = 0; ⏎         while (i*j <= n): ⏎             sm = sm + (i*j)   ⏎             n = n + 1; ⏎     return sm; ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Curtis had 211 cherry.⏎     George get hold of some cherry.⏎   …    george_cheris = total_cheris_now - total_cheris⏎     ⏎     result = george_cheris⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Dorothy wants to dispense 75 Biscuits among 28 friends.⏎     H … s_per_friend = total_ biscuits / num_friends⏎     ⏎     result = biscuits_per_friend⏎ ⏎     return result⏎ ```
+   math/arithmetic · no '####' marker · reference 3330 · extracted 1: To find the product of 90 and 37, we can think of it as adding 90 together 18 times: 90 + 90 + 90 + 90 + 90 +  …  can break down 182 into 182 + 1. ⏎ ⏎ In this case, we get 90 + 1 = 182, which represents the sum of 90 and 1.
+   math/arithmetic · cut off before '####' · reference 1479 · extracted 87: To find the product of 87 and 17, we can think of it as adding 87 together 17 times: 87 + 17 + 17 + 17 + 17. T … 85 + 87 + 85 = 87 + 85 + 87 + 85 = 87 + 85 + 87 + 85 = 87 + 85 + 87 + 85 = 87 + 85 + 87 + 85 = 87 + 85 + 87 + 
+   math/arithmetic · wrong answer after '####' · reference 116 · extracted 39690: To solve this, we need to follow the order of operations. We start with what's inside the parentheses: 53 - 63 … points: 630 * 63 = <|python_start|>630*63<|python_end|><|output_start|>39690<|output_end|>39690.⏎ ⏎ #### 39690
+   math/gsm8k_easy · wrong answer after '####' · reference 28 · extracted 20: Let's start by assigning variables to the unknowns. Let's say Fawn has x books.⏎ Anne has 12 fewer books than  …  3x = 60.⏎ Dividing both sides by 3, we get x = 20.⏎ Therefore, Fawn has 20 books.⏎ #### 20⏎ The answer is: 20

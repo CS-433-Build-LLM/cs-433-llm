@@ -1,0 +1,29 @@
+== error analysis of sft:code4-m2openc-r2: score 40.06 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 3 (3.3%), cut off at 512 tokens 6, median length 93 tokens
+   outcomes: a test failed (wrong result) 36 · exception: TypeError 16 · syntax error 14 · cut off at 512 tokens 6 · exception: NameError 5 · exception: UnboundLocalError 4 · correct 3 · exception: AttributeError 2 · exception: IndexError 2 · exception: RecursionError 1 · timeout 1 · no Sort() defined 1
+code/python_math (200 problems): correct 163 (81.5%), cut off at 512 tokens 0, median length 130 tokens
+   outcomes: correct 163 · a test failed (wrong result) 36 · syntax error 1
+math/arithmetic (200 problems): correct 57 (28.5%), cut off at 512 tokens 13, median length 116 tokens
+   outcomes: wrong answer after '####' 131 · correct 57 · cut off before '####' 12
+   calculator: used in 177 of 200 problems (520 calls); correct when used 55/177, when not used 2/23; in 81 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 69 (46.9%), cut off at 512 tokens 5, median length 108 tokens
+   outcomes: wrong answer after '####' 74 · correct 69 · cut off before '####' 4
+   calculator: used in 122 of 147 problems (312 calls); correct when used 59/122, when not used 10/25; in 16 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · syntax error: ```python⏎ import re⏎ def remove_splchar(text):⏎     flag = -1⏎     for i in range(0, 12):⏎         if (text[i] == '0' ortext[i] == '9' ortext[i] == '10'):⏎             flag = i⏎     return flag⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def intersection_nested_lists(lists, n):⏎     result = []⏎     for l in lists:⏎         if l not in lists:⏎             result.append(l)⏎     return result⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def tuple_to_int(test_tup):⏎   res = int(num(list(test_tup) for _ in range(0, len(list(test_tup)))))⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def dif_Square(n): ⏎     s = n * (s - 1) / 2⏎     return s ⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def large_product(list1, temp):⏎     a, b = min(num1, num2), max(num1, num2)⏎     return int(a * b[0])⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def sum_even_and_even_index(l):⏎     if l.is_integer():⏎         return l[0]⏎     for i in range(len(l)):⏎         if ((i+1) % 2 == 0):⏎             return i⏎     return sum(l) ⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ import math ⏎ def sum_series(number): ⏎ 	sum = 0⏎ 	total = 0⏎ 	remove = 0⏎ 	while(remove < number): … emove - 31) ⏎ 		remove = remove + (remove - 32) ⏎ 		remove = remove + (remove - 33) ⏎ 		remove = remove + (rem
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def last_Digit(n): ⏎         return int(n * (last_Digit(n - 1)))  ⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def remove_odd(str1):⏎     count = 0⏎     for i in range(len(str1)):⏎         if str1[i] != str1[i  … = 1⏎     if count % 2 == 0:⏎         return (count // 2) * 2⏎     else:⏎         return ("Not Possible") ⏎ ```
+   code/mbpp_easy · timeout: ```python⏎ def adjacent_num_product(nums):⏎     n = len(nums)⏎     i = 1⏎     while(i * i <= n):⏎         if (nums[i] == nums[i - 1]):⏎             i += 1⏎     return nums⏎ ```
+   code/mbpp_easy · no Sort() defined: ```python⏎ def sort(list): ⏎     sublist = []⏎     for i in list: ⏎         sublist.append(i)       ⏎     return sublist⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Curtis had 211 cherry.⏎     George get hold of some cherry.⏎   …   curtis_cherry_now = 65⏎     ⏎     result = curtis_cherry_now - curtis_cherry⏎     ⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Lucilla had 11 cherry.⏎     Alfred supplyed him some more.⏎    … y = 113⏎    ounded_cherry = final_cherry - initial_cherry⏎     result =ounded_cherry⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 3330 · extracted 9999: To find 90 times 37, we need to multiply 90 by 37.⏎ 90 x 37 = <|python_start|>90*37<|python_end|><|output_star … 330/1<|python_end|><|output_start|>3330.0<|output_end|>3330.0⏎ Multiplying 3330 by 3, we get 9999.0⏎ #### 9999
+   math/arithmetic · cut off before '####' · reference 1479 · extracted 17: To find 87 times 17, we need to multiply 87 by 17.⏎ 87 x 17 = 17 x 87 = 17 x 87 = 17 x 87 = 17 x 87 = 17 x 87  …  87 = 17 x 87 = 17 x 87 = 17 x 87 = 17 x 87 = 17 x 87 = 17 x 87 = 17 x 87 = 17 x 87 = 17 x 87 = 17 x 87 = 17 x
+   math/gsm8k_easy · wrong answer after '####' · reference 12 · extracted 11: David wants to buy 16 bolts at $0.03 per bolt, so he will spend 16 * $0.03 = $1 on bolts.⏎ He has $12.48 and h … ve $12.48 - $1 = $<|python_start|>12.48-1<|python_end|><|output_start|>11.48<|output_end|>11.48 left.⏎ #### 11
+   math/gsm8k_easy · cut off before '####' · reference 28 · extracted 25: Let's start by assigning variables to the number of books each person has.⏎ Let S be the number of books Sofie … e second equation into the first equation, we get:⏎ 2(S + 25) + F = 25⏎ 2S + 50 + F = 25⏎ 2S + F = 25⏎ Substit

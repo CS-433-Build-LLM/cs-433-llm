@@ -1,0 +1,27 @@
+== error analysis of sft:code4-m2openc-r1: score 43.87 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 3 (3.3%), cut off at 512 tokens 12, median length 96 tokens
+   outcomes: exception: TypeError 26 · a test failed (wrong result) 24 · cut off at 512 tokens 12 · exception: NameError 11 · syntax error 7 · exception: IndexError 4 · correct 3 · exception: AttributeError 3 · timeout 1
+code/python_math (200 problems): correct 158 (79.0%), cut off at 512 tokens 3, median length 131 tokens
+   outcomes: correct 158 · a test failed (wrong result) 37 · cut off at 512 tokens 3 · syntax error 2
+math/arithmetic (200 problems): correct 83 (41.5%), cut off at 512 tokens 9, median length 101 tokens
+   outcomes: wrong answer after '####' 108 · correct 83 · cut off before '####' 9
+   calculator: used in 176 of 200 problems (387 calls); correct when used 82/176, when not used 1/24; in 57 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 76 (51.7%), cut off at 512 tokens 3, median length 107 tokens
+   outcomes: correct 76 · wrong answer after '####' 68 · cut off before '####' 3
+   calculator: used in 119 of 147 problems (325 calls); correct when used 64/119, when not used 12/28; in 10 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ import re⏎ def remove_splchar(text):⏎     for i in re.sub('[\W_]+', '',text):⏎         if i[0] == ' ':⏎             return i[0]⏎     return -1⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def intersection_nested_lists(list1,list2):⏎     result = []⏎     for tuple in list1:⏎         for  … le in tuple:⏎             if ele == list1[-tuple]:⏎                 result.append(ele)⏎     return result⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def replace_list(nums1,nums2):⏎     result = [ replace_list(x) for x in nums1 if x not in result]⏎     return result⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def tuple_to_int(test_tup):⏎   res = int(num(test_tup))⏎   int += num(test_tup)[0]                  …                                                                                                               
+   code/mbpp_easy · syntax error: ```python⏎ def kth_element(arr, n):⏎ 	s = set(arr)⏎ 	for i in range(n):⏎ 		s[i] = arr[i]⏎ 		for i in range(1, n):⏎ 			if (arr[i] != arr[i - 1]):⏎ 				s[i] = s[i - 1]⏎ 			else:⏎ 				s[i] = s[i - 1]⏎ 	return (s[n - 1]⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def check_tuplex(tuplex,value): ⏎     tuplex = tuplex.replace('(', '') ⏎     if tuplex == 'tuplex': ⏎         return True⏎     else:⏎         return False⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def filter_oddnumbers(nums):⏎     first_term = 1⏎     last_term = 2⏎     first_term_oddnumbers = 1⏎ … m_oddnumbers *= 2⏎         else:⏎             last_term_oddnumbers *= 2⏎     return first_term_oddnumbers⏎ ```
+   code/mbpp_easy · timeout: ```python⏎ def swap_numbers(num1,num2):⏎     if (num1 == num2):⏎         return 0⏎     temp = num1⏎     while (temp > 0):⏎         temp -= 1⏎         temp += num1⏎     return temp⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Richard had 292 Flower.⏎     Erica clasped some Flower.⏎     N … d - richard_end⏎     erica_end = richard_end - erica_started⏎     result = erica_end⏎ ⏎     return result⏎ ```
+   code/python_math · cut off at 512 tokens: ```python⏎ def solution() -> int:⏎     """⏎     Eugene had some Biscuit.⏎     Helen took 20 from him.⏎     Now … ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎ 
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Elba had 1 Banana.⏎     Elia accorded him some more.⏎     Now  …     banana_ accorded = banana_elba - banana_Now⏎     ⏎     result = banana_ accorded⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 450 · extracted 45: If we want to find 30 times 15, we need to multiply 30 by 15.⏎ 30 x 15 = 45⏎ So, 45 is equal to 45.⏎ To find 4 … to divide 45 by 15.⏎ 45 / 15 = 3⏎ Therefore, 30 times 15 is equal to 30 x 15 = 45.⏎ #### 45⏎ The answer is: 45
+   math/arithmetic · cut off before '####' · reference 1479 · extracted 1: We know that 87 times 17 is equal to 87 times 1.⏎ So, 87 times 1 is equal to 87 times 1.⏎ Therefore, 87 times  … ⏎ 87 times 1 is equal to 87 times 1.⏎ 87 times 1 is equal to 87 times 1.⏎ 87 times 1 is equal to 87 times 1.⏎ 
+   math/gsm8k_easy · wrong answer after '####' · reference 60 · extracted 70: James reads 3 pages of his book in 10 minutes, so he reads 3/10 = <|python_start|>3/10<|python_end|><|output_s … minutes + 10 minutes = <|python_start|>60+10<|python_end|><|output_start|>70<|output_end|>70 minutes.⏎ #### 70
+   math/gsm8k_easy · cut off before '####' · reference 28 · extracted 15: Let's start by assigning variables to the number of books each person has. Let's say Sofie has x books, Anne h … fying, we get x = 13 + y.⏎ Substituting x = y - 12 + y, we get x = 13 + y.⏎ Simplifying further, we get x = 15

@@ -1,0 +1,29 @@
+== error analysis of rl:rl-s2best-math: score 29.79 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 2 (2.2%), cut off at 512 tokens 22, median length 104 tokens
+   outcomes: cut off at 512 tokens 22 · exception: TypeError 19 · a test failed (wrong result) 19 · syntax error 13 · exception: NameError 7 · exception: UnboundLocalError 4 · exception: AttributeError 3 · correct 2 · exception: ZeroDivisionError 1 · exception: ValueError 1
+code/python_math (200 problems): correct 140 (70.0%), cut off at 512 tokens 2, median length 127 tokens
+   outcomes: correct 140 · a test failed (wrong result) 58 · cut off at 512 tokens 2
+math/arithmetic (200 problems): correct 15 (7.5%), cut off at 512 tokens 19, median length 89 tokens
+   outcomes: wrong answer after '####' 168 · correct 15 · cut off before '####' 10 · cut off, no number 6 · no '####' marker 1
+   calculator: used in 12 of 200 problems (55 calls); correct when used 4/12, when not used 11/188; in 7 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 58 (39.5%), cut off at 512 tokens 2, median length 96 tokens
+   outcomes: wrong answer after '####' 87 · correct 58 · cut off before '####' 2
+   calculator: used in 4 of 147 problems (6 calls); correct when used 0/4, when not used 58/143; in 0 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · syntax error: ```python⏎ import re⏎ def remove_splchar(string):⏎  for char in re.sub(r".*[ ,]", char)⏎  return remove_splchar(string)⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def intersection_nested_lists(list1,list2):⏎     for l in list1:⏎         if isinstance(list1, list … ⏎             nested_list = list1⏎         else:⏎             nested_list = list2⏎     return nested_list⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def first_Digit(n): ⏎     if (n == 1): return 1; ⏎         return n; ⏎     i = 2;                   …                                                                                                               
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def replace_list(list1,list2):⏎     result =  None⏎     for x in list1:⏎         if x not in list1:⏎             result = result + x⏎     return result⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def cube_Sum(n): ⏎     sum = 0    ⏎     for i in range(1,n + 1): ⏎         sum += (2*i*i) ⏎         … = len(sen) ⏎         if (n % 2 == 0): ⏎             sum = sum - (cube_Sum(n - 1) / 2)    ⏎     return sum⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ import math ⏎ def find_Max_Num(list): ⏎     max = max([0 for i in list]) ⏎     if (len(max)<<6): ⏎  … loglog(max) + math.loglog(2 * i) / 100.0)): ⏎             return max ⏎         i = i + 1⏎     return max ⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def sum_even_and_even_index(list_s):⏎     first_even_number = next((el for el in list_s if el%2==0) … even_number)⏎     even_sum_index = sum((first_even_number + first_even_index))⏎     return even_sum_index⏎ ```
+   code/mbpp_easy · exception: ZeroDivisionError: ```python⏎ def is_Sum_Of_Powers_Of_Two(N): ⏎     sum = 0⏎     for i in range(0,N + 1): ⏎         sum += (N % i) * (2*(N - i)) ⏎     if sum == N: ⏎         return False⏎     return True⏎ ```
+   code/mbpp_easy · exception: ValueError: ```python⏎ def specified_element(test_list, L):⏎   res = {}⏎   for m, n, d in test_list:⏎       res[m] = n * d⏎       res[n] = d⏎       res[m] += L[n]⏎   return (res) ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Curtis had 211 cherry.⏎     George get hold of some cherry.⏎   … rtis = 211⏎     cherry_George = 65⏎     ⏎     result = cherry_George - cherry_Curtis⏎ ⏎     return result⏎ ```
+   code/python_math · cut off at 512 tokens: ```python⏎ def solution() -> int:⏎     """⏎     Ronald had some Press.⏎     Doreatha took 44 from him.⏎     No … e_be_be_be_be_be_be_be_be_be_be_be_be_be_be_be_be_be_be_be_be_be_be_be_be_be_be_be_be_be_be_be_be_be_be_be_be_
+   math/arithmetic · wrong answer after '####' · reference 3330 · extracted 1: ⏎ ⏎ If 37 is the factor that represents 90 times 37, then 37 is the factor that represents 1, times 37.⏎ ⏎ To  … , which is 37.⏎ ⏎ So, 1, times 37 is 37.⏎ ⏎ Therefore, 90 times 37 is 1, times 37.⏎ ⏎ #### 1⏎ The answer is: 1
+   math/arithmetic · cut off before '####' · reference 79 · extracted 387: To solve this problem, we need to determine the value of 892 minus 892.⏎ Let's break down the information give … 92: 1 - 892 = -375⏎ Number of 387 = 387⏎  value of 1 minus 892: 1 - 892 = -375⏎ Number of 387 = 387⏎  value of
+   math/arithmetic · cut off, no number · reference 0 · extracted None: ⏎ ⏎ If we call the number of times we divide the number of calls by the number of calls in the number of the n … f the number of the number of the number of the number of the number of the number of the number of the number
+   math/arithmetic · no '####' marker · reference -56 · extracted 62: ```python⏎ def solution -> int:⏎     """⏎     What is 6 minus 62?⏎     """⏎     num = 6⏎     num_plus_62 = num + 62⏎     result = num_plus_62⏎ ⏎     return result⏎ ```
+   math/gsm8k_easy · wrong answer after '####' · reference 12 · extracted 7: David wants to buy 16 bolts at $0.03 each, so he will spend 16 * $0.03 = $2.56 on bolts.⏎ David started with $12.48 and spent $2.56, so he has $12.48 - $2.56 = $7.00 left.⏎ #### 7⏎ The answer is: 7
+   math/gsm8k_easy · cut off before '####' · reference 9 · extracted 18: Jane's first test score is 15 points.⏎ Her second test score is 18 points.⏎ To pass, Jane needs to score at le … ______________________________________________________________________________________________________________

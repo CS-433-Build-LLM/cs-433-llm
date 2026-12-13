@@ -1,0 +1,28 @@
+== error analysis of rl:cand2-cand2-m2opencw1-r2-4e7: score 52.22 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 2 (2.2%), cut off at 512 tokens 5, median length 76 tokens
+   outcomes: a test failed (wrong result) 32 · exception: TypeError 21 · syntax error 17 · exception: NameError 5 · cut off at 512 tokens 5 · exception: IndexError 3 · correct 2 · exception: UnboundLocalError 2 · timeout 2 · exception: ValueError 1 · exception: AttributeError 1
+code/python_math (200 problems): correct 164 (82.0%), cut off at 512 tokens 0, median length 129 tokens
+   outcomes: correct 164 · a test failed (wrong result) 35 · exception: NameError 1
+math/arithmetic (200 problems): correct 116 (58.0%), cut off at 512 tokens 11, median length 76 tokens
+   outcomes: correct 116 · wrong answer after '####' 74 · cut off before '####' 8 · cut off, no number 2
+   calculator: used in 193 of 200 problems (351 calls); correct when used 116/193, when not used 0/7; in 49 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 98 (66.7%), cut off at 512 tokens 1, median length 108 tokens
+   outcomes: correct 98 · wrong answer after '####' 49
+   calculator: used in 138 of 147 problems (311 calls); correct when used 90/138, when not used 8/9; in 3 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ import re⏎ def remove_splchar(string):⏎         substitute = re.sub('(\[A-Z])', '', string)⏎         return substitute⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def intersection_nested_lists(lists):⏎         ⏎         return lists ⏎     ⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def first_Digit(n) : ⏎     first_digit = ' '.join(map(int,str(abs))) ⏎     for i in range(len(n))) : ⏎         if (n % i == 0) : ⏎             first_digit = i ⏎     return first_digit ⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def pos_count(nums):⏎     pos = get("".join(map(lambda x: x) for x in nums))⏎     return (pos,neg(pos))⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def smallest_num(nums):⏎     smallest=sorted(set(nums))⏎     for i in nums:⏎         if (i != nums[i]):⏎             return i⏎     return nool(set(nums))⏎ ```
+   code/mbpp_easy · exception: ValueError: ```python⏎ def insert_element(list1, L):⏎     L = set(list1)⏎     res = [int(i) for i in L]⏎     return (res) ⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ import re ⏎ def find_char(S):⏎     result = re.sub('(\[A-Z][^A-Z])*(\[$#@])', '\.', result)⏎     return result⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def swap_numbers(S,N):⏎     """⏎     temp = int(S[N])                                               …                                                                                                               
+   code/mbpp_easy · timeout: ```python⏎ import math⏎ def multiple_to_single(integers):⏎     milli = 1⏎     while (i < len(integers)):⏎         if (integers[i] == 0):⏎             milli += 1⏎         milli += 1⏎     return milli⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def add_lists(test_list, trip_list):⏎     for temp in test_list:⏎         trip_list.append(temp)⏎     return (tuple(temp) for tup in trip_list)⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Grace wants to share some strawberry among 21 friendsIf each f …    john_strawberries = total_strawberries // 2⏎     ⏎     result = john_strawberries⏎ ⏎     return result⏎ ```
+   code/python_math · exception: NameError: ```python⏎ def solution() -> int:⏎     """⏎     Maria had 33 lime.⏎     Bobbie awarded him some more.⏎     Now … ime_awarded = lime_finallime_initial - lime_initial⏎     ⏎     result = lime_awarded⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 450 · extracted 30: ⏎ ⏎ If we let x represent the number of numbers, we can set up the equation: 15x = 30.⏎ ⏎ To solve for x, we d … 15 = <|python_start|>2.0*15<|python_end|><|output_start|>30.0<|output_end|>30.0.⏎ ⏎ #### 30⏎ The answer is: 30
+   math/arithmetic · cut off, no number · reference 143 · extracted None: ⏎ ⏎ The number of part that represents the number of part that represents the number of part that represents t … sents the number of part that represents the number of part that represents the number of part that represents
+   math/arithmetic · cut off before '####' · reference 116 · extracted 41: To find the total number of values, we need to add the number of values of each item.⏎ The number of values of … s of the item39 is 39.⏎ The number of values of the item40 is 40.⏎ The number of values of the item41 is 41.⏎ 
+   math/gsm8k_easy · wrong answer after '####' · reference 750 · extracted 120: The average car can go 120 Miles per hour.⏎ The 2nd fastest car was 5 times faster than the average car, so it … 00 / 5 = <|python_start|>600/5<|python_end|><|output_start|>120.0<|output_end|>120.0 Miles per hour.⏎ #### 120

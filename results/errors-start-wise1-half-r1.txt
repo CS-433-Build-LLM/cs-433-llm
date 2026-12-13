@@ -1,0 +1,28 @@
+== error analysis of sft:wise1-half-r1: score 35.53 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 3 (3.3%), cut off at 512 tokens 29, median length 93 tokens
+   outcomes: cut off at 512 tokens 29 · exception: TypeError 25 · a test failed (wrong result) 20 · syntax error 8 · correct 3 · exception: RecursionError 2 · exception: NameError 2 · exception: IndexError 1 · no sum_negativenum() defined 1
+code/python_math (200 problems): correct 156 (78.0%), cut off at 512 tokens 0, median length 128 tokens
+   outcomes: correct 156 · a test failed (wrong result) 43 · exception: NameError 1
+math/arithmetic (200 problems): correct 40 (20.0%), cut off at 512 tokens 63, median length 129 tokens
+   outcomes: wrong answer after '####' 104 · cut off before '####' 53 · correct 40 · cut off, no number 2 · no '####' marker 1
+   calculator: used in 131 of 200 problems (495 calls); correct when used 37/131, when not used 3/69; in 31 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 60 (40.8%), cut off at 512 tokens 6, median length 106 tokens
+   outcomes: wrong answer after '####' 81 · correct 60 · cut off before '####' 6
+   calculator: used in 118 of 147 problems (289 calls); correct when used 53/118, when not used 7/29; in 3 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def remove_splchar(string):⏎     forchar in range(len(string)):⏎         if(string[char] == '0'):⏎  …                                                                                                               
+   code/mbpp_easy · exception: TypeError: ```python⏎ def intersection_nested_lists(list1):⏎     result = []⏎     for l in  list1: ⏎         result.append(l)⏎     return result⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def dif_Square(n) : ⏎     if (n % 1!= 0) : ⏎         return 1⏎     return 2⏎     return 3⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def filter_evennumbers(nums):⏎     result = list(filter_evennumbers(nums))⏎     return result⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def large_product(l1,l2,l3):⏎     x = l[0]⏎     y = l[1]⏎     for x in range(l1,l2+1):⏎         y = l[0]⏎         if x > y:⏎             break⏎     return x,y⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def find_Average_Of_Cube(n) : ⏎     c = 0⏎     while (c < n : ⏎         c += 1⏎         return (c * (c + 1)) / 2⏎     return (c * (c + 2)) / 2⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def adjacent_num_product(nums):⏎     s = []⏎     for i in range(len(nums)):⏎         if nums[i] == nums[i - 1]:⏎             s.append(nums[i])⏎     return s[0]⏎ ```
+   code/mbpp_easy · no sum_negativenum() defined: ```python⏎ def sum_posivenivenum(nums):⏎   sum_posiven = sum(nums)⏎   return sum_posiven⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Bonnie had some raspberry.⏎     Vanessa took 18 from him.⏎     …     raspberry_Bonnie = 80⏎     raspberry_Bonnie -= 18⏎     result = raspberry_Bonnie⏎ ⏎     return result⏎ ```
+   code/python_math · exception: NameError: ```python⏎ def solution() -> int:⏎     """⏎     Manuel had 174 kiwi.⏎     Daria gripped some kiwi.⏎     Now Ma …    manuel_kiwi = 174⏎     daria_kiwi = 96⏎     ⏎     result = emma_kiwi - daria_kiwi⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 3330 · extracted 2250: To find the value of 90 times 37, we need to multiply 90 by 37.⏎ 90 times 37 is equal to 2250.⏎ To find the va … utput_start|>60.810810810810814<|output_end|>60.810810810810814.⏎ The value of 90 times 37 is 2250.⏎ #### 2250
+   math/arithmetic · cut off before '####' · reference 143 · extracted 14: To find the value of 83 plus 60, we need to add the two numbers together.⏎ 83 plus 60 is equal to 83 + 60 = <| … >143.⏎ 83 plus 60 is equal to 83 + 60 = <|python_start|>83+60<|python_end|><|output_start|>143<|output_end|>14
+   math/arithmetic · no '####' marker · reference 15 · extracted 2: ⏎ ⏎ The answer is: 2
+   math/arithmetic · cut off, no number · reference 56 · extracted None: If we need to find the value of x, which is the number of times the number of times the number of times the nu … r of times the number of times the number of times the number of times the number of times the number of times
+   math/gsm8k_easy · wrong answer after '####' · reference 60 · extracted 10.0: James reads 3 pages of his book in 10 minutes, so he reads 3/10 = 1/10 of a page per minute.⏎ If he reads 18 p … <|python_start|>18*(1/1.8)<|python_end|><|output_start|>10.0<|output_end|>10.0 minutes on his book.⏎ #### 10.0
+   math/gsm8k_easy · cut off before '####' · reference 10 · extracted 200: The first venue charges a flat fee of $200.⏎ The second venue charges $25 per person who attends, so the cost  …  first venue, so the cost for each guest who attends is $200.⏎ The cost for each guest who attends is the same

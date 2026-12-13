@@ -1,0 +1,28 @@
+== error analysis of sft:wise2-m2opencw1-r1: score 41.39 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 0 (0.0%), cut off at 512 tokens 7, median length 95 tokens
+   outcomes: a test failed (wrong result) 32 · exception: TypeError 24 · syntax error 17 · cut off at 512 tokens 7 · exception: IndexError 4 · exception: NameError 3 · exception: AttributeError 2 · exception: RecursionError 2
+code/python_math (200 problems): correct 152 (76.0%), cut off at 512 tokens 1, median length 129 tokens
+   outcomes: correct 152 · a test failed (wrong result) 44 · syntax error 3 · cut off at 512 tokens 1
+math/arithmetic (200 problems): correct 73 (36.5%), cut off at 512 tokens 32, median length 111 tokens
+   outcomes: wrong answer after '####' 96 · correct 73 · cut off before '####' 30 · no '####' marker 1
+   calculator: used in 174 of 200 problems (572 calls); correct when used 71/174, when not used 2/26; in 69 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 78 (53.1%), cut off at 512 tokens 2, median length 106 tokens
+   outcomes: correct 78 · wrong answer after '####' 67 · cut off before '####' 2
+   calculator: used in 129 of 147 problems (309 calls); correct when used 71/129, when not used 7/18; in 11 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ import re⏎ def remove_splchar(text):⏎         return (re.sub(' +',' ',text))⏎         ⏎         return (re.sub(' -',' ',text))⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def intersection_nested_lists(list1):⏎     result = list(map(list1intersection,list1)) ⏎     return result⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def replace_list(nums1,nums2):⏎   replace_list = [replace('replace('replace('...', '').replace('...', '').replace('...', '').split(', '))⏎   return replace_list⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def tuple_to_int(test_tup):⏎   res = tuple(int(num) for num in test_tup.replace('(', '').replace(')', '').replace('...', '').split(', '))⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def smallest_num(nums):⏎     min=len(nums)⏎     for i in nums:⏎         if(nums[i] <= nums[i - 1]):⏎             min=len(nums)⏎     return min⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def insert_element(list1, L):⏎     s = next((el for el in list1 if el < L),-1)⏎     if l == 0:⏎     …  2⏎     elif l == 12:⏎         return 1⏎     elif l == 13:⏎         return 2⏎     else:⏎         return 1⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def filter_oddnumbers(nums):⏎     first_term = next((el for el in nums if el%2!=0),-1)⏎     second_ … ),-1),-1),-1),-1),-1),-1),-1),-1),-1),-1),-1),-1),-1),-1),-1),-1),-1),-1),-1),-1),-1),-1),-1),-1),-1),-1),-1),
+   code/mbpp_easy · exception: RecursionError: ```python⏎ import math ⏎ def find_Divisor(n, x): ⏎ 	divisor = 1⏎ 	for i in range(1, n + 1): ⏎ 		divisor = find_Divisor(i, x) ⏎ 	return divisor ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Elizabeth has 102 Marbles.⏎     Johnny gave him 36 more.⏎      … s_increase = marbles_elizabeth - marbles_johnny⏎     ⏎     result = marbles_increase⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Eugene had some Biscuit.⏎     Helen took 20 from him.⏎     Now … Biscuit = BiscuitEugeneEhad - BiscuitHelen took⏎     ⏎     result = RemainingBiscuit⏎ ⏎     return result⏎ ```
+   code/python_math · cut off at 512 tokens: ```python⏎ def solution() -> int:⏎     """⏎     Lorraine had some Biscuit.⏎     Larry took 88 from him.⏎     N … ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎ 
+   math/arithmetic · wrong answer after '####' · reference 3330 · extracted 123210: To find 90 times 37, we need to multiply 90 by 37.⏎ 90 times 37 is equal to 90 * 37 = <|python_start|>90*37<|p … s 37 is equal to <|python_start|>3330*37<|python_end|><|output_start|>123210<|output_end|>123210.⏎ #### 123210
+   math/arithmetic · cut off before '####' · reference 1980 · extracted 66: ⏎ ⏎ To find the value of 30 times 66, we need to multiply 30 by 66. ⏎ ⏎ 30 times 66 is equal to 30 * 66 = <|py … alue of 30 times 66, we need to multiply 30 by 66. ⏎ ⏎ 30 times 66 is equal to 30 * 66 = <|python_start|>30*66
+   math/arithmetic · no '####' marker · reference 254 · extracted -500: 754 is 754.⏎ 500 is 500.⏎ To find 754, we add 500 to 754.⏎ 754 + 500 = <|python_start|>754+500<|python_end|><| …  754 - 1254 = <|python_start|>754-1254<|python_end|><|output_start|>-500<|output_end|>-500⏎ The answer is -500
+   math/gsm8k_easy · wrong answer after '####' · reference 60 · extracted 1.8: James reads 3 pages of his book in 10 minutes, so he reads 3/10 = 1/10 of a page per minute.⏎ He reads 18 page … 1/10) = <|python_start|>18*(1/10)<|python_end|><|output_start|>1.8<|output_end|>1.8 minutes reading.⏎ #### 1.8
+   math/gsm8k_easy · cut off before '####' · reference 28 · extracted 12: Let's start by assigning variables to the number of books each person has.⏎ Let's say that Sofie has x books,  … e equation, we get: 5x + 5y = 85.⏎ We are given that Fawn has x + y books, so we can write: x + y = 12.⏎ Subst

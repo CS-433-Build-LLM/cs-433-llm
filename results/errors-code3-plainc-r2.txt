@@ -1,0 +1,29 @@
+== error analysis of sft:code3-plainc-r2: score 42.54 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 2 (2.2%), cut off at 512 tokens 9, median length 85 tokens
+   outcomes: a test failed (wrong result) 29 · exception: TypeError 20 · syntax error 18 · cut off at 512 tokens 9 · exception: NameError 6 · exception: IndexError 2 · correct 2 · exception: AttributeError 2 · exception: ModuleNotFoundError 2 · exception: re.error 1
+code/python_math (200 problems): correct 161 (80.5%), cut off at 512 tokens 1, median length 128 tokens
+   outcomes: correct 161 · a test failed (wrong result) 38 · cut off at 512 tokens 1
+math/arithmetic (200 problems): correct 77 (38.5%), cut off at 512 tokens 28, median length 110 tokens
+   outcomes: wrong answer after '####' 95 · correct 77 · cut off before '####' 26 · no '####' marker 2
+   calculator: used in 181 of 200 problems (664 calls); correct when used 76/181, when not used 1/19; in 90 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 72 (49.0%), cut off at 512 tokens 2, median length 102 tokens
+   outcomes: wrong answer after '####' 73 · correct 72 · cut off before '####' 1 · cut off, no number 1
+   calculator: used in 145 of 147 problems (355 calls); correct when used 72/145, when not used 0/2; in 8 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · exception: IndexError: ```python⏎ import re⏎ def remove_splchar(text):⏎  for item in re.finditer(r"\b\w{4,}\b", text):⏎     return item[:4]⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def intersection_nested_lists(list1,list2,list3):⏎     result = []⏎     for l in list1:⏎         result.append(l)⏎     return result⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def first_Digit(n) : ⏎     fact = 1⏎     for i in range(2,n + 1) : ⏎         fact = fact * i ⏎         while (fact % 10 == 0) :  ⏎             fact = int(fact / 10) ⏎     return math.floor(fact) ⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def tuple_to_int(test_tup):⏎   res = int((num int(re) for num in test_tup))⏎   return (res) ⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def kth_element(arr,n):⏎     s = set(arr)⏎     k = set(s)⏎     return (s,k)⏎ ```
+   code/mbpp_easy · exception: re.error: ```python⏎ import re⏎ def remove_uppercase(string):⏎     text = re.compile(r"*[0-9]$")⏎     if text.match(string):⏎         return string⏎     else:⏎         return 'cstyoravoitshos'⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def split_lowerstring(str1):⏎                                                                       …                                                                                                               
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def Find_Min(arr):  ⏎     noOfLervs = len(arr) ⏎     for i in range(0, len(arr) - 1): ⏎         if (arr[i] < arr[i + 1]): ⏎             noOfLervs.append(i)  ⏎     return noOfLervs ⏎ ```
+   code/mbpp_easy · exception: ModuleNotFoundError: ```python⏎ from specified_element import specified_element, calculate⏎ def specified_element(list1,list2):⏎     result = [i for i, j in list1 if len(list1) == 0 and len(list2) == 0]⏎     return result⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Curtis had 211 cherry.⏎     George get hold of some cherry.⏎   … rtis = 211⏎     totalGeorge = 65⏎     ⏎     result = totalGeorge - totalCurtis⏎     ⏎ ⏎     return result⏎ ```
+   code/python_math · cut off at 512 tokens: ```python⏎ def solution() -> int:⏎     """⏎     Kimberly had 18 quince.⏎     Kimberly giveed him some more.⏎   …                                                                                                               
+   math/arithmetic · cut off before '####' · reference 3330 · extracted 37: To find 90 times 37, we need to multiply 37 by 90.⏎ 90 times 37 is equal to 90 times 37 divided by 90.⏎ 90 tim … ivided by 90 is equal to 3 times 37 divided by 90.⏎ 3 times 37 divided by 90 is equal to 3 times 37 divided by
+   math/arithmetic · wrong answer after '####' · reference -56 · extracted 168: ⏎ To find 42 minus 98, we can subtract 98 from 42 and then divide by 42. ⏎ 42 - 98 = <|python_start|>42-98<|py … n_start|>4*42<|python_end|><|output_start|>168<|output_end|>168. ⏎ So, 42 minus 98 is equal to 168. ⏎ #### 168
+   math/arithmetic · no '####' marker · reference 374 · extracted 12716: To find 34 times 11, we need to multiply 11 by 34.⏎ To do this, we can convert the mixed number to an improper … 374 * 34 = <|python_start|>374*34<|python_end|><|output_start|>12716<|output_end|>12716.⏎ The answer is: 12716
+   math/gsm8k_easy · wrong answer after '####' · reference 38 · extracted 50: In four years, Brett will be 14 + 4 = <|python_start|>14+4<|python_end|><|output_start|>18<|output_end|>18 yea … is currently 54 - 4 = <|python_start|>54-4<|python_end|><|output_start|>50<|output_end|>50 years old.⏎ #### 50
+   math/gsm8k_easy · cut off before '####' · reference 12 · extracted 0: The probability of winning a lottery ticket with a 20% chance of winning is 20%.⏎ The probability of winning a … 368.⏎ The probability of winning both tickets with a 20% chance of winning is 0.0412 * 0.2 = <|python_start|>0
+   math/gsm8k_easy · cut off, no number · reference 147 · extracted None: Let pokemon be a multiple of a multiple of a multiple of a multiple of a multiple of a multiple of a multiple  … ultiple of a multiple of a multiple of a multiple of a multiple of a multiple of a multiple of a multiple of a

@@ -1,0 +1,32 @@
+== error analysis of sft:study4-allshort-r1: score 31.98 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 3 (3.3%), cut off at 512 tokens 9, median length 79 tokens
+   outcomes: a test failed (wrong result) 25 · exception: TypeError 19 · syntax error 17 · cut off at 512 tokens 9 · exception: NameError 4 · exception: ValueError 3 · correct 3 · exception: ZeroDivisionError 3 · exception: AttributeError 2 · exception: UnboundLocalError 2 · exception: IndexError 1 · exception: RecursionError 1 · timeout 1 · no sumofFactors() defined 1
+code/python_math (200 problems): correct 128 (64.0%), cut off at 512 tokens 0, median length 129 tokens
+   outcomes: correct 128 · a test failed (wrong result) 71 · syntax error 1
+math/arithmetic (200 problems): correct 41 (20.5%), cut off at 512 tokens 25, median length 76 tokens
+   outcomes: wrong answer after '####' 108 · correct 41 · no '####' marker 26 · cut off before '####' 25
+   calculator: used in 41 of 200 problems (81 calls); correct when used 28/41, when not used 13/159; in 6 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 59 (40.1%), cut off at 512 tokens 2, median length 97 tokens
+   outcomes: wrong answer after '####' 86 · correct 59 · cut off before '####' 2
+   calculator: used in 11 of 147 problems (28 calls); correct when used 3/11, when not used 56/136; in 0 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · exception: TypeError: ```python⏎ def remove_splchar(string):⏎   return (string[0] * (string[1] - 1)) + (string[0] * (string[1] - 2))⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def first_Digit(n) : ⏎          ⏎          return n % 10 == 0; ⏎          ⏎          return n % 10 == 1; ⏎          ⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def replace_list(lst1,lst2):⏎   res = [[x for x in lst1 if x == 0]⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def smallest_num(num):⏎     smallest = num[-1] ⏎     for i in range(0, num[-1]):⏎         if (num[i] != num[i+1]):⏎             smallest += num[i]⏎     return smallest⏎ ```
+   code/mbpp_easy · exception: ValueError: ```python⏎ def insert_element(test_list,tuple):⏎   res = [int(ele) for ele in test_list]⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def all_unique(list_data):⏎   return all_unique(list_data)⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ import re ⏎ def remove_lowercase(str): ⏎ 	if re.search('[a-z0-9]', str): ⏎ 		return ("lowercase", s … 																																																																																																														
+   code/mbpp_easy · exception: NameError: ```python⏎ def find_Max_Num(list1): ⏎     max = min(len(str1)) ⏎     for i in list1: ⏎         if(str1[i] == str1[i + 0]): ⏎             max = max + 1⏎     return max⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def filter_oddnumbers(nums):⏎   filter_oddnumbers = [ele for ele in nums if ele.isdigit() for ele in nums]⏎   return filter_oddnumbers⏎ ```
+   code/mbpp_easy · exception: ZeroDivisionError: ```python⏎ def swap_numbers(n,a):⏎     for x in range(n + 1):⏎         if (n % x == 0) and (a % x == 0):⏎             return x⏎     return (n,a)⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def Find_Min(lst): ⏎     max = max(len(x) for x in lst )⏎     min = min(len(x) for x in x) ⏎     return (min) ⏎ ```
+   code/mbpp_easy · timeout: ```python⏎ def hexagonal_num(n): ⏎ 	s = 0⏎ 	d = 0⏎ 	i = 6⏎ 	while i <= ((2 * i) + 1): ⏎ 		if (2 * i) == n: ⏎ 			if (2 * i) == i + 1: ⏎ 				s = i ⏎ 				d = d ⏎ 				i = i + 1⏎ 	return s ⏎ ```
+   code/mbpp_easy · no sumofFactors() defined: ```python⏎ import math⏎ def factorial(n): ⏎     if (n % 2 == 0): ⏎         return 1⏎     if (n % 2 == 1): ⏎    … elif (n == 3): ⏎         return 6 ⏎     elif (n == 4): ⏎         return 4 ⏎     else: ⏎         return 0 ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Bonnie had some raspberry.⏎     Vanessa took 18 from him.⏎     … 80⏎     taken_raspberry = 18⏎     ⏎     result = initial_raspberry - taken_raspberry⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Joshua get hold of 4 bags of Press . how many Press in each ba …  4⏎     ⏎    press_per_bag = total_press / num_bags⏎     ⏎     result =press_per_bag⏎ ⏎     return result⏎ ```
+   math/arithmetic · cut off before '####' · reference 3330 · extracted 1: Let's assume the number of times 37 is 37.⏎ According to the given information, 90 times 37 is equal to 90 tim … 7.⏎ This can be written as 90 = 37 * 37.⏎ Dividing both sides of the equation by 37, we get 1 = 1.⏎ This means
+   math/arithmetic · wrong answer after '####' · reference 6693 · extracted 16102: Let's assume the number of times 97 is multiplied to get 69 times.⏎ The number of times 97 is multiplied to ge … s * 97 times = <|python_start|>166*97<|python_end|><|output_start|>16102<|output_end|>16102 times.⏎ #### 16102
+   math/arithmetic · no '####' marker · reference 79 · extracted 971: The answer is: 971
+   math/gsm8k_easy · wrong answer after '####' · reference 12 · extracted 11: David has $12.48 and wants to buy 16 bolts, so he needs to pay $0.03 x 16 = $0.12 for each bolt.⏎ He needs to  … or the bolts.⏎ After paying for the bolts, David has $12.48 - $1.20 = $11.52 left.⏎ #### 11⏎ The answer is: 11
+   math/gsm8k_easy · cut off before '####' · reference 10 · extracted 25: The first venue charges a flat fee of $200, regardless of how many guests attend. So the cost for each guest a … .⏎ Therefore, the total cost for the second venue is $200 + ($25 * number of guests) = $200 + ($25 * number of

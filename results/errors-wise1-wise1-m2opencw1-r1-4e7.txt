@@ -1,0 +1,27 @@
+== error analysis of rl:wise1-wise1-m2opencw1-r1-4e7: score 48.51 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 3 (3.3%), cut off at 512 tokens 4, median length 85 tokens
+   outcomes: syntax error 29 · a test failed (wrong result) 28 · exception: TypeError 17 · exception: NameError 7 · cut off at 512 tokens 4 · correct 3 · exception: IndexError 2 · exception: RecursionError 1
+code/python_math (200 problems): correct 154 (77.0%), cut off at 512 tokens 1, median length 129 tokens
+   outcomes: correct 154 · a test failed (wrong result) 40 · syntax error 5 · cut off at 512 tokens 1
+math/arithmetic (200 problems): correct 105 (52.5%), cut off at 512 tokens 6, median length 73 tokens
+   outcomes: correct 105 · wrong answer after '####' 89 · cut off before '####' 5 · cut off, no number 1
+   calculator: used in 187 of 200 problems (284 calls); correct when used 101/187, when not used 4/13; in 17 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 90 (61.2%), cut off at 512 tokens 1, median length 103 tokens
+   outcomes: correct 90 · wrong answer after '####' 56 · cut off before '####' 1
+   calculator: used in 140 of 147 problems (322 calls); correct when used 88/140, when not used 2/7; in 3 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · syntax error: ```python⏎ import re⏎ def remove_splchar(string):⏎     not_alphanumeric = re.sub(' +\.[\]*', '', string)⏎      …  '', string)⏎     not_simplified_remainder = string - not_simplified⏎     return not_simplified_remainder⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def first_Digit(n) : ⏎     first_Digit = 0⏎     for i in range(1, int(n)+1) : ⏎         if (str(i) == str(i)[::-1]) : ⏎             first_Digit = i ⏎             break ⏎     return first_Digit ⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def replace_list(l1, l2): ⏎     replace_list = [l1[i] for i in range(len(l1))] ⏎     replace_list[l … l2[i] for i in range(len(l2))] ⏎     total_replacement = sum(replace_list) ⏎     return total_replacement⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def pos_count(nums):⏎     ((pos_count(list))-(pos_count(list[0]))) ⏎     (len(nums))-(len(nums[0])) …      ((pos_count(list))-(pos_count(list[0]))) ⏎     ((pos_count(list))-(pos_count(list[0]))) ⏎     ((pos_count
+   code/mbpp_easy · exception: IndexError: ```python⏎ def find_Average_Of_Cube(n) : ⏎     c = [0] * (n + 1) ⏎     for i in range(0, n) : ⏎         c[i] = … + 1, 0, -1) : ⏎         c[j] = 1⏎     for n in range(n + 1, 0, -1) : ⏎         c[n] = 0⏎     return c[n] ⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def filter_oddnumbers(nums):⏎     oddnumbers = [sorted(nums) for num in range(1, len(nums)) if num % 2!= 0]⏎     return sorted(oddnumbers, key=last)[:]⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def diff_consecutivenums(nums):⏎     result = [sum(nums) - nums[i] for i in range(len(nums))]⏎     if diff_consecutivenums(nums):⏎         return result[i]⏎     else:⏎         return None⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     '''⏎     Curtis had 211 cherry.⏎     George get hold of some cherry.⏎   …   cherry_G = 65⏎     ⏎    held_C = cherry_C - cherry_G⏎     ⏎     result =held_C⏎     ⏎     return result⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Bonnie had some raspberry.⏎     Vanessa took 18 from him.⏎     … ally = raspberry_Bonnie - raspberry_Vanessa⏎     result = raspberry_Bonnie_initially⏎ ⏎     return result⏎ ```
+   code/python_math · cut off at 512 tokens: ```python⏎ def solution() -> int:⏎     """⏎     Lorraine had some Biscuit.⏎     Larry took 88 from him.⏎     N …      ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎  
+   math/arithmetic · wrong answer after '####' · reference 143 · extracted 226: We need to find the total number of items that add up to 83 + 60.⏎ We can do this by adding the numbers togeth … mbers together: 143 + 83 = <|python_start|>143+83<|python_end|><|output_start|>226<|output_end|>226.⏎ #### 226
+   math/arithmetic · cut off before '####' · reference -56 · extracted 42: To find the value of 42 minus 98, we can add 42 and 98.⏎ Using the operator, we can find the value of 42 plus  … 98.⏎ Using the operator, we can find the value of 42 plus 98.⏎ Using the operator, we can find the value of 42
+   math/arithmetic · cut off, no number · reference -21 · extracted None: The product of the number and the product of the number and the product of the number and the product of the n … mber and the product of the number and the product of the number and the product of the number and the product
+   math/gsm8k_easy · wrong answer after '####' · reference 28 · extracted 20: Let x represent the number of books Fawn has.⏎ Anne has 12 fewer books than Fawn, so Anne has x - 12 books.⏎ S …  3x = 60.⏎ Dividing both sides by 3, we get x = 20.⏎ Therefore, Fawn has 20 books.⏎ #### 20⏎ The answer is: 20
+   math/gsm8k_easy · cut off before '####' · reference 147 · extracted 339: Let x represent the number of Pokemon Adelwolfe caught.⏎ Stan has caught 4x-13 Pokemon.⏎ Alex has caught 5 mor …                                                                                                               

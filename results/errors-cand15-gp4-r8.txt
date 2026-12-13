@@ -1,0 +1,29 @@
+== error analysis of sft:cand15-gp4-r8: score 46.46 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 10 (11.0%), cut off at 512 tokens 4, median length 85 tokens
+   outcomes: a test failed (wrong result) 39 · exception: TypeError 18 · correct 10 · syntax error 7 · exception: NameError 5 · cut off at 512 tokens 4 · exception: IndexError 3 · exception: AttributeError 3 · exception: RecursionError 1 · exception: re.error 1
+code/python_math (200 problems): correct 150 (75.0%), cut off at 512 tokens 0, median length 130 tokens
+   outcomes: correct 150 · a test failed (wrong result) 48 · exception: NameError 1 · exception: ZeroDivisionError 1
+math/arithmetic (200 problems): correct 99 (49.5%), cut off at 512 tokens 66, median length 127 tokens
+   outcomes: correct 99 · wrong answer after '####' 55 · cut off before '####' 45 · no '####' marker 1
+   calculator: used in 179 of 200 problems (1886 calls); correct when used 97/179, when not used 2/21; in 65 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 74 (50.3%), cut off at 512 tokens 4, median length 113 tokens
+   outcomes: correct 74 · wrong answer after '####' 69 · cut off before '####' 4
+   calculator: used in 125 of 147 problems (352 calls); correct when used 65/125, when not used 9/22; in 10 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ import re⏎ def remove_splchar(text):⏎  for char in text:⏎     if re.match('\W+', char):⏎         return True⏎     else:⏎         return False⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def pos_count(arg): ⏎     count = 0⏎     for i in range(1,arg + 1): ⏎         if (i > 0 and i < len(arg)): ⏎             count += 1⏎     return count ⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def smallest_num(nums):⏎     min=nums[0]⏎     for i in nums[1:]:⏎         if (min(i, nums[i])<min(i, nums[i])) : ⏎             min=min(i, nums[i]) ⏎     return min⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def insert_element(list1, e):⏎         new_list = []⏎         for i in list1:⏎             new_list …     new_list.append(e)⏎         new_list.append(e)⏎         new_list.append(e)⏎         new_list.append(e)⏎   
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def check_tuplex(tuplex,value): ⏎     tuplex_list = tuplex.split(value) ⏎     for i in tuplex_list: ⏎         if (i == value): ⏎             return True⏎     return False⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def find_Max_Num([int]): ⏎     int_list.sort()  ⏎     if int_list.size == 2: ⏎         return int_list[0] ⏎     else: ⏎         return max(int_list) + 1⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def find_tuples(test_list, K):⏎   res = [(ele for sub in test_list for ele in sub if ele % K == 0) for ele in test]⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def is_Sum_Of_Powers_Of_Two(n): ⏎     if (n == 0): ⏎         return True⏎     if (n == 1): ⏎        … : ⏎         return True⏎     if (n == 1) : ⏎         return False⏎     return is_Sum_Of_Powers_Of_Two(n) ⏎ ```
+   code/mbpp_easy · exception: re.error: ```python⏎ import re⏎ def remove_odd(str):⏎         return re.sub(r'(.)(\2)','', str)⏎         ⏎         return ''.join(re.sub(r'2$','', str))⏎         ⏎         return str⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Curtis had 211 cherry.⏎     George get hold of some cherry.⏎   … erry = 211⏎     curtis_now = 65⏎     ⏎     result = curtis_now - curtis_cherry⏎     ⏎ ⏎     return result⏎ ```
+   code/python_math · exception: NameError: ```python⏎ def solution() -> int:⏎     """⏎     Desiree had some Mango.⏎     Carl took 12 from him.⏎     Now D … iginal = Mango_Mango_Carl + Mango_Mango_Carl_Took⏎     result = Mango_Mango_Original⏎ ⏎     return result⏎ ```
+   code/python_math · exception: ZeroDivisionError: ```python⏎ def solution() -> int:⏎     """⏎     The Montoya family spends 0.6 of their budget on groceries and …   ⏎     food_budget = budget - total_budget⏎     ⏎     result = food_budget / budget⏎ ⏎     return result⏎ ```
+   math/arithmetic · cut off before '####' · reference 143 · extracted 60: ⏎ To find the value of 83 plus 60, we need to add the two numbers together. ⏎ 83 + 60 = <|python_start|>83+60< … 3<|output_end|>143⏎ 83 + 60 = <|python_start|>83+60<|python_end|><|output_start|>143<|output_end|>143⏎ 83 + 60
+   math/arithmetic · wrong answer after '####' · reference -56 · extracted 120: To find 42 minus 98, we can subtract 98 from 42.⏎ 42 minus 98 is equal to 42.⏎ To find 42, we can add 42 to 98.⏎ 42 plus 42 equals 120.⏎ Therefore, 42 minus 98 is equal to 120.⏎ #### 120⏎ The answer is: 120
+   math/arithmetic · no '####' marker · reference 1454 · extracted 1203: The given expression is 481 plus 973.⏎ To find the value, we can use the following algorithm:⏎ 1. Adding 973 t …  returns the sum of 481 and 973. The `+` operator is used to add 973 to 481, resulting in a new value of 1203.
+   math/gsm8k_easy · wrong answer after '####' · reference 60 · extracted 10: James takes 10 minutes to read 3 pages of his book, so he reads 10/3 = <|python_start|>10/3<|python_end|><|out … minutes per page.⏎ He reads 18 pages of his book, so he spends 18*3.3333333333333335 minutes reading.⏎ #### 10
+   math/gsm8k_easy · cut off before '####' · reference 6 · extracted 3: Dolly has 2 books and Pandora has 1 book, so together they have 2 + 1 = <|python_start|>2+1<|python_end|><|out … , 3 books, 3 books, 3 books, 3 books, 3 books, 3 books, 3 books, 3 books, 3 books, 3 books, 3 books, 3 books, 

@@ -1,0 +1,26 @@
+== error analysis of sft:soup3-t3-r1: score 44.81 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 7 (7.7%), cut off at 512 tokens 8, median length 83 tokens
+   outcomes: a test failed (wrong result) 43 · exception: TypeError 17 · cut off at 512 tokens 8 · correct 7 · syntax error 5 · exception: IndexError 3 · exception: NameError 3 · exception: RecursionError 2 · exception: AttributeError 2 · exception: ValueError 1
+code/python_math (200 problems): correct 163 (81.5%), cut off at 512 tokens 0, median length 129 tokens
+   outcomes: correct 163 · a test failed (wrong result) 35 · syntax error 2
+math/arithmetic (200 problems): correct 74 (37.0%), cut off at 512 tokens 116, median length 512 tokens
+   outcomes: cut off before '####' 85 · correct 74 · wrong answer after '####' 41
+   calculator: used in 182 of 200 problems (2924 calls); correct when used 71/182, when not used 3/18; in 106 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 78 (53.1%), cut off at 512 tokens 0, median length 103 tokens
+   outcomes: correct 78 · wrong answer after '####' 69
+   calculator: used in 123 of 147 problems (300 calls); correct when used 64/123, when not used 14/24; in 3 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · exception: IndexError: ```python⏎ def intersection_nested_lists(list1,list2):⏎     result = []⏎     for item in list1:⏎         if it …             result.append(item)⏎         else:⏎             result.append(list1[item])⏎     return result⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def first_Digit(n): ⏎     if (n == 0): ⏎         return 0⏎     elif (n == 1): ⏎         return 1⏎     else: ⏎         return first_Digit(n - 1) ⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def replace_list(l1,l2):⏎     result = [l1[-x]] + [l2[-y]] + [x for x, y in zip(l1,l2)]⏎     return result⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def tuple_to_int(test_tup):⏎   res = int("".join(map(int, test_tup)))⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: ValueError: ```python⏎ def large_product(nums1, nums2, m):⏎     l1, l2 = [nums1[i] * nums2[i] for i in range(len(nums1))]  … )⏎     l2 = max(l2, l1)⏎     if l1 == l2:⏎         return [l1, l2]⏎     else:⏎         return [l1, l2[0]]⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ import re⏎ def remove_lowercase(text): ⏎ 	if(re.search(r'[a-z]', text)):⏎ 		return re.sub(r'[a-z]', '', text)⏎ 	else: ⏎ 		return text⏎ def remove_lowercase(text): ⏎ 	return remove_lowercase(text)⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def remove_uppercase(text):⏎     result = []⏎     for i in range(len(text)):⏎         if i.isupper():⏎             result.append(text[:i].upper())⏎     return ''.join(result)⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def cube_Sum(n) : ⏎     j = 0⏎     sm = 0⏎     for i in range(0,n + 1) : ⏎         j = (2*i - 1) ⏎  …                                                                                                               
+   code/mbpp_easy · syntax error: ```python⏎ def check_value(dict,k,v):⏎     result = False⏎     forv,kv in zip(k,v):⏎         ifv != kv:⏎             result = True⏎             break⏎     return result⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Marcus had some Car.⏎     John gave him 2 more.⏎     Now Marcu …   ⏎     num_Car_with_John = num_Car + num_John⏎     ⏎     result = num_Car_with_John⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Timothy had 22 lime.⏎     Yulanda bestowed him some more.⏎     …  = total_lime_timothy -lime_timothy_yulanda⏎     ⏎     result =lime_yulanda_bestowed⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 450 · extracted 13500: To find 30 times 15, we need to multiply 15 by 30.⏎ 15 * 30 = <|python_start|>15*30<|python_end|><|output_star … _end|>450⏎ 450 * 30 = <|python_start|>450*30<|python_end|><|output_start|>13500<|output_end|>13500⏎ #### 13500
+   math/arithmetic · cut off before '####' · reference 143 · extracted 60: To find the value of 83 plus 60, we need to add the two numbers together.⏎ 83 + 60 = <|python_start|>83+60<|py … output_end|>143⏎ 83 + 60 = <|python_start|>83+60<|python_end|><|output_start|>143<|output_end|>143⏎ 83 + 60 = 
+   math/gsm8k_easy · wrong answer after '####' · reference 60 · extracted 28: James takes 10 minutes to read 3 pages of his book before he goes to bed.⏎ So, he reads 3 pages / 10 minutes = … + 18 minutes = <|python_start|>10+18<|python_end|><|output_start|>28<|output_end|>28 minutes reading.⏎ #### 28

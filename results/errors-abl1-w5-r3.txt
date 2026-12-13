@@ -1,0 +1,28 @@
+== error analysis of sft:abl1-w5-r3: score 30.26 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 3 (3.3%), cut off at 512 tokens 7, median length 86 tokens
+   outcomes: a test failed (wrong result) 31 · exception: TypeError 24 · syntax error 14 · cut off at 512 tokens 7 · correct 3 · exception: NameError 3 · exception: IndexError 2 · exception: RecursionError 2 · exception: UnboundLocalError 2 · exception: AttributeError 1 · no sum_series() defined 1 · exception: ImportError 1
+code/python_math (200 problems): correct 149 (74.5%), cut off at 512 tokens 0, median length 127 tokens
+   outcomes: correct 149 · a test failed (wrong result) 50 · exception: NameError 1
+math/arithmetic (200 problems): correct 13 (6.5%), cut off at 512 tokens 24, median length 123 tokens
+   outcomes: wrong answer after '####' 167 · cut off before '####' 20 · correct 13
+   calculator: used in 12 of 200 problems (29 calls); correct when used 5/12, when not used 8/188; in 6 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 54 (36.7%), cut off at 512 tokens 0, median length 99 tokens
+   outcomes: wrong answer after '####' 93 · correct 54
+   calculator: used in 11 of 147 problems (27 calls); correct when used 3/11, when not used 51/136; in 0 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · exception: TypeError: ```python⏎ def intersection_nested_lists(list1,list2,list3):⏎     result = []⏎     for l in list1, l in list2, … l in list1:⏎             result.append(l)⏎         else:⏎             result.append(l)⏎     return result⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def first_Digit(n) :  ⏎     first_digit = 0⏎     for i in range(2,n + 1) : ⏎         if (n % i == 0 …                                                                                                               
+   code/mbpp_easy · exception: IndexError: ```python⏎ def replace_list(lst1, lst2):⏎     res = []⏎     for i in range(len(lst1)):⏎         res.append((lst1[i] + lst2[i]) * 2)⏎     return res⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def tuple_to_int(test_tup):⏎   res = int((0) * len(test_tup))⏎    int = 0⏎   for ele in test_tup:⏎     if ele == 0:⏎       res = ele⏎     res = res + 1⏎   return res⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def pos_count(nums):⏎     count = 0⏎     for i in nums:⏎         if (i >= 1):⏎             count += 1⏎         else:⏎             break⏎             count += 1⏎     return count⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def filter_evennumbers(array_nums):⏎     result = len(filter_evennumbers(array_nums)) ⏎     return result⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def neg_nos(nums):⏎     n = len(nums)⏎     n_minus_n = min(nums[i] for i in range(n_minus_n))⏎     if (n_minus_n == 0) or (n_minus_n == -1):⏎         return -1⏎     else:⏎         return 0⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ import sys ⏎ def round_num(a,n):⏎     if (sys.search(a,n)):⏎         return 0⏎     s = sys.maxsize  … or i in range(0,n):⏎         if (sys.search(a,i)):⏎             return i ⏎     return round(float(a,n)+1)⏎ ```
+   code/mbpp_easy · no sum_series() defined: ```python⏎ import math ⏎ def get_sum(n): ⏎ 	if n < 0: ⏎ 		return 0⏎ 	sum = 0⏎ 	for i in range(0, n): ⏎ 		if (n < i + 2): ⏎ 			sum = 0		⏎ 		else: ⏎ 			sum = 0		⏎ 			return sum⏎ 	return 1⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def text_lowercase_underscore(text):⏎         patterns = '[a-z]+$'⏎         if re.search(patterns,  … :⏎                 return True⏎         else:⏎                 return False⏎                 return False⏎ ```
+   code/mbpp_easy · exception: ImportError: ```python⏎ from itertools import rotations⏎ def rotate_left(list1,list2,list3):⏎     temp = []⏎     for i, j,  …        if (list1[i] == list2[j]) and (list1[i] != list2[j]):⏎             temp.append(i)⏎     return temp⏎ ```
+   code/python_math · exception: NameError: ```python⏎ def solution() -> int:⏎     """⏎     Bonnie had some raspberry.⏎     Vanessa took 18 from him.⏎     … ially = raspberry_Bonnie_had + raspberry_taken⏎     result = raspberry_had_initially⏎ ⏎     return result⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Elizabeth has 102 Marbles.⏎     Johnny gave him 36 more.⏎      … increased = marbles_elizabeth - marbles_johnny⏎     ⏎     result = marbles_increased⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 3330 · extracted 3000: To find 90 times 37, we need to multiply 90 by 37.⏎ This can be done by multiplying 90 by 37.⏎ So, 90 times 37 … 2700/0.90.⏎ This can be simplified to 3000.⏎ Therefore, 3000 is equal to 3000.⏎ #### 3000⏎ The answer is: 3000
+   math/arithmetic · cut off before '####' · reference 6693 · extracted 69: To find 69 times 97, we need to multiply 69 by 97.⏎ This can be done by multiplying 69 by 97.⏎ So, 69 times 97 … by adding 69 * 97.⏎ So, 69 * 97 + 69 * 97 = 69 * 97.⏎ This can be further further by adding 69 * 97.⏎ So, 69 *
+   math/gsm8k_easy · wrong answer after '####' · reference 12 · extracted 0: David wants to buy 16 bolts, and each bolt costs $0.03, so the total cost of the bolts is 16 * $0.03 = $4.48.⏎ … 8, so he has $12.48 - $4.48 = $0.Thus, David has $0 left after paying for the bolts.⏎ #### 0⏎ The answer is: 0

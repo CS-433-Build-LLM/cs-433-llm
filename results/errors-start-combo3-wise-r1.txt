@@ -1,0 +1,26 @@
+== error analysis of sft:combo3-wise-r1: score 42.50 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 8 (8.8%), cut off at 512 tokens 8, median length 76 tokens
+   outcomes: a test failed (wrong result) 49 · exception: TypeError 12 · correct 8 · cut off at 512 tokens 8 · syntax error 6 · exception: NameError 3 · exception: RecursionError 2 · exception: IndexError 1 · exception: AttributeError 1 · exception: RuntimeError 1
+code/python_math (200 problems): correct 155 (77.5%), cut off at 512 tokens 0, median length 130 tokens
+   outcomes: correct 155 · a test failed (wrong result) 42 · syntax error 3
+math/arithmetic (200 problems): correct 64 (32.0%), cut off at 512 tokens 92, median length 241 tokens
+   outcomes: cut off before '####' 77 · correct 64 · wrong answer after '####' 59
+   calculator: used in 181 of 200 problems (2396 calls); correct when used 60/181, when not used 4/19; in 113 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 76 (51.7%), cut off at 512 tokens 0, median length 107 tokens
+   outcomes: correct 76 · wrong answer after '####' 71
+   calculator: used in 114 of 147 problems (272 calls); correct when used 63/114, when not used 13/33; in 8 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ import re⏎ def remove_splchar(text):⏎         pattern = r'[a-zA-Z0-9]+'⏎         return re.sub(pattern, '', text)⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def large_product(list1,list2):⏎     result = []⏎     for i in list1:⏎         for j in list2:⏎             if (i > j):⏎                 result.append(i)⏎     return result⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def kth_element(arr, n):⏎ 	hashset = set()                                                          …                                                                                                               
+   code/mbpp_easy · exception: NameError: ```python⏎ def count_odd(nums):⏎   count_odd = lambda x: count(x % 2 != 0)⏎   return count_odd(nums)⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def split_lowerstring(lowerstring):⏎         result = []⏎         for char in lowerstring:⏎         … ar.isalpha():⏎                 result.append(char)⏎         return result⏎     else:⏎         return None⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def overlapping(arr1,arr2): ⏎     for i in range(len(arr1)): ⏎         if arr1[i] > arr2[i]: ⏎             return False⏎     return True⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def array_3d(arr,n,m):⏎     arr.sort()⏎     for i in range(0, len(arr), m):⏎         arr[i] = arr[i+1] * arr[i+2]⏎     return arr⏎ ```
+   code/mbpp_easy · exception: RuntimeError: ```python⏎ def drop_empty(dictionary):⏎     for key, value in dictionary.items():⏎         if value:⏎             del dictionary[key]⏎     return dictionary⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def power(x,y):⏎     if (x == 0 or y == 0):⏎         return 1⏎     elif (x == 1 or y == 0):⏎         return 1⏎     else:⏎         return x * power(x,y)⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Bonnie had some raspberry.⏎     Vanessa took 18 from him.⏎     … nitially = raspberry_total - raspberry_taken⏎     ⏎     result = raspberry_initially⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     John had 92 Car.⏎     Velma took 11 from him.⏎     Now How man …   car_john = 92⏎     car_ Velma = 11⏎     ⏎     result = car_john - car_ Velma⏎     ⏎ ⏎     return result⏎ ```
+   math/arithmetic · cut off before '####' · reference 143 · extracted 60: To find 83 plus 60, we can add 83 and 60 together.⏎ 83 + 60 = <|python_start|>83+60<|python_end|><|output_star … output_end|>143⏎ 83 + 60 = <|python_start|>83+60<|python_end|><|output_start|>143<|output_end|>143⏎ 83 + 60 = 
+   math/arithmetic · wrong answer after '####' · reference 1479 · extracted 25143: To find 87 times 17, we can multiply 17 by 87.⏎ 17 times 87 is 17 * 87 = <|python_start|>17*87<|python_end|><| … s 17 is 1479 * 17 = <|python_start|>1479*17<|python_end|><|output_start|>25143<|output_end|>25143.⏎ #### 25143
+   math/gsm8k_easy · wrong answer after '####' · reference 60 · extracted 70: James reads 18 pages of his book and it takes him 10 minutes to read 3 pages, so he spends 18/3 * 10 = <|pytho … ends 60 + 10 = <|python_start|>60+10<|python_end|><|output_start|>70<|output_end|>70 minutes reading.⏎ #### 70

@@ -1,0 +1,26 @@
+== error analysis of rl:rl4-calc5-plain-r2-2e7: score 48.21 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 3 (3.3%), cut off at 512 tokens 4, median length 78 tokens
+   outcomes: a test failed (wrong result) 33 · exception: TypeError 24 · syntax error 14 · exception: NameError 6 · cut off at 512 tokens 4 · exception: IndexError 3 · correct 3 · exception: AttributeError 2 · exception: ModuleNotFoundError 1 · exception: KeyError 1
+code/python_math (200 problems): correct 161 (80.5%), cut off at 512 tokens 0, median length 126 tokens
+   outcomes: correct 161 · a test failed (wrong result) 38 · syntax error 1
+math/arithmetic (200 problems): correct 97 (48.5%), cut off at 512 tokens 6, median length 93 tokens
+   outcomes: wrong answer after '####' 97 · correct 97 · cut off before '####' 6
+   calculator: used in 176 of 200 problems (372 calls); correct when used 97/176, when not used 0/24; in 54 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 89 (60.5%), cut off at 512 tokens 0, median length 103 tokens
+   outcomes: correct 89 · wrong answer after '####' 58
+   calculator: used in 147 of 147 problems (350 calls); correct when used 89/147, when not used 0/0; in 5 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · syntax error: ```python⏎ import re⏎ def remove_splchar():⏎         result = re.sub('\.[A-Z]+', '', r'\1', r', -1)⏎         return result⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def intersection_nested_lists(list1,list2): ⏎     result = []⏎     for l in list1: ⏎         result … in list2: ⏎         result.append(m) ⏎     for n in list1: ⏎         result.append(n) ⏎     return result⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def replace_list(nums, m, n):⏎   replace_list = []⏎   for x in nums:⏎     replace_list.append(x)⏎   return replace_list⏎ ```
+   code/mbpp_easy · exception: ModuleNotFoundError: ```python⏎ def large_product(nums, m, n):⏎     import min⏎     x = min(nums, m)⏎     y = max(nums, n)⏎     return (x * y)⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def move_first(num):⏎     a = [n for n in num]⏎     if (n != 0):⏎         return False⏎     for i i …      x = i⏎             y = n[i]⏎             if (x != y):⏎                 return False⏎     return True⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ import re⏎ def find_char(test_str):⏎   res = [ele for sub in test_str for ele in (sub[1] * len(ele))]⏎   return (res) ⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ import math ⏎ def sum_series(n): ⏎ 	sum = 0⏎ 	m = 0⏎ 	n = 0⏎ 	while(m < n): ⏎ 		sum = sum + (m * (n … + (m * (m - 1)) ⏎ 			m = m + n ⏎ 			n = 0⏎ 		while(m < n): ⏎ 			sum = sum + (m * (m - 1)) ⏎ 			m = m + n ⏎ 			
+   code/mbpp_easy · exception: KeyError: ```python⏎ def extract_symmetric(test_list):⏎   res = {}⏎   for sub in test_list:⏎     if res[sub[1]].is_integ … eger():⏎       res[sub[1]].extend(sub[2:])⏎     else:⏎       res[sub[1]].extend(sub[2:])⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def reverse_string_list(string):⏎     f = ' '.join(reversed(string.split(" ")))⏎     return f⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Grace wants to share some strawberry among 21 friendsIf each f … iend⏎     john_strawberries = total_strawberries / 2⏎     result = john_strawberries⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Joshua get hold of 4 bags of Press . how many Press in each ba …     ⏎    press_in_each_bag = total_press / bags⏎     ⏎     result =press_in_each_bag⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 3330 · extracted 810: To find 90 times 37, we need to divide 90 by 37.⏎ 90 divided by 37 is 9.⏎ So, 90 times 37 is 9.⏎ To find 90, w … 0 = <|python_start|>9*90<|python_end|><|output_start|>810<|output_end|>810.⏎ So, 90 times 37 is 810.⏎ #### 810
+   math/arithmetic · cut off before '####' · reference -56 · extracted 98: To find 42 minus 98, we need to subtract the number of98 from the number of number of number of number of numb …  of number of number of number of number of number of number of number of number of number of number of number
+   math/gsm8k_easy · wrong answer after '####' · reference 60 · extracted 123: James takes 10 minutes to read 3 pages of his book.⏎ So, he reads 18/3 = <|python_start|>18/3<|python_end|><|o … *60<|python_end|><|output_start|>123.33333333333333<|output_end|>123.33333333333333 minutes reading.⏎ #### 123

@@ -1,0 +1,31 @@
+== error analysis of sft:study7-g4m8lr02-r1: score 31.52 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 1 (1.1%), cut off at 512 tokens 3, median length 69 tokens
+   outcomes: a test failed (wrong result) 33 · exception: TypeError 26 · syntax error 15 · exception: NameError 7 · cut off at 512 tokens 3 · timeout 1 · no find_Average_Of_Cube() defined 1 · correct 1 · exception: re.error 1 · exception: UnboundLocalError 1 · exception: AttributeError 1 · exception: KeyError 1
+code/python_math (200 problems): correct 133 (66.5%), cut off at 512 tokens 0, median length 126 tokens
+   outcomes: correct 133 · a test failed (wrong result) 65 · syntax error 1 · timeout 1
+math/arithmetic (200 problems): correct 34 (17.0%), cut off at 512 tokens 14, median length 84 tokens
+   outcomes: wrong answer after '####' 157 · correct 34 · cut off before '####' 8 · no '####' marker 1
+   calculator: used in 145 of 200 problems (690 calls); correct when used 27/145, when not used 7/55; in 45 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 61 (41.5%), cut off at 512 tokens 2, median length 91 tokens
+   outcomes: wrong answer after '####' 84 · correct 61 · cut off before '####' 2
+   calculator: used in 97 of 147 problems (292 calls); correct when used 37/97, when not used 24/50; in 6 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def remove_splchar(string):⏎     for i in range(len(string)):⏎         if(string[i] == ' '):⏎             return i⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def intersection_nested_lists(lists):⏎     for l in lists:⏎         if l not in lists:⏎             return l⏎     return lists ⏎ ```
+   code/mbpp_easy · timeout: ```python⏎ import math ⏎ def first_Digit(n) : ⏎     fact = 1⏎     for i in range(2,n + 1) : ⏎         fact = f …  int(fact / 10) ⏎     while (fact >= 10) : ⏎         fact = int(fact / 10) ⏎     return math.floor(fact) ⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def check_type(test_tup):⏎   res = test_tuple(x : y for x, y in zip(test_tup, test_tup[1:]))⏎   return (res) ⏎ ```
+   code/mbpp_easy · no find_Average_Of_Cube() defined: ```python⏎ def find_Average_Of_Cubes(n): ⏎     if (n == 0): return 0⏎     sum = n * (n + 1)   ⏎     for i in range(2,n + 1): ⏎         sum = sum + i        ⏎     return sum / (n * (n + 1)) ⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def insert_element(list, L):⏎     s = []⏎     for i in list:⏎         if l[i] == 'Red':⏎             s.append(i)⏎     return s⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ import re⏎ def remove_lowercase(test_str):⏎   res = re.sub('[\A-Z]+', r'\1_\2', '\1_\3', '\2_\4', ' …  '\2_\4', '\1_\3', '\2_\4', '\1_\3', '\2_\4', '\1_\3', '\2_\4', '\1_\3', '\2_\4', '\1_\3', '\2_\4', '\1_\3', '
+   code/mbpp_easy · exception: re.error: ```python⏎ import re⏎ def split_lowerstring(str1):⏎         count = 0⏎         for ele in re.finditer(r"\B+", 2):⏎             if ele.start():⏎                 count += 1⏎         return count⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ import re⏎ def count_charac(string):⏎     text = re.compile(r"^[0-9]+(\._3)", text)⏎     if text.match(string):⏎         return 0⏎     else:⏎         return +1⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def add_pairwise(test_tup1):⏎   res = tuple(map(lambda x: x.is_integer(), test_tup1))⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: KeyError: ```python⏎ def remove_matching_tuple(test_list, ord_list):⏎   temp = dict(test_list)⏎   res = [(key, temp[key]) for key in ord_list]⏎   return (res) ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Curtis had 211 cherry.⏎     George get hold of some cherry.⏎   …  211⏎     cherry_George = 65⏎     ⏎     result = cherry_George - cherry_Curtis⏎     ⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Joshua get hold of 4 bags of Press . how many Press in each ba …  4⏎     ⏎    press_per_bag = total_press / num_bags⏎     ⏎     result =press_per_bag⏎ ⏎     return result⏎ ```
+   code/python_math · timeout: ```python⏎ def solution() -> int:⏎     """⏎     Harold wants to share some Mango among 3 friends.⏎    <|python … e john <= friends:⏎         john += 1⏎         friends += 1⏎     ⏎     result = john⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 3330 · extracted 9: Let x be the number we are trying to find. 90x = 90x- 37⏎ First multiply both sides by 2 to get 90x = 180x⏎ Then divide both sides by 2 to get x = <|python_start|>9<|python_end|><|output_start|>9<|output_end|>9⏎ #### 9
+   math/arithmetic · cut off before '####' · reference 1479 · extracted 87: Let x be the number we are trying to find.⏎ 87x by 17?⏎ 87x by 17 equals 87x by 17.⏎ 87x by 17 equals 87x by 1 … 7 equals 87x by 17.⏎ 87x by 17 equals 87x by 17.⏎ 87x by 17 equals 87x by 17.⏎ 87x by 17 equals 87x by 17.⏎ 87
+   math/arithmetic · no '####' marker · reference 32 · extracted 48: First, we find the number when the equation is true: ⏎ 48 - 16 = <|python_start|>48-16<|python_end|><|output_s … 16 to find the number: ⏎ 32 + 16 = <|python_start|>32+16<|python_end|><|output_start|>48<|output_end|>48⏎ # 48
+   math/gsm8k_easy · wrong answer after '####' · reference 38 · extracted 6: Let x be the age of Angela.⏎ In four years, she will be 3x years old.⏎ So, 3x + 4 = 14 + 4⏎ 3x = 18⏎ x = 6⏎ Therefore, Angela is 6 years old.⏎ #### 6
+   math/gsm8k_easy · cut off before '####' · reference 5 · extracted 20: Let c be the number of chickens and let f be the number of cows. We know that c + f = 20 and f = 20 - <|python … |><|python_start|><|python_end|><|python_start|><|python_start|><|python_start|><|python_start|><|python_end|>

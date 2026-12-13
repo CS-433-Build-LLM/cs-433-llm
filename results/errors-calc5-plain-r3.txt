@@ -1,0 +1,29 @@
+== error analysis of sft:calc5-plain-r3: score 38.93 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 4 (4.4%), cut off at 512 tokens 7, median length 81 tokens
+   outcomes: a test failed (wrong result) 33 · exception: TypeError 23 · syntax error 12 · cut off at 512 tokens 7 · exception: NameError 6 · correct 4 · exception: IndexError 3 · exception: RecursionError 1 · exception: ValueError 1 · exception: ZeroDivisionError 1
+code/python_math (200 problems): correct 160 (80.0%), cut off at 512 tokens 0, median length 130 tokens
+   outcomes: correct 160 · a test failed (wrong result) 39 · syntax error 1
+math/arithmetic (200 problems): correct 42 (21.0%), cut off at 512 tokens 44, median length 124 tokens
+   outcomes: wrong answer after '####' 116 · correct 42 · cut off before '####' 40 · cut off, no number 1 · no '####' marker 1
+   calculator: used in 151 of 200 problems (583 calls); correct when used 41/151, when not used 1/49; in 83 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 74 (50.3%), cut off at 512 tokens 2, median length 108 tokens
+   outcomes: correct 74 · wrong answer after '####' 71 · cut off before '####' 2
+   calculator: used in 146 of 147 problems (367 calls); correct when used 74/146, when not used 0/1; in 10 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · syntax error: ```python⏎ import re⏎ def remove_splchar(string):⏎     left = re.sub('(\.[0]*[1] + ' ', string)⏎     right = re.sub('(\.[0]*[1] + ' ', string)⏎     return left, right⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def intersection_nested_lists(lists, key, lst):⏎     nested_lists = []⏎     for lst in lists:⏎         nested_lists.append(lst)⏎     return lists ⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ import math ⏎ def first_Digit(n) : ⏎     fact = 1⏎     for i in range(2,int(math.sqrt(n)) + 1) : ⏎  … % 10 == 0) : ⏎             fact = fact / 10 ⏎             fact = fact / 10 ⏎     return math.floor(fact) ⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def dif_Square(n): ⏎     if (n < 0): ⏎         return False⏎     if (n <= 2): ⏎         return True …  (n % i == 0): ⏎             square[i] = n ⏎             square[i] = square[i] + 1⏎     return square[i] ⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def filter_evennumbers(nums):⏎     first_even = len(list(filter_evennumbers(nums)))⏎     first_even_nums = len(first_even)⏎     return first_even_nums⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def check_type(test_tup):⏎   res = all(ele in Kctoby(test_tup) for ele in Kctoby(test_tup))⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: ValueError: ```python⏎ import re⏎ def split_lowerstring(text):⏎         lower_than_recent = re.sub('[a-z]+', '\{1,}', text …         lower_than_recent = int(lower_than_recent)⏎         return (lower_than_recent, lower_than_recent)⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ import re⏎ def find_char(string):⏎  char = re.sub('[\A-Z]+', r'\1 \2', '', '', '', '', '', '', '',  … ', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '',
+   code/mbpp_easy · exception: ZeroDivisionError: ```python⏎ import math ⏎ def sum_series(n): ⏎ 	n = n - 2*i⏎ 	return (sum([n, i]) + (n-2*i)) / (2*i) ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Richard had 292 Flower.⏎     Erica clasped some Flower.⏎     N … al = 292⏎     Erica_initial = 40⏎     ⏎     result = Erica_initial - Richard_initial⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Myra had 129 pear.⏎     Melanie took 67 from him.⏎     Now How … anie = 67⏎     ⏎     difference = pear Myra - melanie⏎     ⏎     result = difference⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 3330 · extracted 27: To find 90 times 37, we need to multiply 90 by 37 and then divide by 37.⏎ 90 times 37 is 90 times 37.⏎ To divi …  is 3.⏎ So, 90 times 9 is 3.⏎ So, 90 times 9 is 27.⏎ Therefore, 90 times 37 is 27.⏎ #### 27⏎ The answer is: 27
+   math/arithmetic · cut off before '####' · reference 6693 · extracted 97: To find 69 times 97, we need to multiply 69 by 97.⏎ First, we need to find the value of 69 after we multiply 6 … imes 97, we can multiply 69 by 97.⏎ 69 times 97 is equal to 69 times 97.⏎ To find 69 times 97, we can multiply
+   math/arithmetic · cut off, no number · reference 216 · extracted None: ⏎ ⏎ The product of the number of and the product of the number of and the product of the number of and the pro … e number of and the product of the number of and the product of the number of and the product of the number of
+   math/arithmetic · no '####' marker · reference 118 · extracted 81: To find the sum of the two numbers, we add them together: 37 + 81 = <|python_start|>37+81<|python_end|><|outpu … = 1⏎       if (term % 1 == 0):⏎         break⏎      term += 1⏎     result = 118 + 81⏎ ⏎     return result⏎ ```
+   math/gsm8k_easy · wrong answer after '####' · reference 38 · extracted 2: In four years, Brett will be 14 + 4 = <|python_start|>14+4<|python_end|><|output_start|>18<|output_end|>18 yea … gela is currently 6 - 4 = <|python_start|>6-4<|python_end|><|output_start|>2<|output_end|>2 years old.⏎ #### 2
+   math/gsm8k_easy · cut off before '####' · reference 10 · extracted 51: After the first week, the beanstalk was 3 inches tall.⏎ After the second week, the beanstalk grew 4 inches in  … |>51 inches tall.⏎ After the sixteenth week, the beanstalk grew another 4 inches in height, so it became 51 + 

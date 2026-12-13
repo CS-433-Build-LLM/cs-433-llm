@@ -1,0 +1,26 @@
+== error analysis of sft:mild4-w1311-r2: score 43.91 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 14 (15.4%), cut off at 512 tokens 9, median length 85 tokens
+   outcomes: a test failed (wrong result) 51 · correct 14 · cut off at 512 tokens 9 · exception: TypeError 9 · syntax error 3 · exception: IndexError 2 · no volume_cone() defined 1 · exception: NameError 1 · exception: RecursionError 1
+code/python_math (200 problems): correct 160 (80.0%), cut off at 512 tokens 0, median length 132 tokens
+   outcomes: correct 160 · a test failed (wrong result) 40
+math/arithmetic (200 problems): correct 68 (34.0%), cut off at 512 tokens 53, median length 125 tokens
+   outcomes: wrong answer after '####' 85 · correct 68 · cut off before '####' 45 · no '####' marker 2
+   calculator: used in 134 of 200 problems (1162 calls); correct when used 62/134, when not used 6/66; in 56 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 68 (46.3%), cut off at 512 tokens 2, median length 108 tokens
+   outcomes: wrong answer after '####' 77 · correct 68 · cut off before '####' 2
+   calculator: used in 122 of 147 problems (294 calls); correct when used 59/122, when not used 9/25; in 10 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ import re⏎ def remove_splchar(text):⏎  for m in re.finditer('\w+', text):⏎     text = re.sub('\w+', '', text)⏎     return text⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def first_Digit(n): ⏎     s = [0] * (n + 1) ⏎     i = 0⏎     while (i < n): ⏎         if ((s[i] ==  …  i += 1⏎             s[i] = s[i] ⏎         i += 1⏎     if (n == 0): ⏎         return 1⏎     return s[-1] ⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def replace_list(lst1,lst2):⏎     res_list = [lst1[i] if i < len(lst2) else lst2[i] for i in range(len(lst1))]⏎     return res_list⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def large_product(list1,list2,n):⏎     temp=list1[0]⏎     list1=list1[1:]⏎     list2=list2[0]⏎      … =list2[6]⏎     if(temp > list1[7]):⏎         temp=list2[7]⏎     if(temp > list2[8]):⏎         temp=list2[8]⏎  
+   code/mbpp_easy · exception: TypeError: ```python⏎ def remove_uppercase(test_str):⏎   res = ''⏎   for idx, char in enumerate(test_str):⏎     if char.isupper():⏎       res += idx⏎   return (res) ⏎ ```
+   code/mbpp_easy · no volume_cone() defined: ```python⏎ import math⏎ def math_isclose(volume_cone, r, rel_tol=0.001):⏎     return math.sqrt((1 / 3) * math.pi * r ** 2 * volume_cone)⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def check_Consecutive(test_list):⏎   res = False⏎   for idx in range(0, len(test_list) - 1):⏎     i … e⏎   if test_list[0] == '':⏎     res = False⏎   if test_list[-1] == '':⏎     res = False⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def power(base, exponent):⏎     if exponent == 0:⏎         return 1⏎     else:⏎         return base … nt):⏎     if exponent == 0:⏎         return 1⏎     else:⏎         return base * power(base, exponent - 1)⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Curtis had 211 cherry.⏎     George get hold of some cherry.⏎   …   ⏎     george_cherry = curtis_now - curtis_cherry⏎     ⏎     result = george_cherry⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 3330 · extracted 123210: To find 90 times 37, we need to multiply 90 by 37.⏎ 90 times 37 is 90 * 37 = <|python_start|>90*37<|python_end … 30*37<|python_end|><|output_start|>123210<|output_end|>123210.⏎ Therefore, 90 times 37 is 123210.⏎ #### 123210
+   math/arithmetic · cut off before '####' · reference 8439 · extracted 97: To find 87 times 97, we can multiply 87 by 97.⏎ 87 x 97 = <|python_start|>87*97<|python_end|><|output_start|>8 … 51*97<|python_end|><|output_start|>7288449147<|output_end|>7288449147⏎ 798583 x 97 = <|python_start|>798583*97
+   math/arithmetic · no '####' marker · reference 4 · extracted 1: ⏎ ⏎ One way to solve this problem is by multiplying 4 by 1. ⏎ ⏎ Here is the code:⏎ ⏎ ```python⏎ def multiply_b … ication operator `*` is used to repeat the calculation. The result is then printed using the `print` function.
+   math/gsm8k_easy · wrong answer after '####' · reference 28 · extracted 13: Let's assign variables to each person's number of books.⏎ Let's say Anne has x books.⏎ Then, Sofie has x + 25  …  3x = 52.⏎ Dividing both sides by 3, we get x = 13.⏎ Therefore, Fawn has 13 books.⏎ #### 13⏎ The answer is: 13
+   math/gsm8k_easy · cut off before '####' · reference 7300 · extracted 18.26086956521739: Each day, the Hortex company produces 4200 bottles of these juices.⏎ To satisfy 100% of the daily energy needs …  able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be

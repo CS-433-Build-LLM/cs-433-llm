@@ -1,0 +1,28 @@
+== error analysis of sft:code1-sc-r2: score 35.82 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 2 (2.2%), cut off at 512 tokens 7, median length 87 tokens
+   outcomes: a test failed (wrong result) 33 · exception: TypeError 21 · syntax error 14 · cut off at 512 tokens 7 · exception: NameError 3 · exception: AttributeError 2 · exception: IndexError 2 · exception: KeyError 2 · correct 2 · exception: UnboundLocalError 2 · exception: MemoryError 1 · exception: ValueError 1 · exception: RecursionError 1
+code/python_math (200 problems): correct 162 (81.0%), cut off at 512 tokens 0, median length 130 tokens
+   outcomes: correct 162 · a test failed (wrong result) 38
+math/arithmetic (200 problems): correct 29 (14.5%), cut off at 512 tokens 16, median length 114 tokens
+   outcomes: wrong answer after '####' 155 · correct 29 · cut off before '####' 16
+   calculator: used in 22 of 200 problems (61 calls); correct when used 10/22, when not used 19/178; in 10 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 67 (45.6%), cut off at 512 tokens 0, median length 101 tokens
+   outcomes: wrong answer after '####' 80 · correct 67
+   calculator: used in 8 of 147 problems (25 calls); correct when used 0/8, when not used 67/139; in 1 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def remove_splchar(string):⏎     result = f'<<<{len(string)}>>>'⏎     return result⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def intersection_nested_lists(list1,list2,list3):⏎     result = [el for pair in zip(list1, list2, list3) for el in pair]⏎     return result⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def tuple_to_int(test_tup):⏎   res = int('('^(0.5))+('(')*(-1))))⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def pos_count(nums):⏎     wendy = [(i, j, k) for i in range(len(nums))]⏎     if len(nums) == 1:⏎         return 1⏎     pos = pos_count(nums)⏎     return (positive_count(positive_count(nums)))⏎ ```
+   code/mbpp_easy · exception: MemoryError: ```python⏎ def large_product(list1,list2,n):⏎     temp = list1⏎     for i in list1:⏎         temp.append(i)⏎     for j in list2:⏎         temp.append(j)⏎     return temp⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ import re⏎ def remove_lowercase(text):⏎         patterns = '[A-Z]+[a-z]+$'⏎         if re.search(pa … ', 'KDALOOOHLA', 'KDALOOOHLA', 'KDALOOOHLA', 'KDALOOOHLA', 'KDALOOOHLA', 'KDALOOOHLA', 'KDALOOOHLA', 'KDALOOOH
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def filter_oddnumbers(nums):⏎     result = [filters for f in nums if not f.is_integer()]⏎     return result⏎ ```
+   code/mbpp_easy · exception: ValueError: ```python⏎ import math ⏎ def sum_series(n): ⏎ 	total = 0⏎ 	n = 0⏎ 	while(n <= 1): ⏎ 		total += n ⏎ 		n += 1⏎ 	 … (math.log(total, 0)): ⏎ 		sum += (total - n) ⏎ 		n = n + 1⏎ 		total = tuple(n) ⏎ 		n += 1⏎ 	return (sum) ⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def is_Sum_Of_Powers_Of_Two(n): ⏎     l = [0] * (n + 1) ⏎     w = [0] * (n + 1) ⏎     for i in rang …       if (l[i] == l[i + 1]): ⏎             l[i] = l[i] + 1⏎             w[i] = w[i] + 1⏎     return l[0] ⏎ ```
+   code/mbpp_easy · exception: KeyError: ```python⏎ def extract_symmetric(test_list):⏎   res = {}⏎   for sub in test_list:⏎     res[sub[1]].append(sub[0])⏎   res = {}⏎   for sub in test_list:⏎     res[sub[1]].append(sub[0])⏎   res = {}⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ import math ⏎ def find_Divisor(start,end): ⏎     for i in range(start,end): ⏎         if ((i * math …  math.log10(end,i)) == 0: ⏎             return i ⏎                  ⏎     return find_Divisor(start,end) ⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def hexagonal_num(n): ⏎ 	hex = [3 * (n + 1) for n in range(n + 1)] ⏎ 	for i in range(n + 1): ⏎ 		he … 0, n): ⏎ 		hex[i] = hex[i - 1] ⏎ 	return x[n] ⏎ def hexagonal_num(n): ⏎ 	hex = hex[n] ⏎ 	return x[n - 1] ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Elizabeth has 102 Marbles.⏎     Johnny gave him 36 more.⏎      … s_increase = marbles_johnny - marbles_elizabeth⏎     ⏎     result = marbles_increase⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 3330 · extracted 69: To find 90 times 37, we need to multiply 90 by 37.⏎ 90 times 37 is equal to 90 * 37 = 2710.⏎ So, 2710 times 37 … 10, we divide 2710 by 37.⏎ 2710 / 37 = 69.⏎ Therefore, 90 times 37 is equal to 69.⏎ #### 69⏎ The answer is: 69
+   math/arithmetic · cut off before '####' · reference 8439 · extracted 87: To find the value of 87 times 97, we need to multiply 87 by 97.⏎ 87 times 97 is equal to 87 * 97 = 87 * 97 = 8 … 97 = 87 * 97 = 87 * 97 = 87 * 97 = 87 * 97 = 87 * 97 = 87 * 97 = 87 * 97 = 87 * 97 = 87 * 97 = 87 * 97 = 87 * 
+   math/gsm8k_easy · wrong answer after '####' · reference 12 · extracted 11: David wants to buy 16 bolts at $0.03 each, so the total cost of the bolts is 16 * $0.03 = $0.48⏎ David has $12 … .48 - $6.91 = $<<12.48-6.91=11>>11⏎ David has $11 left after paying for the bolts.⏎ #### 11⏎ The answer is: 11

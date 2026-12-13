@@ -1,0 +1,30 @@
+== error analysis of rl:combo4-combo4-p4-r1-4e7: score 50.14 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 13 (14.3%), cut off at 512 tokens 6, median length 78 tokens
+   outcomes: a test failed (wrong result) 38 · syntax error 14 · correct 13 · exception: TypeError 10 · cut off at 512 tokens 6 · exception: NameError 2 · exception: RecursionError 2 · exception: ValueError 2 · timeout 2 · exception: IndexError 1 · exception: AttributeError 1
+code/python_math (200 problems): correct 155 (77.5%), cut off at 512 tokens 1, median length 129 tokens
+   outcomes: correct 155 · a test failed (wrong result) 38 · syntax error 6 · cut off at 512 tokens 1
+math/arithmetic (200 problems): correct 91 (45.5%), cut off at 512 tokens 13, median length 96 tokens
+   outcomes: correct 91 · wrong answer after '####' 67 · no '####' marker 25 · cut off before '####' 13 · no number at all 4
+   calculator: used in 128 of 200 problems (224 calls); correct when used 84/128, when not used 7/72; in 32 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 93 (63.3%), cut off at 512 tokens 0, median length 100 tokens
+   outcomes: correct 93 · wrong answer after '####' 54
+   calculator: used in 137 of 147 problems (308 calls); correct when used 88/137, when not used 5/10; in 3 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · syntax error: ```python⏎ import re⏎ def remove_splchar(text):⏎  return (re.sub(r'[^a-zA-Z0-9]', '', text)))⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def intersection_nested_lists(list1,list2):⏎     flatten_list1 = [item for sublist in list1 for ite …     list1.append(item)⏎         else:⏎             list2.append(item)⏎     return list(intersection_list)⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def first_Digit(n): ⏎     first = 0⏎     for i in range(1,n + 1): ⏎                                 …                                                                                                               
+   code/mbpp_easy · exception: IndexError: ```python⏎ def replace_list(l1, l2):⏎     for i in range(len(l1)):⏎         if (l1[i] != l2[i]):⏎             l1[i] = l2[i]⏎     return l1⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def dif_Square(n): ⏎     mat = [[None for i in range(n+1)] for j in range(n+1)] ⏎     for s in rang … 1][area]): ⏎                 return False⏎             mat[i][area] = mat[area-1][area] ⏎     return True⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ import re ⏎ def find_char(text):⏎   return (re.fescape(text)).lstrip(" ").lower()⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ import heapq as hq⏎ def heap_queue_smallest(nums,n):⏎   smallest_integers = heapq.nlargest(n, nums)⏎   return smallest_integers⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def overlapping(sequence, value): ⏎     if (overlapping(sequence, value)): ⏎         return True⏎   … uence)): ⏎         if (sequence[i] == value): ⏎             return True⏎         i += 1⏎     return False⏎ ```
+   code/mbpp_easy · exception: ValueError: ```python⏎ def sort_mixed_list(list1):⏎     int_list = list(map(int,list1)) ⏎     sorted_list = sorted(int_list, key=lambda x: x) ⏎     return sorted_list⏎ ```
+   code/mbpp_easy · timeout: ```python⏎ def last_Digit(n) : ⏎     last = -1⏎     for i in range(0, n) :   ⏎         last = i;  ⏎         while (i != -(last)):   ⏎             last = i;    ⏎     return last⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Bonnie had some raspberry.⏎     Vanessa took 18 from him.⏎     …  = raspberry_Bonnie - raspberry_Vanessa⏎     ⏎     result = raspberry_Bonnie_initial⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Fred had some Flower.⏎     Bobby took 78 from him.⏎     Now Fr … 8⏎         result =ari -before⏎         return result⏎     ⏎     result = Fred_had()⏎ ⏎     return result⏎ ```
+   code/python_math · cut off at 512 tokens: ```python⏎ def solution() -> int:⏎     """⏎     Anna had 17 Chocolate.⏎     Julio provideed him some more.⏎    …                                                                                                               
+   math/arithmetic · no '####' marker · reference 3330 · extracted 37: We can define a function that calculates 90 times 37 by using the given formula.⏎ ⏎ ```python⏎ def 90_times_37 … mber is multiplied. The function uses the given formula to calculate 90 times 37, and then returns the result.
+   math/arithmetic · wrong answer after '####' · reference 6693 · extracted 69: We can calculate the value of 69 by dividing 69 by 100.⏎ So, 69 divided by 100 is equal to 0.69.⏎ To find the  … |>0.69*100<|python_end|><|output_start|>69.0<|output_end|>69.⏎ Therefore, 69 times 97 is equal to 69.⏎ #### 69
+   math/arithmetic · cut off before '####' · reference 882 · extracted 20: The expression for sum of an arithmetic series is:⏎ ⏎ ![Sum of an arithmetic series](https://latex.codecogs.co … 0%5E%7B%28%29%27%20%5E%7B%28%29%27%20%5E%7B%28%29%27%20%5E%7B%28%29%27%20%5E%7B%28%29%27%20%5E%7B%28%29%27%20%
+   math/arithmetic · no number at all · reference 249 · extracted None: You can solve this problem by converting the number to a string and adding the two numbers together.⏎ ⏎ Here's … to add the two numbers together, and the `Finally` method is used to return the `-` value as the final result.
+   math/gsm8k_easy · wrong answer after '####' · reference 28 · extracted 38: Let x represent the number of books that Fawn has.⏎ Anne has 12 fewer books than Fawn, so Anne has x - 12 book … 3x = 106.⏎ Dividing both sides by 3, we get x = 38.⏎ Therefore, Fawn has 38 books.⏎ #### 38⏎ The answer is: 38

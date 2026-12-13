@@ -1,0 +1,31 @@
+== error analysis of sft:cand1-m2opencw1-r3: score 41.96 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 3 (3.3%), cut off at 512 tokens 5, median length 83 tokens
+   outcomes: a test failed (wrong result) 31 · exception: TypeError 23 · syntax error 13 · exception: NameError 7 · cut off at 512 tokens 5 · correct 3 · exception: UnboundLocalError 2 · exception: AttributeError 2 · exception: IndexError 2 · exception: RecursionError 1 · exception: ModuleNotFoundError 1 · timeout 1
+code/python_math (200 problems): correct 148 (74.0%), cut off at 512 tokens 1, median length 131 tokens
+   outcomes: correct 148 · a test failed (wrong result) 50 · cut off at 512 tokens 1 · syntax error 1
+math/arithmetic (200 problems): correct 75 (37.5%), cut off at 512 tokens 29, median length 111 tokens
+   outcomes: wrong answer after '####' 99 · correct 75 · cut off before '####' 25 · no '####' marker 1
+   calculator: used in 166 of 200 problems (465 calls); correct when used 71/166, when not used 4/34; in 80 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 78 (53.1%), cut off at 512 tokens 1, median length 104 tokens
+   outcomes: correct 78 · wrong answer after '####' 68 · cut off before '####' 1
+   calculator: used in 120 of 147 problems (293 calls); correct when used 62/120, when not used 16/27; in 7 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · syntax error: ```python⏎ import re⏎ def remove_splchar(string):⏎     bar = re.sub('\s+', '', string))⏎     if bar == '\s+':⏎         return '\s+' ⏎     else:⏎         return('\s+', '', string))⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def intersection_nested_lists(list1,list2,list3):⏎     result = [el for pair in zip(list1, list2, list3) for el in pair]⏎     return result⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def first_Digit(n) : ⏎     str1 = '0' * str1[0] ⏎     for i in range(1, n) : ⏎         if (str1[i] == str1[i - 1]) : ⏎             str1[i] = str1[i - 1] ⏎     return str1 ⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def replace_list(nums1,nums2):⏎     result = [nums1[i] for i in range(len(nums1))]⏎     return result⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def dif_Square(n): ⏎     s = int(d) ⏎     c = int(d) ⏎     for i in range(1,n + 1): ⏎         if (squared(i) - c) == (i - 1) ** 2: ⏎             return False⏎     return True⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def check_type(test_type):⏎   res = []⏎   for ele in test_type:⏎     if ele in test_type:⏎       res.append(ele)⏎     res = tuple(res)⏎   return (res) ⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def remove_uppercase(string):⏎     """⏎     _styoravoitshos' sstoWs' diagonal = ((string.sstrip(),  …                                                                                                               
+   code/mbpp_easy · exception: IndexError: ```python⏎ def last_Digit(n) : ⏎     str = '0' * n  ⏎     for i in range(1,n + 1) : ⏎         if (str[i] == str[i] + '0'): ⏎             str[i] = '0' + str[i]  ⏎     return 'None' ⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def adjacent_num_product(list_data):⏎     temp = list(adjacent_num_product(list_data))⏎     return temp⏎ ```
+   code/mbpp_easy · exception: ModuleNotFoundError: ```python⏎ from specified_element import Fraction⏎ def specified_element(list1, L):⏎     s = [float(x) for x in list1]⏎     return s⏎ ```
+   code/mbpp_easy · timeout: ```python⏎ def power(x,y):⏎     '''⏎       A = x**y ⏎       return A ⏎ def power(x,y):⏎     '''⏎     x = 0⏎     y = 0⏎     while(y**2 <= x**y):⏎         x = x + 1⏎         y = y + 1⏎     return (x**y)⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Elizabeth has 102 Marbles.⏎     Johnny gave him 36 more.⏎      …     ⏎     increase = marbles_elizabeth - marbles_johnny⏎     ⏎     result = increase⏎ ⏎     return result⏎ ```
+   code/python_math · cut off at 512 tokens: ```python⏎ def solution() -> int:⏎     """⏎     Randy had 286 Biscuit.⏎     Gary gripped some Biscuit.⏎     No …    ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎    
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     '''⏎     Susie had 108 Book.⏎     Agnes gripped some Book.⏎     Now Sus … gnes_gripped = after_Agnes_gripped - susie_book⏎     ⏎     result =Agnes_gripped⏎     ⏎     return result⏎ ```
+   math/arithmetic · cut off before '####' · reference 3330 · extracted 37: To find 90 times 37, we need to multiply 90 by 37.⏎ 90 times 37 is equal to 90 * 37.⏎ 90 times 37 is equal to  …  * 37.⏎ 90 times 37 is equal to 90 * 37.⏎ 90 times 37 is equal to 90 * 37.⏎ 90 times 37 is equal to 90 * 37.⏎ 
+   math/arithmetic · wrong answer after '####' · reference 450 · extracted 7.5: If we want to find 30 times 15, we need to multiply 30 by 15.⏎ 30 times 15 is equal to 450.⏎ So, 30 times 15 i … times 15.⏎ 15 times 15 is equal to 7.5.⏎ Therefore, 30 times 15 is equal to 7.5.⏎ #### 7.5⏎ The answer is: 7.5
+   math/arithmetic · no '####' marker · reference 15 · extracted 4: To find 19 minus 4, we need to subtract 4 from 19.⏎ 19 - 4 = <|python_start|>19-4<|python_end|><|output_start| … put_end|>15⏎ 19 - 15 = <|python_start|>19-15<|python_end|><|output_start|>4<|output_end|>4⏎ 4⏎ The answer is 4
+   math/gsm8k_easy · wrong answer after '####' · reference 60 · extracted 1: James reads 3 pages of his book in 10 minutes, so he reads 3/10 = 1/10 of a page per minute.⏎ He reads 18 page … end|>1.8 minutes reading.⏎ Since he can't read a fraction of a minute, he spends 1 whole time reading.⏎ #### 1
+   math/gsm8k_easy · cut off before '####' · reference 18 · extracted 4: Bill starts on the 3rd floor.⏎ He rides the elevator up to the floor that's equal to 4 times his starting floo … s 6.⏎ To find the starting floor, we need to find the value of the starting floor.⏎ 4 times the starting floor

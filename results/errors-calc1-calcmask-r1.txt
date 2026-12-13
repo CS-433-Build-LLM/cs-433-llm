@@ -1,0 +1,28 @@
+== error analysis of sft:calc1-calcmask-r1: score 32.17 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 2 (2.2%), cut off at 512 tokens 3, median length 84 tokens
+   outcomes: a test failed (wrong result) 38 · exception: TypeError 24 · syntax error 11 · exception: NameError 6 · cut off at 512 tokens 3 · exception: IndexError 3 · exception: UnboundLocalError 2 · correct 2 · timeout 1 · exception: ValueError 1
+code/python_math (200 problems): correct 148 (74.0%), cut off at 512 tokens 0, median length 128 tokens
+   outcomes: correct 148 · a test failed (wrong result) 50 · syntax error 2
+math/arithmetic (200 problems): correct 22 (11.0%), cut off at 512 tokens 32, median length 131 tokens
+   outcomes: wrong answer after '####' 145 · cut off before '####' 32 · correct 22 · no '####' marker 1
+   calculator: used in 32 of 200 problems (113 calls); correct when used 15/32, when not used 7/168; in 11 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 61 (41.5%), cut off at 512 tokens 5, median length 106 tokens
+   outcomes: wrong answer after '####' 81 · correct 61 · cut off before '####' 5
+   calculator: used in 92 of 147 problems (207 calls); correct when used 50/92, when not used 11/55; in 6 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ import re⏎ def remove_splchar(text):⏎     result = (re.sub(' +',' ',text))⏎     return result⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def intersection_nested_lists(lists):⏎     result = []⏎     for item in lists:⏎         result.append(item)⏎     return result⏎ ```
+   code/mbpp_easy · timeout: ```python⏎ def first_Digit(n) :  ⏎     fact = 1⏎     for i in range(2,n + 1) : ⏎         fact = fact * i ⏎     … = int(fact / 10) ⏎     while (fact >= n) : ⏎         fact = int(fact / 10) ⏎     return math.floor(fact) ⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def replace_list(lst1, lst2):⏎   res_list = [lst1[i] + lst2[i] for i in range(len(lst1))] ⏎         …                                                                                                               
+   code/mbpp_easy · exception: NameError: ```python⏎ def tuple_to_int(test_tup):⏎   res = int((num in test_tup) * (int(num + int(num))))⏎   return (res) ⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def pos_count(nums):⏎     count = 0⏎     for i in range(len(nums)):⏎         if (sorted(nums)== nums[i]) and (i+1)== nums[i-1]):⏎             count+= 1⏎     return count⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def smallest_num(num):⏎         smallest_num = 0⏎         for i in num:⏎             if i < num[i]:⏎                 smallest_num += 1⏎         return smallest_num⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def is_Sum_Of_Powers_Of_Two(n) : ⏎     arr = [0] * (n + 1) ⏎     sum_of_powers_Of_Two = 0⏎     for  … ange(0, n) : ⏎         if ((n + i) % 2 == 0) : ⏎             sum_of_powers_Of_R += 1   ⏎     return False⏎ ```
+   code/mbpp_easy · exception: ValueError: ```python⏎ def reverse_string_list(test_list):⏎   res = [int(num) for num in test_list]⏎   return (res) ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Curtis had 211 cherry.⏎     George get hold of some cherry.⏎   …  211⏎     cherry_george = 65⏎     ⏎     result = cherry_george - cherry_curtis⏎     ⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     John wants to split 244 Breads among 27 friends.⏎     How many … ⏎    breads_per_friend = total_breads / friends⏎     ⏎     result =breads_per_friend⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 3330 · extracted 37: To find the value of 90 times 37, we need to multiply 90 by 37.⏎ 90 times 37 is equal to 90 * 37 = <|python_st … by 90 gives us 3330/90 = <|python_start|>3330/90<|python_end|><|output_start|>37.0<|output_end|>37.0.⏎ #### 37
+   math/arithmetic · cut off before '####' · reference 6693 · extracted 0: To find the value of 69 times 97, we need to multiply 69 by 97 and then divide by 100.⏎ So, 69 times 97 is equ … the value of 69 times 97, we divide 0.58 by 100.⏎ So, 0.58 / 100 = 0.58.⏎ Therefore, 69 times 97 is equal to 0
+   math/arithmetic · no '####' marker · reference 4 · extracted 55: Let's start by assigning a value to the variable 'x'⏎ def solution() -> int:⏎     '''⏎     What is 59 minus 55?⏎     '''⏎     x = 59⏎     y = 55⏎     result = x - y⏎     return result⏎ ```
+   math/gsm8k_easy · wrong answer after '####' · reference 12 · extracted 8: David wants to buy 16 bolts, and each bolt costs $0.03, so the total cost of the bolts is 16 * $0.03 = $<<16*0 … d $12.48 and he spent $8 on the bolts, so he has $12.48 - $8 = $<<12.48-8=8>>8 left.⏎ #### 8⏎ The answer is: 8
+   math/gsm8k_easy · cut off before '####' · reference 24 · extracted 16: Christina needs .75 gift bags per invited guest, and she invited 16 friends, so she needs 0.75 * 16 = <<0.75*1 … 75*16=0.75*16=0.75*16=0.75*16=0.75*16=0.75*16=0.75*16=0.75*16=0.75*16=0.75*16=0.75*16=0.75*16=0.75*16=0.75*16=

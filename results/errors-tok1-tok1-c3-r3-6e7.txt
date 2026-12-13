@@ -1,0 +1,30 @@
+== error analysis of rl:tok1-tok1-c3-r3-6e7: score 56.74 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 11 (12.1%), cut off at 512 tokens 2, median length 74 tokens
+   outcomes: a test failed (wrong result) 32 · syntax error 17 · exception: TypeError 13 · correct 11 · exception: NameError 5 · exception: AttributeError 3 · exception: IndexError 2 · cut off at 512 tokens 2 · exception: ValueError 2 · exception: RecursionError 2 · exception: UnboundLocalError 2
+code/python_math (200 problems): correct 160 (80.0%), cut off at 512 tokens 0, median length 129 tokens
+   outcomes: correct 160 · a test failed (wrong result) 34 · syntax error 6
+math/arithmetic (200 problems): correct 150 (75.0%), cut off at 512 tokens 5, median length 62 tokens
+   outcomes: correct 150 · wrong answer after '####' 35 · no '####' marker 9 · cut off before '####' 5 · no number at all 1
+   calculator: used in 183 of 200 problems (274 calls); correct when used 148/183, when not used 2/17; in 27 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 88 (59.9%), cut off at 512 tokens 2, median length 102 tokens
+   outcomes: correct 88 · wrong answer after '####' 57 · cut off before '####' 2
+   calculator: used in 138 of 147 problems (309 calls); correct when used 85/138, when not used 3/9; in 6 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ import re⏎ def remove_splchar(text):⏎  string = ''.join(re.findall(r'[^a-zA-Z0-9]', text))⏎  return string⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def intersection_nested_lists(list1,list2):⏎     result = []⏎     for item in list1:⏎         if it … sult.append(item)⏎         elif item in list1:⏎             result.append(list1[item])⏎     return result⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def first_Digit(n): ⏎                                                                               …                                                                                                               
+   code/mbpp_easy · syntax error: ```python⏎ def replace_list(l1,l2):⏎     res = [l1[:-]] + [l2[:-]] ⏎     return res ⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def check_type(test_tup):⏎   res = all(isinstance(ele, data_type) for ele in test_tup)⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: ValueError: ```python⏎ def large_product(list1,list2,n):⏎     if (len(list1) != len(list2)):⏎         raise ValueError("Th …       if product > largest_product[i]:⏎             largest_product = product⏎     return largest_product⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ import re⏎ def remove_lowercase(text):⏎     url = ''⏎     for char in text:⏎         if char.islowe … rl += char⏎     return url⏎ def remove_lowercase(text):⏎     url = remove_lowercase(text)⏎     return url⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def check_tuplex(t,value): ⏎     for t_, val in zip(t, value): ⏎         if isinstance(val, t_): ⏎             return True⏎     return False⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def find_Max_Num(digits):⏎     max = max(digits)⏎     for i in range(len(digits)):⏎         if digi …     break⏎         elif digits[i] < digits[i - 1]:⏎             max = max(max, digits[i])⏎     return max⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ import string⏎ def text_lowercase_underscore(text):⏎  string = ""⏎  alphabet = string.ascii_lowerca … ⏎             string = string.replace(char, "")⏎         else:⏎             return False⏎     return True⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Bryan had some kiwi.⏎     Ray took 55 from him.⏎     Now Bryan … ⏎     kiwi_B = 0⏎     kiwi_R = 55⏎     kiwi_B = kiwi_R + kiwi_B⏎     result = kiwi_B⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Eugene had some Biscuit.⏎     Helen took 20 from him.⏎     Now … _B biscuit = final_B biscuit + helen_B biscuit⏎     ⏎     result = initial_B biscuit⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 3330 · extracted 27: To find 90 times 37, we need to multiply 90 by 37.⏎ Dividing 90 by 37 gives us 27.⏎ Therefore, 90 times 37 is 27.⏎ #### 27⏎ The answer is: 27
+   math/arithmetic · cut off before '####' · reference 6693 · extracted 1: To find 69 times 97, we need to multiply 69 by 97.⏎ Dividing 69 by 1, we get 69.⏎ So, 69 times 97 is 69.⏎ To f … we multiply 69 by 1.⏎ Dividing 69 by 1, we get 69.⏎ So, 69 times 97 is 69.⏎ To find 69, we multiply 69 by 1.⏎ 
+   math/arithmetic · no '####' marker · reference 988 · extracted 19: You can define a function called `add_19` that takes two arguments: `a` and `b`.⏎ ⏎ ```python⏎ def add_19(a, b … o arguments: `a` and `b`. It calls the `add_19` function with `a` and `b` as arguments and returns the result.
+   math/arithmetic · no number at all · reference 530 · extracted None: You can define a function like this:⏎ ⏎ ```python⏎ def add_numbers(a, b):⏎     return a + b⏎ ⏎ def add_numbers … s the result of calling `add_numbers_to_list` with `print`, which will display the result as `[`, ``, ``, ``].
+   math/gsm8k_easy · wrong answer after '####' · reference 60 · extracted 70: James takes 10 minutes to read 3 pages of his book before he goes to bed.⏎ So, he reads 3 pages / 10 minutes = … + 60 minutes = <|python_start|>10+60<|python_end|><|output_start|>70<|output_end|>70 minutes reading.⏎ #### 70
+   math/gsm8k_easy · cut off before '####' · reference 20 · extracted 6: Let x be the length of the yellow rope.⏎ The blue rope was 7 centimeters shorter than the yellow rope, so it w …                                                                                                               

@@ -1,0 +1,27 @@
+== error analysis of sft:d14b-m2openc-r2: score 40.39 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 1 (1.1%), cut off at 512 tokens 9, median length 93 tokens
+   outcomes: a test failed (wrong result) 29 · exception: TypeError 23 · syntax error 17 · cut off at 512 tokens 9 · exception: NameError 7 · exception: IndexError 2 · exception: ZeroDivisionError 1 · exception: ValueError 1 · exception: re.error 1 · correct 1
+code/python_math (200 problems): correct 148 (74.0%), cut off at 512 tokens 1, median length 128 tokens
+   outcomes: correct 148 · a test failed (wrong result) 51 · cut off at 512 tokens 1
+math/arithmetic (200 problems): correct 60 (30.0%), cut off at 512 tokens 30, median length 116 tokens
+   outcomes: wrong answer after '####' 112 · correct 60 · cut off before '####' 28
+   calculator: used in 165 of 200 problems (479 calls); correct when used 56/165, when not used 4/35; in 76 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 83 (56.5%), cut off at 512 tokens 2, median length 105 tokens
+   outcomes: correct 83 · wrong answer after '####' 62 · cut off before '####' 2
+   calculator: used in 129 of 147 problems (310 calls); correct when used 74/129, when not used 9/18; in 4 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ import re⏎ def remove_splchar(S):⏎     for char in S:⏎         if char in '\W_\W_program123':⏎      … turn ('\W_\W_program123') ⏎     return re.sub('\W_\W_program123', '\W_\W_program123', '\W_\W_program123')⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def intersection_nested_lists(list1):⏎     result = list(map(list.__contains__,list1)) ⏎     return result⏎ ```
+   code/mbpp_easy · exception: ZeroDivisionError: ```python⏎ def first_Digit(n) : ⏎     first = 0⏎     for i in range(0,n) : ⏎         if (n % i == 0) : ⏎             first = i ⏎             return first ⏎     return n ⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def replace_list(list1,[0]): ⏎     result = [[0 for x in list1] for x in list1] ⏎     for item in list1: ⏎         if item == 0: ⏎             result[item] = 1⏎     return result ⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def kth_element(arr, n):⏎ 	if (n < 0):⏎ 		return 0⏎ 	element = 0⏎ 	for i in range(n):⏎ 		if (arr[i] == 0):⏎ 			element += i⏎ 		else:⏎ 			element += (arr[i] - 1)⏎ 			return lement⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def smallest_num(nums):⏎     smallest = min(nums)⏎     largest = max(nums)⏎     for i in range(0, l …  nums[i] <= nums[i + 1]:⏎             smallest += 1⏎             largest = max(nums)⏎     return smallest⏎ ```
+   code/mbpp_easy · exception: ValueError: ```python⏎ def insert_element(test_list, N):⏎   res = []⏎   for key, val in test_list:⏎     res.append(val)⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: re.error: ```python⏎ import re⏎ def remove_uppercase(test_str):⏎   res = re.sub('(\A-Z][^A)*', '', test_str) ⏎   return (res) ⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def median_numbers(numbers):⏎     if len(numbers)<=len(numbers)):⏎         return numbers[0]⏎     i … ⏎     if len(numbers)>=17:⏎         return numbers[17]⏎     if len(numbers)>=18:⏎         return numbers[18]⏎ 
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Bonnie had some raspberry.⏎     Vanessa took 18 from him.⏎     … ry_remaining = raspberry_initial - raspberry_taken⏎     result = raspberry_remaining⏎ ⏎     return result⏎ ```
+   code/python_math · cut off at 512 tokens: ```python⏎ def solution() -> int:⏎     """⏎     Eugene had some Biscuit.⏎     Helen took 20 from him.⏎     Now … ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎ 
+   math/arithmetic · wrong answer after '####' · reference 450 · extracted 1350: To find 30 times 15, we need to multiply 15 by 30.⏎ 15 multiplied by 30 is 450.⏎ So, 450 multiplied by 30 is 1350.⏎ #### 1350⏎ The answer is: 1350
+   math/arithmetic · cut off before '####' · reference -56 · extracted 42: To find 42 minus 98, we need to subtract 98 from 42.⏎ 42 minus 98 is equal to 42 minus 98.⏎ So, 42 minus 98 is … btract 98 from 42.⏎ 42 minus 98 is equal to 42 minus 98.⏎ So, 42 minus 98 is equal to 42 minus 98.⏎ To find 42
+   math/gsm8k_easy · wrong answer after '####' · reference 60 · extracted 36: James reads 3 pages of his book in 10 minutes, so he reads 3/10 = 1/2 pages per minute.⏎ He reads 18 pages of  … t|>36.0<|output_end|>36.0 minutes to read all of his book.⏎ James spends 36 minutes reading the book.⏎ #### 36
+   math/gsm8k_easy · cut off before '####' · reference 10 · extracted 25: The first venue charges a flat fee of $200.⏎ The second venue charges $25 per person who attends.⏎ However, th …  + $25 + $25 x (number of guests - 1).⏎ Simplifying, we get $225 + $25 x (number of guests - 1) = $225 + $25 +

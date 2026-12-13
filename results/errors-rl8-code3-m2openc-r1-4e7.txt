@@ -1,0 +1,27 @@
+== error analysis of rl:rl8-code3-m2openc-r1-4e7: score 50.39 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 2 (2.2%), cut off at 512 tokens 9, median length 89 tokens
+   outcomes: a test failed (wrong result) 24 · syntax error 22 · exception: TypeError 19 · exception: NameError 10 · cut off at 512 tokens 9 · exception: IndexError 2 · correct 2 · exception: re.error 1 · exception: AttributeError 1 · exception: RecursionError 1
+code/python_math (200 problems): correct 156 (78.0%), cut off at 512 tokens 0, median length 128 tokens
+   outcomes: correct 156 · a test failed (wrong result) 41 · syntax error 3
+math/arithmetic (200 problems): correct 123 (61.5%), cut off at 512 tokens 8, median length 80 tokens
+   outcomes: correct 123 · wrong answer after '####' 72 · cut off before '####' 5
+   calculator: used in 182 of 200 problems (310 calls); correct when used 122/182, when not used 1/18; in 37 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 88 (59.9%), cut off at 512 tokens 3, median length 101 tokens
+   outcomes: correct 88 · wrong answer after '####' 57 · cut off before '####' 2
+   calculator: used in 138 of 147 problems (326 calls); correct when used 84/138, when not used 4/9; in 1 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ import re⏎ def remove_splchar(string):⏎     result = re.sub('\.[0]*', '', string)⏎     return result⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def first_Digit(n) :  ⏎            = 0⏎            for i in range(int(n) != str(i) != str(i) != str … r(i) + str(i) + str(i) + str(i) + str(i) + str(i) + str(i) + str(i) + str(i) + str(i) + str(i) + str(i) + str(
+   code/mbpp_easy · exception: TypeError: ```python⏎ def replace_list(nums, x, y):⏎     result = [ replace_list(x, y) for replace_list in sorted(x, y)]⏎     return result⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def tuple_to_int(test_tup):⏎   res = int(ele) ⏎   for ele in test_tup:⏎     if ele != 0:⏎       res = res + 1⏎   return res ⏎ def tuple_to_int(test_tup):⏎   res = int(ele) ⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def pos_count(nums):⏎     count = 0  ⏎     for i in range(len(nums)):⏎         if (nums[i] != nums[i+1]):⏎             count += 1⏎     return count⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def check_type(test_tup):⏎   res = any(map(lambda ele: ele is= None, test_tup))⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: re.error: ```python⏎ import re ⏎ def remove_lowercase(test_str):⏎   res = re.sub('(\.[^)+([^W)]+', '', test_str)⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ from collections import defaultdict⏎ def freq_element(test_list):⏎   res = defaultdict(int)⏎   for  … res_dict = dict()⏎   for key, val in res:⏎     res_dict[key] = len(list(val))⏎   return (str(dict_dict)) ⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ import re⏎ def find_char(S):⏎     result = find_char(S)⏎     return result ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Bonnie had some raspberry.⏎     Vanessa took 18 from him.⏎     … re taking from Vanessa⏎     result = Bonnie_r # Bonnie's initial number of raspberry⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Joshua get hold of 4 bags of Press . how many Press in each ba …  4⏎     ⏎    press_per_bag = total_press / num_bags⏎     ⏎     result =press_per_bag⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 143 · extracted 226: ⏎ ⏎ First, we need to find the value of 83. ⏎ ⏎ We know that 83 plus 60 is <|python_start|>83+60<|python_end|> … _start|>143+83<|python_end|><|output_start|>226<|output_end|>226.⏎ ⏎ Therefore, 83 plus 60 is 226.⏎ ⏎ #### 226
+   math/arithmetic · cut off before '####' · reference 153 · extracted 64: ⏎ ⏎ We know that 89 plus 64 is equal to 89 plus 64.⏎ ⏎ To find 89 plus 64, we can add 89 and 64.⏎ ⏎ 89 plus 64 …  plus 64 equals 89 plus 64 plus 89 plus 64 equals 89 plus 64 plus 89 plus 64 equals 89 plus 64 plus 89 plus 64
+   math/gsm8k_easy · wrong answer after '####' · reference 60 · extracted 70: James reads 3 pages in 10 minutes, so he reads 3/10 = <|python_start|>3/10<|python_end|><|output_start|>0.3<|o … ends 60 + 10 = <|python_start|>60+10<|python_end|><|output_start|>70<|output_end|>70 minutes reading.⏎ #### 70
+   math/gsm8k_easy · cut off before '####' · reference 120 · extracted 8000: If each restaurant is to receive 2 pounds of carrots, then the total amount of carrots needed is 200 pounds x  …                                                                                                               

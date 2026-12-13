@@ -1,0 +1,26 @@
+== error analysis of sft:code6-pyf1-r2: score 45.49 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 5 (5.5%), cut off at 512 tokens 5, median length 84 tokens
+   outcomes: a test failed (wrong result) 44 · exception: TypeError 23 · exception: NameError 7 · correct 5 · cut off at 512 tokens 4 · exception: IndexError 3 · timeout 2 · exception: RecursionError 1 · syntax error 1 · exception: ZeroDivisionError 1
+code/python_math (200 problems): correct 158 (79.0%), cut off at 512 tokens 0, median length 129 tokens
+   outcomes: correct 158 · a test failed (wrong result) 41 · syntax error 1
+math/arithmetic (200 problems): correct 82 (41.0%), cut off at 512 tokens 27, median length 109 tokens
+   outcomes: wrong answer after '####' 93 · correct 82 · cut off before '####' 25
+   calculator: used in 163 of 200 problems (582 calls); correct when used 80/163, when not used 2/37; in 44 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 83 (56.5%), cut off at 512 tokens 0, median length 107 tokens
+   outcomes: correct 83 · wrong answer after '####' 64
+   calculator: used in 127 of 147 problems (306 calls); correct when used 76/127, when not used 7/20; in 9 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def intersection_nested_lists(list1,list2):⏎     result = []⏎     for item in list1:⏎         if item in list2:⏎             result.append(item)⏎     return result⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def replace_list(l1,l2):⏎     result = [l1[0] for l1 in l2]⏎     return result⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def dif_Square(n): ⏎     square = n ⏎     res = 0 ⏎     while (res * res <= n): ⏎         res += n ⏎         n = res ⏎     return (res * res) ⏎ def dif_Square(n): ⏎     return dif_Square(n) ⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def split_lowerstring(str1):⏎         lower_str1 = str1.lower()⏎         lower_str2 = lower_str1.re … e(".", "").replace(".", "").replace(".", "").replace(".", "").replace(".", "").replace(".", "").replace(".", "
+   code/mbpp_easy · syntax error: ```python⏎ import re⏎ def find_char(S):⏎     result = []⏎     for m in re.finditer('\w+', S) : ⏎         result.append(' '.join([str(m) for m in re.finditer('\w+', S))]) ⏎     return result⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def sum_even_and_even_index(lst):⏎     for i in range(0, len(lst)):⏎         if lst[i]%2==0:⏎       … ven_and_even_index(lst[i]))⏎             if even_sum:⏎                 return even_sum⏎     return lst[0]⏎ ```
+   code/mbpp_easy · exception: ZeroDivisionError: ```python⏎ def sum_series(n) : ⏎ 	s = 0⏎ 	i = 0⏎ 	while i < n : ⏎ 		if (n % i == 0) : ⏎ 			s += i ⏎ 			i += 1⏎ 		else : ⏎ 			s += (n % i) ⏎ 			i += 1⏎ 		s += (n % i) ⏎ 		i += 2⏎ 	return s ⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def big_sum(nums):⏎         import sys ⏎         ⏎         max_size = sys.maxsize ⏎         ⏎       …   if (max_size - sys.maxsize == nums[i] + nums[i + 1]): ⏎                 return i + 1⏎         return -1⏎ ```
+   code/mbpp_easy · timeout: ```python⏎ def power(x,y):⏎     """Returns the value of 'a' to the power 'b'.⏎     """⏎     a = 1⏎     b = 0⏎     while (a * b <= x ** 2):⏎         a += 1⏎         b = 0⏎     return a⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Curtis had 211 cherry.⏎     George get hold of some cherry.⏎   …  211⏎     cherry_George = 65⏎     ⏎     result = cherry_George - cherry_Curtis⏎     ⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     '''⏎     Susie had 108 Book.⏎     Agnes gripped some Book.⏎     Now Sus … ook_after = 65⏎    Agnes_book = susie_book_after - susie_book⏎     result = Agnes_book⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 6693 · extracted 4618: To find the value of 69 times 97, we need to multiply 69 by 97 and then divide by 100.⏎ 69 times 97 is 69 * 97 … is 69 * 66.93 = <|python_start|>69*66.93<|python_end|><|output_start|>4618.17<|output_end|>4618.17.⏎ #### 4618
+   math/arithmetic · cut off before '####' · reference 1980 · extracted 66: To find 30 times 66, we need to multiply 66 by 30.⏎ 30 times 66 is 30 times 66 multiplied by 30.⏎ 30 times 66  …  66 multiplied by 30.⏎ 30 times 66 is 30 times 66 multiplied by 30.⏎ 30 times 66 is 30 times 66 multiplied by 
+   math/gsm8k_easy · wrong answer after '####' · reference 12 · extracted 11: David wants to buy 16 bolts at $0.03 each, so the total cost of the bolts is 16 * $0.03 = $<|python_start|>16* … rt|>12.48-0.51<|python_end|><|output_start|>11.97<|output_end|>11.97 left after paying for the bolts.⏎ #### 11

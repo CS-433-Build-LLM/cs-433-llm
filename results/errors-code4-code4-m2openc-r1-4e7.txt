@@ -1,0 +1,27 @@
+== error analysis of rl:code4-code4-m2openc-r1-4e7: score 48.08 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 2 (2.2%), cut off at 512 tokens 9, median length 89 tokens
+   outcomes: exception: TypeError 24 · syntax error 22 · a test failed (wrong result) 19 · cut off at 512 tokens 9 · exception: NameError 7 · exception: AttributeError 4 · exception: IndexError 2 · correct 2 · exception: re.error 1 · exception: ZeroDivisionError 1
+code/python_math (200 problems): correct 162 (81.0%), cut off at 512 tokens 0, median length 128 tokens
+   outcomes: correct 162 · a test failed (wrong result) 35 · syntax error 3
+math/arithmetic (200 problems): correct 89 (44.5%), cut off at 512 tokens 9, median length 91 tokens
+   outcomes: wrong answer after '####' 102 · correct 89 · cut off before '####' 8 · cut off, no number 1
+   calculator: used in 172 of 200 problems (327 calls); correct when used 88/172, when not used 1/28; in 45 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 95 (64.6%), cut off at 512 tokens 0, median length 102 tokens
+   outcomes: correct 95 · wrong answer after '####' 52
+   calculator: used in 139 of 147 problems (303 calls); correct when used 91/139, when not used 4/8; in 8 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · exception: TypeError: ```python⏎ import re⏎ def remove_splchar(string):⏎     for i in range(len(string)):⏎         if(string[i] != " "):⏎             temp = i⏎             re.search(temp, string)⏎     return re⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def replace_list(act1,act2):⏎     replace_list = [⏎         for i in range(act1):⏎             if i[0] inact1:⏎                 replace_list[i] = replace_list[i] - 1⏎         return replace_list⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def dif_Square(n) : ⏎     square = []; ⏎     for i in range(1,n + 1) : ⏎         if ((square[i] - arr[i]) ** 2 + 1) <= n : ⏎             square.append(i)          ⏎     return square  ⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def filter_evennumbers(nums):⏎     result = list(filter(lambda nums:nums>0, nums))⏎     return result⏎ ```
+   code/mbpp_easy · exception: re.error: ```python⏎ import re⏎ def remove_lowercase(text):⏎         patterns = '[A-Z][^A-Z]+[a-z][^A-Z]+[\]?'⏎          … (patterns,  text):⏎                 return text⏎         else:⏎                 return ("Invalid Input") ⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def move_first(num):⏎     res = [num[:-1], num[1].split()]⏎     return (res) ⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ import re⏎ def remove_uppercase(test_str):⏎   temp = re.sub('[\].+', '', ')', '\ \⏎                 … ', '\ \⏎                ', '\ \⏎                ', '\ \⏎                ', '\ \⏎                ', '\ \⏎      
+   code/mbpp_easy · exception: NameError: ```python⏎ import heapq as hq⏎ def heap_queue_smallest(nums,n):⏎     heapq.nlargest(n, nums) // heapq.nsmallest(n, nums)⏎     return heapq.nlargest(n, nums)⏎ ```
+   code/mbpp_easy · exception: ZeroDivisionError: ```python⏎ def is_Sum_Of_Powers_Of_Two(n): ⏎     sum = 00⏎     for i in range(0,n+1): ⏎         if ((n // i) * (n - i) == 0): ⏎             sum += (n // i) * ((n - i) * (n - i)); ⏎     return sum ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Elizabeth has 102 Marbles.⏎     Johnny gave him 36 more.⏎      … elizabeth + marbles_johnny⏎     ⏎     result = marbles_elizabeth - marbles_elizabeth⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Rhonda had 147 Doll.⏎     Geneva take hold of some Doll.⏎      … r((12-147)/12)*100)⏎         return result ⏎     ⏎     result = calculate_take_ofs()⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 3330 · extracted 90: If we want to find 90 times 37, we need to multiply 90 by 37.⏎ 90 x 37 = <|python_start|>90*37<|python_end|><| … <|python_end|><|output_start|>123210<|output_end|>123210⏎ Therefore, 90 times 37 is equal to 90 x 37.⏎ #### 90
+   math/arithmetic · cut off before '####' · reference 1479 · extracted 1: ⏎ ⏎ We know that 87 times 17 is equal to 87 times 1. ⏎ ⏎ So, 87 times 1 is equal to 87 times 17. ⏎ ⏎ Therefore …  times 1 is equal to 87 times 1. ⏎ ⏎ 87 times 1 is equal to 87 times 1. ⏎ ⏎ 87 times 1 is equal to 87 times 1.
+   math/arithmetic · cut off, no number · reference 80 · extracted None: ⏎ ⏎ operator of the numerator of the denominator of the denominator, of the division, of the numerator and den … enominator, of the denominator, of the denominator, of the denominator, of the denominator, of the denominator
+   math/gsm8k_easy · wrong answer after '####' · reference 60 · extracted 70: James reads 3 pages of his book in 10 minutes, so he reads 3/10 = <|python_start|>3/10<|python_end|><|output_s … l of 60 + 10 = <|python_start|>60+10<|python_end|><|output_start|>70<|output_end|>70 minutes reading.⏎ #### 70

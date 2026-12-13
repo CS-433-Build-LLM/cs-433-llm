@@ -1,0 +1,27 @@
+== error analysis of sft:cand15-gp4-r2: score 50.54 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 13 (14.3%), cut off at 512 tokens 6, median length 83 tokens
+   outcomes: a test failed (wrong result) 36 · exception: TypeError 14 · correct 13 · cut off at 512 tokens 6 · exception: NameError 6 · syntax error 5 · exception: IndexError 4 · exception: AttributeError 4 · exception: RecursionError 1 · exception: MemoryError 1 · exception: UnboundLocalError 1
+code/python_math (200 problems): correct 155 (77.5%), cut off at 512 tokens 0, median length 131 tokens
+   outcomes: correct 155 · a test failed (wrong result) 42 · syntax error 3
+math/arithmetic (200 problems): correct 116 (58.0%), cut off at 512 tokens 46, median length 82 tokens
+   outcomes: correct 116 · wrong answer after '####' 44 · cut off before '####' 40
+   calculator: used in 171 of 200 problems (1174 calls); correct when used 114/171, when not used 2/29; in 49 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 77 (52.4%), cut off at 512 tokens 0, median length 104 tokens
+   outcomes: correct 77 · wrong answer after '####' 70
+   calculator: used in 123 of 147 problems (296 calls); correct when used 68/123, when not used 9/24; in 6 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · exception: TypeError: ```python⏎ def intersection_nested_lists(list1,list2):⏎     result = []⏎     for n in {e for e in (list1, list …            result.extend(list2[n])⏎         else:⏎             result.append(list2[n])⏎     return result⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ import math ⏎ def first_Digit(n): ⏎         return math.floor(math.log10(n) + 1)  ⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def replace_list(l1,l2):  ⏎     result = [l1[i] for i in l2] ⏎     return result ⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ import re⏎ def remove_lowercase(text):⏎     return (re.sub(r'[a-z]+', '', text)).lower()⏎ def remove_lowercase(text):⏎     return remove_lowercase(text)⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def remove_uppercase(text):⏎    Here's how you can do it:⏎ Here's how you can do it in Python:⏎ def …  a single line of Python code:⏎ ```python⏎ def remove_uppercase(text):⏎     return remove_uppercase(text)⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def cube_Sum(n) : ⏎     j = 0⏎     sm = 0⏎     for i in range(1,n + 1) : ⏎         j = 2*i ⏎        …                                                                                                               
+   code/mbpp_easy · exception: NameError: ```python⏎ def find_tuples(test_list, K):⏎   res = []⏎   for sub in test_list:⏎     if (ele % K) == 0 and (ele % K) != 0:⏎       res.append((ele, K))⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def check_value(h, w):⏎     result = False⏎     for k, v in w.items():⏎         if v >=h[k] and v >= w[k]:⏎             return True⏎     return False⏎ ```
+   code/mbpp_easy · exception: MemoryError: ```python⏎ def power(base, exponent):⏎     if exponent == 0:⏎         return 1⏎     if exponent % 2 == 0:⏎         return power(base * base, exponent // 2)⏎     else:⏎         return base * power(base, exponent - 1)⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def add_lists(test_list, test_tuple):⏎   test_list += [test_tuple]⏎   test_tuple = ()⏎   for t in test_list:⏎     t_tuple += [t]⏎   return (test_tuple) ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Curtis had 211 cherry.⏎     George get hold of some cherry.⏎   … ⏎     georges_total = curtis_total - curtis_cherry⏎     ⏎     result = georges_total⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Dora had 186 papaya.⏎     Hugo lay hold of some papaya.⏎     N … 77⏎     ⏎     papaya_sum = papaya_dora - papaya_ hugo⏎     ⏎     result = papaya_sum⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 143 · extracted 78: We know that 83 plus 60 is equivalent to 133.⏎ To find the value of 133, we can set up the equation 133 = 83 + … ation: 133 - 83 = x.⏎ This simplifies to 78 = x.⏎ Therefore, the value of x is 78.⏎ #### 78⏎ The answer is: 78
+   math/arithmetic · cut off before '####' · reference 4324 · extracted 100: To find 46 times 94, we need to multiply 46 by 94 and divide by 100.⏎ 46 * 94 = <|python_start|>46*94<|python_ … 43.24⏎ 4324 / 100 = <|python_start|>4324/100<|python_end|><|output_start|>43.24<|output_end|>43.24⏎ 4324 / 100
+   math/gsm8k_easy · wrong answer after '####' · reference 60 · extracted 1.8: James takes 10 minutes to read 3 pages of his book, so he reads 3/10 = 1/10 of a page per minute.⏎ He reads 18 … 18/1/10 = <|python_start|>18/1/10<|python_end|><|output_start|>1.8<|output_end|>1.8 minutes reading.⏎ #### 1.8

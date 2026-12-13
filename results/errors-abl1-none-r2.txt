@@ -1,0 +1,29 @@
+== error analysis of sft:abl1-none-r2: score 30.34 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 2 (2.2%), cut off at 512 tokens 11, median length 83 tokens
+   outcomes: a test failed (wrong result) 30 · exception: TypeError 20 · syntax error 17 · cut off at 512 tokens 11 · exception: NameError 4 · exception: RecursionError 2 · exception: IndexError 2 · correct 2 · exception: re.error 1 · exception: UnboundLocalError 1 · no find_exponentio() defined 1
+code/python_math (200 problems): correct 148 (74.0%), cut off at 512 tokens 1, median length 129 tokens
+   outcomes: correct 148 · a test failed (wrong result) 51 · cut off at 512 tokens 1
+math/arithmetic (200 problems): correct 6 (3.0%), cut off at 512 tokens 24, median length 129 tokens
+   outcomes: wrong answer after '####' 171 · cut off before '####' 22 · correct 6 · cut off, no number 1
+   calculator: used in 13 of 200 problems (38 calls); correct when used 1/13, when not used 5/187; in 10 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 62 (42.2%), cut off at 512 tokens 1, median length 97 tokens
+   outcomes: wrong answer after '####' 84 · correct 62 · cut off before '####' 1
+   calculator: used in 4 of 147 problems (9 calls); correct when used 0/4, when not used 62/143; in 0 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def remove_splchar(word):⏎     for i in range(len(word)):⏎         if word[i] == ' ':⏎             return ' '.join(reversed(word[i]))⏎     return ' '.join(reversed(word[i]))⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def intersection_nested_lists(list1):⏎     result = []⏎     for item in list1:⏎         if item in len(list1):⏎             result.append(item)⏎     return result⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def dif_Square(n) : ⏎     if (n == 0) : ⏎         return False⏎     if (n == 1) : ⏎         return  …    if (n == 18) : ⏎         return False⏎     if (n == 19) : ⏎         return False⏎     if (n == 20) : ⏎     
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def filter_evennumbers(array_nums):⏎     result = list(filter_evennumbers(array_nums))⏎     return result⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def opposite_Signs(x,y): ⏎     if x > y: ⏎         return False⏎     x = x.0⏎     y = y.0⏎     for i in range(x): ⏎         if x[i] == y[i]: ⏎             return False⏎     return True⏎ ```
+   code/mbpp_easy · exception: re.error: ```python⏎ import re⏎ def remove_lowercase(string):⏎     final_string = re.sub('[A-Z][^)', r'\1 \2', string)⏎     return final_string⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def sum_even_and_even_index(arr):⏎     even_pos = len(arr)⏎     for i in range(2, len(arr) + 1):⏎         if (arr[i] % 2 == 0):⏎             even_pos = len(arr)⏎     return even_pos⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def Find_Min(array_list):⏎     i = 0⏎     for i in range(0, len(array_list)):⏎         if (array_list[i] <= array_list[i - 1]) and (array_list[i] > array_list[i - 2]):⏎             return i⏎     return n ⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def diameter_circle(n):⏎         radius = diameter(n/2)⏎         pi = 3.14159⏎         diameter = 2 * radius⏎         return diameter⏎ ```
+   code/mbpp_easy · no find_exponentio() defined: ```python⏎ import math ⏎ def find_exponentiation(test_tup1, test_tup2):⏎   res = math.sqrt((test_tup1)*(test_tup2))⏎   return (res) ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Victoria had 127 strawberry.⏎     Nancy get hold of some straw … oria_strawberries_end - victoria_strawberries⏎     ⏎     result = nancy_strawberries⏎ ⏎     return result⏎ ```
+   code/python_math · cut off at 512 tokens: ```python⏎ def solution() -> int:⏎     """⏎     Fred had some Flower.⏎     Bobby took 78 from him.⏎     Now Fr … _fred_fred_fred_fred_fred_fred_fred_fred_fred_fred_fred_fred_fred_fred_fred_fred_fred_fred_fred_fred_fred_fred
+   math/arithmetic · wrong answer after '####' · reference 3330 · extracted 931: To find 90 times 37, we need to multiply 90 by 37.⏎ To find 90 times 37, we can multiply 90 by 37.⏎ 90 times 3 … 37 is equal to 31 * 37.⏎ 31 * 37 = 931.⏎ Therefore, 90 times 37 is equal to 931.⏎ #### 931⏎ The answer is: 931
+   math/arithmetic · cut off before '####' · reference 148 · extracted 74: First, we need to find the value of 74 plus 74.⏎ To find this, we add 74 to 74 and then divide by 1.⏎ 74 + 74  …  74 divided by 1 is 74.⏎ 74 divided by 1 is 74.⏎ 74 divided by 1 is 74.⏎ 74 divided by 1 is 74.⏎ 74 divided by
+   math/arithmetic · cut off, no number · reference 216 · extracted None: ⏎ ⏎ To find the product of the number of and the product of the number of and the product of the number of and … duct of the number of and the product of the number of and the product of the number of and the product of the
+   math/gsm8k_easy · wrong answer after '####' · reference 12 · extracted 79: David wants to buy 16 bolts at $0.03 each, so the total cost of the bolts is 16 * $0.03 = $4.96.⏎ David has $1 … t whole number.⏎ Therefore, David will have $79.2 left after paying for the bolts.⏎ #### 79⏎ The answer is: 79
+   math/gsm8k_easy · cut off before '####' · reference 8000 · extracted 88000: If Marilyn's first record sold 10 times as many copies as Harald's, then we can set up the equation:⏎ 10 * Har … 88,000 / 20⏎ Simplify:⏎ Harald's number of copies = 88,000 / 20⏎ Simplify:⏎ Harald's number of copies = 88,000

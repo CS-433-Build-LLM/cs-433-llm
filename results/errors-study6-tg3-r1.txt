@@ -1,0 +1,31 @@
+== error analysis of sft:study6-tg3-r1: score 30.86 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 0 (0.0%), cut off at 512 tokens 9, median length 76 tokens
+   outcomes: a test failed (wrong result) 34 · exception: TypeError 23 · syntax error 12 · cut off at 512 tokens 9 · exception: NameError 5 · exception: IndexError 3 · no first_Digit() defined 1 · no opposite_Signs() defined 1 · exception: re.error 1 · exception: AttributeError 1 · no diff_consecutivenums() defined 1
+code/python_math (200 problems): correct 141 (70.5%), cut off at 512 tokens 1, median length 130 tokens
+   outcomes: correct 141 · a test failed (wrong result) 57 · syntax error 1 · cut off at 512 tokens 1
+math/arithmetic (200 problems): correct 12 (6.0%), cut off at 512 tokens 12, median length 112 tokens
+   outcomes: wrong answer after '####' 177 · correct 12 · cut off before '####' 10 · cut off, no number 1
+   calculator: used in 5 of 200 problems (10 calls); correct when used 1/5, when not used 11/195; in 3 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 69 (46.9%), cut off at 512 tokens 2, median length 104 tokens
+   outcomes: wrong answer after '####' 76 · correct 69 · cut off before '####' 2
+   calculator: used in 8 of 147 problems (26 calls); correct when used 1/8, when not used 68/139; in 0 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def remove_splchar(string):⏎   str1 = ' '.join([char for char in string if char in string.split()])⏎   return(str1)⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def intersection_nested_lists(list1,list2):⏎     result = {}⏎     for l in list1: ⏎         result. …    for a, b in result.items(): ⏎         if a != b:⏎             result.append((a, b))⏎     return result⏎ ```
+   code/mbpp_easy · no first_Digit() defined: ```python⏎ def second_Digit(num) : ⏎     str1 = str(num) + ':' + str(num) +'PM' ⏎     str2 = str1.start() + ':' + str(num) +'PM' ⏎     return str1  ⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def coworker agrees that the given number can be represented as the difference of two squares or no … the given information, the difference between the two squares is 0, and the given number can be represented as
+   code/mbpp_easy · exception: IndexError: ```python⏎ def kth_element(arr, n):⏎     if (n == 0):⏎         return 1⏎     if (n == 1):⏎         return 0⏎   … f (arr[mid] == arr[mid]):⏎             mid += 1⏎         else:⏎             mid += 1⏎     return arr[mid]⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def insert_element(test_list,n):⏎   res = [insert_element(n, ')⏎   for ele in test_list:⏎     if ele in test_list:⏎       res[ele] = 1⏎   return (res) ⏎ ```
+   code/mbpp_easy · no opposite_Signs() defined: ```python⏎ def factorial(start,end): ⏎     res = 1 ⏎     for i in range(start,end + 1): ⏎         if (i * i == res): ⏎             res = i ⏎     return res ⏎ ```
+   code/mbpp_easy · exception: re.error: ```python⏎ import re⏎ def remove_lowercase(test_str):⏎   res = re.sub('[\A-Z]', '', test_str)⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def move_first(num_list):⏎     x = [num_list[0] for i in range(num_list.count(num_list[0]))]⏎     x.extend(a)⏎     return (x)⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def filter_oddnumbers(numbers):⏎     filter_oddnumbers = [numbers.items() for number in numbers]⏎     return filter_oddnumbers⏎ ```
+   code/mbpp_easy · no diff_consecutivenums() defined: ```python⏎ def diff_consecutive_nums(nums):⏎     result = [border for k, num in zip(nums[:-1], nums[1:])]⏎     return result⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Curtis had 211 cherry.⏎     George get hold of some cherry.⏎   …    ⏎     george_added = george_total - curtis_total⏎     ⏎     result = george_added⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Bridget has 59 Marbles.⏎     James gave him 117 more.⏎     How … get = numMarblesBridget + numMarblesJames gave⏎     ⏎     result = numMarblesBridget⏎ ⏎     return result⏎ ```
+   code/python_math · cut off at 512 tokens: ```python⏎ def solution() -> int:⏎     """⏎     Ronald had some Press.⏎     Doreatha took 44 from him.⏎     No …                                                                                                               
+   math/arithmetic · cut off before '####' · reference 3330 · extracted 10: To find 90 times 37, we can multiply 90 by 37.⏎ To find 90, we can multiply 90 by 37, which gives us 10,950.⏎  … by 90/10.⏎ To find 90, we can multiply 10,950 by 90/10.⏎ To find 90, we can multiply 10,950 by 90/10.⏎ To find
+   math/arithmetic · wrong answer after '####' · reference 6693 · extracted 99990: To find 97, we need to add 97 to 69.⏎ To add 97 to 69, we need to find the difference between 97 and 69.⏎ The  … o find 6930, we multiply 6930 by 69.⏎ 6930 * 69 = 99990.⏎ So, 6930 is 99990.⏎ #### 99990⏎ The answer is: 99990
+   math/arithmetic · cut off, no number · reference 77 · extracted None: To find the value of one plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus  …  plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus plus
+   math/gsm8k_easy · wrong answer after '####' · reference 12 · extracted 11.96: David wants to buy 16 bolts, and each bolt costs $0.03, so the total cost of the bolts is 16 * $0.03 = $1.20⏎  … nd he wants to spend $1.20 on bolts, so he has $12.48 - $1.20 = $11.96 left.⏎ #### 11.96⏎ The answer is: 11.96
+   math/gsm8k_easy · cut off before '####' · reference 10 · extracted 20: The first venue charges a flat fee of $200, regardless of how many guests attend. So, the cost for the first v … ue of x, we substitute this value into the equation for the number of guests: 20 = 20.⏎ Solving for x, we find

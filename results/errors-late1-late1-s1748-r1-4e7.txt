@@ -1,0 +1,27 @@
+== error analysis of rl:late1-late1-s1748-r1-4e7: score 54.96 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 9 (9.9%), cut off at 512 tokens 12, median length 82 tokens
+   outcomes: a test failed (wrong result) 36 · cut off at 512 tokens 12 · exception: TypeError 11 · syntax error 10 · correct 9 · exception: NameError 5 · exception: IndexError 4 · exception: AttributeError 3 · no volume_cone() defined 1
+code/python_math (200 problems): correct 148 (74.0%), cut off at 512 tokens 1, median length 128 tokens
+   outcomes: correct 148 · a test failed (wrong result) 43 · syntax error 8 · cut off at 512 tokens 1
+math/arithmetic (200 problems): correct 144 (72.0%), cut off at 512 tokens 13, median length 58 tokens
+   outcomes: correct 144 · wrong answer after '####' 45 · cut off before '####' 9 · no '####' marker 2
+   calculator: used in 190 of 200 problems (547 calls); correct when used 143/190, when not used 1/10; in 44 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 94 (63.9%), cut off at 512 tokens 0, median length 105 tokens
+   outcomes: correct 94 · wrong answer after '####' 53
+   calculator: used in 137 of 147 problems (312 calls); correct when used 90/137, when not used 4/10; in 4 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · exception: IndexError: ```python⏎ def intersection_nested_lists(list1,list2):⏎     result = []⏎     for x in list1:⏎         if x in  … st2:⏎             result.append(x)⏎         else:⏎             result.append(list1[x])⏎     return result⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def first_Digit(n): ⏎     first = 0⏎     while (n > 0): ⏎         digit = n % 10 ⏎         first = first * 10 + digit ⏎         n //= 10 ⏎     return first != 1⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def tuple_to_int(t):⏎     int_val = int(t)  ⏎     return int_val⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def kth_element(arr, k):⏎ 	i = 0⏎ 	while (i < len(arr)):⏎ 		if (arr[i] ==                           …                                                                                                               
+   code/mbpp_easy · syntax error: ```python⏎ def find_Max_Num(arr): ⏎     arr.sort()  ⏎     if (len(arr) < 2: ⏎         return ⏎     max = arr[0 …  i in range(1, len(arr)): ⏎         if (arr[i] > arr[i - 1]): ⏎             max = arr[i] ⏎     return max⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def diameter_circle(r):⏎     pi=3.14159⏎     diameter = radius * 2⏎     return diameter⏎ ```
+   code/mbpp_easy · no volume_cone() defined: ```python⏎ import math⏎ ⏎ def math_radius(f, h):⏎     return (f(r) - h) / (2 * math.pi)⏎ ⏎ def math_volume(r, h, rel_tol=0.001):⏎     return math.pi * math.radius(math) * math.height⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def extract_symmetric(test_list):⏎   res = dict()⏎   for sub in test_list:⏎     if sorted(sub.items … er() in ('true', 'false'):⏎       res[(ele for ele in sub if ele is not None)] = sub⏎   return (str(res))⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Elizabeth has 102 Marbles.⏎     Johnny gave him 36 more.⏎      … bles_increase = marbles_jny - marbles_elizabeth⏎     ⏎     result = marbles_increase⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     John had 92 Car.⏎     Velma took 11 from him.⏎     Now How man … l_car = 92⏎     taken_by_ Velma = 11⏎     ⏎     result = total_car - taken_by_ Velma⏎ ⏎     return result⏎ ```
+   code/python_math · cut off at 512 tokens: ```python⏎ def solution() -> int:⏎     """⏎     Manuel had 174 kiwi.⏎     Daria gripped some kiwi.⏎     Now Ma … ririririririririririririririririririririririririririririririririririririririririririririririririririririririri
+   math/arithmetic · wrong answer after '####' · reference 6693 · extracted 69: To find 69 times 97, we need to multiply 97 by 69.⏎ 69 times 97 is 69 times 97.⏎ So, 69 times 97 is 69 * 97.⏎  …  we get 97.⏎ 69 times 97 is 69 * 97.⏎ Therefore, 69 times 97 is 69 * 97.⏎ #### 69 * 97⏎ The answer is: 69 * 97
+   math/arithmetic · no '####' marker · reference 7 · extracted 3: To solve this problem, we need to define a function that takes the input `x` and returns the sum of `1` and `3 … The function uses the built-in function ` +` to add `1` and `3` to the input `x`, and then returns the result.
+   math/arithmetic · cut off before '####' · reference 13 · extracted 30: 43 minus 30 is equal to 43 minus 30.⏎ To find 43, we subtract 30 from 43.⏎ 43 - 30 = <|python_start|>43-30<|py … 13<|output_end|>13⏎ 43 - 30 = <|python_start|>43-30<|python_end|><|output_start|>13<|output_end|>13⏎ 43 - 30 =
+   math/gsm8k_easy · wrong answer after '####' · reference 38 · extracted 50: If Brett is 14 years old now, in four years he will be 14 + 4 = <|python_start|>14+4<|python_end|><|output_sta … is right now 54 - 4 = <|python_start|>54-4<|python_end|><|output_start|>50<|output_end|>50 years old.⏎ #### 50

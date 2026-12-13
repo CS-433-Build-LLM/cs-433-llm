@@ -1,0 +1,29 @@
+== error analysis of sft:mild4-w1311-r6: score 39.21 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 7 (7.7%), cut off at 512 tokens 3, median length 81 tokens
+   outcomes: a test failed (wrong result) 51 · exception: TypeError 17 · correct 7 · syntax error 5 · cut off at 512 tokens 3 · exception: IndexError 2 · exception: ValueError 1 · no Sort() defined 1 · exception: ImportError 1 · exception: AttributeError 1 · exception: NameError 1 · exception: RecursionError 1
+code/python_math (200 problems): correct 151 (75.5%), cut off at 512 tokens 0, median length 130 tokens
+   outcomes: correct 151 · a test failed (wrong result) 47 · syntax error 2
+math/arithmetic (200 problems): correct 48 (24.0%), cut off at 512 tokens 124, median length 512 tokens
+   outcomes: cut off before '####' 98 · wrong answer after '####' 54 · correct 48
+   calculator: used in 186 of 200 problems (2693 calls); correct when used 45/186, when not used 3/14; in 136 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 73 (49.7%), cut off at 512 tokens 5, median length 109 tokens
+   outcomes: correct 73 · wrong answer after '####' 69 · cut off before '####' 5
+   calculator: used in 127 of 147 problems (336 calls); correct when used 62/127, when not used 11/20; in 9 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · syntax error: ```python⏎ import re⏎ def remove_splchar(text):⏎  for char in text:⏎  if re.search('[^a-zA-Z0-9]', char):⏎     return ''.join(re.sub(r'[^a-zA-Z0-9]', '', char))⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def intersection_nested_lists(list1,list2):⏎     result = []⏎     for x in list1:⏎         if x in list2:⏎             result.append(x)⏎         else:⏎             result.append([x])⏎     return result⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def kth_element(arr, n):⏎     nth_element = arr[n-1]⏎     if (n == 0 or n == 1):⏎         return arr[0]⏎     else:⏎         return kth_element + arr[n-1]⏎ ```
+   code/mbpp_easy · exception: ValueError: ```python⏎ def move_first(num_list):⏎     a = [0] * num_list[0]⏎     b = [0] * num_list[1]⏎     if (a == num_l … ):⏎         a[1] = a[0]⏎     else:⏎         raise ValueError("Invalid value for a key")⏎     return a + b⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def cube_Sum(n) : ⏎     j = 0⏎     sm = 0⏎     for i in range(1,n + 1) : ⏎         j = (i - 1) ⏎    …                                                                                                               
+   code/mbpp_easy · exception: IndexError: ```python⏎ def overlapping(arr1,arr2): ⏎     prev = None⏎     for i in range(len(arr1)): ⏎         if arr1[i]  … arr1[i] ⏎             break⏎     if prev is None: ⏎         return False⏎     else: ⏎         return True⏎ ```
+   code/mbpp_easy · no Sort() defined: ```python⏎ def second(x):⏎     return x[1]⏎ def sort(lst):⏎     return sorted(lst, key=second)⏎ ```
+   code/mbpp_easy · exception: ImportError: ```python⏎ from itertools import array⏎ def array_3d(*, x, y):⏎     return [[*x, *y] for x, y in array(x, y)]⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def reverse_string_list(list1):⏎     temp = []⏎     for x in list1:⏎         x.reverse()⏎         temp.append(x)⏎     return temp ⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ from heapq import merge⏎ def heap_assending(nums):⏎     heap = []⏎     while len(heap) < ns:⏎       …      if index < len(nums):⏎             heap.append(nums[index])⏎             index += 1⏎     return heap⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def sum_negativenum(nums):⏎     n = len(nums)⏎     if n < 0:⏎         return -n⏎     elif n == 0:⏎  …     return 0⏎     elif n == 1:⏎         return 1⏎     else:⏎         return n + sum_negativenum(nums[:n])⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Curtis had 211 cherry.⏎     George get hold of some cherry.⏎   …  211⏎     cherry_george = 65⏎     ⏎     result = cherry_george - cherry_curtis⏎     ⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Joshua get hold of 4 bags of Press . how many Press in each ba … bags = 4⏎     ⏎    press_per_bag = total_press/bags⏎     ⏎     result =press_per_bag⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 3330 · extracted 624095: To find 90 times 37, we need to multiply 37 by 90.⏎ 90 times 37 is 90 * 37 = <|python_start|>90*37<|python_end … * 37 is <|python_start|>168674490*37<|python_end|><|output_start|>6240956130<|output_end|>624095.⏎ #### 624095
+   math/arithmetic · cut off before '####' · reference 6693 · extracted 69: To find 69 times 97, we need to multiply 69 by 97.⏎ 69 * 97 = <|python_start|>69*97<|python_end|><|output_star … s <|python_start|>69*97<|python_end|><|output_start|>6693<|output_end|>6693⏎ 69 times 97 is <|python_start|>69
+   math/gsm8k_easy · wrong answer after '####' · reference 28 · extracted 1: Let's assign variables to represent the number of books each person has:⏎ Let A be the number of books Sofie h … et 6B = 6.⏎ ⏎ Dividing both sides by 6, we get B = 1.⏎ ⏎ Therefore, Fawn has 1 book.⏎ #### 1⏎ The answer is: 1
+   math/gsm8k_easy · cut off before '####' · reference 10 · extracted 200: The first venue charges a flat fee of $200, so the cost per guest is $200/guest = $<|python_start|>200/guest<| … n_end|>200/guest<|python_end|> 200/guest = <|python_start|>200/guest<|python_end|>200/guest<|python_end|> 200/

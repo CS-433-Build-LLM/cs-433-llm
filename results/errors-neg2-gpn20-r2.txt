@@ -1,0 +1,30 @@
+== error analysis of sft:neg2-gpn20-r2: score 39.89 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 6 (6.6%), cut off at 512 tokens 12, median length 89 tokens
+   outcomes: a test failed (wrong result) 40 · exception: TypeError 13 · cut off at 512 tokens 12 · syntax error 12 · correct 6 · timeout 2 · exception: IndexError 2 · exception: UnboundLocalError 1 · exception: AttributeError 1 · exception: KeyError 1 · no Sort() defined 1
+code/python_math (200 problems): correct 152 (76.0%), cut off at 512 tokens 3, median length 132 tokens
+   outcomes: correct 152 · a test failed (wrong result) 42 · syntax error 3 · cut off at 512 tokens 3
+math/arithmetic (200 problems): correct 56 (28.0%), cut off at 512 tokens 43, median length 101 tokens
+   outcomes: wrong answer after '####' 99 · correct 56 · cut off before '####' 38 · no '####' marker 7
+   calculator: used in 110 of 200 problems (493 calls); correct when used 53/110, when not used 3/90; in 37 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 72 (49.0%), cut off at 512 tokens 6, median length 104 tokens
+   outcomes: correct 72 · wrong answer after '####' 69 · cut off before '####' 6
+   calculator: used in 126 of 147 problems (324 calls); correct when used 64/126, when not used 8/21; in 5 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ import re⏎ def remove_splchar(text):⏎                                                               …                                                                                                               
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def intersection_nested_lists(list1,list2):⏎     result = []⏎     for item in list1:⏎         if item in list2:⏎             result.append(item)⏎     return result⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def replace_list(l1,l2):⏎     result = []⏎     for i in range(len(l1)):⏎         result.append(l1[i][0])⏎         result.append(l2[i])⏎     return result⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def tuple_to_int(t):⏎     int1 = t[0]⏎     int2 = t[1]⏎     for i in range(2,int1):⏎         int = int1 + i⏎         int2 = int2 + i⏎     return int⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def filter_evennumbers(filter_numbers):⏎     result = list(filter(lambda x: (x%2 == 0) or (x%2 == 1 … or (x%2 == 5) or (x%2 == 6) or (x%2 == 7) or (x%2 == 8) or (x%2 == 9) or (x%2 == 10)])⏎     return result⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def check_tuplex(tuplex,value):⏎     for i in range(0,tuplex.split(" ")):⏎         if value == tuplex[i]:⏎             return True⏎     return False⏎ ```
+   code/mbpp_easy · timeout: ```python⏎ def sum_even_and_even_index(array_nums):⏎     left_idx = 0⏎     right_idx = len(array_nums) - 2⏎    …    if left_idx < len(array_nums):⏎         return sum_even_nums⏎     else:⏎         return -sum_even_nums⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def multiple_to_single(numbers):⏎     single_list = []⏎     for number in numbers:⏎         single_list.append(single_list.pop(0))⏎     return single_list⏎ ```
+   code/mbpp_easy · exception: KeyError: ```python⏎ def check_value(dict,val):⏎     for i in range(len(dict)):⏎         if dict[i] != val:⏎             return False⏎         elif val != dict[i]:⏎             return False⏎     return True⏎ ```
+   code/mbpp_easy · no Sort() defined: ```python⏎ def TheSorted(arr): ⏎     return sorted(arr, key=lambda x: (x[1], x[0])) ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Curtis had 211 cherry.⏎     George get hold of some cherry.⏎   …      George_cherry = George_cherry - Curtis_cherry⏎     ⏎     result = George_cherry⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Gloria had some raspberry.⏎     Margaret gave him 7 more.⏎     … t = raspberry_initially - raspberry_given⏎     ⏎     result = raspberry_in the first⏎ ⏎     return result⏎ ```
+   code/python_math · cut off at 512 tokens: ```python⏎ def solution() -> int:⏎     """⏎     Desiree had some Mango.⏎     Carl took 12 from him.⏎     Now D …     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎   
+   math/arithmetic · wrong answer after '####' · reference 3330 · extracted 45: To find 90 times 37, we need to multiply 90 by 37.⏎ 90 times 37 is equal to 90 times 37 multiplied by 1.⏎ 90 t … e multiply 90 by 1/2.⏎ 1/2 * 90 equals 45.⏎ Therefore, 90 times 37 is equal to 45.⏎ #### 45⏎ The answer is: 45
+   math/arithmetic · cut off before '####' · reference 6693 · extracted 5: To find 69 times 97, we need to multiply 69 by 97.⏎ To multiply 69 by 97, we can add 69 multiplied by 97.⏎ 69  …  can multiply 255 by 69.⏎ 5 multiplied by 69 is equal to 5 multiplied by 69.⏎ 5 multiplied by 69 is equal to 5
+   math/arithmetic · no '####' marker · reference 79 · extracted 12.52527424172601: You can write a function to solve this problem by using the `simplify` function from the `math` module. Here's … If you want to use it directly, you can use the `eval` function to evaluate the string as a Python expression.
+   math/gsm8k_easy · wrong answer after '####' · reference 12 · extracted 120: David wants to buy 16 bolts at $0.03 each, so the total cost of the bolts is 16 * $0.03 = $<|python_start|>16* … 2.48 - $0.48 = $<|python_start|>12.48-0.48<|python_end|><|output_start|>12.0<|output_end|>12.0 left.⏎ #### 120
+   math/gsm8k_easy · cut off before '####' · reference 10 · extracted 60.0: If 60% of the riders are women, then 100 * 0.60 = <|python_start|>100*0.60<|python_end|><|output_start|>60.0<| … .60 = <|python_start|>100*0.60<|python_end|><|output_start|>60.0<|output_end|>60.0 riders can ride the wave.⏎ 

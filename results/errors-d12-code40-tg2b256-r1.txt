@@ -1,0 +1,26 @@
+== error analysis of sft:d12-code40-tg2b256-r1: score 31.52 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 2 (2.2%), cut off at 512 tokens 12, median length 91 tokens
+   outcomes: a test failed (wrong result) 28 · exception: TypeError 23 · syntax error 16 · cut off at 512 tokens 12 · exception: NameError 5 · exception: AttributeError 2 · correct 2 · exception: UnboundLocalError 1 · exception: ZeroDivisionError 1 · no find_exponentio() defined 1
+code/python_math (200 problems): correct 139 (69.5%), cut off at 512 tokens 0, median length 129 tokens
+   outcomes: correct 139 · a test failed (wrong result) 61
+math/arithmetic (200 problems): correct 19 (9.5%), cut off at 512 tokens 10, median length 123 tokens
+   outcomes: wrong answer after '####' 171 · correct 19 · cut off before '####' 6 · cut off, no number 4
+   calculator: used in 7 of 200 problems (15 calls); correct when used 2/7, when not used 17/193; in 3 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 66 (44.9%), cut off at 512 tokens 0, median length 103 tokens
+   outcomes: wrong answer after '####' 81 · correct 66
+   calculator: used in 2 of 147 problems (6 calls); correct when used 0/2, when not used 66/145; in 0 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · exception: TypeError: ```python⏎ def remove_splchar(string):⏎     result = string.split(' ')⏎     for i in range(len(string)):⏎         if string[i] == ' ':⏎             result = result + string[i]⏎     return result⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def first_Digit(n) : ⏎     fact = 1⏎     for i in range(2,n + 1) : ⏎         fact = fact * i ⏎         while (fact % 10 == 0) : ⏎             fact = fact // 10 ⏎     return math.floor(fact) ⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def replace_list(nums1,nums2):⏎     result = list(filter(lambda x: (x == 0 or x == 1 or x == 2 or x … = 30, x == 32, x == 24, x == 26, x == 30, x == 32, x == 24, x == 26, x == 30, x == 32, x == 24, x == 26, x == 
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def dif_Square(n) : ⏎     if (n^1 == n+1) :⏎         return True; ⏎     for i in range(1, n+1) : ⏎         if (i % 2 == 0) : ⏎             return False; ⏎     return True; ⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def pos_count(nums):⏎     positive_nums = list(filter(lambda x: (x > 0 and x <= nums)), nums))⏎     return positive_nums⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def opposite_Signs(A,N):⏎     s = [A[i] for i in range(N + 1)]⏎     if (s[i] != A[i]) or (s[i] == N …    for i in range(0,N):⏎         if (i == s[i]) and (i == N): ⏎             return False⏎     return True⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def all_unique(nums):⏎     res = False⏎     for i in nums:⏎         if (i.count(i)>=1):⏎             res = True⏎             break⏎     return res⏎ ```
+   code/mbpp_easy · exception: ZeroDivisionError: ```python⏎ def last_Digit(n): ⏎     count = 0⏎     for i in range(0, n) : ⏎         if (n % i == 0): ⏎             count += 1⏎     return count ⏎ ```
+   code/mbpp_easy · no find_exponentio() defined: ```python⏎ import math ⏎ def find_exponent(test_tup1, test_tup2):⏎   res = (math.log10(test_tup1, test_tup2))⏎   return (res) ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Curtis had 211 cherry.⏎     George get hold of some cherry.⏎   … rtis = 211⏎     cherry_George = 65⏎     ⏎     result = cherry_George - cherry_Curtis⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 3330 · extracted 1372: We know that 90 times 37 is equal to 1,577.⏎ To find 90 times 37, we can divide 1,577 by 90 and then multiply  …  by 90.⏎ 1,577 * 90 = 1,315,912⏎ Therefore, 90 times 37 is equal to 1,315,912.⏎ #### 1372⏎ The answer is: 1372
+   math/arithmetic · cut off before '####' · reference 8439 · extracted 87: To find 87 times 97, we need to multiply 87 by 97 and divide by 97.⏎ 87 times 97 is 87 times 97.⏎ To convert 8 … ciprocal.⏎ 87 divided by 97 is 87/97.⏎ To divide by a fraction, we multiply by its reciprocal.⏎ 87 divided by 
+   math/arithmetic · cut off, no number · reference 184 · extracted None: Let's represent the number of people that the number of people is "x".⏎ According to the given information, th … on).⏎ We are given that the number of people is "x" (since the number of people is already in the equation).⏎ 
+   math/gsm8k_easy · wrong answer after '####' · reference 12 · extracted 1138: David wants to buy 16 bolts at $0.03 each, so the total cost of the bolts is 16 * $0.03 = $1.2⏎ David has $12.48 and wants to buy the bolts, so he has $12.48 - $1.2 = $11.38 left⏎ #### 1138⏎ The answer is: 1138

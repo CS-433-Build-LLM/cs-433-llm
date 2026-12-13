@@ -1,0 +1,33 @@
+== error analysis of sft:study9-rtgmf-r1: score 29.90 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 2 (2.2%), cut off at 512 tokens 5, median length 72 tokens
+   outcomes: a test failed (wrong result) 27 · exception: TypeError 22 · syntax error 16 · exception: NameError 9 · cut off at 512 tokens 5 · exception: AttributeError 2 · correct 2 · exception: OverflowError 1 · exception: ZeroDivisionError 1 · exception: UnboundLocalError 1 · no Sort() defined 1 · exception: ImportError 1 · exception: RecursionError 1 · exception: IndexError 1 · exception: ValueError 1
+code/python_math (200 problems): correct 138 (69.0%), cut off at 512 tokens 0, median length 129 tokens
+   outcomes: correct 138 · a test failed (wrong result) 60 · syntax error 1 · exception: NameError 1
+math/arithmetic (200 problems): correct 22 (11.0%), cut off at 512 tokens 18, median length 114 tokens
+   outcomes: wrong answer after '####' 160 · correct 22 · cut off before '####' 17 · cut off, no number 1
+   calculator: used in 121 of 200 problems (408 calls); correct when used 16/121, when not used 6/79; in 63 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 55 (37.4%), cut off at 512 tokens 0, median length 97 tokens
+   outcomes: wrong answer after '####' 92 · correct 55
+   calculator: used in 42 of 147 problems (116 calls); correct when used 12/42, when not used 43/105; in 3 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def remove_splchar(string):⏎     for char in string:⏎         if char == ' ':⏎             return char⏎     return_value()⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def intersection_nested_lists(list1,list2): ⏎ 	intersection_n = 0⏎ 	for line in list1: ⏎ 		if isins … section_n += 1⏎ 		else: ⏎ 			intersection_n = intersection_nested_lists(intersection_n) ⏎ 	return memo_n ⏎ ```
+   code/mbpp_easy · exception: OverflowError: ```python⏎ import math ⏎ def first_Digit(n) : ⏎     fact = 1⏎     for i in range(2,n + 1) : ⏎         fact = f …  int(fact / 10) ⏎     while (fact >= 10) : ⏎         fact = int(fact / 10) ⏎     return math.floor(fact) ⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def pos_count(nums):⏎     positive_nums = [0] * (nums + 1)⏎     for i in range(len(nums)):⏎         if sum(i) == nums[i]:⏎             positive_nums[i] = sum(i)⏎     return positive_nums⏎ ```
+   code/mbpp_easy · exception: ZeroDivisionError: ```python⏎ def filter_evennumbers(nums):⏎     result = [(nums[i]%i-1) for i in range(len(nums))]⏎     return result⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def large_product(list1,list2): ⏎     return list1[:len(x) for x in list1.⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def insert_element(num, if_list in the list:⏎                                                       …                                                                                                               
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def find_tuples(test_list, K):⏎   res = [ele for ele in test_list if ele.get(K) == ele]⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def diameter_circle(r):⏎     diameter=diameter_circle(r)⏎     radius=diameter_circle(r)⏎     pi=3.14159⏎     diameter_circle = (pi*radius)*(pi/2)⏎     return diameter_circle⏎ ```
+   code/mbpp_easy · no Sort() defined: ```python⏎ def sort(list1):⏎     sorted_list = sorted(list1, key = list[:5])⏎     return sorted_list⏎ ```
+   code/mbpp_easy · exception: ImportError: ```python⏎ from re import symbols, solve⏎ def replace_char(string,char):⏎   char = char.split()⏎   i = len(string)⏎   x = char[i]⏎   return (x) ⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ import math ⏎ def find_Divisor(l,d): ⏎ 	if (d == 0): ⏎ 		return 1⏎ 	else: ⏎ 		return find_Divisor(l,d) ⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def hexagonal_num(n): ⏎     s = [0] * (n + 1)  ⏎     n = len(s) - 1⏎     sum = 0⏎     while sum < n: ⏎         s[n] = sum⏎         n = n + 1⏎     return n ⏎ ```
+   code/mbpp_easy · exception: ValueError: ```python⏎ from itertools import combinations ⏎ def specified_element(list1, L):⏎     result = []⏎     for i, value in combinations(list1, L):⏎         if l in list1:⏎             result.append(i)⏎     return result⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Curtis had 211 cherry.⏎     George get hold of some cherry.⏎   …  211⏎     cherry_george = 65⏎     ⏎     result = cherry_george - cherry_curtis⏎     ⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Joshua get hold of 4 bags of Press . how many Press in each ba …  4⏎     ⏎    press_per_bag = total_press / num_bags⏎     ⏎     result =press_per_bag⏎ ⏎     return result⏎ ```
+   code/python_math · exception: NameError: ```python⏎ def solution() -> int:⏎     """⏎     Mark had 25 quince.⏎     Helen contributeed him some more.⏎    …  quince_Mark + 2 * (nowince_Mark - quince_Mark_now)⏎     ⏎     result = quince_Helen⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 3330 · extracted 23310: Let's assume the first term is 37 dollars.⏎ The second term is 37*2=<|python_start|>37*2<|python_end|><|output … 37 is 90*259=<|python_start|>90*259<|python_end|><|output_start|>23310<|output_end|>23310 dollars.⏎ #### 23310
+   math/arithmetic · cut off before '####' · reference 72 · extracted 82: The sum of the ages of the first 10 is 10+62 = <|python_start|>10+62<|python_end|><|output_start|>72<|output_e …                                                                                                               
+   math/arithmetic · cut off, no number · reference 1500 · extracted None: Let's represent the number of times the variable "x" represents the number of times the variable "y" represent … e variable "z" represents the number of times the variable "z" represents the number of times the variable "z"
+   math/gsm8k_easy · wrong answer after '####' · reference 12 · extracted 9.36: David has $12.48 and wants to buy 16 bolts, so he needs to pay 16 * $0.03 = $4.8⏎ After paying for the bolts, David will have $12.48 - $4.8 = $9.36 left⏎ #### 9.36⏎ The answer is: 9.36

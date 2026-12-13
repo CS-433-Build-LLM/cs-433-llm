@@ -1,0 +1,28 @@
+== error analysis of rl:d14c-d14c-m2opencw1-r2-4e7: score 49.69 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 3 (3.3%), cut off at 512 tokens 13, median length 77 tokens
+   outcomes: syntax error 32 · exception: TypeError 19 · a test failed (wrong result) 17 · cut off at 512 tokens 13 · correct 3 · exception: AttributeError 2 · exception: NameError 2 · exception: IndexError 1 · timeout 1 · exception: ValueError 1
+code/python_math (200 problems): correct 161 (80.5%), cut off at 512 tokens 1, median length 128 tokens
+   outcomes: correct 161 · a test failed (wrong result) 38 · cut off at 512 tokens 1
+math/arithmetic (200 problems): correct 102 (51.0%), cut off at 512 tokens 13, median length 88 tokens
+   outcomes: correct 102 · wrong answer after '####' 85 · cut off before '####' 11 · cut off, no number 2
+   calculator: used in 170 of 200 problems (287 calls); correct when used 101/170, when not used 1/30; in 41 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 94 (63.9%), cut off at 512 tokens 1, median length 105 tokens
+   outcomes: correct 94 · wrong answer after '####' 52 · cut off before '####' 1
+   calculator: used in 138 of 147 problems (312 calls); correct when used 89/138, when not used 5/9; in 3 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · syntax error: ```python⏎ def remove_splchar(S):⏎     for i in range(len(S)):⏎         if S[i] == '0':⏎             return -1⏎     return(i)[0] += 1⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def intersection_nested_lists(list1):⏎     result = list(map(list,list1)) ⏎     return result⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def first_Digit(n): ⏎     return int(n*10*9)  ⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def tuple_to_int(test_tup):⏎   res = int(int(num) for num in test_tup.replace('(', '').replace(')', '').replace('...', '').split(', '))⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def dif_Square(n): ⏎     s = [n / 2] ⏎     for i in range(1, int(n ** 0.5) + 1): ⏎         if n % i == 0: ⏎             s[i] = False⏎     return s[i] ⏎ ```
+   code/mbpp_easy · timeout: ```python⏎ def find_Average_Of_Cube(n) : ⏎     n = 1⏎     sum = 0⏎     while (n*(n+1)*(n+2)*(n+3)*(n+4))!= int(sum) : ⏎         n += 1⏎     return sum // n ⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def count_odd(array_nums):⏎    count_odd = F(i for j in range(len(list(filter(lambda x:aining(x) == … r(arr(arr(arr(arr(arr(arr(arr(arr(arr(arr(arr(arr(arr(arr(arr(arr(arr(arr(arr(arr(arr(arr(arr(arr(arr(arr(arr(
+   code/mbpp_easy · exception: ValueError: ```python⏎ from collections import defaultdict⏎ def freq_element(test_list):⏎   res = defaultdict(int)⏎   for key, val in test_list:⏎     res[key] += 1⏎   return (str(dict(res))) ⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ import sys ⏎ def find_exponentio(test_tup1, test_tup2):⏎   res = sys.maxsize ⏎   for sub in test_tup1:⏎     if res == sys.maxsize:⏎       return (ans)⏎     elif (ans in sub):⏎       return (ans in sub)⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Curtis had 211 cherry.⏎     George get hold of some cherry.⏎   …  211⏎     cherry_George = 65⏎     ⏎     result = cherry_George - cherry_Curtis⏎     ⏎ ⏎     return result⏎ ```
+   code/python_math · cut off at 512 tokens: ```python⏎ def solution() -> int:⏎     """⏎     Lorraine had some Biscuit.⏎     Larry took 88 from him.⏎     N … ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎ 
+   math/arithmetic · wrong answer after '####' · reference 450 · extracted 15: We have to find 30 times 15, which is 30 * 15 = <|python_start|>30*15<|python_end|><|output_start|>450<|output … n write this as 450 = 30 * 15.⏎ Dividing both sides by 30, we get 15 = 15.⏎ So, 15 is the value of x.⏎ #### 15
+   math/arithmetic · cut off before '####' · reference -136 · extracted 89: The value of x is 89.⏎ The value of x is 89.⏎ The value of x is 89.⏎ The value of x is 89.⏎ The value of x is  … alue of x is 89.⏎ The value of x is 89.⏎ The value of x is 89.⏎ The value of x is 89.⏎ The value of x is 89.⏎ 
+   math/arithmetic · cut off, no number · reference 15 · extracted None: The expression for the value of the unknown variable x is x.⏎ The expression for the value of x is x.⏎ The exp … sion for the value of x is x.⏎ The expression for the value of x is x.⏎ The expression for the value of x is x
+   math/gsm8k_easy · wrong answer after '####' · reference 28 · extracted 20: Let x represent the number of books Fawn has.⏎ Anne has x-12 books.⏎ And Sofie has x+25 books.⏎ The total numb …  3x = 60.⏎ Dividing both sides by 3, we get x = 20.⏎ Therefore, Fawn has 20 books.⏎ #### 20⏎ The answer is: 20
+   math/gsm8k_easy · cut off before '####' · reference 3 · extracted 2: On Monday and Tuesday, Frankie watched a 1-hour episode each night, so that's 1 hour x 2 nights = 2 hours.⏎ On … 6666 of episodes on Thursday.⏎ Since he watched 2 episodes on Wednesday, he watched 2 x 30 = <|python_start|>2

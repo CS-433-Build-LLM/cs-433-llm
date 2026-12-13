@@ -1,0 +1,26 @@
+== error analysis of sft:mild4-w1311-r8: score 40.73 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 11 (12.1%), cut off at 512 tokens 4, median length 83 tokens
+   outcomes: a test failed (wrong result) 53 · correct 11 · exception: TypeError 9 · syntax error 7 · cut off at 512 tokens 4 · exception: NameError 3 · exception: IndexError 2 · exception: RecursionError 2
+code/python_math (200 problems): correct 153 (76.5%), cut off at 512 tokens 0, median length 131 tokens
+   outcomes: correct 153 · a test failed (wrong result) 46 · exception: NameError 1
+math/arithmetic (200 problems): correct 48 (24.0%), cut off at 512 tokens 87, median length 154 tokens
+   outcomes: wrong answer after '####' 75 · cut off before '####' 75 · correct 48 · no '####' marker 2
+   calculator: used in 161 of 200 problems (1472 calls); correct when used 44/161, when not used 4/39; in 95 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 74 (50.3%), cut off at 512 tokens 1, median length 104 tokens
+   outcomes: correct 74 · wrong answer after '####' 72 · cut off before '####' 1
+   calculator: used in 131 of 147 problems (316 calls); correct when used 64/131, when not used 10/16; in 5 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def intersection_nested_lists(list1,list2):⏎     result = []⏎     for x in list1:⏎         if x in list2:⏎             result.append(x)⏎     return result⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def replace_list(lst1,lst2):⏎     result = [lst1[i] for i in lst2] ⏎     return result⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def find_Average_Of_Cube(n): ⏎     total = 0⏎     for i in range(1,n+1): ⏎         cube = i**3 ⏎         total += cube ⏎     return total / (numberOfCubes) ⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def smallest_num(test_list):⏎   res = 1⏎   for idx in range(0, len(test_list) - 1):⏎     if (test_l …  + 1]):⏎       res = test_list[idx]⏎     else:⏎       res = max(res, key=lambda x: x[1])⏎   return (res) ⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def cube_Sum(n) : ⏎     j = 0⏎     sm = 0⏎     for i in range(1,n + 1) : ⏎         j = (2*i-1) ⏎    …                                                                                                               
+   code/mbpp_easy · syntax error: ```python⏎ def check_value(dict,h,w):⏎     result = False⏎     fork,v in dict.items():⏎         ifk not in res … alse⏎             break⏎     ifw not in result:⏎         result = False⏎         break⏎     return result⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def find_Divisor(n, start): ⏎     if (start > n): ⏎         return n ⏎     elif (start < n): ⏎         return start ⏎     else: ⏎         return find_Divisor(n, start) ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Richard had 292 Flower.⏎     Erica clasped some Flower.⏎     N … chard = 292⏎     flower_erica = 40⏎     ⏎     result = flower_erica - flower_richard⏎ ⏎     return result⏎ ```
+   code/python_math · exception: NameError: ```python⏎ def solution() -> int:⏎     """⏎     Kimberly had 18 quince.⏎     Kimberly giveed him some more.⏎   … ulate_kimberly_gift(total_quince, kimberly_quince)⏎     ⏎     result = kimberly_gift⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 450 · extracted 6750: To find 30 times 15, we need to multiply 15 by 30.⏎ 30 times 15 is equal to 450.⏎ So, 450 times 15 is equal to 450 * 15 = <|python_start|>450*15<|python_end|><|output_start|>6750<|output_end|>6750.⏎ #### 6750
+   math/arithmetic · cut off before '####' · reference 4324 · extracted 45.5106063829787234: To find 46 times 94, we need to multiply 94 by 46.⏎ The product of 94 and 46 is 94 * 46 = <|python_start|>94*4 … .⏎ The number of times 94 equals 45.5106063829787234.⏎ The number of times 94 equals 45.5106063829787234.⏎ The
+   math/arithmetic · no '####' marker · reference 0 · extracted 1: To find 0 times 67, we need to multiply 67 by 1/1.⏎ ⏎ Here's how we can implement this:⏎ ⏎ ```python⏎ def 0_ti … n, we subtract 1 from the current result and multiply it by 1. This continues until the loop condition is met.
+   math/gsm8k_easy · wrong answer after '####' · reference 38 · extracted 50: In four years, Brett will be 14 + 4 = <|python_start|>14+4<|python_end|><|output_start|>18<|output_end|>18 yea … y, Angela is 54 - 4 = <|python_start|>54-4<|python_end|><|output_start|>50<|output_end|>50 years old.⏎ #### 50
+   math/gsm8k_easy · cut off before '####' · reference 90 · extracted 5: A fifth of the jellyfish are large, so there are 1/5 * total number of jellyfish = 1/5 * total number of jelly …  = 1/5 * total number of jellyfish = 1/5 * total number of jellyfish = 1/5 * total number of jellyfish = 1/5 *

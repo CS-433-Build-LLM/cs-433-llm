@@ -1,0 +1,29 @@
+== error analysis of sft:abl1-w5-r2: score 32.65 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 3 (3.3%), cut off at 512 tokens 8, median length 84 tokens
+   outcomes: a test failed (wrong result) 33 · exception: TypeError 18 · syntax error 15 · cut off at 512 tokens 8 · exception: NameError 6 · correct 3 · exception: IndexError 2 · exception: RecursionError 2 · exception: ZeroDivisionError 1 · exception: re.error 1 · exception: KeyError 1 · exception: AttributeError 1
+code/python_math (200 problems): correct 160 (80.0%), cut off at 512 tokens 0, median length 131 tokens
+   outcomes: correct 160 · a test failed (wrong result) 39 · syntax error 1
+math/arithmetic (200 problems): correct 13 (6.5%), cut off at 512 tokens 32, median length 126 tokens
+   outcomes: wrong answer after '####' 158 · cut off before '####' 28 · correct 13 · cut off, no number 1
+   calculator: used in 9 of 200 problems (37 calls); correct when used 1/9, when not used 12/191; in 4 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 60 (40.8%), cut off at 512 tokens 0, median length 100 tokens
+   outcomes: wrong answer after '####' 87 · correct 60
+   calculator: used in 10 of 147 problems (28 calls); correct when used 3/10, when not used 57/137; in 1 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def remove_splchar(text):⏎  for match in [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17 … 1, 41, 40, 41, 41, 40, 41, 41, 40, 41, 41, 40, 41, 41, 40, 41, 41, 40, 41, 41, 40, 41, 41, 40, 41, 41, 40, 41,
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def intersection_nested_lists(list1,list2):⏎     result = []⏎     for item in list1:⏎         result.append(item)⏎     return result⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def replace_list(list1,list2):⏎     return [list1[i] for i in list1]⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def pos_count(nums):⏎     count = 0⏎     for x in nums:⏎         if x <= num:⏎             count += 1⏎         else:⏎             count += 2⏎     return count⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def large_product(list1,list2,data):⏎     temp = {}⏎     for key, value in list1:⏎         if value == 0:⏎             temp[key] = value⏎             temp[key] = value⏎     return temp⏎ ```
+   code/mbpp_easy · exception: ZeroDivisionError: ```python⏎ def find_Average_Of_Cube(n) : ⏎     n = 6⏎     total = 0⏎     for i in range(n) : ⏎         total += (i*(i+1)*(i+2)*(i+3))/(2*i*(i+4)*(i+5)*(i+6)) ⏎     average = total/6⏎     return average⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def insert_element(list1,-e):⏎     return  list1[:e-1]⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def all_unique(list): ⏎     return all_unique(list) ⏎ ```
+   code/mbpp_easy · exception: re.error: ```python⏎ import re⏎ def remove_lowercase(text):⏎     return (re.sub('[\W_lowercase(sub))', '',text))⏎ ```
+   code/mbpp_easy · exception: KeyError: ```python⏎ def drop_empty(dict):⏎     empty ={}⏎     for value, num in dict.items():⏎         empty[value] = empty[value]⏎     return empty⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def heap_assending(list1):⏎     result = [heap.heapify(list1) for heap in list1]⏎     return result⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Richard had 292 Flower.⏎     Erica clasped some Flower.⏎     N … = 292⏎     Erica_flower = 40⏎     ⏎     result = Erica_flower - Richard_flower⏎     ⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Carol has 57 Marbles.⏎     Hope gave him 170 more.⏎     How ma …      marbles_total = marbles_carol + marbles_ hope⏎     ⏎     result = marbles_total⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 3330 · extracted 32: To find 90 times 37, we need to multiply 90 by 37 and subtract 90 from 90.⏎ 90 * 37 = 2730⏎ 2730 - 90 = 2730⏎ 2730 / 90 = 32⏎ So, 90 times 37 is 32.⏎ #### 32⏎ The answer is: 32
+   math/arithmetic · cut off before '####' · reference 6693 · extracted 0: To find 69 times 97, we need to multiply 69 by 97 and subtract 69 from 69.⏎ 69 * 97 = 0.91⏎ So, 69 times 97 is … we multiply 0.91 by 97.⏎ 0.91 * 97 = 0.91⏎ So, 69 times 97 is 0.91.⏎ To find 69, we subtract 69 from 0.91.⏎ 0.
+   math/arithmetic · cut off, no number · reference 207 · extracted None: ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎  … ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ 
+   math/gsm8k_easy · wrong answer after '####' · reference 12 · extracted 11: David wants to buy 16 bolts at $0.03 each, so the total cost of the bolts is 16 * $0.03 = $4.48.⏎ David has $12.48 and he spends $4.48 on the bolts, so he has $12.48 - $4.48 = $11 left.⏎ #### 11⏎ The answer is: 11

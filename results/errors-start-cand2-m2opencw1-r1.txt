@@ -1,0 +1,28 @@
+== error analysis of sft:cand2-m2opencw1-r1: score 41.28 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 3 (3.3%), cut off at 512 tokens 9, median length 81 tokens
+   outcomes: a test failed (wrong result) 37 · exception: TypeError 17 · syntax error 11 · cut off at 512 tokens 8 · exception: NameError 4 · exception: RecursionError 4 · correct 3 · exception: IndexError 3 · exception: re.error 1 · exception: ModuleNotFoundError 1 · exception: ImportError 1 · timeout 1
+code/python_math (200 problems): correct 155 (77.5%), cut off at 512 tokens 0, median length 128 tokens
+   outcomes: correct 155 · a test failed (wrong result) 45
+math/arithmetic (200 problems): correct 68 (34.0%), cut off at 512 tokens 14, median length 120 tokens
+   outcomes: wrong answer after '####' 118 · correct 68 · cut off before '####' 14
+   calculator: used in 154 of 200 problems (418 calls); correct when used 65/154, when not used 3/46; in 47 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 74 (50.3%), cut off at 512 tokens 1, median length 104 tokens
+   outcomes: correct 74 · wrong answer after '####' 72 · cut off before '####' 1
+   calculator: used in 128 of 147 problems (308 calls); correct when used 68/128, when not used 6/19; in 5 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · exception: NameError: ```python⏎ def intersection_nested_lists(list1,list2):⏎     result = list(map(intersection,list1,list2)) ⏎     return result⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def first_Digit(n) :  ⏎     first_digit = 0⏎     while (n % 10 == 0) : ⏎         first_digit = firs …         second_digit = first_digit % 10⏎         third_digit = second_digit % 10⏎     return first_digit ⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def tuple_to_int(test_tup):⏎   res = int(((1 << (tuple_to_int((1,2))) + (2 * tuple_to_int((1,2))))))⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def large_product(val1,val2,n) : ⏎     result = [[0 for i in range(n)] for j in range(n)] ⏎     x = …  in range(len(val1))(2) : ⏎                 result[i] = i ⏎                 x = x * i ⏎     return result⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def find_Average_Of_Cube(n) : ⏎     S = 0⏎     for i in range(1,n+1) : ⏎         S = (S*i)/(2*i+1)  …                                                                                                               
+   code/mbpp_easy · syntax error: ```python⏎ def opposite_Signs(1,-2):⏎     sign = ' '.join([1,-2])⏎     for i in range(1, len(1)):⏎         if (1 + i) % 2 == 0:⏎             sign = str(i)⏎     return sign⏎ ```
+   code/mbpp_easy · exception: re.error: ```python⏎ import re⏎ def remove_lowercase(text):⏎         return (re.sub('[A-Z][^A-Z]*', r'\1 \⏎        ', text))⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def find_tuples(test_list, K):⏎   res = []⏎   for sub in test_list:⏎     if res and res[-1] == sub[0]:⏎       res[-1] = sub[1]⏎     else:⏎       res[-1] = sub[-2]⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: ModuleNotFoundError: ```python⏎ def adjacent_num_product(nums):⏎     import multiplier ⏎     x = int(len(nums) / 2)⏎     y = multiplier(x - 1) ⏎     if x * y == nums:⏎         return x ⏎     if y == 0:⏎         return y ⏎     return 0⏎ ```
+   code/mbpp_easy · exception: ImportError: ```python⏎ from re import str⏎ def replace_char(string,char):⏎     result = re.sub('[\S]+', '', len(string.split()))⏎     return result⏎ ```
+   code/mbpp_easy · timeout: ```python⏎ import math ⏎ def find_Divisor(n,p): ⏎     l = math.sqrt(n) ⏎     w = math.pow((n - l), 0.5) ⏎      … pow((l, 0.5)) ⏎             floor = math.ceil(l) ⏎             counter = counter + 1⏎     return counter ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Bridget has 59 Marbles.⏎     James gave him 117 more.⏎     How … arbles_add = James_marbles - Bridget_marbles⏎     ⏎     result = Bridget_marbles_add⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 3330 · extracted 27370: To find 90 times 37, we need to multiply 90 by 37.⏎ We can do this by multiplying 90 by 37, which gives us 27, … 37 is equal to 99 x 37 = 27,370.⏎ Therefore, 90 times 37 is equal to 27,370.⏎ #### 27370⏎ The answer is: 27370
+   math/arithmetic · cut off before '####' · reference 450 · extracted 30: 30 times 15 is 450⏎ 450 divided by 30 is 15⏎ 15 is 15⏎ So, 30 times 15 is 450⏎ 15 times 15 is 225⏎ So, 30 time … So, 30 times 15 is 450⏎ 450 divided by 15 is 30⏎ So, 30 times 15 is 450⏎ 450 divided by 15 is 30⏎ So, 30 times
+   math/gsm8k_easy · wrong answer after '####' · reference 60 · extracted 7.8: James reads 3 pages of his book in 10 minutes, so he reads 3/10 = 1/10 of a page per minute.⏎ He reads 18 page … s 1.8 + 6 = <|python_start|>1.8+6<|python_end|><|output_start|>7.8<|output_end|>7.8 minutes reading.⏎ #### 7.8
+   math/gsm8k_easy · cut off before '####' · reference 147 · extracted 13: Let's assign variables to each person's number of Pokemon caught:⏎ Alex = Stan + 5⏎ Stan = 4 * Adelwolfe - 13⏎ … fe + 13⏎ Total = 5 + 4 * Adelwolfe + 13⏎ Total = 5 + 4 * Adelwolfe + 13⏎ Total = 5 + 4 * Adelwolfe + 13⏎ Total

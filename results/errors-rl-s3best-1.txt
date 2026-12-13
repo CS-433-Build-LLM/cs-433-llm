@@ -1,0 +1,27 @@
+== error analysis of rl:rl-s3best-1: score 32.10 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 2 (2.2%), cut off at 512 tokens 4, median length 64 tokens
+   outcomes: a test failed (wrong result) 41 · exception: TypeError 21 · syntax error 15 · cut off at 512 tokens 4 · exception: NameError 4 · correct 2 · exception: AttributeError 1 · exception: RecursionError 1 · exception: ZeroDivisionError 1 · exception: KeyError 1
+code/python_math (200 problems): correct 139 (69.5%), cut off at 512 tokens 0, median length 124 tokens
+   outcomes: correct 139 · a test failed (wrong result) 61
+math/arithmetic (200 problems): correct 25 (12.5%), cut off at 512 tokens 5, median length 77 tokens
+   outcomes: wrong answer after '####' 170 · correct 25 · cut off, no number 3 · no '####' marker 1 · cut off before '####' 1
+   calculator: used in 32 of 200 problems (55 calls); correct when used 12/32, when not used 13/168; in 14 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 65 (44.2%), cut off at 512 tokens 0, median length 97 tokens
+   outcomes: wrong answer after '####' 82 · correct 65
+   calculator: used in 2 of 147 problems (5 calls); correct when used 1/2, when not used 64/145; in 0 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ import re⏎ def remove_splchar(string):⏎   result = re.sub('\s+', '', string,' ', string ' ', string … ''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+   code/mbpp_easy · exception: TypeError: ```python⏎ def intersection_nested_lists(lists):⏎     element = []⏎     for l in lists:⏎         if l not in lists:⏎             element.append(l)⏎     return element⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ import math ⏎ def first_Digit(n) : ⏎     fact = 1⏎     for i in range(2,n + 1) : ⏎         fact = fact * i ⏎         while (fact % 10 == 0) : ⏎             fact = fact // 10 ⏎     return math.floor(fact) ⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def check_type(test_tup):⏎   res = all(ele in sub for ele in test_tup)⏎   return (res) ⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def large_product(list1,list2,n) : ⏎     result = [⏎         return list1[n] ⏎     return result ⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def remove_uppercase(test_str):⏎   cst = 'abc'⏎   a = ''⏎   b = 'abc'⏎   c = 'abc'⏎   p = 'abc'⏎    … _str)):⏎     if test_str[idx].isuppercase():⏎       cst += ''⏎     else:⏎       cst = 'abc'⏎   return cst⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def find_Max_Num(nums):⏎     next_digit = max(nums)⏎     if next_digit == 0:⏎         return 0⏎     if next_digit == 1:⏎         return 1⏎     return find_Max_Num(nums) ⏎ ```
+   code/mbpp_easy · exception: ZeroDivisionError: ```python⏎ import math ⏎ def find_Divisor(n, x): ⏎     if (n < x): ⏎         return 0⏎     for i in range(n): ⏎         if (n % i == 0): ⏎             return i ⏎     return math.floor(n) ⏎ ```
+   code/mbpp_easy · exception: KeyError: ```python⏎ def remove_matching_tuple(test_list, ord_list):⏎   temp = dict(test_list)⏎   res = [(key, temp[key]) for key in ord_list]⏎   return (res) ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Curtis had 211 cherry.⏎     George get hold of some cherry.⏎   … rtis = 211⏎     cherry_George = 65⏎     ⏎     result = cherry_George - cherry_Curtis⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 3330 · extracted 12: To find the value of 37, we need to multiply 37 by the number of times 37 is multiplied.⏎ 37 multiplied by 37  … ivide 1174 by 90.⏎ 1174 / 90 = 12.⏎ Therefore, 90 times 37 is 12 multiplied by 37.⏎ #### 12⏎ The answer is: 12
+   math/arithmetic · cut off, no number · reference 95 · extracted None: The equation that represents the unknown variable "x" represents the unknown variable "unknown variable "unkno … ccording to the problem, x = unknown variable "unknown"⏎ ⏎ According to the problem, x = unknown variable "unk
+   math/arithmetic · no '####' marker · reference 216 · extracted 432: The answer is 432.⏎ The answer is: 432
+   math/arithmetic · cut off before '####' · reference 2 · extracted 4: ⏎ ⏎ If 1 * 4 is equal to 4, then 4 is equal to 4. ⏎ ⏎ So, 4 is equal to 4. ⏎ ⏎ Therefore, 1 * 4 is equal to 4. …  * 4 is equal to 4. ⏎ ⏎ So, 1 * 4 is equal to 4. ⏎ ⏎ Therefore, 1 * 4 is equal to 4. ⏎ ⏎ So, 1 * 4 is equal to
+   math/gsm8k_easy · wrong answer after '####' · reference 12 · extracted 9.36: David has $12.48 and wants to buy 16 bolts, so he needs to pay 16 * $0.03 = $6. ⏎ After paying for the bolts, David has $12.48 - $6 = $9.36 left.⏎ #### 9.36⏎ The answer is: 9.36

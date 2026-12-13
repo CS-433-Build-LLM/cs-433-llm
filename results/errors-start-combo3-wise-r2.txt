@@ -1,0 +1,30 @@
+== error analysis of sft:combo3-wise-r2: score 44.02 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 9 (9.9%), cut off at 512 tokens 8, median length 74 tokens
+   outcomes: a test failed (wrong result) 46 · exception: TypeError 13 · correct 9 · cut off at 512 tokens 8 · syntax error 4 · exception: AttributeError 3 · exception: IndexError 2 · exception: NameError 1 · no Find_Min() defined 1 · no Find_Max() defined 1 · exception: KeyError 1 · exception: ValueError 1 · exception: RecursionError 1
+code/python_math (200 problems): correct 158 (79.0%), cut off at 512 tokens 2, median length 129 tokens
+   outcomes: correct 158 · a test failed (wrong result) 38 · syntax error 2 · cut off at 512 tokens 2
+math/arithmetic (200 problems): correct 71 (35.5%), cut off at 512 tokens 49, median length 123 tokens
+   outcomes: wrong answer after '####' 92 · correct 71 · cut off before '####' 37
+   calculator: used in 166 of 200 problems (1221 calls); correct when used 69/166, when not used 2/34; in 74 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 76 (51.7%), cut off at 512 tokens 0, median length 103 tokens
+   outcomes: correct 76 · wrong answer after '####' 71
+   calculator: used in 121 of 147 problems (274 calls); correct when used 66/121, when not used 10/26; in 5 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def intersection_nested_lists(list1,list2):⏎     result = []⏎     for element in list1:⏎         if … ection_nested_lists(element,list2))⏎         else:⏎             result.append(element)⏎     return result⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def replace_list(list1,list2):⏎     result = []⏎     for i in list1:⏎         result.append(list2[i])⏎     return result⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def large_product(list1,list2):⏎     result = []⏎     for i in range(len(list1)):⏎         for j in … list1)):⏎             if list1[i] > list2[j]:⏎                 result.append(list1[i])⏎     return result⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def kth_element(arr, k): ⏎ 	n = len(arr) ⏎ 	if (n == k): ⏎ 		return arr[n - 1] ⏎ 	else: ⏎ 		return  … element(arr, k): ⏎ 		n = len(arr) ⏎ 		if (n == k): ⏎ 			return -1⏎ 	else: ⏎ 		return arr[n - 1] + arr[n] ⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def cube_Sum(n): ⏎     sum = 0                                                                      …                                                                                                               
+   code/mbpp_easy · exception: NameError: ```python⏎ def substract_elements(test_tup1, test_tup2):⏎   res = tuple(tuple(subtract_elements(x, y)) for x, y in zip(test_tup1, test_tup2))⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def check_value(dict,v):⏎     if (v in dict):⏎         return False⏎     for k, v in v.items():⏎         if (v == v[0]):⏎             return False⏎     return True⏎ ```
+   code/mbpp_easy · no Find_Min() defined: ```python⏎ def FindMin(List): ⏎     minLength = float('inf') ⏎     for i in List: ⏎         for j in List: ⏎             if (i < minLength and j > minLength): ⏎                 minLength = j ⏎     return minLength ⏎ ```
+   code/mbpp_easy · no Find_Max() defined: ```python⏎ def FindMax(lst): ⏎     maxLength = max(len(x) for x in lst) ⏎     for i in range(maxLength): ⏎         if (x[i] > maxLength[i]): ⏎             maxLength = x[i] ⏎     return maxLength ⏎ ```
+   code/mbpp_easy · exception: KeyError: ```python⏎ def merge_dictionaries_three(dict1,dict2,dict3):⏎     result = {}⏎     for key in dict1:⏎         i …          result[key] = dict2[key]⏎         else:⏎             result[key] = dict3[key]⏎     return result⏎ ```
+   code/mbpp_easy · exception: ValueError: ```python⏎ def string_to_tuple(string):⏎     result = tuple(int(char) for char in string)⏎     return result⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def power(x,y):⏎     if x == 0:⏎         return 1⏎     elif x == 1:⏎         return x⏎     else:⏎         return x * power(x,y - 1)⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Curtis had 211 cherry.⏎     George get hold of some cherry.⏎   …  211⏎     cherry_George = 65⏎     ⏎     result = cherry_George - cherry_Curtis⏎     ⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Joshua get hold of 4 bags of Press .⏎     how many Press in ea …  4⏎     ⏎    press_per_bag = total_press / num_bags⏎     ⏎     result =press_per_bag⏎ ⏎     return result⏎ ```
+   code/python_math · cut off at 512 tokens: ```python⏎ def solution() -> int:⏎     """⏎     Timothy had some quince.⏎     Amy took 18 from him.⏎     Now T … imothy_timothy_timothy_timothy_timothy_timothy_timothy_timothy_timothy_timothy_timothy_timothy_timothy_timothy
+   math/arithmetic · wrong answer after '####' · reference 3330 · extracted 74: To find 90 times 37, we need to divide 90 by 37.⏎ 90 divided by 37 is 2.⏎ So, 2 times 37 is 2 * 37 = <|python_start|>2*37<|python_end|><|output_start|>74<|output_end|>74.⏎ #### 74
+   math/arithmetic · cut off before '####' · reference 143 · extracted 60: The problem states that 83 plus 60 is equal to 83 plus 60.⏎ To find the value of 83, we need to subtract 83 fr … to 83 plus 60.⏎ 83 plus 60 is equal to 83 plus 60.⏎ 83 plus 60 is equal to 83 plus 60.⏎ 83 plus 60 is equal to
+   math/gsm8k_easy · wrong answer after '####' · reference 60 · extracted 20: James reads 18 pages of his book and it takes him 10 minutes to read 3 pages, so he spends 18/3 * 10 = <|pytho … for a total of 10+10 = <|python_start|>10+10<|python_end|><|output_start|>20<|output_end|>20 minutes.⏎ #### 20

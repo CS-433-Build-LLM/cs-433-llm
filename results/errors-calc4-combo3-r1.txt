@@ -1,0 +1,28 @@
+== error analysis of sft:calc4-combo3-r1: score 35.28 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 3 (3.3%), cut off at 512 tokens 9, median length 88 tokens
+   outcomes: a test failed (wrong result) 31 · syntax error 20 · exception: TypeError 16 · cut off at 512 tokens 9 · exception: NameError 8 · correct 3 · exception: UnboundLocalError 1 · exception: re.error 1 · exception: AttributeError 1 · exception: IndexError 1
+code/python_math (200 problems): correct 152 (76.0%), cut off at 512 tokens 0, median length 128 tokens
+   outcomes: correct 152 · a test failed (wrong result) 47 · syntax error 1
+math/arithmetic (200 problems): correct 23 (11.5%), cut off at 512 tokens 16, median length 116 tokens
+   outcomes: no '####' marker 153 · correct 23 · cut off before '####' 15 · wrong answer after '####' 9
+   calculator: used in 121 of 200 problems (427 calls); correct when used 22/121, when not used 1/79; in 22 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 74 (50.3%), cut off at 512 tokens 2, median length 105 tokens
+   outcomes: correct 74 · wrong answer after '####' 71 · cut off before '####' 2
+   calculator: used in 141 of 147 problems (403 calls); correct when used 74/141, when not used 0/6; in 6 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · exception: TypeError: ```python⏎ def intersection_nested_lists(list1,list2):⏎     result = []⏎     for A, B in  list1: ⏎         if B == 0:⏎             result.append(B)⏎     return result⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def first_Digit(n) :  ⏎     """⏎     number = 0⏎     for i in range(n) : ⏎         if (n % i == 0)  … mber + 1⏎                 if (n % i == 0) : ⏎                     number = number + 1⏎     return number ⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def tuple_to_int(test_tup):⏎   res = int(num(int(num) for num in test_tup))⏎   return (res) ⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def dif_Square(n) : ⏎     if (n < 0) : ⏎         return False⏎     for i in range(1,n + 1) : ⏎         if (n % i == 0) : ⏎             return False⏎     return True⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def find_Average_Of_Cube(n): ⏎     d = 1; ⏎     c = [0] * (n + 1); ⏎     for i in range(1,n + 1): ⏎ … n range(min(i, j), 0, -1): ⏎             if (c[i] + c[j]) == d: ⏎                 d = i; ⏎     return d; ⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ import re ⏎ def remove_uppercase(string):⏎     string = re.sub('uppercase', 'uppercase', 'uppercase … case', 'uppercase', 'uppercase', 'uppercase', 'uppercase', 'uppercase', 'uppercase', 'uppercase', 'uppercase',
+   code/mbpp_easy · exception: re.error: ```python⏎ import re⏎ def find_char(test_list):⏎   res = re.sub(r"([A-Z])", r"\1 \2", test_list)⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def multiple_to_single(list_of_multiple_to_single):⏎     single_integer = []⏎     for m in list_of_ …  single_integer.append(m)⏎         else:⏎             single_integer.append(m)⏎     return single_integer⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def count_charac(str1):⏎     count = 0⏎     for i in range(len(str1)):⏎         if str1[i] != str1[i + 2]:⏎             count += 1⏎     return count⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Curtis had 211 cherry.⏎     George get hold of some cherry.⏎   …     george_cherry = curtis_current - curtis_cherry⏎     ⏎     result = george_cherry⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Joshua get hold of 4 bags of Press . how many Press in each ba … ress = 33⏎     ⏎    press_per_bag = total_press / 4⏎     ⏎     result =press_per_bag⏎ ⏎     return result⏎ ```
+   math/arithmetic · no '####' marker · reference 3330 · extracted 63: To find the product of 90 and 37, we can think of it as adding 9 together 37 times: 9 + 9 + 9 + 9 + 9 + 9. Thi … nd|><|output_start|>63<|output_end|>63.⏎ ⏎ In either case, we get the same result: 90 times 37 is equal to 63.
+   math/arithmetic · cut off before '####' · reference -56 · extracted 60: To solve this, we first need to find a common denominator for 98 and 42, which is 98. ⏎ ⏎ We convert 42 to 98: … ct 1 from 61: 61 - 1 = <|python_start|>61-1<|python_end|><|output_start|>60<|output_end|>60. ⏎ ⏎ We convert 60
+   math/arithmetic · wrong answer after '####' · reference 72 · extracted 720: To solve this problem, let's follow the order of operations. We start with what's inside the parentheses: the  … |>720. The sum will be 10+62=<|python_start|>10+62<|python_end|><|output_start|>72<|output_end|>720.⏎ #### 720
+   math/gsm8k_easy · wrong answer after '####' · reference 60 · extracted 21: James spends 10 minutes reading 3 pages of his book, so he spends 10/3 = <|python_start|>10/3<|python_end|><|o … 5+18<|python_end|><|output_start|>21.333333333333332<|output_end|>21.333333333333332 minutes reading.⏎ #### 21
+   math/gsm8k_easy · cut off before '####' · reference 28 · extracted 12: Let A be the number of books Anne has.⏎ Anne has A - 12 books.⏎ Anne has A - 25 books.⏎ Anne has A + 12 books. … nne has A + 12 books.⏎ Anne has A + 12 books.⏎ Anne has A + 12 books.⏎ Anne has A + 12 books.⏎ Anne has A + 12

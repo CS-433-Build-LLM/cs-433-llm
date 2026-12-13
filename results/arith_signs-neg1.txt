@@ -1,0 +1,24 @@
+model                                     negative: right  calc had it  answered |ref|    positive: right
+neg1-neg1-neg20-r1-4e7                               2/25           12               8             77/175
+neg1-neg1-neg60-r1-4e7                               0/25            2               2             88/175
+neg1-neg20-r1                                        1/25            8               1             53/175
+neg1-neg20-r2                                        0/25            8               4             41/175
+neg1-neg60-r1                                        3/25            7               1             53/175
+neg1-neg60-r2                                        0/25           13               5             73/175
+start-neg1-neg20-r1                                  1/25            8               1             53/175
+start-neg1-neg60-r1                                  3/25            7               1             53/175
+rl8-code3-m2openc-r1-4e7                             1/25            9               2            122/175
+rl8-code3-m2openc-r2-4e7                             0/25           11               4             93/175
+rl8-code3-m2openc-r3-4e7                             1/25           15               7            124/175
+start-code3-m2openc-r1                               1/25            5               0             62/175
+start-code3-m2openc-r2                               0/25            4               1             52/175
+start-code3-m2openc-r3                               1/25            9               2             96/175
+code4-code4-m2openc-r1-4e7                           0/25           12               5             89/175
+code4-code4-m2openc-r2-4e7                           3/25           15               4             80/175
+code4-code4-m2openc-r3-4e7                           1/25           19               2            106/175
+code4-m2openc-r1                                     0/25           14               2             83/175
+code4-m2openc-r2                                     0/25           13               2             57/175
+code4-m2openc-r3                                     2/25           14               4             69/175
+start-code4-m2openc-r1                               0/25           14               2             83/175
+start-code4-m2openc-r2                               0/25           13               2             57/175
+start-code4-m2openc-r3                               2/25           14               4             69/175

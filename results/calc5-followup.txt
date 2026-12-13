@@ -1,0 +1,3 @@
+# picked by experiments/pick_best.py from calc2, calc4
+m2open  gsm8k:4,mbpp:8,tinygsm_all:2,metamathqa:2   --batch-size=256 --calc-mask=2 --tool-weight=5 --open-mask=1
+plain   gsm8k:4,mbpp:8,tinygsm_all:2,metamathqa_plain:3                                                         --batch-size=256 --calc-mask=2 --tool-weight=5

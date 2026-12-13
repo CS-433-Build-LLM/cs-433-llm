@@ -1,0 +1,28 @@
+== error analysis of sft:cand3-m2opencw1-r3: score 42.45 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 5 (5.5%), cut off at 512 tokens 9, median length 82 tokens
+   outcomes: a test failed (wrong result) 29 · exception: TypeError 24 · syntax error 13 · cut off at 512 tokens 9 · exception: NameError 5 · correct 5 · exception: IndexError 3 · exception: RecursionError 1 · exception: UnboundLocalError 1 · exception: AttributeError 1
+code/python_math (200 problems): correct 151 (75.5%), cut off at 512 tokens 1, median length 130 tokens
+   outcomes: correct 151 · a test failed (wrong result) 47 · syntax error 1 · cut off at 512 tokens 1
+math/arithmetic (200 problems): correct 81 (40.5%), cut off at 512 tokens 20, median length 84 tokens
+   outcomes: wrong answer after '####' 102 · correct 81 · cut off before '####' 17
+   calculator: used in 166 of 200 problems (484 calls); correct when used 78/166, when not used 3/34; in 63 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 71 (48.3%), cut off at 512 tokens 1, median length 106 tokens
+   outcomes: wrong answer after '####' 75 · correct 71 · cut off before '####' 1
+   calculator: used in 123 of 147 problems (298 calls); correct when used 58/123, when not used 13/24; in 6 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ import re⏎ def remove_splchar(S):⏎         A = re.sub('(\w)([A-Z])', r'\1_\2', S)                   …                                                                                                               
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def intersection_nested_lists(list1,list2):⏎     result = []⏎     for l in list1:⏎         for w in list2:⏎             if l not in result:⏎                 result.append(l)⏎     return result⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def first_Digit(n) :  ⏎     first_digit = 0⏎     for i in range(1,n + 1) : ⏎         if (str(i) != str(i) : ⏎             first_digit += 1⏎     return first_digit⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def replace_list(lst1, lst2):⏎     result = [replace('replace', '...', lst1)] ⏎     result = [replace('...', '...', lst2)]⏎     return result⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def kth_element(arr, n):⏎     s = set(arr)⏎     if (len(s)<2):⏎         return None⏎     if (n == 0):⏎         return s[0]⏎     if ((n + 1) == 2):⏎         return n + 1⏎     return s[0]⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def find_tuples(test_list, K):⏎   res = [sub[K] for sub in test_list]⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def diff_consecutivenums(nums):⏎     result = [bool(nums) - diff_consecutivenums(nums)]⏎     return result⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def Sort(arr): ⏎     sorted = sorted(arr) ⏎     first_num = sorted[1] ⏎     second_num = sorted[2]  … ]): ⏎             sorted[i] = [first_num[i]] + 1⏎             second_num = sorted[i] ⏎     return sorted ⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def remove_matching_tuple(test_list, test_tup):⏎   res = []⏎   for ele in test_list:⏎     if ele.isdigit():⏎       return ele⏎     else:⏎       res.append(ele)⏎   return (res) ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Curtis had 211 cherry.⏎     George get hold of some cherry.⏎   …  211⏎     George_cherry = 65⏎     ⏎     result = George_cherry - Curtis_cherry⏎     ⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Anna had 17 Chocolate.⏎     Julio provideed him some more.⏎    … hocolate = total_chocolate - initial_chocolate⏎     ⏎     result =provided_chocolate⏎ ⏎     return result⏎ ```
+   code/python_math · cut off at 512 tokens: ```python⏎ def solution() -> int:⏎     """⏎     Lorraine had some Biscuit.⏎     Larry took 88 from him.⏎     N … ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎ 
+   math/arithmetic · wrong answer after '####' · reference 143 · extracted 7: We know that 83 plus 60 is equal to 90.⏎ So, we can write the equation as 83 + 60 = 90.⏎ To find the value of  … act 83 from 90.⏎ 90 - 83 = 7.⏎ Therefore, 7 is equal to 7.⏎ So, the value of x is 7.⏎ #### 7⏎ The answer is: 7
+   math/arithmetic · cut off before '####' · reference 1479 · extracted 17: To find 87 times 17, we need to multiply 87 by 17.⏎ 87 x 17 = 87 * 17⏎ 87 x 17 = 117⏎ So, 87 times 17 is 117.⏎ …  87 x 17 = 87⏎ So, 87 times 17 is 87.⏎ 87 x 17 = 87⏎ So, 87 times 17 is 87.⏎ 87 x 17 = 87⏎ So, 87 times 17 is 
+   math/gsm8k_easy · wrong answer after '####' · reference 60 · extracted 108: James reads 3 pages in 10 minutes, so he reads 3/10 = 1/10 pages per minute.⏎ He reads 18 pages in total, so h … reads 1.8 * 60 = <|python_start|>1.8*60<|python_end|><|output_start|>108.0<|output_end|>108 minutes.⏎ #### 108
+   math/gsm8k_easy · cut off before '####' · reference 5 · extracted 3: Greg found $20 and wants to split it equally among his 3 siblings.⏎ To find out how much money each sibling ge …  / 3 siblings = $20 / 3 siblings = $20 / 3 siblings = $20 / 3 siblings = $20 / 3 siblings = $20 / 3 siblings =

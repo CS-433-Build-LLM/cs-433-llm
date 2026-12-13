@@ -1,0 +1,20 @@
+== error analysis of rl:wise1-wise1-half-r1-4e7: score 19.38 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 0 (0.0%), cut off at 512 tokens 91, median length 512 tokens
+   outcomes: cut off at 512 tokens 91
+code/python_math (200 problems): correct 0 (0.0%), cut off at 512 tokens 200, median length 512 tokens
+   outcomes: cut off at 512 tokens 200
+math/arithmetic (200 problems): correct 53 (26.5%), cut off at 512 tokens 152, median length 512 tokens
+   outcomes: cut off, no number 92 · correct 53 · cut off before '####' 38 · wrong answer after '####' 17
+   calculator: used in 61 of 200 problems (64 calls); correct when used 49/61, when not used 4/139; in 1 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 75 (51.0%), cut off at 512 tokens 40, median length 103 tokens
+   outcomes: correct 75 · wrong answer after '####' 35 · cut off before '####' 32 · cut off, no number 5
+   calculator: used in 131 of 147 problems (259 calls); correct when used 73/131, when not used 2/16; in 3 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · cut off at 512 tokens: ```pythonractions everything everything everything everything everything everything everything everything ever …  everything everything everything everything everything everything everything everything everything everything
+   code/python_math · cut off at 512 tokens: ```python solutionopardopardopardopardopardopardopardopardopardopardopardopardopardopardopardopardopardopardop … opardopardopardopardopardopardopardopardopardopardopardopardopardopardopardopardopardopardopardopardopardopard
+   math/arithmetic · cut off before '####' · reference 3330 · extracted 37: To find the value of 90 times 37, we need to multiply 90 by 37.⏎ 90 times 37 is equal to 2700.⏎ So, 90 times 3 … mentsmentsmentsmentsmentsmentsmentsmentsmentsmentsmentsmentsmentsmentsmentsmentsmentsmentsmentsmentsmentsments
+   math/arithmetic · wrong answer after '####' · reference 1980 · extracted 990: To find the value of 30 times 66, we need to multiply 30 by 66.⏎ 30 times 66 is equal to 990.⏎ So, 30 times 66 … butionributionributionributionributionributionributionributionributionributionributionributionributionribution
+   math/arithmetic · cut off, no number · reference -56 · extracted None: To find the absolute value, we need to find the smallest fourth.⏎ The absolute value is the distance of one pl … enarenarenarenarenarenarenarenarenarenarenarenarenarenarenarenarenarenarenarenarenarenarenarenarenarenarenaren
+   math/gsm8k_easy · wrong answer after '####' · reference 38 · extracted 50: Brett is currently 14 years old.⏎ In four years, Brett will be 14 + 4 = <|python_start|>14+4<|python_end|><|ou … y, Angela is 54 - 4 = <|python_start|>54-4<|python_end|><|output_start|>50<|output_end|>50 years old.⏎ #### 50
+   math/gsm8k_easy · cut off, no number · reference 28 · extracted None: Let's assign variables to the un person person person person person person person person person person person  … erson person person person person person person person person person person person person person person person
+   math/gsm8k_easy · cut off before '####' · reference 10 · extracted 200: The first venue charges a flat fee of $200.⏎ The cost per person who attends is $25.⏎  However, the first venu … mentsmentsmentsmentsmentsmentsmentsmentsmentsmentsmentsmentsmentsmentsmentsmentsmentsmentsmentsmentsmentsments

@@ -1,0 +1,32 @@
+== error analysis of sft:study3-b128-r1: score 30.64 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 2 (2.2%), cut off at 512 tokens 6, median length 83 tokens
+   outcomes: a test failed (wrong result) 23 · syntax error 23 · exception: TypeError 19 · exception: NameError 9 · cut off at 512 tokens 6 · exception: IndexError 3 · correct 2 · exception: UnboundLocalError 2 · exception: RecursionError 1 · exception: re.error 1 · exception: AttributeError 1 · exception: ZeroDivisionError 1
+code/python_math (200 problems): correct 148 (74.0%), cut off at 512 tokens 1, median length 130 tokens
+   outcomes: correct 148 · a test failed (wrong result) 47 · syntax error 4 · cut off at 512 tokens 1
+math/arithmetic (200 problems): correct 7 (3.5%), cut off at 512 tokens 25, median length 105 tokens
+   outcomes: wrong answer after '####' 168 · cut off, no number 15 · cut off before '####' 10 · correct 7
+   calculator: used in 5 of 200 problems (11 calls); correct when used 0/5, when not used 7/195; in 2 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 63 (42.9%), cut off at 512 tokens 2, median length 99 tokens
+   outcomes: wrong answer after '####' 82 · correct 63 · cut off before '####' 1 · cut off, no number 1
+   calculator: used in 7 of 147 problems (21 calls); correct when used 0/7, when not used 63/140; in 0 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · exception: TypeError: ```python⏎ def intersection_nested_lists(lists):⏎     key = lambda x: x[0] + x[1] ⏎     result = key ⏎     return result⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def first_Digit(n): ⏎         if (n % 10 == 0): ⏎             return 0⏎         else: ⏎             return n // 10 + 1⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def tuple_to_int(test_tup):⏎   res = tuple(int(number of positive integers), int(number of positive integers))⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def dif_Square(n): ⏎     S = (s ** 2) ⏎     D = (s ** 2) ⏎     if (S - D == 0): ⏎         return Tr … alse⏎     for i in range(2, n + 1): ⏎         if (i % 2 == 0): ⏎             res = False⏎     return res ⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def smallest_num(nums):⏎     n = len(nums)⏎     if (nums[n] == nums[n-1]):⏎         return 1⏎     i … while (i*i <= n):⏎         if (nums[i] == nums[i-1]):⏎             return i⏎         i += 1⏎     return n⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def all_unique(nums):⏎   return all_unique(nums)⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def cube_Sum(n): ⏎     sum = 0                                                                      …                                                                                                               
+   code/mbpp_easy · exception: re.error: ```python⏎ import re⏎ def find_char(S):⏎     C = re.sub('(\d+1)', '(\d+2)', S)⏎     C = find_char(C)⏎     return C⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def diameter_circle(circle):⏎     pi=3.14159⏎     diameter = circumference(circle)⏎     radius = diameter/2⏎     circumference = 2*pi*radius⏎     return circumference⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def text_lowercase_underscore(string):⏎     result = set()⏎     for i in range(len(string)):⏎         if(string[i] == "a"):⏎             result = result.as_integer()⏎     return result⏎ ```
+   code/mbpp_easy · exception: ZeroDivisionError: ```python⏎ def sum_negativenum(nums):⏎     n = len(nums)⏎     sum_negativenum = 0⏎     for i in range(n):⏎     …         sum_negativenum += i⏎         else:⏎             sum_negativenum += i⏎     return sum_negativenum⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Curtis had 211 cherry.⏎     George get hold of some cherry.⏎   … rtis = 211⏎     cherry_george = 65⏎     ⏎     result = cherry_george - cherry_Curtis⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Joshua get hold of 4 bags ofpress.⏎     how manypress in each  … gs = 4⏎     ⏎    press_per_bag = total_press / bags⏎     ⏎     result =press_per_bag⏎ ⏎     return result⏎ ```
+   code/python_math · cut off at 512 tokens: ```python⏎ def solution() -> int:⏎     """⏎     Diana wants to share some papaya among 31 friends.⏎     Hannah … apaya + 7⏎     total_papaya = total_papaya + 7⏎     total_papaya = total_papaya + 7⏎     total_papaya = total_
+   math/arithmetic · wrong answer after '####' · reference 3330 · extracted 2700: To find 90 times 37, we need to multiply 37 by 90.⏎ 37 * 90 = 30 * 37⏎ To find 30, we divide 30 by 1, which equals 30.⏎ So, 90 times 37 is equal to 90 * 30 = 2700.⏎ #### 2700⏎ The answer is: 2700
+   math/arithmetic · cut off, no number · reference 450 · extracted None: The number of times the number of times the number of times the number of times the number of times the number … r of times the number of times the number of times the number of times the number of times the number of times
+   math/arithmetic · cut off before '####' · reference 143 · extracted 24: To find the total, we need to add the numbers on the left side of the equation.⏎ The left side of the equation … umbers on the left side, we get 22 + 1 = 23.⏎ Adding the numbers on the left side, we get 23 + 1 = 24.⏎ Adding
+   math/gsm8k_easy · wrong answer after '####' · reference 12 · extracted 11.52: David wants to buy 16 bolts at $0.03 per bolt, so he will spend 16 * $0.03 = $0.12⏎ David started with $12.48 and spent $0.12, so he will have $12.48 - $0.12 = $11.52 left⏎ #### 11.52⏎ The answer is: 11.52
+   math/gsm8k_easy · cut off before '####' · reference 84 · extracted 3: The weight of the 1959 penny is 48 grains, which is three-quarters of the weight of the 1959 penny.⏎ So, the w … 8/(3/4) * 4 = 48/(3/4) * 4 = 48/(3/4) * 4 = 48/(3/4) * 4 = 48/(3/4) * 4 = 48/(3/4) * 4 = 48/(3/4) * 4 = 48/(3/
+   math/gsm8k_easy · cut off, no number · reference 4 · extracted None: ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎  … ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ 

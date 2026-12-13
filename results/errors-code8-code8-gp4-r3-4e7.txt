@@ -1,0 +1,29 @@
+== error analysis of rl:code8-code8-gp4-r3-4e7: score 54.22 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 10 (11.0%), cut off at 512 tokens 5, median length 72 tokens
+   outcomes: a test failed (wrong result) 26 · syntax error 17 · exception: TypeError 13 · correct 10 · exception: NameError 8 · exception: AttributeError 5 · cut off at 512 tokens 4 · exception: IndexError 3 · exception: UnboundLocalError 3 · exception: RecursionError 2
+code/python_math (200 problems): correct 159 (79.5%), cut off at 512 tokens 0, median length 128 tokens
+   outcomes: correct 159 · a test failed (wrong result) 34 · syntax error 7
+math/arithmetic (200 problems): correct 129 (64.5%), cut off at 512 tokens 24, median length 65 tokens
+   outcomes: correct 129 · wrong answer after '####' 50 · cut off before '####' 16 · no '####' marker 3 · no number at all 1 · cut off, no number 1
+   calculator: used in 192 of 200 problems (800 calls); correct when used 128/192, when not used 1/8; in 44 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 91 (61.9%), cut off at 512 tokens 0, median length 104 tokens
+   outcomes: correct 91 · wrong answer after '####' 56
+   calculator: used in 140 of 147 problems (310 calls); correct when used 89/140, when not used 2/7; in 3 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def intersection_nested_lists(list1,list2):⏎     result = []⏎     i, j = 0, 0⏎     while(i < len(li … d(list1[i])⏎             j += 1⏎         else:⏎             i += 1⏎             j += 1⏎     return result⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def first_Digit(n): ⏎          ⏎         x = n % 10; ⏎         if ( x == 0): ⏎             return x; ⏎         else: ⏎             return x + 1; ⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def dif_Square(n): ⏎     return n.s diff(n, 1) ⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def check_type(test_tup):⏎   res = all(type(ele) == data for ele in test_tup)⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def kth_element(arr, n):⏎ 	j = 0⏎ 	i = n - 1⏎ 	jk = arr[j]⏎ 	while (i >= 0 and jk != -1):⏎ 		j = j * 2 + arr[j]⏎ 		i = i - 1⏎ 		jk = jk - 1⏎ 	return jk⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def opposite_Signs(a,b): ⏎     if (a == 0 and b == 0): ⏎         return True⏎     elif (a < 0 and b < 0): ⏎         return opposite_Signs(a,b - 1) ⏎     else: ⏎         return opposite_Signs(a,b + 1) ⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def cube_Sum(n): ⏎     sum = 0                                                                      …                                                                                                               
+   code/mbpp_easy · exception: TypeError: ```python⏎ def find_tuples(test_list, K):⏎   res = [(key, val) for key, val in zip(test_list, K) if val % n == 0]⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def Find_Max(lst): ⏎     max = max(len(x) for x in lst) ⏎     return max ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Victoria had 127 strawberry.⏎     Nancy get hold of some straw …  victoria_strawberry = 127⏎     nancy_strawberry = 34⏎     result = nancy_strawberry⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Dora had 186 papaya.⏎     Hugo lay hold of some papaya.⏎     N …     ⏎     hug_papaya_?" = dora_papaya - hug_papaya⏎     ⏎     result = hug_papaya_?"⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 3330 · extracted 370: To find 90 times 37, we need to multiply 90 by 37.⏎ Dividing 90 by 1 gives us 90.⏎ Adding 1 to 90 gives us 10. … o, 90 times 37 is 10 * 37 = <|python_start|>10*37<|python_end|><|output_start|>370<|output_end|>370.⏎ #### 370
+   math/arithmetic · cut off before '####' · reference 6693 · extracted 97: To find 69 times 97, we need to multiply 69 by 97.⏎ Dividing 69 by 1, we get 69.⏎ To find 69 times 97, we mult …  97, we multiply 69 by 97.⏎ Dividing 69 by 1, we get 69.⏎ So, 69 times 97 is equal to 69.⏎ To find 69 times 97
+   math/arithmetic · no '####' marker · reference 143 · extracted 60: You can add 83 to 60 in Python to get the total.⏎ ⏎ Here is the code:⏎ ⏎ ```python⏎ def add_numbers(a, b):⏎    … returns their sum. The `add_numbers` function uses the `+` operator to add `a` and `b` and returns the result.
+   math/arithmetic · no number at all · reference 4 · extracted None: ⏎ ⏎  define a function that multiplies two numbers. ⏎ ⏎ ```python⏎ def multiply(a, b):⏎     return a * b⏎ ⏎ ⏎  …  result. `multiply_one_by_two` then uses `multiply_one_by_two` to multiply two numbers and returns the result.
+   math/arithmetic · cut off, no number · reference 32 · extracted None: ⏎ ⏎  define a function that multiplies two numbers. ⏎ ⏎ ```python⏎ def multiply(a, b):⏎     return a * b⏎ ⏎ ⏎  …  b):⏎     return a * b⏎ ⏎ ⏎ def multiply_of(a, b):⏎     return a * b⏎ ⏎ ⏎ def multiply_of(a, b):⏎     return a
+   math/gsm8k_easy · wrong answer after '####' · reference 60 · extracted 54: James takes 10 minutes to read 3 pages of his book.⏎ So, he spends 10/3 = <|python_start|>10/3<|python_end|><| … ut_start|>54<|output_end|>54 minutes reading.⏎ Therefore, James spends a total of 54 minutes reading.⏎ #### 54

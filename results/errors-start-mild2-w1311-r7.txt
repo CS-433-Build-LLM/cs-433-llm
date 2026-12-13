@@ -1,0 +1,29 @@
+== error analysis of sft:mild2-w1311-r7: score 47.27 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 14 (15.4%), cut off at 512 tokens 4, median length 84 tokens
+   outcomes: a test failed (wrong result) 48 · correct 14 · exception: TypeError 13 · exception: NameError 5 · cut off at 512 tokens 4 · exception: AttributeError 2 · exception: RecursionError 1 · exception: ZeroDivisionError 1 · exception: IndexError 1 · exception: KeyError 1 · syntax error 1
+code/python_math (200 problems): correct 168 (84.0%), cut off at 512 tokens 0, median length 129 tokens
+   outcomes: correct 168 · a test failed (wrong result) 31 · syntax error 1
+math/arithmetic (200 problems): correct 76 (38.0%), cut off at 512 tokens 41, median length 100 tokens
+   outcomes: wrong answer after '####' 85 · correct 76 · cut off before '####' 38 · no '####' marker 1
+   calculator: used in 170 of 200 problems (1129 calls); correct when used 70/170, when not used 6/30; in 76 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 76 (51.7%), cut off at 512 tokens 8, median length 107 tokens
+   outcomes: correct 76 · wrong answer after '####' 63 · cut off before '####' 8
+   calculator: used in 122 of 147 problems (348 calls); correct when used 62/122, when not used 14/25; in 10 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · exception: RecursionError: ```python⏎ import re⏎ def remove_splchar(text):⏎  string = re.sub('[^a-zA-Z0-9]', '', text)⏎  return string⏎ d … lchar(text)⏎   return string⏎ def remove_splchar(text):⏎   string = remove_splchar(text)⏎   return string⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def intersection_nested_lists(list1,list2):⏎     result = []⏎     for item in list1:⏎         if it … ist2:⏎             result.append(item)⏎         else:⏎             result.append(item)⏎     return result⏎ ```
+   code/mbpp_easy · exception: ZeroDivisionError: ```python⏎ def first_Digit(n) : ⏎     for i in range(0, n) :  ⏎         if ((n % i) == 0) : ⏎             return i  ⏎     return n  ⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def filter_evennumbers(filtered_numbers):⏎     even_numbers = list(filtered_numbers)                …                                                                                                               
+   code/mbpp_easy · exception: TypeError: ```python⏎ def check_type(test_tup):⏎   res = False⏎   for ele in test_tup:⏎     if not isinstance(ele, (tuple … , tuple) and len(ele) == 2) or (isinstance(ele, int) and len(ele) == 1):⏎     res = True⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def move_first(num_list):⏎     a = [0] * num_list[0]⏎     b = [0] * num_list[1]⏎     for i in range … t[0] << 1):⏎         a[0] = a[1] + 1⏎     if (num_list[1] << 1):⏎         b[1] = b[1] - 1⏎     return a,b⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def substract_elements(test_tup1, test_tup2):⏎   res = tuple(tup1[i] - tup2[i] for i in range(len(test_tup1)))⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ import math⏎ def find_angle(a,b):⏎     angle1=(math.atan2(a,b))⏎     angle2=(math.atan1(b,a))⏎      …  return angle1⏎     elif math.isin(angle2,angle1):⏎         return angle2⏎     else:⏎         return None⏎ ```
+   code/mbpp_easy · exception: KeyError: ```python⏎ def drop_empty(dict):⏎   if not dict:⏎     return {}⏎   if dict[0] == '':⏎     return {k: v for k, v in dict.items() if v}⏎   else:⏎     return {k: v for k, v in dict.items() if v}⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def rotate_left(l, k, l, d):⏎     n, k = len(l), len(l[0])⏎     d = n - k⏎     l[k:] = l[:k]⏎     return l, d⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Elizabeth has 102 Marbles.⏎     Johnny gave him 36 more.⏎      … s_increase = marbles_johnny - marbles_elizabeth⏎     ⏎     result = marbles_increase⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Sean had 4 Biscuit.⏎     He divide each Biscuit into 12 slices …    total_slices = biscuit_num * slices_per_ biscuit⏎     ⏎     result = total_slices⏎ ⏎     return result⏎ ```
+   math/arithmetic · cut off before '####' · reference 6693 · extracted 69: To find 69 times 97, we need to multiply 69 by 97.⏎ The multiplication operator, `*`, is used to repeat a numb …  * 103 = 69 * 103 = 69 * 103 = 69 * 103 = 69 * 103 = 69 * 103 = 69 * 103 = 69 * 103 = 69 * 103 = 69 * 103 = 69
+   math/arithmetic · wrong answer after '####' · reference 8439 · extracted 5777: To find 87 times 97, we need to multiply 87 by 97.⏎ The multiplication operator, `*`, is used to repeat a numb … 77 by 97.⏎ 5777 / 97 = 57.⏎ Therefore, 87 times 97 is equal to 87 * 97 = 5777.⏎ #### 5777⏎ The answer is: 5777
+   math/arithmetic · no '####' marker · reference 83 · extracted 16: To find 99 minus 16, we need to subtract 16 from 99.⏎ To do this, we can use the following code:⏎ ⏎ ```python⏎ …  number and return the result. Finally, we use the `return` statement to return the result of the subtraction.
+   math/gsm8k_easy · wrong answer after '####' · reference 60 · extracted 90: James reads 3 pages of his book in 10 minutes, so he reads 3/10 = 1/5 of a page per minute.⏎ He reads 18 pages … (1/5) = <|python_start|>18/(1/5)<|python_end|><|output_start|>90.0<|output_end|>90.0 minutes reading.⏎ #### 90
+   math/gsm8k_easy · cut off before '####' · reference 10 · extracted 25: The first venue charges a flat fee of $200, so the cost per guest is $200/guests = $200/guest.⏎ The second ven … st venue.⏎ So, the cost per guest for the second venue is $25/guest + $5/guest = $25/guest + $5/guest = $25/gu

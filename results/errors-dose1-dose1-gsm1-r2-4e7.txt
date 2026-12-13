@@ -1,0 +1,21 @@
+== error analysis of rl:dose1-dose1-gsm1-r2-4e7: score 23.51 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 0 (0.0%), cut off at 512 tokens 85, median length 512 tokens
+   outcomes: cut off at 512 tokens 85 · syntax error 6
+code/python_math (200 problems): correct 0 (0.0%), cut off at 512 tokens 200, median length 512 tokens
+   outcomes: cut off at 512 tokens 200
+math/arithmetic (200 problems): correct 67 (33.5%), cut off at 512 tokens 164, median length 512 tokens
+   outcomes: correct 67 · cut off, no number 59 · cut off before '####' 52 · wrong answer after '####' 22
+   calculator: used in 108 of 200 problems (242 calls); correct when used 67/108, when not used 0/92; in 27 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 89 (60.5%), cut off at 512 tokens 32, median length 105 tokens
+   outcomes: correct 89 · wrong answer after '####' 33 · cut off before '####' 21 · cut off, no number 4
+   calculator: used in 128 of 147 problems (269 calls); correct when used 85/128, when not used 4/19; in 1 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ import re⏎ def remove_splchar( robots):⏎  worms worms worms worms worms worms worms worms worms wor … ms worms worms worms worms worms worms worms worms worms worms worms worms worms worms worms worms worms worms
+   code/mbpp_easy · syntax error: ```py
+   code/python_math · cut off at 512 tokens: ```python⏎ def solution()agonalbirdsbirdsbirdsbirdsbirdsbirdsbirdsbirdsbirdsbirdsbirdsbirdsbirdsbirdsbirdsbird … birdsbirdsbirdsbirdsbirdsbirdsbirdsbirdsbirdsbirdsbirdsbirdsbirdsbirdsbirdsbirdsbirdsbirdsbirdsbirdsbirdsbirds
+   math/arithmetic · cut off, no number · reference 3330 · extracted None: We start by converting the the the the the the the the the the the the the the the the the the the the the the … he the the the the the the the the the the the the the the the the the the the the the the the the the the the
+   math/arithmetic · cut off before '####' · reference 1980 · extracted 66: To find 30 times 66, we multiply  =",",",",",",",",",",",",",",",",",",",",",",",",",",",",",",",",",",",","," … ",",",",",",",",",",",",",",",",",",",",",",",",",",",",",",",",",",",",",",",",",",",",",",",",",",",",",",",
+   math/arithmetic · wrong answer after '####' · reference 148 · extracted 296: We start by adding 74 and 74 to get the sum, so 74 + 74 = <|python_start|>74+74<|python_end|><|output_start|>1 … um we found, so 222 + 74 = <|python_start|>222+74<|python_end|><|output_start|>296<|output_end|>296.⏎ #### 296
+   math/gsm8k_easy · wrong answer after '####' · reference 750 · extracted 600: The average car can go 120 Miles per hour.⏎  the 2nd fastest car was 5 times faster than the average car, so i … ut_start|>600<|output_end|>600 Miles per hour.⏎ Therefore, the fastest car go is 600 Miles per hour.⏎ #### 600
+   math/gsm8k_easy · cut off, no number · reference 28 · extracted None: Let's start by assign variables to the un-minutefallfallfallfallfallfallfallfallfallfallfallfallfallfallfallfa … llfallfallfallfallfallfallfallfallfallfallfallfallfallfallfallfallfallfallfallfallfallfallfallfallfallfallfall
+   math/gsm8k_easy · cut off before '####' · reference 4 · extracted 1: The regular price of popcorn is $1 more than the the the the the the the the the the the the the the the the t … he the the the the the the the the the the the the the the the the the the the the the the the the the the the

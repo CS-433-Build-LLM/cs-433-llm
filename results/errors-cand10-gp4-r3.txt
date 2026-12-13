@@ -1,0 +1,29 @@
+== error analysis of sft:cand10-gp4-r3: score 44.53 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 10 (11.0%), cut off at 512 tokens 6, median length 85 tokens
+   outcomes: a test failed (wrong result) 45 · exception: TypeError 13 · correct 10 · syntax error 9 · cut off at 512 tokens 6 · timeout 2 · exception: IndexError 1 · exception: ValueError 1 · no volume_cone() defined 1 · exception: AttributeError 1 · exception: NameError 1 · exception: RecursionError 1
+code/python_math (200 problems): correct 155 (77.5%), cut off at 512 tokens 0, median length 131 tokens
+   outcomes: correct 155 · a test failed (wrong result) 44 · exception: NameError 1
+math/arithmetic (200 problems): correct 84 (42.0%), cut off at 512 tokens 43, median length 96 tokens
+   outcomes: correct 84 · wrong answer after '####' 71 · cut off before '####' 40 · no '####' marker 5
+   calculator: used in 131 of 200 problems (788 calls); correct when used 83/131, when not used 1/69; in 31 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 70 (47.6%), cut off at 512 tokens 0, median length 109 tokens
+   outcomes: wrong answer after '####' 77 · correct 70
+   calculator: used in 124 of 147 problems (295 calls); correct when used 64/124, when not used 6/23; in 10 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ import re⏎ def remove_splchar(text):⏎  for m in re.findall('[\w]+', text):⏎     text = re.sub('[\w]+', '', text)⏎     return text⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def replace_list(l1, l2):⏎     result = [l1[i] for i in range(len(l1))] ⏎     for i in range(len(l1)):⏎         result[i] = l2[i]⏎     return result⏎ ```
+   code/mbpp_easy · exception: ValueError: ```python⏎ def tuple_to_int(t):⏎     x, y = t⏎     if x > y:⏎         return x⏎     return y⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def dif_Square(n)  ⏎     square1 = 1⏎     square2 = 2⏎     for i in range(1, n + 1):⏎         if (i … :⏎             return True⏎         elif (i)**2 == (i + 1)**2:⏎             return True⏎     return False⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def large_product(list1,list2):⏎     result = [sum(x) for x in zip(list1, list2)]⏎     return result⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def find_Average_Of_Cube(n) :  ⏎     if (n == 0) : return 0⏎     if (n % 2 == 0) : ⏎         x = (2 …  0) : ⏎         g = (2 * n // 18) ⏎         return g ⏎     if (n % 12 == 0) : ⏎         h = (2 * n // 12) ⏎   
+   code/mbpp_easy · timeout: ```python⏎ def Find_Min(list_length):⏎     x = 0⏎     start = 0⏎     end = len(list_length) - 1⏎     while end … len(list_length):⏎             end = x⏎         else:⏎             start = x⏎     return list_length[:x] ⏎ ```
+   code/mbpp_easy · no volume_cone() defined: ```python⏎ import math⏎ def math_volume(radius, height):⏎     return math.pi * radius**2 * height / 3⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def add_pairwise(test_tup):⏎   res = tuple()⏎   for i in range(0, len(test_tup)):⏎     count = 0⏎   … tup[j]:⏎         count += 1⏎       else:⏎         res.append((test_tup[i], test_tup[j]))⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def specified_element(list1, n):⏎     result = []⏎     for el in list1:⏎         if isinstance(el, list):⏎             result.extend(append(el))⏎     return result ⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def power(base, exponent): ⏎ 	if base == 0: ⏎ 		return 1⏎ 	else: ⏎ 		return base * power(base, exponent - 1) ⏎ def power(base, exponent): ⏎ 	return base * power(base, exponent - 1) ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Elizabeth has 102 Marbles.⏎     Johnny gave him 36 more.⏎      … s_increase = marbles_johnny - marbles_elizabeth⏎     ⏎     result = marbles_increase⏎ ⏎     return result⏎ ```
+   code/python_math · exception: NameError: ```python⏎ def solution() -> int:⏎     """⏎     Lorraine had some Biscuit.⏎     Larry took 88 from him.⏎     N … = Amount_Lorraine_now - Amount_Lorraine_took⏎     ⏎     result = Amount_Lorraine_had⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 450 · extracted 30: To find 30 times 15, we multiply 15 by 30.⏎ 30 times 15 is equal to 45.⏎ So, 30 times 15 is equal to 45.⏎ To f … 15 divided by 1.5 is equal to 30.⏎ Therefore, 30 times 15 is equal to 30 times 15.⏎ #### 30⏎ The answer is: 30
+   math/arithmetic · cut off before '####' · reference -56 · extracted 10: To find 42 minus 98, we can use the following formula:⏎ 42 minus 98 = (42 + 98) / 2⏎ Simplifying the equation, …  42 - 98 = 10 + 98⏎ 42 - 98 = 10 + 98⏎ 42 - 98 = 10 + 98⏎ 42 - 98 = 10 + 98⏎ 42 - 98 = 10 + 98⏎ 42 - 98 = 10 +
+   math/arithmetic · no '####' marker · reference 78 · extracted 32: The given expression is an +/ operator used in Python to add two numbers.⏎ ⏎ Here is the code:⏎ ⏎ ```python⏎ d … ult. In the example, `46 + 32` is passed as the `y` parameter, and `result` is printed as the expected output.
+   math/gsm8k_easy · wrong answer after '####' · reference 60 · extracted 1.8: James takes 10 minutes to read 3 pages of his book, so he reads 3/10 = 1/10 of a page per minute.⏎ He reads 18 … 1/10) = <|python_start|>18*(1/10)<|python_end|><|output_start|>1.8<|output_end|>1.8 minutes reading.⏎ #### 1.8

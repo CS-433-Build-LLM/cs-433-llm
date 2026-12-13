@@ -1,0 +1,29 @@
+== error analysis of rl:combo3-combo3-wise-r2-4e7: score 49.60 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 5 (5.5%), cut off at 512 tokens 7, median length 69 tokens
+   outcomes: a test failed (wrong result) 46 · syntax error 11 · exception: TypeError 10 · cut off at 512 tokens 7 · correct 5 · exception: AttributeError 4 · exception: UnboundLocalError 2 · exception: NameError 2 · exception: RecursionError 2 · no Find_Min() defined 1 · no Find_Max() defined 1
+code/python_math (200 problems): correct 155 (77.5%), cut off at 512 tokens 0, median length 129 tokens
+   outcomes: correct 155 · a test failed (wrong result) 40 · syntax error 4 · exception: NameError 1
+math/arithmetic (200 problems): correct 107 (53.5%), cut off at 512 tokens 7, median length 81 tokens
+   outcomes: correct 107 · wrong answer after '####' 90 · cut off before '####' 3
+   calculator: used in 184 of 200 problems (527 calls); correct when used 107/184, when not used 0/16; in 55 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 91 (61.9%), cut off at 512 tokens 1, median length 103 tokens
+   outcomes: correct 91 · wrong answer after '####' 55 · cut off before '####' 1
+   calculator: used in 137 of 147 problems (378 calls); correct when used 87/137, when not used 4/10; in 4 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · syntax error: ```python⏎ import re⏎ def remove_splchar(text):⏎  for char in text:⏎  if char.isalnum():⏎     text = re.sub(r'[^a-zA-Z0-9]', '', char)⏎  return text⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def intersection_nested_lists(list1,list2):⏎  result = list(filter(lambda x: x in list1 and x in list2,list1))⏎  return result⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def first_Digit(n): ⏎     if (n == 0): return 0                                                     …                                                                                                               
+   code/mbpp_easy · exception: TypeError: ```python⏎ def large_product(list1,list2):⏎     if len(list1) > len(list2):⏎         largest_product = list1[0] * list2[0]⏎     else:⏎         largest_product = list1[0] * list2[1]⏎     return largest_product⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def kth_element(arr, n): ⏎ 	hash = 0⏎ 	for i in range(0,n): ⏎ 		hash += arr[i] ⏎ 	return hash ⏎ def … ment(arr, n): ⏎ 	for i in range(0, n): ⏎ 		if (arr[i] == arr[i - 1]): ⏎ 			hash += arr[i] ⏎ 	return hash ⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ import heapq as hq⏎ def heap_queue_smallest(nums,n):⏎   smallest_nums = hq.mallest(nums,n)⏎   smallest_nums.sort()⏎   return smallest_nums⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def substract_elements(test_tup1, test_tup2):⏎   res = tuple(subtract_elements(test_tup1, test_tup2))⏎   return (res) ⏎ ```
+   code/mbpp_easy · no Find_Min() defined: ```python⏎ def FindMin(List): ⏎     minLength = float('inf') ⏎     for i in List: ⏎         for j in List: ⏎             if (i < minLength and j > minLength): ⏎                 minLength = j ⏎     return minLength ⏎ ```
+   code/mbpp_easy · no Find_Max() defined: ```python⏎ def FindMax(lst): ⏎     if len(lst) > 1: ⏎         return max(lst[0], lst[-1]) ⏎     else: ⏎         return None⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def last_Digit(n): ⏎     if (n == 0): ⏎         return 0⏎     if (n == 1): ⏎         return 1⏎      … ⏎     if (n == 11): ⏎         return 11⏎     if (n == 12): ⏎         return 12⏎     return last_Digit(n) ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Curtis had 211 cherry.⏎     George get hold of some cherry.⏎   … rtis = 211⏎     cherry_George = 65⏎     ⏎     result = cherry_George - cherry_Curtis⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Eugene had some Biscuit.⏎     Helen took 20 from him.⏎     Now … ugeneHad = BiscuitEugeneHad + BiscuitHelen took⏎     ⏎     result = BiscuitEugeneHad⏎ ⏎     return result⏎ ```
+   code/python_math · exception: NameError: ```python⏎ def solution() -> int:⏎     """⏎     Dorothy wants to dispense 75 Biscuits among 28 friends.⏎     H … ⏎     BiscuitsPerFriend = Biscuits/Falkfriends⏎     ⏎     result = BiscuitsPerFriend⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 450 · extracted 30: To find 30 times 15, we need to divide 30 by 15.⏎ 30 divided by 15 is <|python_start|>30/15<|python_end|><|out … tput_end|>2.⏎ So, 2 times 15 is <|python_start|>2*15<|python_end|><|output_start|>30<|output_end|>30.⏎ #### 30
+   math/arithmetic · cut off before '####' · reference 153 · extracted 64: The problem states that 89 plus 64 is equal to 89 + 64.⏎ To solve for 89, we need to add 89 and 64.⏎ 89 + 64 = …  64 = <|python_start|>89+64<|python_end|><|output_start|>153<|output_end|>153⏎ 89 + 64 = <|python_start|>89+64
+   math/gsm8k_easy · wrong answer after '####' · reference 60 · extracted 80: James reads 18 pages of his book and it takes him 10 minutes to read 3 pages, so he spends 18/3 * 10 = <|pytho … ends 60 + 20 = <|python_start|>60+20<|python_end|><|output_start|>80<|output_end|>80 minutes reading.⏎ #### 80
+   math/gsm8k_easy · cut off before '####' · reference 11 · extracted 44: Tom bought a CD for $4 and a headphone set for $48 - $4 = $<|python_start|>48-4<|python_end|><|output_start|>4 … e<|python_end|><|python_start|>44/price<|python_end|><|python_start|>44/price<|python_end|><|python_start|>44/

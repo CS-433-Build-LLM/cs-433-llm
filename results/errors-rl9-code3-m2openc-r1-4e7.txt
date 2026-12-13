@@ -1,0 +1,30 @@
+== error analysis of rl:rl9-code3-m2openc-r1-4e7: score 48.72 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 3 (3.3%), cut off at 512 tokens 11, median length 78 tokens
+   outcomes: syntax error 30 · a test failed (wrong result) 20 · exception: TypeError 14 · cut off at 512 tokens 11 · exception: NameError 6 · correct 3 · exception: AttributeError 3 · exception: IndexError 1 · exception: RecursionError 1 · exception: ZeroDivisionError 1 · no find_exponentio() defined 1
+code/python_math (200 problems): correct 148 (74.0%), cut off at 512 tokens 0, median length 123 tokens
+   outcomes: correct 148 · a test failed (wrong result) 43 · syntax error 8 · exception: NameError 1
+math/arithmetic (200 problems): correct 110 (55.0%), cut off at 512 tokens 10, median length 92 tokens
+   outcomes: correct 110 · wrong answer after '####' 80 · cut off before '####' 8 · cut off, no number 2
+   calculator: used in 179 of 200 problems (343 calls); correct when used 108/179, when not used 2/21; in 39 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 92 (62.6%), cut off at 512 tokens 3, median length 102 tokens
+   outcomes: correct 92 · wrong answer after '####' 52 · cut off before '####' 3
+   calculator: used in 138 of 147 problems (322 calls); correct when used 88/138, when not used 4/9; in 2 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ import re⏎ def remove_splchar(text):⏎   return (re.sub(' +',' ',text))⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def intersection_nested_lists(lists1, lists2):⏎     nested_lists = lists1 ⏎     for l, w in lists2:⏎         if l not lists1:⏎             nested_lists += 1⏎     return lists1 ⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def replace_list(nums1,nums2):⏎     result = replace_list((nums1,nums2))⏎     return result⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def pos_count(nums):⏎     count = 0  ⏎     for i in range(len(nums)):⏎         if (nums[i] != nums[i+1]):⏎             count += 1⏎     return count⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def insert_element(list1, x):⏎     return  list1[:x], list1[x] contentToAddToFarFarFarFarFarFarFarF … arFarFarFarFarFarFarFarFarFarFarFarFarFarFarFarFarFarFarFarFarFarFarFarFarFarFarFarFarFarFarFarFarFarFarFarFar
+   code/mbpp_easy · exception: AttributeError: ```python⏎ from collections import defaultdict⏎ def freq_element(test_list):⏎   res = defaultdict(int)⏎   for  … dict()⏎   for key, value in res:⏎     res_dict[key] = len(list(set(res[key])))⏎   return (str(res_dict)) ⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def median_numbers(nums,m,n):⏎         median= (nums +m)/2⏎         return median⏎         ⏎ def median_numbers(nums,m,n):⏎         return median_numbers(int(nums),m,n)  ⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def array_3d(n, x, y):⏎         return sorted(arras(n, x, y), reverse=True)[:3]⏎ ```
+   code/mbpp_easy · exception: ZeroDivisionError: ```python⏎ import math ⏎ def find_Divisor(n,Sum): ⏎     arr = [int(i) for i in range(n)] ⏎     i = 0⏎     whil …        if (n % i == 0): ⏎             arr[i] = i ⏎             i += 1⏎         i = i + 2⏎     return arr ⏎ ```
+   code/mbpp_easy · no find_exponentio() defined: ```python⏎ def find_exponentiation(test_tup1, test_tup2):⏎   res = tuple(deviation * tup1)⏎   return (res) ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Bonnie had some raspberry.⏎     Vanessa took 18 from him.⏎     … king some from Vanessa⏎     result = Bonnie_r # Bonnie's initial number of raspberry⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Richard had 292 Flower.⏎     Erica clasped some Flower.⏎     N … y did Erica claspeds?⏎     """⏎    174 = 292⏎    which = 40⏎     result = 174 -which⏎ ⏎     return result⏎ ```
+   code/python_math · exception: NameError: ```python⏎ def solution() -> int:⏎     '''⏎     Gregory had 7 raspberry.⏎     Daniel supplyed him some more.⏎  …     daniel_raspberry = gregory_raspberry + outcomes[-1]⏎     result = daniel_raspberry⏎     return result⏎ ```
+   math/arithmetic · cut off, no number · reference 450 · extracted None: ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎  … ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ 
+   math/arithmetic · wrong answer after '####' · reference -56 · extracted 56: ⏎ ⏎ First, we need to find the value of 42. ⏎ ⏎ We can do this by subtracting 42 from <|python_start|>42<|pyth … on by combining like terms: ⏎ ⏎ -56 = -56. ⏎ ⏎ Therefore, the value of the unknown variable is 56. ⏎ ⏎ #### 56
+   math/arithmetic · cut off before '####' · reference 1454 · extracted 973: ⏎ ⏎ First, we need to find the value of 481 plus 973. ⏎ ⏎ Using the concept of direct variation, we can find t … value of 973 by multiplying 973 by 24. ⏎ ⏎ Using the concept of direct variation, we can find the value of 973
+   math/gsm8k_easy · wrong answer after '####' · reference 28 · extracted 20: Let x represent the number of books Fawn has.⏎ Anne has 12 fewer books than Fawn, so Anne has x - 12 books.⏎ S …  3x = 60.⏎ Dividing both sides by 3, we get x = 20.⏎ Therefore, Fawn has 20 books.⏎ #### 20⏎ The answer is: 20
+   math/gsm8k_easy · cut off before '####' · reference 120 · extracted 8000: If each restaurant is to receive 2 pounds of carrots, then the total amount of carrots needed is 200 pounds x  …                                                                                                               

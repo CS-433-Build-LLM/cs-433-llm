@@ -1,0 +1,28 @@
+== error analysis of sft:soup3-t3-r2: score 47.07 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 10 (11.0%), cut off at 512 tokens 5, median length 81 tokens
+   outcomes: a test failed (wrong result) 48 · exception: TypeError 11 · correct 10 · syntax error 6 · cut off at 512 tokens 5 · exception: IndexError 3 · exception: NameError 3 · exception: ValueError 2 · exception: ZeroDivisionError 1 · exception: RecursionError 1 · exception: AttributeError 1
+code/python_math (200 problems): correct 152 (76.0%), cut off at 512 tokens 0, median length 128 tokens
+   outcomes: correct 152 · a test failed (wrong result) 48
+math/arithmetic (200 problems): correct 91 (45.5%), cut off at 512 tokens 62, median length 85 tokens
+   outcomes: correct 91 · wrong answer after '####' 56 · cut off before '####' 52 · no '####' marker 1
+   calculator: used in 172 of 200 problems (1381 calls); correct when used 89/172, when not used 2/28; in 82 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 82 (55.8%), cut off at 512 tokens 2, median length 102 tokens
+   outcomes: correct 82 · wrong answer after '####' 63 · cut off before '####' 2
+   calculator: used in 126 of 147 problems (317 calls); correct when used 71/126, when not used 11/21; in 6 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ import re⏎ def remove_splchar(text):⏎     result = re.sub(r'[^a-zA-Z0-9\s]', '', text)⏎     return result⏎ ```
+   code/mbpp_easy · exception: ZeroDivisionError: ```python⏎ def first_Digit(num): ⏎     temp = '' ⏎     for i in range(0, num): ⏎         if (num % i) == 0: ⏎             temp = i; ⏎     return temp; ⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def replace_list(lst1,lst2):⏎     res_list = [lst1[-1]] + [lst2[-1]]⏎     for i in range(len(lst1)):⏎         res_list[i] = lst1[i] + lst2[i]⏎     return res_list⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def dif_Square(num1,num2): ⏎     return pow(num1,2) - pow(num2,2) == 1⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def check_type(test_tup):⏎   res = False⏎   for ele in test_tup:⏎     if not isinstance(ele, tuple) …                                                                                                               
+   code/mbpp_easy · syntax error: ```python⏎ def find_Average_Of_Cube(n): ⏎     size = int)(1)**n ⏎     cube_side = int(size ** 0.5) ⏎     cubes … ubes[i] = cubes[i - 1] * cubes[i - 2] * cubes[i - 3] ⏎     average = sum(cubes) / n ⏎     return average ⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def remove_uppercase(string):⏎     s = string.lower()⏎     if (len(s) > 1):⏎         s = s[:10]⏎     return s⏎ def remove_uppercase(string):⏎     return remove_uppercase(string)⏎ ```
+   code/mbpp_easy · exception: ValueError: ```python⏎ from collections import defaultdict⏎ def freq_element(lst):⏎     freq_dict = defaultdict(int)⏎     for x, y in lst:⏎         freq_dict[x] += 1⏎     return freq_dict⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def chkList(list): ⏎     dict = {}⏎     for i in list: ⏎         if (i in dict): ⏎             dict[(i, j)] = True⏎         else: ⏎             dict[(i, j)] = False⏎     return dict⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def drop_empty(dict1):⏎     if (dict1.get('c1')) == '':⏎         return dict1⏎     elif (dict1.get( … )) == '':⏎         return dict1⏎     else:⏎         return dict1.difference({'c1': 'Red', 'c2': 'Green'})⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Richard had 292 Flower.⏎     Erica clasped some Flower.⏎     N … = 292⏎     Erica_original = 40⏎     ⏎     result = Erica_original - Richard_original⏎ ⏎     return result⏎ ```
+   math/arithmetic · cut off before '####' · reference 143 · extracted 60: To find the sum of the numbers, we add the numbers together.⏎ 83 + 60 = <|python_start|>83+60<|python_end|><|o … ython_end|><|output_start|>143<|output_end|>143⏎ 83 + 60 = <|python_start|>83+60<|python_end|><|output_start|>
+   math/arithmetic · wrong answer after '####' · reference 1338 · extracted 2048: To find the sum of the two numbers, we add them together: 628 + 710 = <|python_start|>628+710<|python_end|><|o … umbers is 1338 + 710 = <|python_start|>1338+710<|python_end|><|output_start|>2048<|output_end|>2048⏎ #### 2048
+   math/arithmetic · no '####' marker · reference 56 · extracted 0: You can create a Python function that takes an integer as input and returns the corresponding integer plus 56. … 56(num):⏎     return num + 56⏎ ```⏎ ⏎ This function takes an integer as input and returns the sum of 56 and 0.
+   math/gsm8k_easy · wrong answer after '####' · reference 60 · extracted 180: James takes 10 minutes to read 3 pages of his book, so he reads 3/10 = 1/10 of a page per minute.⏎ He reads 18 … hon_start|>18/(1/10)<|python_end|><|output_start|>180.0<|output_end|>180.0 minutes to read 18 pages.⏎ #### 180
+   math/gsm8k_easy · cut off before '####' · reference 375 · extracted 37: Joe throws 25 punches per minute, so in 1 minute he throws 25 * 3 = <|python_start|>25*3<|python_end|><|output … ython_end|><|output_start|>375<|output_end|>375 punches.⏎ In 1 minute, Joe throws 375 * 1 = <|python_start|>37

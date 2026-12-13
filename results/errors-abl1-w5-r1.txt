@@ -1,0 +1,28 @@
+== error analysis of sft:abl1-w5-r1: score 30.94 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 3 (3.3%), cut off at 512 tokens 4, median length 73 tokens
+   outcomes: a test failed (wrong result) 38 · exception: TypeError 22 · syntax error 16 · cut off at 512 tokens 4 · correct 3 · exception: NameError 2 · exception: IndexError 2 · exception: RecursionError 1 · exception: AttributeError 1 · exception: ModuleNotFoundError 1 · no Sort() defined 1
+code/python_math (200 problems): correct 152 (76.0%), cut off at 512 tokens 0, median length 131 tokens
+   outcomes: correct 152 · a test failed (wrong result) 48
+math/arithmetic (200 problems): correct 10 (5.0%), cut off at 512 tokens 45, median length 132 tokens
+   outcomes: wrong answer after '####' 147 · cut off before '####' 41 · correct 10 · cut off, no number 1 · no '####' marker 1
+   calculator: used in 2 of 200 problems (25 calls); correct when used 0/2, when not used 10/198; in 2 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 58 (39.5%), cut off at 512 tokens 0, median length 99 tokens
+   outcomes: wrong answer after '####' 89 · correct 58
+   calculator: used in 9 of 147 problems (17 calls); correct when used 1/9, when not used 57/138; in 0 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · syntax error: ```python⏎ import re⏎ def remove_splchar(text):⏎  for f in re.finditer('\b\w+', text):⏎     s = f.charThere are 0 char_characters in that f'\n{s}'⏎     return (splchar(' ') for f in re.finditer('\b\w+', text))⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def intersection_nested_lists(list1,list2,list3):⏎     result = []⏎     for l in list1:⏎         for m in list2:⏎             if l + m == l:⏎                 result.append(l)⏎     return result⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def replace_list(lst1, lst2):⏎     replace_list = [lst1[i] for i in range(len(lst1))]⏎     replace_list.append(replace_list[0])⏎     return replace_list⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def dif_Square(n): ⏎     return nsquare(n) ⏎ def dif_Square(n): ⏎     return nsquare(n - 1) ⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def filter_oddnumbers(nums):⏎     first_oddnumber = next(filter_oddnumbers(nums), key=lambda s: s[1])  ⏎     return first_oddnumber⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def split_lowerstring(str1):⏎         lowercase_letters = len(str1)⏎         if lowercase_letters.isupper():⏎             return 'AbCd'⏎         else:⏎             return 'AbCd'⏎ ```
+   code/mbpp_easy · exception: ModuleNotFoundError: ```python⏎ import specific⏎ def round_num(n,m):⏎     n = n * specific⏎     num = 4722⏎     for i in range(n):⏎         if i > 0 and (num == 0):⏎             num = 0⏎     return num⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def last_Digit(n) :  ⏎     return (n >> 1) ^ (n >> 2) ⏎ def last_Digit(n) : ⏎     return (n >> 1) ^ …   return (n >> 1) ^ (n >> 2) ⏎ def last_Digit(n) : ⏎     return (n >> 1) ^ (n >> 2) ⏎ def last_Digit(n) : ⏎   
+   code/mbpp_easy · exception: IndexError: ```python⏎ def adjacent_num_product(A):⏎     n = len(A)⏎     if n == 1:⏎         return 1⏎     product = A[n]⏎     for i in range(1, n):⏎         product = product[i]⏎     return product⏎ ```
+   code/mbpp_easy · no Sort() defined: ```python⏎ def sort(list):  ⏎     return [sorted(list) for sub in []] ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Elizabeth has 102 Marbles.⏎     Johnny gave him 36 more.⏎      … eased by?⏎     """⏎     marbles = 102⏎     marbles += 36⏎     result = marbles - 102⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 3330 · extracted 0: To find 90 times 37, we need to multiply 90 by 37.⏎ 90 times 37 is 90 * 37 = 2530.⏎ So, 90 times 37 is 2530.⏎  … s 32.⏎ To find 90 times 37, we divide 32 by 90.⏎ 32 / 90 = 0.⏎ So, 90 times 37 is 0.⏎ #### 0⏎ The answer is: 0
+   math/arithmetic · cut off before '####' · reference 8439 · extracted 297: To find 87 times 97, we need to multiply 87 by 97 and then divide by 97.⏎ 87 * 97 = 297⏎ So, 87 times 97 is 29 …  97 / 97 = 297 * 97 / 97 = 297 * 97 / 97 = 297 * 97 / 97 = 297 * 97 / 97 = 297 * 97 / 97 = 297 * 97 / 97 = 297
+   math/arithmetic · cut off, no number · reference 216 · extracted None: The product of the number of the number of the number of the number of the number of the number of the number  … f the number of the number of the number of the number of the number of the number of the number of the number
+   math/arithmetic · no '####' marker · reference 2 · extracted 1: ⏎ ⏎ We know that the answer is: 1
+   math/gsm8k_easy · wrong answer after '####' · reference 12 · extracted 0: David wants to buy 16 bolts at $0.03 each, so the total cost of the bolts is 16 * $0.03 = $4.8.⏎ David has $12.48, so after paying for the bolts, he has $12.48 - $4.8 = $0.0 left.⏎ #### 0⏎ The answer is: 0

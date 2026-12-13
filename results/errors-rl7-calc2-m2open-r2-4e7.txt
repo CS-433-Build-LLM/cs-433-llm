@@ -1,0 +1,26 @@
+== error analysis of rl:rl7-calc2-m2open-r2-4e7: score 52.97 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 2 (2.2%), cut off at 512 tokens 3, median length 65 tokens
+   outcomes: a test failed (wrong result) 38 · exception: TypeError 20 · syntax error 11 · exception: NameError 9 · exception: IndexError 4 · cut off at 512 tokens 3 · exception: RecursionError 2 · correct 2 · exception: UnboundLocalError 1 · exception: AttributeError 1
+code/python_math (200 problems): correct 158 (79.0%), cut off at 512 tokens 0, median length 126 tokens
+   outcomes: correct 158 · a test failed (wrong result) 41 · syntax error 1
+math/arithmetic (200 problems): correct 128 (64.0%), cut off at 512 tokens 9, median length 77 tokens
+   outcomes: correct 128 · wrong answer after '####' 64 · cut off before '####' 8
+   calculator: used in 172 of 200 problems (356 calls); correct when used 128/172, when not used 0/28; in 32 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 98 (66.7%), cut off at 512 tokens 1, median length 103 tokens
+   outcomes: correct 98 · wrong answer after '####' 49
+   calculator: used in 136 of 147 problems (317 calls); correct when used 94/136, when not used 4/11; in 3 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def remove_splchar(string):⏎   some = []⏎   for i in range(len(string)):⏎     if(string[i] != string[i - 1]):⏎       some.append(string[i])⏎   return some⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def intersection_nested_lists(list1,list2): ⏎     result = list1[len(list1)] ⏎     for ele in list1: ⏎         result += ele ⏎     return result⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def tuple_to_int(test_tup):⏎   res = int((ele(test_tup) + ( Kool(ele(test_tup - 1))))⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def large_product(list1,list2): ⏎     return list1[::2] ⏎ def large_product(list1,list2): ⏎     return list2[::2] ⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def all_unique(nums):⏎     return all_unique(nums)⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def find_Max_Num(digits):⏎     max = max(len(x) for x in digits)⏎     if max == num(''):⏎         return int(''.join(str(x)))⏎     return max('')⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def split_two_parts(list1,list2):⏎     return (num(list1) + num(list2)) / 2⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def math.⏎ def math.⏎ def math.⏎ def math.⏎ def math.⏎ def math.⏎ def math.⏎ def math.⏎ def math.⏎  … def math.⏎ def math.⏎ def math.⏎ def math.⏎ def math.⏎ def math.⏎ def math.⏎ def math.⏎ def math.⏎ def math.⏎ 
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def remove_matching_tuple(test_list, test_tup):⏎   res = []⏎   for ele in test_list:⏎     if ele.isdigit():⏎       res.append(ele)⏎   return (res) ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Curtis had 211 cherry.⏎     George get hold of some cherry.⏎   … rtis = 211⏎     cherry_george = 65⏎     ⏎     result = cherry_george - cherry_curtis⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Carol has 57 Marbles.⏎     Hope gave him 170 more.⏎     How ma …      total_marbles = marbles_carol + marbles_ hope⏎     ⏎     result = total_marbles⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 450 · extracted 13500: ⏎ ⏎ We know that 30 times 15 is equal to 450.⏎ ⏎ So, 30 times 15 is equal to 450.⏎ ⏎ To find the value of 450, … ⏎ ⏎ So, 450 * 30 = <|python_start|>450*30<|python_end|><|output_start|>13500<|output_end|>13500.⏎ ⏎ #### 13500
+   math/arithmetic · cut off before '####' · reference -56 · extracted 42: ⏎ ⏎ We know that 42 minus 98 is equal to 42 minus 98. ⏎ ⏎ Let's represent the value of x. ⏎ ⏎ So, 42 - 98 = x  … implifying further, we get 14 = 42 - 98. ⏎ ⏎ Therefore, 42 minus 98 is equal to 42 minus 98. ⏎ ⏎ Therefore, 42
+   math/gsm8k_easy · wrong answer after '####' · reference 28 · extracted 22: Let's start by assigning variables to the number of books each person has. Let's say Fawn has x books.⏎ Anne h …  3x = 66.⏎ Dividing both sides by 3, we get x = 22.⏎ Therefore, Fawn has 22 books.⏎ #### 22⏎ The answer is: 22

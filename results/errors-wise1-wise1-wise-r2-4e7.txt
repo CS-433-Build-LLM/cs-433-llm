@@ -1,0 +1,25 @@
+== error analysis of rl:wise1-wise1-wise-r2-4e7: score 51.66 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 2 (2.2%), cut off at 512 tokens 7, median length 82 tokens
+   outcomes: a test failed (wrong result) 38 · exception: TypeError 19 · syntax error 14 · exception: NameError 7 · cut off at 512 tokens 7 · exception: RecursionError 2 · correct 2 · exception: IndexError 1 · exception: AttributeError 1
+code/python_math (200 problems): correct 169 (84.5%), cut off at 512 tokens 0, median length 129 tokens
+   outcomes: correct 169 · a test failed (wrong result) 31
+math/arithmetic (200 problems): correct 112 (56.0%), cut off at 512 tokens 8, median length 76 tokens
+   outcomes: correct 112 · wrong answer after '####' 83 · cut off before '####' 4 · cut off, no number 1
+   calculator: used in 189 of 200 problems (389 calls); correct when used 111/189, when not used 1/11; in 38 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 94 (63.9%), cut off at 512 tokens 0, median length 103 tokens
+   outcomes: correct 94 · wrong answer after '####' 53
+   calculator: used in 138 of 147 problems (319 calls); correct when used 88/138, when not used 6/9; in 4 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def remove_splchar(string):⏎  for char in string:⏎     if char not in ['\{4}', '\{1,2}', '\{3,4}']:⏎         return '\\\{1,2}'⏎     else:⏎         return('\\\{3,4}', char)⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def intersection_nested_lists(lists):⏎ 	nested_lists = []⏎ 	for l in lists:⏎ 		nested_lists.append(l)⏎ 	return intersection_lists⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def filter_evennumbers(nums):⏎     filter_evennumbers = []⏎     for i in range(len(nums)):⏎         if num % i == 0:⏎             filter_evennumbers.append(i)⏎     return filter_evennumbers⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def smallest_num(list): ⏎     smallest = [] ⏎     for i in list: ⏎         if i < 1: ⏎              …                                                                                                               
+   code/mbpp_easy · syntax error: ```python⏎ def insert_element(test_list ,'c'):⏎   res = list(map(list, test_list)) ⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ import re⏎ def find_char(string):⏎  string = re.findall('For the four consumer complaints contact manager AKR reddy')⏎  return string ⏎ def find_char(string):⏎  string = find_char(string)⏎  return string ⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def neg_nos(nums):⏎     nos = [0 for i in nums if nums[i] <= 0]⏎     nos.append(nos)⏎     return len(nos) ⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def reverse_string_list(string):⏎     for string in list(string):⏎         string = string.reverse(string)⏎     return string⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Curtis had 211 cherry.⏎     George get hold of some cherry.⏎   … 5⏎     George_got_hold = George_cherry - Curtis_cherry⏎     result = George_got_hold⏎ ⏎     return result⏎ ```
+   math/arithmetic · cut off before '####' · reference 6693 · extracted 3186537373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373: To find 69 times 97, we need to multiply 69 by 97.⏎ 69 x 97 = <|python_start|>69*97<|python_end|><|output_star … 73737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373737373
+   math/arithmetic · wrong answer after '####' · reference -56 · extracted 4200: To find 42 minus 98, we need to add 98 to 42.⏎ First, we add 98 to 42.⏎ 42 + 98 = <|python_start|>42+98<|pytho … the answer.⏎ 42 * 100 = <|python_start|>42*100<|python_end|><|output_start|>4200<|output_end|>4200.⏎ #### 4200
+   math/arithmetic · cut off, no number · reference 216 · extracted None: ⏎ ⏎ The product of the numbers and the the product of the numbers and the the product of the numbers and the t … s and the the product of the numbers and the the product of the numbers and the product of the numbers and the
+   math/gsm8k_easy · wrong answer after '####' · reference 60 · extracted 50: James reads 18 pages of his book, and it takes him 10 minutes to read 3 pages, so it takes him 18/3 * 10 = <|p … ds 60.0 - 10 = <|python_start|>60-10<|python_end|><|output_start|>50<|output_end|>50 minutes reading.⏎ #### 50

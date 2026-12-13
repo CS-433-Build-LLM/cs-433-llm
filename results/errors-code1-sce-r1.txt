@@ -1,0 +1,28 @@
+== error analysis of sft:code1-sce-r1: score 35.56 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 3 (3.3%), cut off at 512 tokens 7, median length 90 tokens
+   outcomes: a test failed (wrong result) 35 · exception: TypeError 17 · syntax error 17 · cut off at 512 tokens 7 · exception: NameError 6 · correct 3 · exception: UnboundLocalError 2 · exception: ModuleNotFoundError 1 · exception: ValueError 1 · exception: re.error 1 · exception: AttributeError 1
+code/python_math (200 problems): correct 164 (82.0%), cut off at 512 tokens 0, median length 129 tokens
+   outcomes: correct 164 · a test failed (wrong result) 31 · syntax error 5
+math/arithmetic (200 problems): correct 20 (10.0%), cut off at 512 tokens 11, median length 126 tokens
+   outcomes: wrong answer after '####' 169 · correct 20 · cut off before '####' 10 · no '####' marker 1
+   calculator: used in 9 of 200 problems (20 calls); correct when used 1/9, when not used 19/191; in 2 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 69 (46.9%), cut off at 512 tokens 0, median length 100 tokens
+   outcomes: wrong answer after '####' 78 · correct 69
+   calculator: used in 4 of 147 problems (9 calls); correct when used 2/4, when not used 67/143; in 1 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · exception: TypeError: ```python⏎ def intersection_nested_lists(list1):⏎     result = list(intersection_nested_lists(list1)) ⏎     return result⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def first_Digit(n) : ⏎         return ' ';' ⏎     for i in range(1,n + 1) : ⏎         if (n % i == 0) : ⏎             return ' ';' ⏎     return '''⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def tuple_to_int(test_tup):⏎   res = tuple(int(num) for num in test_tup) ⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: ModuleNotFoundError: ```python⏎ def large_product(nums, m, n):⏎     import compare⏎     result = [i for i in range(m, n)]⏎     return result⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def insert_element(list1, element):⏎     return list1[:k]⏎ def insert_element(test_list, element):⏎     return list1[k:ent + 1]⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def move_first(num):⏎         return [num[i] for i in range(len(num))]⏎                             …                                                                                                               
+   code/mbpp_easy · exception: ValueError: ```python⏎ from collections import Counter⏎ def freq_element(test_list):⏎   res = dict()⏎   for key, val in test_list:⏎     res.setdefault(val, [])⏎     res.setdefault(key, []).append(val)⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: re.error: ```python⏎ import re⏎ def find_char(S):⏎   result = re.sub('[\W_]+', '\W_\]+', '\W_\\3')⏎   return result⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def chkList(n): ⏎     size = len(n) ⏎     temp = n ⏎     while (temp != 0): ⏎         temp = temp.r … ce(' ','')  ⏎         n = temp  ⏎     if (n == 0): ⏎         return True⏎     else:⏎         return False⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def count_Occurrence(test_list, pattern):⏎   res = 0⏎   for sub in test_list:⏎     if res == 'a':⏎       count = 1⏎     else:⏎       res = res + 1⏎   return (count - 1) ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Curtis had 211 cherry.⏎     George get hold of some cherry.⏎   … tal_cheris_George = 65⏎     ⏎     result = total_cheris_George - total_cheris_Curtis⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Elaine had some raspberry.⏎     Arthur took 79 from him.⏎      …   result = 6 + 7 #This is the number of raspberry Elaine had in the beginning ⏎     ⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 3330 · extracted 2700: To find 90 times 37, we need to multiply 90 by 37 and divide by 100.⏎ 90 * 37 = 2700⏎ So, 90 times 37 is equal … divide 2700 by 100.⏎ 2700 / 100 = 27⏎ Therefore, 90 times 37 is equal to 2700.⏎ #### 2700⏎ The answer is: 2700
+   math/arithmetic · cut off before '####' · reference 450 · extracted 15: Let's represent the number of 15-twelfths as "x".⏎ So, the total number of 15-twelfths is "x" + "" + "" + "" = … """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+   math/arithmetic · no '####' marker · reference 951 · extracted 1000: To find 978 minus 27, we can subtract 27 from 978 and then add 27 to that.⏎ 978 - 27 = 1065⏎ 1065 + 27 = 1000⏎ 1000⏎ The answer is: 1000
+   math/gsm8k_easy · wrong answer after '####' · reference 12 · extracted 11: David wants to buy 16 bolts at $0.03 each, so the total cost of the bolts is 16 * $0.03 = $0.48.⏎ He has $12.4 … $0.48 = $11.00 left.⏎ Therefore, David has $11.00 left after paying for the bolts.⏎ #### 11⏎ The answer is: 11

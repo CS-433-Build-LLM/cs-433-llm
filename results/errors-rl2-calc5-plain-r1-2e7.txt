@@ -1,0 +1,29 @@
+== error analysis of rl:rl2-calc5-plain-r1-2e7: score 44.74 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 4 (4.4%), cut off at 512 tokens 8, median length 80 tokens
+   outcomes: a test failed (wrong result) 34 · exception: TypeError 21 · syntax error 10 · cut off at 512 tokens 8 · exception: NameError 4 · correct 4 · exception: IndexError 3 · exception: ZeroDivisionError 3 · exception: re.error 1 · no find_exponentio() defined 1 · exception: RecursionError 1 · timeout 1
+code/python_math (200 problems): correct 167 (83.5%), cut off at 512 tokens 0, median length 128 tokens
+   outcomes: correct 167 · a test failed (wrong result) 31 · exception: NameError 1 · syntax error 1
+math/arithmetic (200 problems): correct 76 (38.0%), cut off at 512 tokens 14, median length 96 tokens
+   outcomes: wrong answer after '####' 112 · correct 76 · cut off before '####' 12
+   calculator: used in 174 of 200 problems (306 calls); correct when used 75/174, when not used 1/26; in 66 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 78 (53.1%), cut off at 512 tokens 1, median length 102 tokens
+   outcomes: correct 78 · wrong answer after '####' 69
+   calculator: used in 146 of 147 problems (344 calls); correct when used 78/146, when not used 0/1; in 6 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · exception: NameError: ```python⏎ import re⏎ def remove_splchar(test_str):⏎  for sub in test_str:⏎     if res is None:⏎         return sub⏎     else:⏎         return (re.sub('[\W_]+', '', test_str))⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def intersection_nested_lists(list1,list2):⏎     result = []⏎     for pair,_ in zip(list1, list2):⏎ … zip(list1, list2):⏎             if tuple == pair:⏎                 result.append(pair)⏎     return result⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def first_Digit(n) :  ⏎     if (n < 0) : ⏎         return 0; ⏎    ig = [0] * (n + 1)  ⏎     for i in range(1, n + 1) : ⏎         if (n % i == 0) : ⏎             return 2 * i + 1; ⏎     return ig[0] : ⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def replace_list(list1,list2):⏎     result = [(i.pop(len(list1)) for i in list1, ⏎                  …                                                                                                               
+   code/mbpp_easy · exception: TypeError: ```python⏎ def filter_evennumbers(nums):⏎     result = [el for pair in zip(*nums) if sum(map(lambda x: x%2==0, nums))==(el)]⏎     return result⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def find_Average_Of_Cube(c): ⏎     S = [1] * (c + 1)  ⏎     res = S[0] / (2 * 1)  ⏎     for i in range(1, len(S)): ⏎         S[i] = S[i + 1]  ⏎         res = res * (S[i] / (2 * 1))  ⏎     return res ⏎ ```
+   code/mbpp_easy · exception: ZeroDivisionError: ```python⏎ def find_Max_Num(arr): ⏎     ans = [0 for i in range(0, len(arr))] ⏎     for i in range(len(arr)): ⏎         if (arr[i] != arr[i % i]): ⏎             ans[i] = arr[i % i] ⏎     return ans ⏎ ```
+   code/mbpp_easy · exception: re.error: ```python⏎ import re⏎ def find_char(contact_list):⏎   result = re.sub(r'([A-Z][a-z]+)', r'\1 \2',contact_list)⏎   return result⏎ ```
+   code/mbpp_easy · no find_exponentio() defined: ```python⏎ def find_exponentiation(test_tup1, test_tup2):⏎   res = tuple(exponentiation(test_tup1, test_tup2))⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def heap_assending(arr):⏎     heap_assending(arr)⏎     return⏎ ⏎ def heap_assending(he):⏎     heap_assending(he)⏎     return⏎ ```
+   code/mbpp_easy · timeout: ```python⏎ def power(n, m): ⏎     if (m == 0): ⏎         return 0⏎     pow = n ⏎     for i in range(0, m): ⏎   …  i: ⏎             if (m % i == 0): ⏎                 pow = j ⏎                 j = j + 1⏎     return pow ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Grace wants to share some strawberry among 21 friendsIf each f … er_friend⏎     john_strawberry = total_strawberry // 2⏎     result = john_strawberry⏎ ⏎     return result⏎ ```
+   code/python_math · exception: NameError: ```python⏎ def solution() -> int:⏎     """⏎     Francis had 195 papaya.⏎     Sherry took 28 from him.⏎     Now …   papaya_decrease = papaya_francis - papaya_Hery⏎     ⏎     result = papaya_decrease⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Joshua get hold of 4 bags of Press . how many Press in each ba … gs = 4⏎     ⏎    press_per_bag = total_press / bags⏎     ⏎     result =press_per_bag⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 6693 · extracted 29: Let's say "x" is the number of times 97 is the value of x.⏎ Then we have the equation: 97 * x + x = 69 * 97.⏎  … ing both sides by 97, we get: x = <|python_start|>29<|python_end|><|output_start|>29<|output_end|>29.⏎ #### 29
+   math/arithmetic · cut off before '####' · reference 4324 · extracted 46: The given number of multiples is 46.⏎ The number of multiples in the given number is 46.⏎ The number of multip …  given number is 46.⏎ The number of multiples in the given number is 46.⏎ The number of multiples in the given
+   math/gsm8k_easy · wrong answer after '####' · reference 28 · extracted 19: Let A be the number of books Fawn has.⏎ Anne has A - 12 books.⏎ So, Sofie has A + 25 books.⏎ A + (A - 12) = 85 … put_start|>95<|output_end|>95⏎ A = <|python_start|>19<|python_end|><|output_start|>19<|output_end|>19⏎ #### 19

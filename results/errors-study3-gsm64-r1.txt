@@ -1,0 +1,27 @@
+== error analysis of sft:study3-gsm64-r1: score 25.84 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 3 (3.3%), cut off at 512 tokens 17, median length 85 tokens
+   outcomes: a test failed (wrong result) 31 · exception: TypeError 22 · cut off at 512 tokens 17 · syntax error 10 · exception: NameError 4 · correct 3 · exception: ZeroDivisionError 1 · exception: IndexError 1 · exception: AttributeError 1 · exception: ValueError 1
+code/python_math (200 problems): correct 131 (65.5%), cut off at 512 tokens 1, median length 131 tokens
+   outcomes: correct 131 · a test failed (wrong result) 67 · syntax error 1 · cut off at 512 tokens 1
+math/arithmetic (200 problems): correct 12 (6.0%), cut off at 512 tokens 46, median length 132 tokens
+   outcomes: wrong answer after '####' 142 · cut off before '####' 46 · correct 12
+   calculator: used in 2 of 200 problems (4 calls); correct when used 0/2, when not used 12/198; in 0 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 42 (28.6%), cut off at 512 tokens 0, median length 96 tokens
+   outcomes: wrong answer after '####' 105 · correct 42
+   calculator: used in 14 of 147 problems (36 calls); correct when used 3/14, when not used 39/133; in 1 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def remove_splchar(string):⏎     result = string⏎     return result⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def intersection_nested_lists(list1,list2):⏎     result = list(map(list,list1)) ⏎     return result⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def dif_Square(n): ⏎     if (n == 0): ⏎         return True⏎     res = False⏎     i = n - 1⏎     wh … alse⏎             i += 1⏎             if (i * i + (n - 1) == res): ⏎                 break⏎         else: ⏎   
+   code/mbpp_easy · syntax error: ```python⏎ def pos_count(list1):⏎    pos = [positive for x in list1 if x < 0]⏎    pos[0] = 0⏎     for i in lis … ]⏎            pos[i] = pos[i]⏎            pos[i] = pos[i]⏎            pos[i] = pos[i]⏎     returnpos[pos]⏎ ```
+   code/mbpp_easy · exception: ZeroDivisionError: ```python⏎ def count_integer(nums):⏎     n = len(nums)⏎     n = round(n)⏎     if (n == 0):⏎         return 1⏎  … ge(n):⏎         if (n % i == 0):⏎             n = n // i⏎             count = count + 1⏎     return count⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def find_even_pair(xor):⏎     count = 0⏎     for i in range(len(xor)):⏎         if xor[i] == xor[i+ … t += 1⏎     if count % 2 == 0:⏎         return (count // 2) ⏎     else:⏎         return ("Not Possible") ⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def check_Consecutive(list1): ⏎     return all(map(list1.consecutive,list1[0])) ⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def check(reverse): ⏎     if not inverse: ⏎         return True⏎     x = 2 * (reverse - 1) / 2 ⏎     return x if x < 2 * (reverse - 1) else False⏎ ```
+   code/mbpp_easy · exception: ValueError: ```python⏎ def specified_element(list1, L):⏎     return  list1[::L] + list1[::L-1] ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Curtis had 211 cherry.⏎     George get hold of some cherry.⏎   …  211⏎     cherry_George = 65⏎     ⏎     result = cherry_George - cherry_Curtis⏎     ⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Antonio had 199 Doll.⏎     Leo took 191 from him.⏎     Now How … al_number_of_ Doll - number_taken_by_Leo⏎     ⏎     result = number_of_ Doll_Antonio⏎ ⏎     return result⏎ ```
+   code/python_math · cut off at 512 tokens: ```python⏎ def solution() -> int:⏎     """⏎     Harold wants to share some Mango among 3 friends.⏎     Questio … Question 1.⏎     Question 1.⏎     Question 1.⏎     Question 1.⏎     Question 1.⏎     Question 1.⏎     Question
+   math/arithmetic · wrong answer after '####' · reference 3330 · extracted 2790: Let's assume the number of times 37 is 37.⏎ The number of times 90 is 90.⏎ So, 37 times 37 is equal to 90.⏎ Therefore, 90 times 37 is equal to 90 x 37 = 2790.⏎ #### 2790⏎ The answer is: 2790
+   math/arithmetic · cut off before '####' · reference 143 · extracted -1: To find the sum of an arithmetic series, we need to find the sum of the arithmetic series.⏎ The sum of an arit … = 4(n/2)(n-1) = 4(n/2)(n-1) = 4(n/2)(n-1) = 4(n/2)(n-1) = 4(n/2)(n-1) = 4(n/2)(n-1) = 4(n/2)(n-1) = 4(n/2)(n-1
+   math/gsm8k_easy · wrong answer after '####' · reference 12 · extracted 7.2: David has $12.48 and wants to buy 16 bolts, so he needs 16 * $0.03 = $<<16*0.03=1.36>>1.36⏎ After buying the bolts, David has $12.48 - $1.36 = $<<12.48-1.36=7.2>>7.2 left.⏎ #### 7.2⏎ The answer is: 7.2

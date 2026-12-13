@@ -1,0 +1,28 @@
+== error analysis of sft:code1-easy-r1: score 34.04 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 5 (5.5%), cut off at 512 tokens 4, median length 91 tokens
+   outcomes: a test failed (wrong result) 36 · exception: TypeError 19 · syntax error 17 · exception: NameError 6 · correct 5 · cut off at 512 tokens 4 · exception: ZeroDivisionError 1 · exception: UnboundLocalError 1 · no find_exponentio() defined 1 · exception: IndexError 1
+code/python_math (200 problems): correct 145 (72.5%), cut off at 512 tokens 0, median length 130 tokens
+   outcomes: correct 145 · a test failed (wrong result) 53 · exception: NameError 1 · syntax error 1
+math/arithmetic (200 problems): correct 17 (8.5%), cut off at 512 tokens 16, median length 128 tokens
+   outcomes: wrong answer after '####' 168 · correct 17 · cut off before '####' 11 · cut off, no number 4
+   calculator: used in 0 of 200 problems (0 calls); correct when used 0/0, when not used 17/200; in 0 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 73 (49.7%), cut off at 512 tokens 0, median length 105 tokens
+   outcomes: wrong answer after '####' 74 · correct 73
+   calculator: used in 3 of 147 problems (7 calls); correct when used 0/3, when not used 73/144; in 0 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def remove_splchar(S):⏎   result = (S[0] for _ in range(len(S))) ⏎   return result⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def large_product(list1,list2):⏎     result = [len(x) for x in  list1]⏎     return result⏎ ```
+   code/mbpp_easy · exception: ZeroDivisionError: ```python⏎ def find_Average_Of_Cube(n) : ⏎     n = 0⏎     m = 0⏎     while (n * (n + 1) * (n + 2) * (n + 3)!= n * (n + 1) * (n + 2) * (n + 3)) : ⏎         n += 1⏎     return n / m ⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def all_unique(list1):⏎     return list1[:len(list1)-1⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ import re⏎ def remove_lowercase(text):⏎   return (re.sub('(\w)([A-Z][^1])', r))⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def swap_numbers(n,d):⏎     if (n == 0):⏎         return 0⏎     temp = set(n)                       …                                                                                                               
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def Find_Max(lst):  ⏎     max = max(len(x) for x in lst )⏎     return max⏎ ```
+   code/mbpp_easy · no find_exponentio() defined: ```python⏎ def find_exponentiation(test_tup1, test_tup2):⏎   res = (test_tup1 / test_tup2) ** 0.5⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def reverse_string_list(list1):⏎     for char in list1:⏎         l = char[:len(list1)]⏎         w = l[len(list1)]⏎         if l[w] == 'Black':⏎             return 'Black'⏎     return l[w]⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Curtis had 211 cherry.⏎     George get hold of some cherry.⏎   … ⏎     george_cherry = curtis_total - curtis_cherry⏎     ⏎     result = george_cherry⏎ ⏎     return result⏎ ```
+   code/python_math · exception: NameError: ```python⏎ def solution() -> int:⏎     """⏎     Cheri had 193 cherry.⏎     Michele grasped some cherry.⏎     N … herry_Mheheight = cherry_Cheri_now - cherry_Cheri⏎     ⏎     result = cherry_Mheight⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     '''⏎     Susie had 108 Book.⏎     Agnes gripped some Book.⏎     Now Sus … w_book = 65⏎    Agnes_gripped = susie_new_book - susie_book⏎     result =Agnes_gripped⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 3330 · extracted 2563: Let's represent the number as x.⏎ We can set up the equation: x + 37 = 90 * 37.⏎ To solve for x, we need to is … f the equation: x = 2700 - 37.⏎ Therefore, x = 2563.⏎ So, 2563 is 90 times 37.⏎ #### 2563⏎ The answer is: 2563
+   math/arithmetic · cut off before '####' · reference 8439 · extracted 87: We need to find the value of 87 when we divide 87 by 1.⏎ We can do this by dividing 87 by 1 and multiplying by … y 1.⏎ 87 multiplied by 1 is 87.⏎ 87 multiplied by 1 is 87.⏎ So, 87 multiplied by 1 is 87.⏎ Now we can find the
+   math/arithmetic · cut off, no number · reference 116 · extracted None: Let's represent the number that we want to find as "x".⏎ We know that the equation is "x" = "y".⏎ We also know … " = "y".⏎ We can substitute the value of "y" into the equation to find "x".⏎ So, "x" = "y".⏎ We can substitute
+   math/gsm8k_easy · wrong answer after '####' · reference 12 · extracted 3.36: David wants to buy 16 bolts at $0.03 each, so the total cost of the bolts is 16 * $0.03 = $0.48.⏎ David has $1 … buy the bolts, so he will have $12.48 - $0.48 = $<<12.48-0.48=3.36>>3.36 left.⏎ #### 3.36⏎ The answer is: 3.36

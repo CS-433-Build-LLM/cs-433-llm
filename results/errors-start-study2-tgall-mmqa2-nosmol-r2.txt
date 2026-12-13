@@ -1,0 +1,29 @@
+== error analysis of sft:study2-tgall-mmqa2-nosmol-r2: score 31.41 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 2 (2.2%), cut off at 512 tokens 6, median length 86 tokens
+   outcomes: a test failed (wrong result) 37 · exception: TypeError 21 · syntax error 12 · exception: NameError 7 · cut off at 512 tokens 6 · correct 2 · exception: AttributeError 2 · exception: ZeroDivisionError 1 · exception: RecursionError 1 · exception: IndexError 1 · exception: ValueError 1
+code/python_math (200 problems): correct 142 (71.0%), cut off at 512 tokens 0, median length 124 tokens
+   outcomes: correct 142 · a test failed (wrong result) 57 · syntax error 1
+math/arithmetic (200 problems): correct 26 (13.0%), cut off at 512 tokens 21, median length 120 tokens
+   outcomes: wrong answer after '####' 153 · correct 26 · cut off before '####' 17 · cut off, no number 4
+   calculator: used in 23 of 200 problems (33 calls); correct when used 14/23, when not used 12/177; in 6 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 58 (39.5%), cut off at 512 tokens 1, median length 97 tokens
+   outcomes: wrong answer after '####' 88 · correct 58 · cut off before '####' 1
+   calculator: used in 8 of 147 problems (21 calls); correct when used 1/8, when not used 57/139; in 0 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · syntax error: ```python⏎ import re⏎ def remove_splchar(string):⏎   for count in re.finditer(r".*[0-9]$")⏎     return (string.start(), count.end()⏎ )⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def intersection_nested_lists(list1,list2):⏎     result = []⏎     for l in list1:⏎         result.append(l)⏎     return result⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def first_Digit(n): ⏎     if (n == 1): return 1; ⏎         return n; ⏎     i = 2;                   …                                                                                                               
+   code/mbpp_easy · exception: ZeroDivisionError: ```python⏎ def dif_Square(n): ⏎     if (n == 0): return False⏎     x = 0⏎     while (x <= n): ⏎         if (n  … 0): ⏎                 return False⏎             else: ⏎                 return True⏎         return False⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def pos_count(nums):⏎     first_num = ns[0]⏎     second_num = ns[1]⏎     third_num = ns[2]⏎     fou … = 1⏎         ⏎     return f"pos count: {first_num}, {second_num}, {third_num}, {fourth_num}, {fifth_num}"⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def large_product(list1,n) : ⏎     if n <= 2:⏎         return 1⏎     elif n <= 3:⏎         return 2⏎     elif n <= 4:⏎         return 3⏎     else:⏎         return 4⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def all_unique(test_list):⏎   res = all_unique(test_list)⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def index_on_inner_list(list1,index):⏎     result = list1[index]⏎     for item in list1:⏎         if item in list1:⏎             result.append(item)⏎     return result⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def check_Consecutive(list1): ⏎     x = [100, 110, 130, 125, 130] ⏎     for i in list1: ⏎         if x[i] == i+1: ⏎             x[i] = x[i+1] ⏎             break ⏎     return x ⏎ ```
+   code/mbpp_easy · exception: ValueError: ```python⏎ def specified_element(test_list, L):⏎   res = {}⏎   for K, L in test_list:⏎      res[K] = L[0]⏎     …  min(res[K], res[L])⏎      res[K] = max(res[K], res[L])⏎      res[L] = min(res[K], res[L])⏎   return  res⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Curtis had 211 cherry.⏎     George get hold of some cherry.⏎   …  211⏎     cherry_George = 65⏎     ⏎     result = cherry_George - cherry_Curtis⏎     ⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     '''⏎     Sally had 8 pennies and 7 nickels in her bank.⏎     Her dad ga … does Sally have now / 5 = 8 / 5⏎     nickels_now = 8 + 9 + 2⏎     result = nickels_now⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 3330 · extracted 2925: To find 90 times 37, we need to multiply 37 by 90.⏎ So, 90 times 37 is equal to 37 * 90 = 2925.⏎ Therefore, 90 … ide 2925 by 90.⏎ So, 2925 / 90 = 37.⏎ Therefore, 90 times 37 is equal to 2925.⏎ #### 2925⏎ The answer is: 2925
+   math/arithmetic · cut off before '####' · reference 1479 · extracted 87: To find 87 times 17, we need to multiply 17 by 87.⏎ 17 x 87 = 17 x 87⏎ 17 x 87 = 17 x 87⏎ 17 x 87 = 17 x 87⏎ 1 …  x 87 = 87 x 87⏎ 87 x 87 = 87 x 87⏎ 87 x 87 = 87 x 87⏎ 87 x 87 = 87 x 87⏎ 87 x 87 = 87 x 87⏎ 87 x 87 = 87 x 87
+   math/arithmetic · cut off, no number · reference 2808 · extracted None: Let's assume the number of times the number of times the number of times the number of times the number of tim …  times the number of times the number of times the number of times the number of times the number of times the
+   math/gsm8k_easy · wrong answer after '####' · reference 12 · extracted 7: David wants to buy 16 bolts at the hardware store, and each bolt costs $0.03, so the total cost of the bolts i … as $12.48, and he needs to pay for the bolts, so he has $12.48 - $2.96 = $7.00 left.⏎ #### 7⏎ The answer is: 7
+   math/gsm8k_easy · cut off before '####' · reference 623 · extracted 6: Grace weighs 125 pounds.⏎ Alex weighs 2 pounds less than 4 times what Grace weighs, so Alex weighs 4*125 - 2 = … ike terms, we get 6*Grace's weight = 125 + 6*Grace's weight - 125.⏎ Subtracting 125 from both sides, we get 6*

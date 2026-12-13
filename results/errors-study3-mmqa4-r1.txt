@@ -1,0 +1,27 @@
+== error analysis of sft:study3-mmqa4-r1: score 28.12 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 3 (3.3%), cut off at 512 tokens 6, median length 76 tokens
+   outcomes: a test failed (wrong result) 33 · exception: TypeError 23 · syntax error 16 · cut off at 512 tokens 6 · exception: NameError 4 · correct 3 · exception: UnboundLocalError 3 · exception: AttributeError 1 · exception: IndexError 1 · exception: RecursionError 1
+code/python_math (200 problems): correct 138 (69.0%), cut off at 512 tokens 0, median length 125 tokens
+   outcomes: correct 138 · a test failed (wrong result) 60 · syntax error 2
+math/arithmetic (200 problems): correct 11 (5.5%), cut off at 512 tokens 38, median length 177 tokens
+   outcomes: wrong answer after '####' 152 · cut off, no number 33 · correct 11 · cut off before '####' 4
+   calculator: used in 2 of 200 problems (23 calls); correct when used 1/2, when not used 10/198; in 0 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 51 (34.7%), cut off at 512 tokens 0, median length 99 tokens
+   outcomes: wrong answer after '####' 96 · correct 51
+   calculator: used in 5 of 147 problems (18 calls); correct when used 0/5, when not used 51/142; in 0 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · exception: TypeError: ```python⏎ def remove_splchar(S):⏎     result = (S[0] + (S[1] - 1) * 0.5) ⏎     return result⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def first_Digit(n) :  ⏎     if (n == 0) : ⏎         return 1; ⏎     elif (n == 1) : ⏎         return 2; ⏎     else : ⏎         return 3; ⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def pos_count(nums):⏎         if (nums[0] == 0 and nums[1] == 0):⏎                 return 1⏎         else:⏎                 return 0⏎     x = len(nums)⏎     y = len(nums)⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def kth_element(arr,n):⏎     s = set(arr)⏎     if (len(s)<1):⏎         s = s[0]⏎     elif (len(s)<1 … ⏎     elif (len(s)<17):⏎         s = s[17]⏎     elif (len(s)<18):⏎         s = s[18]⏎     elif (len(s)<19):⏎  
+   code/mbpp_easy · exception: NameError: ```python⏎ def move_first(num_list):⏎     x = [num_list[0] for i in range(num_list.count(num_list[0]))]⏎     y = [ i for i in num_list if i != num_list[0]]⏎     x.extend(a)⏎     return (x)⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def Find_Min(lst): ⏎     min = max(len(x) for x in lst )⏎     if min: ⏎         return (x) ⏎     max = min(len(x) for x in lst )⏎     return max ⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def extract_symmetric(test_list):⏎   res = {}⏎   for sub in test_list.items():⏎     res[sub] = 1⏎   return (str(res)) ⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def find_even_pair(nums):⏎     for i in range(len(nums)):⏎         if nums[i] == nums[i + 1]:⏎             return i⏎     return len(nums)  ⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def power(A,B):⏎     x = 0⏎     y = 0⏎     x = (power(A,B))⏎     y = (power(A,B))⏎     if (x == 0 or y == 0):⏎         return x⏎     x = (power(A,B))⏎     y = (power(A,B))⏎     return (x + y)⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Bonnie had some raspberry.⏎     Vanessa took 18 from him.⏎     …   ⏎     final_raspberry = initial_raspberry - 18⏎     ⏎     result = final_raspberry⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Eugene had some Biscuit.⏎     Helen took 20 from him.⏎     Now … e + number_of_ Biscuit_taken_by_Helen⏎     ⏎     result = initial_number_of_ Biscuit⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 3330 · extracted 810: To find 90 times 37, we need to multiply 37 by 90.⏎ So, 37 x 90 = 810⏎ Therefore, 90 times 37 is equal to 810.⏎ #### 810⏎ The answer is: 810
+   math/arithmetic · cut off, no number · reference 148 · extracted None: To solve this problem, we need to determine the value of x, which represents the number of times the unknown v … he number of times the unknown variable x represents the number of times the unknown variable x represents the
+   math/arithmetic · cut off before '####' · reference 966 · extracted 897: To solve this problem, we need to determine the sum of the numbers from 897 to 69.⏎ Let's break down the infor … of numbers from 897 to 69: 897⏎ Number of numbers from 897 to 69: 897⏎ Number of numbers from 897 to 69: 897⏎ 
+   math/gsm8k_easy · wrong answer after '####' · reference 12 · extracted 11.52: David wants to buy 16 bolts, and each bolt costs $0.03, so he will spend 16 * $0.03 = $1.6 on bolts.⏎ He start … .48 - $1.6 = $11.52 left.⏎ David has $11.52 left after paying for the bolts.⏎ #### 11.52⏎ The answer is: 11.52

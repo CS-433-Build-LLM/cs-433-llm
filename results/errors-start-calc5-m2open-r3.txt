@@ -1,0 +1,32 @@
+== error analysis of sft:calc5-m2open-r3: score 40.06 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 4 (4.4%), cut off at 512 tokens 10, median length 84 tokens
+   outcomes: a test failed (wrong result) 24 · exception: TypeError 20 · exception: NameError 13 · syntax error 11 · cut off at 512 tokens 10 · correct 4 · timeout 2 · exception: IndexError 1 · exception: UnboundLocalError 1 · exception: ValueError 1 · exception: re.error 1 · exception: ZeroDivisionError 1 · no Sort() defined 1 · exception: RecursionError 1
+code/python_math (200 problems): correct 154 (77.0%), cut off at 512 tokens 2, median length 131 tokens
+   outcomes: correct 154 · a test failed (wrong result) 44 · cut off at 512 tokens 2
+math/arithmetic (200 problems): correct 57 (28.5%), cut off at 512 tokens 41, median length 134 tokens
+   outcomes: wrong answer after '####' 106 · correct 57 · cut off before '####' 34 · cut off, no number 3
+   calculator: used in 141 of 200 problems (552 calls); correct when used 51/141, when not used 6/59; in 61 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 74 (50.3%), cut off at 512 tokens 3, median length 110 tokens
+   outcomes: correct 74 · wrong answer after '####' 70 · cut off before '####' 3
+   calculator: used in 113 of 147 problems (276 calls); correct when used 63/113, when not used 11/34; in 4 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · exception: TypeError: ```python⏎ def remove_splchar(string):⏎     result = -1⏎     for i in string:⏎         if i > 0:⏎             result -= i⏎     return result⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def intersection_nested_lists(lists, n):⏎     result = list(map(intersection, lists)) ⏎     return result⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def replace_list(lst1, lst2):⏎     result = [lst1[i] + lst2[i] for i in range(len(lst1))] ⏎     return result⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def tuple_to_int(tuple):⏎     int = int(tuple[0])⏎     for i in range(1,len(tuple)):⏎         if tuple[i] == '0' and tuple[i] == '1':⏎             int = i⏎     return int⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def pos_count(nums):⏎     count = 0⏎     for i in range(len(nums)):⏎         if nums[i] >= 0:⏎             count += 1⏎     return count⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def filter_evennumbers(nums):⏎     result = [ifilter(lambda x: (nums[i]%i)==i_evennumbers() for i in range(len(nums))]⏎     return result⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def kth_element(arr, n):⏎     if (n == 0):⏎         return 0⏎     if (arr[n] > arr[0]):⏎         re … 18⏎     if (arr[n] > arr[0]):⏎         return 19⏎     if (arr[n] > arr[0]):⏎         return 20⏎     if (arr[n]
+   code/mbpp_easy · timeout: ```python⏎ def find_Average_Of_Cube(n) : ⏎     res = find_Average_Of_Cube(n*(n+1)) ⏎     return (res) ⏎ ```
+   code/mbpp_easy · exception: ValueError: ```python⏎ def insert_element(test_list, check_list):⏎   res = list(map(lambda x: int(x) == check_list, test_list))⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: re.error: ```python⏎ import re⏎ def split_lowerstring(str1):⏎     lowercase_letters = re.sub('[\B].\s', '[a-z]', str1)⏎     return lowercase_letters⏎ ```
+   code/mbpp_easy · exception: ZeroDivisionError: ```python⏎ def is_Sum_Of_Powers_Of_Two(n): ⏎     sum = 0⏎     for i in range(0, n) : ⏎         if (n % i == 0): ⏎             sum += i ⏎     return sum ⏎ ```
+   code/mbpp_easy · no Sort() defined: ```python⏎ def sort(test_list):⏎   res = list(map(sorted, test_list)) ⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def power(x, y):⏎         return x**y⏎         ⏎ def power(x, y):⏎         return power(x, y)⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Curtis had 211 cherry.⏎     George get hold of some cherry.⏎   …  211⏎     cherry_George = 65⏎     ⏎     result = cherry_George - cherry_Curtis⏎     ⏎ ⏎     return result⏎ ```
+   code/python_math · cut off at 512 tokens: ```python⏎ def solution() -> int:⏎     """⏎     Eugene had some Biscuit.⏎     Helen took 20 from him.⏎     Now … ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎     ⏎ 
+   math/arithmetic · wrong answer after '####' · reference 3330 · extracted 729: If we want to find the value of 90 times 37, we need to multiply 90 by 37 and then divide by 90.⏎ 90 * 37 = <| … 65610/90<|python_end|><|output_start|>729.0<|output_end|>729.0.⏎ The value of 729.0 is equal to 729.⏎ #### 729
+   math/arithmetic · cut off, no number · reference 1980 · extracted None: If we let x represent the number of people who were given to the number of people who were given to the number …  who were given to the number of people who were given to the number of people who were given to the number of
+   math/arithmetic · cut off before '####' · reference 4324 · extracted 43: To find the value of 46 times 94, we need to multiply 46 by 94 and then divide by 100.⏎ 46 * 94 = <|python_sta … 4 = 4324⏎ 4324 = 4324⏎ 4324 = 4324⏎ 4324 = 4324⏎ 4324 = 4324⏎ 4324 = 4324⏎ 4324 = 4324⏎ 4324 = 4324⏎ 4324 = 43
+   math/gsm8k_easy · wrong answer after '####' · reference 750 · extracted 480: The average car can go 120 Miles per hour.⏎ The 2nd fastest car was 5 times faster than the average car, so it …  1.25 = <|python_start|>600/1.25<|python_end|><|output_start|>480.0<|output_end|>480 Miles per hour.⏎ #### 480
+   math/gsm8k_easy · cut off before '####' · reference 10 · extracted 200: The first venue charges a flat fee of $200.⏎ The second venue charges $25 per person who attends.⏎ However, th … 00 from both sides: number of guests = $25 x (number of guests) / $5 + $200.⏎ Simplifying the equation, we get

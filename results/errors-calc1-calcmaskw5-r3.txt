@@ -1,0 +1,28 @@
+== error analysis of sft:calc1-calcmaskw5-r3: score 35.08 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 3 (3.3%), cut off at 512 tokens 4, median length 86 tokens
+   outcomes: a test failed (wrong result) 33 · exception: TypeError 25 · syntax error 11 · exception: NameError 7 · exception: IndexError 4 · cut off at 512 tokens 4 · correct 3 · exception: AttributeError 2 · exception: UnboundLocalError 1 · no Sort() defined 1
+code/python_math (200 problems): correct 153 (76.5%), cut off at 512 tokens 0, median length 130 tokens
+   outcomes: correct 153 · a test failed (wrong result) 45 · syntax error 2
+math/arithmetic (200 problems): correct 34 (17.0%), cut off at 512 tokens 47, median length 146 tokens
+   outcomes: wrong answer after '####' 123 · cut off before '####' 36 · correct 34 · cut off, no number 7
+   calculator: used in 62 of 200 problems (336 calls); correct when used 27/62, when not used 7/138; in 23 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 64 (43.5%), cut off at 512 tokens 4, median length 112 tokens
+   outcomes: wrong answer after '####' 79 · correct 64 · cut off before '####' 4
+   calculator: used in 83 of 147 problems (199 calls); correct when used 46/83, when not used 18/64; in 7 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ import re⏎ def remove_splchar(string):⏎   result = re.sub('(\s)([A-Z])', r'\1 \2', string)⏎   return result⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def intersection_nested_lists(list1):⏎     result = []⏎     for l in list1:⏎         if l not in result:⏎             result.append(l)⏎     return result⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def tuple_to_int(test_tup):⏎   res = tuple(int(num) for num in test_tup.replace(' ','')⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def check_type(test_tup):⏎   res = all(ele for ele in test_tup for ele in test_tup.values())⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def multiply_int(x, y):⏎     int1 = x * y⏎     int2 = int(x)⏎     int = int(int1)⏎     return int⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def split_lowerstring(str1):⏎         lowercase_letters = 26⏎         b = 10⏎         c = 5⏎        …              return str1[:c] + str1[c]  ⏎         else:⏎             return str1[c] + str1[c] + str1[c]  ⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ import heapq as hq⏎ def heap_queue_smallest(nums,n):⏎     heapq.nsmallest(n,ums)⏎     return heapq.nlargest(n,n, nums)⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def Find_Max(lst): ⏎     maxLength = max(len(x) for x in lst )⏎     if x > maxLength: ⏎         ret … : ⏎         return x ⏎     if x > maxLength: ⏎         return x ⏎     if x < maxLength: ⏎         return x ⏎  
+   code/mbpp_easy · no Sort() defined: ```python⏎ def sort(list) : ⏎     result = [sorted(set(list)) for _ in range(len(list))] ⏎     return result⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Bonnie had some raspberry.⏎     Vanessa took 18 from him.⏎     … Bonnie_raspberry_after_taking - 18⏎     result = Bonnie_raspberry_before_Bonnie_took⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Joshua get hold of 4 bags of Press . how many Press in each ba …  4⏎     ⏎    press_per_bag = total_press / num_bags⏎     ⏎     result =press_per_bag⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 3330 · extracted 333: To find 90 times 37, we need to multiply 37 by 90 and then divide by 100.⏎ So, 90 times 37 is equal to 37 x 90 … 0 is equal to 333.⏎ So, 333 divided by 100 is equal to 333.⏎ Therefore, 90 times 37 is equal to 333.⏎ #### 333
+   math/arithmetic · cut off before '####' · reference 4324 · extracted 46: To find the value of 46 times 94, we need to multiply 46 by 94 and then divide by 100.⏎ 46 * 94 = 46 * 94⏎ Div …  94 / 100 = 46 * 94 / 100 = 46 * 94 / 100 = 46 * 94 / 100 = 46 * 94 / 100 = 46 * 94 / 100 = 46 * 94 / 100 = 46
+   math/arithmetic · cut off, no number · reference -14 · extracted None: Let's assume the number of people in the group is x.⏎ According to the given information, the number of people … e group is x.⏎ The number of people in the group is x.⏎ The number of people in the group is x.⏎ The number of
+   math/gsm8k_easy · wrong answer after '####' · reference 60 · extracted 180: James takes 10 minutes to read 3 pages of his book, so he reads 3/10 = 1/10 of a page per minute.⏎ He reads 18 … 0 = <|python_start|>18/(1/10)<|python_end|><|output_start|>180.0<|output_end|>180.0 minutes to read.⏎ #### 180
+   math/gsm8k_easy · cut off before '####' · reference 720 · extracted 15: Tom gets 4 car washes a month, so in a year, he gets 4 car washes/month x 12 months/year = 48 car washes.⏎ If  … *15=<<48*15=<<48*15=<<48*15=<<48*15=<<48*15=<<48*15=<<48*15=<<48*15=<<48*15=<<48*15=<<48*15=<<48*15=<<48*15=<<

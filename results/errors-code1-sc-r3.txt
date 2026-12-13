@@ -1,0 +1,30 @@
+== error analysis of sft:code1-sc-r3: score 34.49 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 5 (5.5%), cut off at 512 tokens 8, median length 90 tokens
+   outcomes: a test failed (wrong result) 30 · exception: TypeError 21 · syntax error 10 · exception: NameError 9 · cut off at 512 tokens 8 · correct 5 · exception: IndexError 2 · exception: UnboundLocalError 1 · exception: re.error 1 · no Sort() defined 1 · exception: AttributeError 1 · timeout 1 · exception: RecursionError 1
+code/python_math (200 problems): correct 149 (74.5%), cut off at 512 tokens 0, median length 127 tokens
+   outcomes: correct 149 · a test failed (wrong result) 50 · syntax error 1
+math/arithmetic (200 problems): correct 18 (9.0%), cut off at 512 tokens 35, median length 116 tokens
+   outcomes: wrong answer after '####' 149 · cut off, no number 19 · correct 18 · cut off before '####' 14
+   calculator: used in 10 of 200 problems (16 calls); correct when used 6/10, when not used 12/190; in 2 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 72 (49.0%), cut off at 512 tokens 0, median length 102 tokens
+   outcomes: wrong answer after '####' 75 · correct 72
+   calculator: used in 5 of 147 problems (13 calls); correct when used 2/5, when not used 70/142; in 0 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def intersection_nested_lists(lists):⏎     result = [intersection(x for x in lists if x not in list … ot in lists if x not in lists if x not in lists if x not in lists if x not in lists if x not in lists if x not
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def first_Digit(n) : ⏎     first = 0⏎     for i in range(1,n) : ⏎         if (i == 0) : ⏎             first = i ⏎             if (str(i) == str(i)[::-1]) : ⏎                 return i ⏎     return n ⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def pos_count(nums):⏎     count = 0⏎     for i in nums:⏎         if (i <= nums[i]):⏎             count += 1⏎     return count⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def check_type(test_tup):⏎   res = all(ele in Kg for ele in test_tup) ⏎   res = res.isdigit()⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def large_product(list1,list2):⏎     temp = list(set(list1) & set(list2))⏎     return (temp) ⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def kth_element(arr,n):⏎     s = set(arr)⏎     if (len(s)<s):⏎         return s[0]⏎     if ((len(s)<s)):⏎         return s[0]⏎     if (((len(s)<s)):⏎         return s[1]⏎     return -1⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ import math ⏎ def sum_series(n): ⏎ 	n = n - 2*i ⏎ 	sum = 0⏎ 	for i in range(1, n): ⏎ 		sum += (n - i) ⏎ 		if n % 2 == 0: ⏎ 			sum = sum + (n - i) ⏎ 	return sum⏎ ```
+   code/mbpp_easy · exception: re.error: ```python⏎ import re⏎ def remove_odd(text):⏎         return (re.sub(r'\s+(\w)(1)', r'\s+', text))⏎         ⏎         return (re.sub(r'\s+(\w)(1)', r'\s+', text))⏎ ```
+   code/mbpp_easy · no Sort() defined: ```python⏎ def sort(test_list):⏎   res = [sub[ele] for ele in test_list]⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def reverse_string_list(string):⏎     for char in string:⏎         new_string = ' '.join(reversed(string.split()))⏎         if new_string[0] == ' ':⏎             return ' '⏎     return ' '⏎ ```
+   code/mbpp_easy · timeout: ```python⏎ import math⏎ def sumofFactors(n): ⏎     res = 1⏎     while n % 2 == 0: ⏎         n = n // 2 ⏎     f … urr_term += 1    ⏎         res *= curr_sum    ⏎     if n >= 2: ⏎         res *= (n - 2) ⏎     return res ⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def even_Power_Sum(n): ⏎     sm = 0 ⏎     for i in range(1,n + 1): ⏎         j = (i*i*i*i*i) ⏎      …  sm + (j*j*j*j*j*j*j*j) ⏎     return sm ⏎ def even_Power_Sum(n): ⏎     return int(n*even_Power_Sum(n-1)) ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Curtis had 211 cherry.⏎     George get hold of some cherry.⏎   …  211⏎     cherry_George = 65⏎     ⏎     result = cherry_George - cherry_Curtis⏎     ⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Carol has 57 Marbles.⏎     Hope gave him 170 more.⏎     How ma …      total_marbles = marbles_carol + marbles_ hope⏎     ⏎     result = total_marbles⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 3330 · extracted 10777: To find 90 times 37, we need to multiply 90 by 37.⏎ 90 times 37 is equal to 90 * 37 = 2710.⏎ So, 2710 times 37 … equal to 2710 * 37 = 10,777.⏎ Therefore, 10,777 times 37 is equal to 10,777.⏎ #### 10777⏎ The answer is: 10777
+   math/arithmetic · cut off, no number · reference 450 · extracted None: Let's assume the number of times the number of times the number of times the number of times the number of tim …  times the number of times the number of times the number of times the number of times the number of times the
+   math/arithmetic · cut off before '####' · reference 79 · extracted -3: Let's assume the first number is 971.⏎ The second number is 971 - 892 = 103.⏎ The third number is 103 - 892 =  …  892 = -3 - 892 = -3 - 892 = -3 - 892 = -3 - 892 = -3 - 892 = -3 - 892 = -3 - 892 = -3 - 892 = -3 - 892 = -3 -
+   math/gsm8k_easy · wrong answer after '####' · reference 12 · extracted 11: David wants to buy 16 bolts at $0.03 each, so the total cost of the bolts is 16 * $0.03 = $0.48⏎ David has $12.48 and the cost of the bolts is $0.48, so he has $12.48 - $0.48 = $11 left.⏎ #### 11⏎ The answer is: 11

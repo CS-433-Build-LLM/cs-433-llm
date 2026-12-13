@@ -1,0 +1,29 @@
+== error analysis of rl:rl9-code3-m2openc-r2-4e7: score 45.60 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 3 (3.3%), cut off at 512 tokens 23, median length 80 tokens
+   outcomes: cut off at 512 tokens 23 · syntax error 21 · exception: TypeError 19 · a test failed (wrong result) 15 · exception: NameError 4 · correct 3 · exception: IndexError 2 · exception: ValueError 2 · no find_exponentio() defined 1 · no add_lists() defined 1
+code/python_math (200 problems): correct 158 (79.0%), cut off at 512 tokens 1, median length 129 tokens
+   outcomes: correct 158 · a test failed (wrong result) 37 · syntax error 4 · cut off at 512 tokens 1
+math/arithmetic (200 problems): correct 75 (37.5%), cut off at 512 tokens 20, median length 80 tokens
+   outcomes: wrong answer after '####' 110 · correct 75 · cut off, no number 10 · cut off before '####' 4 · no number at all 1
+   calculator: used in 185 of 200 problems (431 calls); correct when used 74/185, when not used 1/15; in 72 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 92 (62.6%), cut off at 512 tokens 0, median length 106 tokens
+   outcomes: correct 92 · wrong answer after '####' 55
+   calculator: used in 137 of 147 problems (316 calls); correct when used 88/137, when not used 4/10; in 6 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ import re⏎ def remove_splchar(string):⏎     Ali = re.sub('[\s]', '', string) ⏎     Ali = Ali.lower()⏎     return Ali  ⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def intersection_nested_lists(lists):⏎     result = [list(x) for x in lists]⏎     return result⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def first_Digit(n) :  ⏎     if (n <                                                                 …                                                                                                               
+   code/mbpp_easy · syntax error: ```python⏎ def replace_list(nums, Def satisfy bugs): ⏎     replace_list = [nums[i] for i in range(len(nums))] ⏎     return replace_list ⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def kth_element(arr, n):⏎     low = 0⏎     mid = 0⏎     high = n - 1⏎     while (low <= high):⏎     …           mid = mid + 1⏎         elif (arr[low] > arr[mid]):⏎             high = mid - 1⏎     return high⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def insert_element(test_list, check_list):⏎   res = check_list[idx : idx + 1]⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: ValueError: ```python⏎ def check_tuplex(test_tup,known_tup):⏎   res = all(map(int, test_tup))⏎   return (res) ⏎ ```
+   code/mbpp_easy · no find_exponentio() defined: ```python⏎ def find_exponentiation(test_tup1, test_tup2):⏎   res = (test_tup1 + test_tup2) ** 0.5⏎   return (res) ⏎ ```
+   code/mbpp_easy · no add_lists() defined: ```python⏎ def append(test_list, messg): ⏎     append = list(append([x for x in test_list if x not in messg]))⏎     return append ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Bethany had some Pen.⏎     James took 34 from him.⏎     Now Be … itial + 34⏎     ⏎     pen_initial = pen_initial - 41⏎     ⏎     result = pen_initial⏎ ⏎     return result⏎ ```
+   code/python_math · cut off at 512 tokens: ```python⏎ def solution() -> int:⏎     """⏎     Mark had 25 quince.⏎     Helen contributeed him some more.⏎    …                                                                                                               
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     John wants to split 244 Breads among 27 friends.⏎     How many …  breads_per_friend = total_breads / num_friends⏎     ⏎     result =breads_per_friend⏎ ⏎     return result⏎ ```
+   math/arithmetic · cut off, no number · reference 3330 · extracted None: ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎  … ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ ⏎ 
+   math/arithmetic · wrong answer after '####' · reference 143 · extracted 226: 83 plus 60 is equal to <|python_start|>83+60<|python_end|><|output_start|>143<|output_end|>143.⏎ Adding 143 to 83 is equal to <|python_start|>143+83<|python_end|><|output_start|>226<|output_end|>226.⏎ #### 226
+   math/arithmetic · no number at all · reference -56 · extracted None: The information given about the program beingconsidered by the variable "considered" or "attempted"⏎ considere … alue of the unknown variable x is {}. Theconsidered is {} or 'considered': {} = {}⏎ #### {}⏎ The answer is: {}
+   math/arithmetic · cut off before '####' · reference 966 · extracted 70: 897 is 1 + 69⏎ 897 is <|python_start|>1+69<|python_end|><|output_start|>70<|output_end|>70⏎  70 is  × onesport … ship \ friendship \ friendship \ friendship \ friendship \ friendship \ friendship \ friendship \ friendship \
+   math/gsm8k_easy · wrong answer after '####' · reference 60 · extracted 70: James reads 18 pages of his book, and it takes him 10 minutes to read 3 pages, so he spends 18/3 * 10 = <|pyth … thon_start|>60+10<|python_end|><|output_start|>70<|output_end|>70 minutes reading.⏎ #### 70⏎ The answer is: 70

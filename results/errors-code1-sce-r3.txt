@@ -1,0 +1,27 @@
+== error analysis of sft:code1-sce-r3: score 38.26 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 2 (2.2%), cut off at 512 tokens 9, median length 93 tokens
+   outcomes: a test failed (wrong result) 34 · exception: TypeError 28 · syntax error 10 · cut off at 512 tokens 9 · exception: NameError 5 · correct 2 · exception: AttributeError 1 · exception: IndexError 1 · exception: UnboundLocalError 1
+code/python_math (200 problems): correct 171 (85.5%), cut off at 512 tokens 2, median length 128 tokens
+   outcomes: correct 171 · a test failed (wrong result) 27 · cut off at 512 tokens 2
+math/arithmetic (200 problems): correct 30 (15.0%), cut off at 512 tokens 23, median length 136 tokens
+   outcomes: wrong answer after '####' 149 · correct 30 · cut off before '####' 20 · cut off, no number 1
+   calculator: used in 19 of 200 problems (34 calls); correct when used 8/19, when not used 22/181; in 11 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 74 (50.3%), cut off at 512 tokens 1, median length 103 tokens
+   outcomes: correct 74 · wrong answer after '####' 72 · cut off before '####' 1
+   calculator: used in 2 of 147 problems (4 calls); correct when used 1/2, when not used 73/145; in 0 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · exception: TypeError: ```python⏎ def remove_splchar(text):⏎  for match in text:⏎     if not isinstance():⏎         return match⏎     …  1⏎     for s in str(amount) + '\n':⏎         if s not in yet:⏎             amount = s⏎     return amount⏎ ```
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def first_Digit(n) :  ⏎     if (n <= 10) :  ⏎         return 0⏎     elif (n <= 10) <= 9 :  ⏎         return n ⏎     elif (n <= 10) <= 10 :  ⏎         return 10 ⏎     else : ⏎         return 0⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def tuple_to_int(test_tup):⏎   res = tuple(int(num) for num in test_tup.replace('(', '').replace(')', '').replace('...', '').split(', '))⏎   return (res) ⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def pos_count(x): ⏎     count = 0⏎     for i in range(x): ⏎         if ((i <= int(x.split(i))) and (i <= int(x.split(i))): ⏎             count = count + 1⏎     return count ⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def kth_element(arr, n):⏎     if (n == 0):⏎         return 0⏎     mid = (0 + n) // 2⏎     if (arr[0 …  2⏎     if (arr[0] == arr[3]):⏎         return 1⏎     if (arr[4] == arr[5]):⏎         return 3⏎     if (arr[6]
+   code/mbpp_easy · exception: IndexError: ```python⏎ def find_Average_Of_Cube(n) : ⏎     Cube = [0] * (n + 1) ⏎     cubes = [0 for i in range(1,n + 1)]  … es[j] + 1⏎         cubes[j] = cubes[j - 1] + 1⏎     average = sum(cubes) / len(cubes)⏎     return average⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ import heapq as hq⏎ def heap_queue_smallest(nums,n):⏎     heapq.nsmallest(nums,n)⏎     return heapq.nsmallest(nums,n-1)⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def count_Occurrence(test_list, N):⏎   res = 0⏎   for sub in test_list:⏎     if (sub == 'a'):⏎       count = 0⏎     else:⏎       count = count + 1⏎   return count⏎ ```
+   code/python_math · cut off at 512 tokens: ```python⏎ def solution() -> int:⏎     """⏎     Bethany had some Pen.⏎     James took 34 from him.⏎     Now Be …                                                                                                               
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Bryan had some kiwi.⏎     Ray took 55 from him.⏎     Now Bryan … ay = 55⏎     kiwi_incipiently = kiwi_bryan - kiwi_ray⏎     result = kiwi_incipiently⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 3330 · extracted 1110: To find the value of 90 times 37, we need to multiply 90 by 37 and divide by 100.⏎ 90 times 37 is 90 * 37 = 27 … divide 2722 by 90.⏎ 2722 / 90 = 30.⏎ Therefore, 90 times 37 is 30 * 37 = 1110.⏎ #### 1110⏎ The answer is: 1110
+   math/arithmetic · cut off before '####' · reference 1475 · extracted 59: To find the value of 25 times 59, we need to multiply 25 by 59 and divide by 100.⏎ 25 * 59 = 175⏎ So, 25 times … l to 0.0075.⏎ To find the value of 0.0075, we divide 0.0075 by 100.⏎ 0.0075 / 100 = 0.0075⏎ So, 25 times 59 is
+   math/arithmetic · cut off, no number · reference 16 · extracted None: Let's represent the number of terms as x.⏎ The value of x is not given, as it is not specified.⏎ The value of  … ot specified.⏎ The value of x is not given, as it is not specified.⏎ The value of x is not given, as it is not
+   math/gsm8k_easy · wrong answer after '####' · reference 12 · extracted 11: David wants to buy 16 bolts, and each bolt costs $0.03, so the total cost of the bolts is 16 * $0.03 = $0.48.⏎ …  $12.48, so after paying for the bolts, he will have $12.48 - $0.48 = $11.00 left.⏎ #### 11⏎ The answer is: 11
+   math/gsm8k_easy · cut off before '####' · reference 3 · extracted 0.5: On Monday and Tuesday, Frankie watched a 1-hour episode each night, so he watched 1 + 1 = 2 hours in total.⏎ O … rs on Friday.⏎ Therefore, Frankie watched 5 hours on Friday.⏎ Since he watched 0.5 hours on Friday, he watched

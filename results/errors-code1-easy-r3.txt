@@ -1,0 +1,28 @@
+== error analysis of sft:code1-easy-r3: score 33.52 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 3 (3.3%), cut off at 512 tokens 11, median length 92 tokens
+   outcomes: a test failed (wrong result) 29 · exception: TypeError 23 · cut off at 512 tokens 11 · syntax error 11 · exception: NameError 6 · exception: IndexError 4 · correct 3 · exception: re.error 1 · exception: ZeroDivisionError 1 · no Sort() defined 1 · timeout 1
+code/python_math (200 problems): correct 149 (74.5%), cut off at 512 tokens 2, median length 132 tokens
+   outcomes: correct 149 · a test failed (wrong result) 46 · syntax error 3 · cut off at 512 tokens 2
+math/arithmetic (200 problems): correct 16 (8.0%), cut off at 512 tokens 23, median length 112 tokens
+   outcomes: wrong answer after '####' 161 · cut off before '####' 23 · correct 16
+   calculator: used in 2 of 200 problems (12 calls); correct when used 1/2, when not used 15/198; in 1 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 71 (48.3%), cut off at 512 tokens 0, median length 102 tokens
+   outcomes: wrong answer after '####' 76 · correct 71
+   calculator: used in 5 of 147 problems (14 calls); correct when used 1/5, when not used 70/142; in 2 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def remove_splchar(string):⏎     result = -(-(len(string)/100)*((len(string)/100)*((len(string)/100 … *((len(string)/100)*((len(string)/100)*((len(string)/100)*((len(string)/100)*((len(string)/100)*((len(string)/
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ def intersection_nested_lists(list1,list2):⏎     result = []⏎     for pair in zip(list1, list2):⏎         if (pair != pair):⏎             result.append(pair)⏎     return result⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def replace_list(lst, nst):⏎     replace_list = [replace(lst[0], lst[0] + replace(lst[1], lst[1] + replace(lst[2], lst[2])]⏎     return replace_list⏎ ```
+   code/mbpp_easy · exception: TypeError: ```python⏎ def tuple_to_int(test_tup):⏎   res = int("".join(map(tuple, test_tup) for tup in test_tup))⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ def pos_count(nums):⏎     count = 0⏎     for i in range(len(nums)):⏎         if nums[i] == nums[i+1]:⏎             count += 1⏎     return count⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def smallest_num(nums):⏎     if (size >= 10):⏎         return nums[0]⏎     smallest_num = min(nums) … :⏎         if (size[i] == nums[i]):⏎             smallest_num = smallest_num + 1⏎     return smallest_num⏎ ```
+   code/mbpp_easy · exception: re.error: ```python⏎ import re⏎ def remove_lowercase(text):⏎         return (re.sub('[A-Z][^A-Z]+', r'\1_\2', text))⏎         return (re.sub('[a-z0-9])([A-Z]+', r'\1_\2', text))⏎ ```
+   code/mbpp_easy · exception: ZeroDivisionError: ```python⏎ def sum_even_and_even_index(layers):⏎     even_numbers = []⏎     for i in range(len(layers)):⏎         if len(layers) % i == 0:⏎             even_numbers.append(i)⏎     return even_numbers⏎ ```
+   code/mbpp_easy · no Sort() defined: ```python⏎ def sort(list_of_sublist):⏎     result = list(map(sorted,list_of_sublist)) ⏎     return result⏎ ```
+   code/mbpp_easy · timeout: ```python⏎ import math⏎ def sumofFactors(n): ⏎     res = 1⏎     while n % 2 == 0: ⏎         n = n // 2 ⏎     f … erm    ⏎         res *= curr_sum  ⏎         n //= i ⏎     if n >= 2: ⏎         res *= n ⏎     return res ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Curtis had 211 cherry.⏎     George get hold of some cherry.⏎   …   ⏎     george_cherry = curtis_now - curtis_cherry⏎     ⏎     result = george_cherry⏎ ⏎     return result⏎ ```
+   code/python_math · cut off at 512 tokens: ```python⏎ def solution() -> int:⏎     '''⏎     If I subtract 6 from a number and then multiply the difference … ult / 4⏎     result = result + 6⏎     result = result / 4⏎     result = result - 6⏎     result = result / 4⏎  
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Joshua get hold of 4 bags of Press . how many Press in each ba … bags = 4⏎     ⏎    press_per_bag = total_press/bags⏎     ⏎     result =press_per_bag⏎ ⏎     return result⏎ ```
+   math/arithmetic · wrong answer after '####' · reference 3330 · extracted 111: To find 90 times 37, we need to multiply 90 by 37.⏎ 90 times 37 is equal to 90 * 37 = 2770.⏎ So, 90 times 37 i … de 2770 by 90.⏎ 2770 / 90 = 3.⏎ Therefore, 90 times 37 is equal to 3 * 37 = 111.⏎ #### 111⏎ The answer is: 111
+   math/arithmetic · cut off before '####' · reference 6693 · extracted 9900000: To find 69 times 97, we need to multiply 97 by 69.⏎ To find 69 times 97, we multiply 97 by 69.⏎ 97 * 69 = 5769 … 9900000 is equal to 9900000.⏎ To find 9900000, we multiply 9900000 by 69.⏎ 9900000 * 69 = 9900000⏎ So, 9900000
+   math/gsm8k_easy · wrong answer after '####' · reference 12 · extracted 9: David wants to buy 16 bolts at $0.03 each, so he will spend 16 * $0.03 = $<<16*0.03=0.48>>0.48 on bolts.⏎ He s … ted with $12.48 and spent $0.48, so he has $12.48 - $0.48 = $<<12.48-0.48=9>>9 left.⏎ #### 9⏎ The answer is: 9
