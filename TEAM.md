@@ -67,19 +67,21 @@ The checks need only git and bash, so they work on Windows (Git Bash) too. In an
 
 | What | Where |
 |---|---|
-| Data configs, pretraining mixtures, budget plans | `configs/data/`, `configs/mixtures/`, `configs/plans/` |
-| Data filters | `filters/<topic>.py`, used as `"filter": "filters.<topic>:<function>"` |
-| Launch scripts | `runs/`. `runs/experiment.sh` becomes the runner that rebuilds our final model |
-| Experiment notes and their small results | `experiments/<YYYY-MM-DD>-<name>/` (copy `experiments/TEMPLATE.md`) |
-| Raw evaluation outputs | `results/` (ignored by git) |
+| Data configs, pretraining mixtures, budget plans | `configs/data/` (`final.json`: the submitted model's sources), `configs/mixtures/`, `configs/plans/` |
+| Data filters | `post_filters.py` at the root, used as `"filter": "post_filters:<function>"` (the spec string is part of each source's fingerprint, so names never change) |
+| Launch scripts | `runs/`: `runs/experiment.sh` rebuilds the submitted model from scratch |
+| Study scripts, their variants files and the list of every job | `experiments/` (see `experiments/README.md`) |
+| Evaluation outputs, per-problem error analyses | `results/`, `analysis/` |
 | Data, tokenizer, checkpoints | `$NANOCHAT_BASE_DIR`, outside the repository |
 
 ## 5. Record every experiment that informs a decision
 
-Each such run gets a folder `experiments/<YYYY-MM-DD>-<short-name>/` with `notes.md` (from the template) and the
-JSON written by `python -m scripts.evaluate ... --output`. The note gives the commit, the exact command, the
-compute from the ledger and where the checkpoint lives. Every number in the report must be reproducible from one
-commit, and the methodology grade (30 points) rewards clear hypotheses and controlled ablations.
+Each study is a variants file (or averages file) in `experiments/configs/` whose comments state the question, the
+change against the reference and the earlier results it builds on; every variant runs several times from the same
+base, so the spread of its repeats shows the noise. Each job's commit and command go into `experiments/README.md`,
+and every evaluation writes the JSON of `python -m scripts.evaluate ... --output` to `results/`. Every number in the
+report must be reproducible from one commit, and the methodology grade (30 points) rewards clear hypotheses and
+controlled ablations.
 
 ## 6. Gnoto and Colab
 
@@ -98,8 +100,8 @@ from (upstream commit `a5c7c4a`). If the TAs publish a new version, say so in th
 2. merges `upstream` into `main`;
 3. refreshes the manifest with `bash tools/check_fixed_files.sh --update upstream`.
 
-## 8. Before the deadline (Dec 17)
+## 8. The graded commit
 
-- `README.md` becomes our own documentation (rubric E). The handout README moves to `docs/`.
-- `runs/experiment.sh` rebuilds the submitted model from scratch on a fresh `$NANOCHAT_BASE_DIR`.
+- `runs/experiment.sh` rebuilds the submitted model from scratch on a fresh `$NANOCHAT_BASE_DIR`; the unit tests
+  (`python -m unittest tests.test_runner tests.test_post_filters tests.test_soup`) check it without a GPU.
 - The graded commit is a tag, and `bash tools/check_fixed_files.sh --commit <tag>` must pass on it.
