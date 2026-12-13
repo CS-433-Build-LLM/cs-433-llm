@@ -12,8 +12,10 @@ computed from these files.
 | `digest-<job>.txt` (44) | Calculator use by arithmetic problem type, and how answers start, for every model of a job | `experiments/analysis/calc_digest.py` |
 | `pymath_types-<job>.txt`, `arith_signs-neg1.txt`, `split-half-evalsave_1.txt` | python_math by problem type; answers to the problems with a negative result; how much of the difference between repeats is real | `experiments/analysis/` |
 | `calc5-followup.txt` | The two variants that job calc5 ran again | `experiments/pick_best.py`, regenerated from these files with calc5's own command (its ranking is the one the job printed) |
+| `submission_data_manifest.json` | The data manifest of the submitted model, as packaged: every source with its spec, fingerprint, document counts and decontamination | `scripts/make_submission.py` |
 
-The submitted model is `tok1-tok1-c3-r1-6e7-step001134.json`: RL run `tok1-tok1-c3-r1-6e7` at its last step.
+The submitted model is `tok1-tok1-c3-r1-6e7-step001134.json`: RL run `tok1-tok1-c3-r1-6e7` at its last step. How its
+score compares with repeats of the recipe: `python experiments/analysis/recipe_spread.py`.
 
 Each job ran on 4 L40S GPUs, at the commit given in `experiments/README.md`, in a copy of the repository of its own;
 its files are gathered here unchanged. The only difference: the per-job files that a job wrote under a generic name

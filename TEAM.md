@@ -1,7 +1,7 @@
 # Team guide
 
-How we work in this repository. Read it once before your first commit (5 minutes). `README.md` is the course
-handout, unchanged. The binding rules are in `project_description_BuildYourOwnLLM.pdf`.
+How we work in this repository. Read it once before your first commit (5 minutes). `docs/COURSE_README.md` is the course
+handout (the starter kit's README). The binding rules are in `project_description_BuildYourOwnLLM.pdf`.
 
 ## 1. Get started
 
