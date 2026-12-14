@@ -1,0 +1,28 @@
+== error analysis of rl:fin2-cand15-w1311-r8-6e7: score 54.18 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 11 (12.1%), cut off at 512 tokens 9, median length 77 tokens
+   outcomes: a test failed (wrong result) 30 · exception: TypeError 14 · syntax error 12 · correct 11 · cut off at 512 tokens 9 · exception: NameError 7 · exception: AttributeError 5 · exception: IndexError 2 · exception: UnboundLocalError 1
+code/python_math (200 problems): correct 155 (77.5%), cut off at 512 tokens 2, median length 129 tokens
+   outcomes: correct 155 · a test failed (wrong result) 40 · syntax error 3 · cut off at 512 tokens 2
+math/arithmetic (200 problems): correct 125 (62.5%), cut off at 512 tokens 1, median length 69 tokens
+   outcomes: correct 125 · wrong answer after '####' 65 · no '####' marker 9 · cut off before '####' 1
+   calculator: used in 173 of 200 problems (274 calls); correct when used 123/173, when not used 2/27; in 30 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 95 (64.6%), cut off at 512 tokens 1, median length 106 tokens
+   outcomes: correct 95 · wrong answer after '####' 51 · cut off before '####' 1
+   calculator: used in 142 of 147 problems (307 calls); correct when used 93/142, when not used 2/5; in 4 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ import re⏎ def remove_splchar(text):⏎  for char in text:⏎     if re.match(r'\\', char):⏎         return True⏎     else:⏎         return False⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def first_Digit(n) : ⏎      ⏎      ⏎      while ((n%10)!= 0) : ⏎                  ⏎                 …                                                                                                               
+   code/mbpp_easy · exception: TypeError: ```python⏎ def replace_list(lst1,lst2):⏎  return list(map(lambda x: x[-1],lst1,lst2))⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def check_tuplex(tuplex,value):⏎   for t in tupuplex:⏎     if t == value:⏎       return True⏎   return False⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def index_on_inner_list(list1,list2):⏎     result = list(map(lambda item: item[list2.index(item)], list1))⏎     return result⏎ ```
+   code/mbpp_easy · exception: IndexError: ```python⏎ import re⏎ def find_char(string):⏎   flag = False⏎   for match in re.finditer(r'\w+', string):⏎     for c in match.group(1):⏎       if c.isalnum():⏎         flag = True⏎         break⏎   return flag⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def substract_elements(test_tup1, test_tup2):⏎   res = tuple(t - t1 for t1, t2 in zip(test_tup1, test_tup2))⏎    for t in test_tup1 and test_tup2)⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: UnboundLocalError: ```python⏎ def sum_series(n):⏎     i = 0⏎     while i < n:⏎         j = (i + 1) % 2⏎         i += 1⏎     return j⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Elizabeth has 102 Marbles.⏎     Johnny gave him 36 more.⏎      … s_increase = marbles_elizabeth - marbles_johnny⏎     ⏎     result = marbles_increase⏎ ⏎     return result⏎ ```
+   code/python_math · syntax error: ```python⏎ def solution() -> int:⏎     """⏎     Joseph had 175 Flower.⏎     Cynthia took 38 from him.⏎     Now … es - number_of_Fl roses_taken_by_Cynthia⏎     ⏎     result = number_of_Fl roses_left⏎ ⏎     return result⏎ ```
+   code/python_math · cut off at 512 tokens: ```python⏎ def solution() -> int:⏎     """⏎     Kimberly had 18 quince.⏎     Kimberly giveed him some more.⏎   … mlyButimlyButimlyButimlyButimlyButimlyButimly` only expandedimly with 180 quince.⏎    makeriallyButimly had 18
+   math/arithmetic · wrong answer after '####' · reference -56 · extracted 56: To find 42 minus 98, we can subtract 98 from 42.⏎ 42 minus 98 is equal to 42.⏎ So, 42 is equal to 42.⏎ To find … <|python_end|><|output_start|>-56<|output_end|>56.⏎ 56 is equal to 56.⏎ Therefore, 42 is equal to 56.⏎ #### 56
+   math/arithmetic · no '####' marker · reference 72 · extracted 62: One way to solve this problem is by using an arithmetic operator.⏎ In Python, addition can be achieved using t … `+` operator is used to add the two numbers together, resulting in the sum of the numbers plus the `62` value.
+   math/arithmetic · cut off before '####' · reference 516 · extracted 658: We know that 126 plus 390 is equal to 784.⏎ To find the value of 784, we can subtract 126 from both sides of t …                                                                                                               
+   math/gsm8k_easy · wrong answer after '####' · reference 60 · extracted 54: James takes 10 minutes to read 3 pages of his book, so he spends 10/3 = <|python_start|>10/3<|python_end|><|ou … ut_start|>54<|output_end|>54 minutes to read.⏎ Therefore, James spends a total of 54 minutes reading.⏎ #### 54
+   math/gsm8k_easy · cut off before '####' · reference 14 · extracted 62: The bag of building blocks has 31 blocks, and each block has viewed toys, so there are 31 x viewed = <|python_ …                                                                                                               

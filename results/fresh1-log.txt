@@ -1,0 +1,36 @@
+# Job fresh1 (2026-12-14, 4 L40S, times in CET): the log of runs/experiment.sh run from scratch, every command with its start time (bash -x). Checkpoint folder written as $NANOCHAT_BASE_DIR.
+11:27:05 == fresh clone: 92c966b Add the experiment runner (runs/experiment.sh) and the data card, 4 GPU(s), data folder empty
+11:27:10 + python -m scripts.prepare_data --config configs/data/final.json
+12:14:29 + python -m scripts.prepare_data --rl
+12:15:25 + python -m scripts.tok_train
+12:16:52 + torchrun --standalone --nproc_per_node=4 -m scripts.base_train -- --depth=14 --max-seq-len=1024 --window-pattern=L --mixture=configs/mixtures/example_math_code.json --num-iterations=3750 --batch-size=512 --device-batch-size=32 --model-tag=d14 --run=dummy
+12:17:02 GPU: NVIDIA L40S | Peak FLOPS (BF16): 3.62e+14
+12:17:04 Number of iterations: 3,750 steps of 512 sequences x 1,024 tokens
+12:17:04 Compute budget: this run 74.7% of B=3.0e+18, parent checkpoint(s) 0.0%
+12:17:24 Step 00000 | Validation bpb: 3.653482
+13:48:27 step 03749/03750 (99.97%) | loss: 2.658132 | lrm: 0.05 | dt: 1410.12ms | tok/sec: 371,805 | bf16_mfu: 29.26 | epoch: fineweb=1 finemath=2 codeparrot=1 | total time: 88.00m | eta: 0.0m
+13:48:36 Step 03750 | Validation bpb: 0.938410
+13:48:38 Peak memory usage: 21295.48MiB
+13:48:38 Total training time: 88.00m
+13:48:38 Minimum validation bpb: 0.938410
+13:48:42 + torchrun --standalone --nproc_per_node=4 -m scripts.chat_sft -- --model-tag=d14 --output-tag=sft_g2p4 --mixture=gsm8k:2,mbpp:8,tinygsm_all:2,metamathqa:2,tinygsm_change:32,pyfunc:4 --device-batch-size=32 --batch-size=256 --calc-mask=2 --open-mask=1 --val-every=0 --save-every=437 --run=dummy
+13:48:54 GPU: NVIDIA L40S | Peak FLOPS (BF16): 3.62e+14
+13:48:58 calc-mask level 2, open-mask 1: in the first 2000 training rows, 432 MetaMathQA answers; masked 1055 results after =, 23 raw annotations, 0 other new numbers, 157 openings (5359 tokens, 7.68% of their supervised tokens)
+13:48:58 calc-mask level 2, open-mask 1: in the first 2000 training rows, 16 GSM8K answers; masked 3 results after =, 0 raw annotations, 0 other new numbers, 0 openings (3 tokens, 0.20% of their supervised tokens)
+13:48:58 calc-mask level 2, open-mask 1: in the first 2000 training rows, 0 other text answers; masked 0 results after =, 0 raw annotations, 0 other new numbers, 0 openings (0 tokens, 0.00% of their supervised tokens)
+13:49:13 Step 00000 | Validation bpb: 0.5117
+14:16:43 step 01999 (99.97%) | loss: 0.096792 | lrm: 0.00 | dt: 789.93ms | tok/sec: 331,855 | mfu: 26.12 | epoch: 1 | total time: 26.23m
+14:16:47 Step 01999 | Validation bpb: 0.2328
+14:17:03 Peak memory usage: 20492.82MiB
+14:17:03 Total training time: 26.23m
+14:17:03 Minimum validation bpb: 0.2195
+14:17:05 + python -m scripts.soup sft_g2p4_avg sft_g2p4:1311 sft_g2p4 --source sft --base d14
+14:17:16 + torchrun --standalone --nproc_per_node=4 -m scripts.chat_rl -- --model-tag sft_g2p4_avg --output-tag rl_final --math-tokens 6e7 --code-tokens 0 --save-every 100 --run dummy
+14:17:26 RL budget: 6e+07 math tokens + 0 code tokens | sources: ['gsm8k']
+RL math: 1147 steps, mean reward 0.549 over the first tenth of them, 0.858 over the last tenth
+15:12:17 Step 1147 | math | mean reward 0.840 | math 6e+07/6e+07 code 0/0 tokens | 3290s
+15:12:18 Saved $NANOCHAT_BASE_DIR/chatrl_checkpoints/rl_final step 1147: C_RL = 1.005e+17 FLOPs | cumulative 2.938e+18 (97.9% of budget)
+15:12:20 + python -m scripts.make_submission --model rl:rl_final --runner runs/experiment.sh --data-card configs/data_card.json --out submission
+15:12:31 + torchrun --standalone --nproc_per_node=4 -m scripts.evaluate -- --submission submission --output results/rl_final.json
+15:13:00 Evaluation time: 22s
+15:13:02 == runner: exit code 0 after 225 min

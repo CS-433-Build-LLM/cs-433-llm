@@ -190,4 +190,18 @@ Repeats of the final fine-tuning recipe (G2+P4, `sft_code_7.txt`), RL from the b
 | tok1 | 9d34efd | `bash experiments/soup_batch.sh experiments/configs/soups_tok_1.txt sft; bash experiments/rl_series.sh tok1-c3-r1:6e7:100 tok1-c3-r2:6e7:100 tok1-c3-r3:6e7:100 tok1-c3-r4:6e7:100 tok1-c3-r5:6e7:100` |
 | cand15 | 9d34efd | `bash experiments/calc_study.sh d14-mathcode experiments/configs/sft_code_7.txt 8 configs/data/sft_filtered_7.json; bash experiments/soup_batch.sh experiments/configs/soups_cand_15.txt sft` |
 | fin2 | 9d34efd | `bash experiments/rl_soup_top.sh 3 6e7 100 cand15 gp4 w1311` |
-| fin3 | 9d34efd | `TOP_SKIP=3 bash experiments/rl_soup_top.sh 5 6e7 100 cand15 gp4 w1311; bash experiments/rl_series.sh mild1-w1311-r3:6e7:100` |
+
+### Reproduction
+
+The runner alone, from scratch: a fresh clone at the runner's commit, with the environment that the runner builds and
+an empty `$NANOCHAT_BASE_DIR`, so every source was downloaded and built again. Its final model is `fresh1-rl_final`
+(the runner's `results/rl_final.json`). After the runner, the job evaluated the fine-tuned model and its average like
+the final model (`torchrun ... -m scripts.evaluate -- --model sft:sft_g2p4`, then `sft:sft_g2p4_avg`). It also
+packaged the submitted model with `scripts/make_submission.py`, the runner and the data card of this commit, as for the
+release, and evaluated the package the way the graders run it, one process on one GPU (`python -m scripts.evaluate
+--submission submission`, the default batch of 256): `fresh1-pick-package`. The ledger and data facts it printed:
+`results/fresh-test-fresh1.txt`; the runner's log: `results/fresh1-log.txt`.
+
+| Job | Commit | Command |
+|---|---|---|
+| fresh1 | 92c966b | `NPROC=4 bash runs/experiment.sh` (a fresh clone, `$NANOCHAT_BASE_DIR` empty) |

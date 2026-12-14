@@ -1,31 +1,34 @@
 # Results
 
-The official evaluation of every model that the studies in `experiments/README.md` trained, averaged or fine-tuned
-with RL, and their error analyses: 89 jobs, all those of `experiments/README.md` except the data job (data-mathcode)
-and the jobs still running (fin2, fin3), whose files are added when they finish. The report's tables, figures and numbers are
-computed from these files by `python report/make_report_data.py`.
+The official evaluation of every model that the jobs of `experiments/README.md` trained, averaged or fine-tuned with
+RL, and their error analyses: 91 jobs, all but the data job (data-mathcode). The report's tables, figures and numbers
+are computed from these files by `python report/make_report_data.py`.
 
 | Files | What | Written by |
 |---|---|---|
-| `<run>.json` (1,607) | `scripts/evaluate.py` on the validation suite (`data/val`, 638 problems): accuracy per subset, the final score, and the model's compute ledger against the budget | every job (run names: `experiments/README.md`, "Outputs and names") |
-| `errors-<run>.txt` (431) | Error analysis of one model: outcome types per subset, calculator use, one example per outcome type | `experiments/analysis/error_analysis.py` |
-| `digest-<job>.txt` (44) | Calculator use by arithmetic problem type, and how answers start, for every model of a job | `experiments/analysis/calc_digest.py` |
+| `<run>.json` (1,650) | `scripts/evaluate.py` on the validation suite (`data/val`, 638 problems): accuracy per subset, the final score, and the model's compute ledger against the budget | every job (run names: `experiments/README.md`, "Outputs and names") |
+| `errors-<run>.txt` (437) | Error analysis of one model: outcome types per subset, calculator use, one example per outcome type | `experiments/analysis/error_analysis.py` |
+| `digest-<job>.txt` (45) | Calculator use by arithmetic problem type, and how answers start, for every model of a job | `experiments/analysis/calc_digest.py` |
 | `pymath_types-<job>.txt`, `arith_signs-neg1.txt`, `split-half-evalsave_1.txt` | python_math by problem type; answers to the problems with a negative result; how much of the difference between repeats is real | `experiments/analysis/` |
 | `calc5-followup.txt` | The two variants that job calc5 ran again | `experiments/pick_best.py`, regenerated from these files with calc5's own command (its ranking is the one the job printed) |
-| `jobs.tsv` | Every Slurm job of the studies: its state, elapsed time and GPU count (4 L40S each), from the cluster's job accounting; the exploration compute of the report (GPU-hours = elapsed time × GPUs) | the cluster's accounting (`sacct`) |
+| `fresh-test-fresh1.txt`, `fresh1-log.txt` | The from-scratch run of `runs/experiment.sh` (job fresh1): the final model's ledger with the fingerprints of its data, every source it built (spec, fingerprint, counts) and the check of its package; the runner's log, every command with its start time | `experiments/README.md`, "Reproduction"; the job's log |
+| `jobs.tsv` | Every Slurm job (the studies and the from-scratch run): its state, elapsed time and GPU count (4 L40S each), from the cluster's job accounting; the exploration compute of the report (GPU-hours = elapsed time × GPUs) | the cluster's accounting (`sacct`) |
 | `submission_data_manifest.json` | The data manifest of the submitted model, as packaged: every source with its spec, fingerprint, document counts and decontamination | `scripts/make_submission.py` |
 
 The submitted model is `tok1-tok1-c3-r1-6e7-step001134.json`: RL run `tok1-tok1-c3-r1-6e7` at its last step. How its
 score compares with repeats of the recipe: `python experiments/analysis/recipe_spread.py`.
 
 Each job ran on 4 L40S GPUs, at the commit given in `experiments/README.md`, in a copy of the repository of its own;
-its files are gathered here unchanged. The only difference: the per-job files that a job wrote under a generic name
+its files are gathered here unchanged. The only differences: the per-job files that a job wrote under a generic name
 (`digest.txt`, `pymath_types.txt`, `arith_signs.txt`, `split-half.txt`) carry the job's name here, as the tools of
-`experiments/` now write them. Files that several jobs wrote with the same name (the evaluation of an RL run's start
-model) were identical and appear once.
+`experiments/` now write them, and so does fresh1's `fresh-test.txt`; in `fresh1-pick-package.json`, the package's
+folder on the cluster is written `submission/policy`. Files that several jobs wrote with the same name (the evaluation
+of an RL run's start model) were identical and appear once.
 
 Inference runs in bf16, so evaluating the same model again can change a few answers: `d12_baseline.json`,
-`eval-baseline-again.json` and `eval3-d12_baseline.json` are three evaluations of the baseline.
+`eval-baseline-again.json` and `eval3-d12_baseline.json` are three evaluations of the baseline. The GPU count and
+the batch shape change a few answers too: `tok1-tok1-c3-r1-6e7-step001134.json` is the submitted model on 4 GPUs, `fresh1-pick-package.json`
+the same weights, packaged, on one GPU as the graders run it (`python -m scripts.evaluate --submission submission`).
 
 Not included: the per-problem outputs (`analysis/*.jsonl`, regenerated by `experiments/analysis/error_analysis.py`)
 and the checkpoints.

@@ -1,0 +1,25 @@
+== error analysis of sft:cand15-w1311-r8: score 43.67 on 638 problems (should equal scripts/evaluate.py's score for the same model on the same GPUs)
+code/mbpp_easy (91 problems): correct 9 (9.9%), cut off at 512 tokens 11, median length 92 tokens
+   outcomes: a test failed (wrong result) 48 · exception: TypeError 12 · cut off at 512 tokens 11 · correct 9 · syntax error 5 · exception: NameError 4 · exception: AttributeError 1 · exception: RecursionError 1
+code/python_math (200 problems): correct 148 (74.0%), cut off at 512 tokens 0, median length 130 tokens
+   outcomes: correct 148 · a test failed (wrong result) 52
+math/arithmetic (200 problems): correct 70 (35.0%), cut off at 512 tokens 56, median length 120 tokens
+   outcomes: wrong answer after '####' 82 · correct 70 · cut off before '####' 46 · no '####' marker 2
+   calculator: used in 150 of 200 problems (1490 calls); correct when used 68/150, when not used 2/50; in 69 wrong answers a calculator result was the right answer
+math/gsm8k_easy (147 problems): correct 82 (55.8%), cut off at 512 tokens 3, median length 102 tokens
+   outcomes: correct 82 · wrong answer after '####' 63 · cut off before '####' 2
+   calculator: used in 130 of 147 problems (326 calls); correct when used 74/130, when not used 8/17; in 5 wrong answers a calculator result was the right answer
+examples (up to 1 per outcome type, completions shortened to 220 characters):
+   code/mbpp_easy · a test failed (wrong result): ```python⏎ import re⏎ def remove_splchar(text):⏎  for char in text:⏎     if not re.match(r'\w+', char):⏎         return False⏎     return True⏎ ```
+   code/mbpp_easy · cut off at 512 tokens: ```python⏎ def first_Digit(n) : ⏎      ⏎      ⏎      ⏎      ⏎      ⏎      ⏎      ⏎      ⏎      ⏎      ⏎      ⏎ …   ⏎      ⏎      ⏎      ⏎      ⏎      ⏎      ⏎      ⏎      ⏎      ⏎      ⏎      ⏎      ⏎      ⏎      ⏎      ⏎  
+   code/mbpp_easy · exception: TypeError: ```python⏎ def check_type(test_tup):⏎   res = False⏎   for ele in test_tup:⏎     if not isinstance(ele, tuple) … s = False⏎     if not all(isinstance(ele, type(ele)) for ele in res):⏎       res = False⏎   return (res) ⏎ ```
+   code/mbpp_easy · exception: AttributeError: ```python⏎ def check_tuplex(tuplex,value): ⏎     tuplex.sort() ⏎     if(tuplex[0] == value): ⏎         return True⏎     else: ⏎         return False⏎ ```
+   code/mbpp_easy · exception: NameError: ```python⏎ def find_tuples(test_list, K):⏎   res = [(ele for sub in test_list for ele in sub if ele % K == 0) for ele in sub]⏎   return (res) ⏎ ```
+   code/mbpp_easy · syntax error: ```python⏎ def check_value(students,h):⏎     fork,v in students.items():⏎         if(k[0] >=h[0] and k[1] >=h[ …        return True⏎         elif(k[0] <=h[0] and k[1] <=h[1]):⏎             return False⏎     return True⏎ ```
+   code/mbpp_easy · exception: RecursionError: ```python⏎ def hexagonal_num(n):⏎   if (n == 0) : ⏎     return 0⏎   else:⏎     return (hexagonal_num(n-1)) + (hexagonal_num(n-2)) + (hexagonal_num(n-3)) + (hexagonal_num(n-4)) ⏎ ```
+   code/python_math · a test failed (wrong result): ```python⏎ def solution() -> int:⏎     """⏎     Elizabeth has 102 Marbles.⏎     Johnny gave him 36 more.⏎      … s_increase = marbles_elizabeth - marbles_johnny⏎     ⏎     result = marbles_increase⏎ ⏎     return result⏎ ```
+   math/arithmetic · cut off before '####' · reference 143 · extracted 60: To find the value of 83 plus 60, we need to add the two numbers together.⏎ 83 + 60 = <|python_start|>83+60<|py … output_end|>143⏎ 83 + 60 = <|python_start|>83+60<|python_end|><|output_start|>143<|output_end|>143⏎ 83 + 60 = 
+   math/arithmetic · wrong answer after '####' · reference -56 · extracted 196: To find 42 minus 98, we can subtract 98 from 42.⏎ 42 minus 98 is equal to 42.⏎ So, 42 minus 98 is equal to 98. … rt|>196<|output_end|>196.⏎ So, 42 minus 98 is equal to 196.⏎ Therefore, 42 minus 98 is equal to 196.⏎ #### 196
+   math/arithmetic · no '####' marker · reference -56 · extracted 62: To find 6 minus 62, we can use the following algorithm:⏎ 1. Set up an empty list to store the numbers.⏎ 2. Ite … end(number)` adds the current number to the list.⏎ - `return numbers` returns the list containing the numbers.
+   math/gsm8k_easy · wrong answer after '####' · reference 60 · extracted 10: James takes 10 minutes to read 3 pages of his book, so he reads 1 page in 10/3 = <|python_start|>10/3<|python_ … 333335 minutes.⏎ He reads 18 pages of his book, so he spends 18 * 3.3333333333333335 minutes reading.⏎ #### 10
+   math/gsm8k_easy · cut off before '####' · reference 375 · extracted 37: Joe throws 25 punches per minute, so in 1 minute he throws 25 x 3 = <|python_start|>25*3<|python_end|><|output … python_end|><|output_start|>375<|output_end|>375 punches.⏎ In 1 minute, he throws 375 x 1 = <|python_start|>37

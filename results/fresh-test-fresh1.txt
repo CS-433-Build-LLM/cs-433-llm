@@ -1,0 +1,27 @@
+Ledger of the final model (rl:rl_final, last step):
+  base_train 2.24043e+18 FLOPs (74.68% of B) {'run': 'dummy', 'model_tag': 'd14', 'step': 3750, 'tokens': 1966080000, 'mixture': {'fineweb': 0.5, 'finemath': 0.3, 'codeparrot': 0.2}, 'init_from': None}
+             data {'pretrain': {'fineweb': '3ffcc40e161ce26c', 'finemath': '2cd302154afc1b83', 'codeparrot': '22f719bf4f29a0a9'}}
+         sft 5.9715e+17 FLOPs (19.91% of B) {'run': 'dummy', 'model_tag': 'sft_g2p4', 'step': 1999, 'tokens': 524025856, 'mixture': 'gsm8k:2,mbpp:8,tinygsm_all:2,metamathqa:2,tinygsm_change:32,pyfunc:4', 'parent': 'base:d14:None'}
+             data {'sft': {'gsm8k': '041b5f20507a8f44', 'mbpp': 'b141a30b4cec0def', 'tinygsm_all': 'f7253d358440d3ef', 'metamathqa': '1fdb072cdec5bb5d', 'tinygsm_change': 'f40c43667686354f', 'pyfunc': '0e23f84f3d8aa4ee'}}
+          rl 1.00494e+17 FLOPs (3.35% of B) {'run': 'dummy', 'model_tag': 'rl_final', 'step': 1147, 'rollout_flops': 1.7393156388194424e+16, 'math_tokens': 60013230.0, 'code_tokens': 0.0, 'parent': 'sft:sft_g2p4_avg:None'}
+             data {'rl': {'gsm8k': 'e03f6abf66c5ba95'}}
+  total 2.93808e+18 FLOPs = 97.94% of B
+Built sources (kind, name, fingerprint, spec):
+  pretrain codeparrot 22f719bf4f29a0a9 {"num_shards": 4, "registry": "codeparrot"} train 191265 contaminated 0 duplicates 1485
+  pretrain finemath 2cd302154afc1b83 {"num_shards": 5, "registry": "finemath"} train 521398 contaminated 2 duplicates 0
+  pretrain fineweb 3ffcc40e161ce26c {"num_shards": 4, "registry": "fineweb"} train 4182360 contaminated 0 duplicates 4070
+  rl gsm8k e03f6abf66c5ba95 {"registry": "gsm8k"} train 7098 contaminated 2 duplicates 0
+  rl mbpp 8261ef1acc2f7790 {"registry": "mbpp"} train 420 contaminated 32 duplicates 0
+  rl tinygsm 063b14ebd41271d7 {"max_docs": 50000, "registry": "tinygsm"} train 50000 contaminated 55 duplicates 17197
+  sft gsm8k 041b5f20507a8f44 {"registry": "gsm8k"} train 7100 contaminated 0 duplicates 0
+  sft mbpp b141a30b4cec0def {"registry": "mbpp"} train 446 contaminated 5 duplicates 0
+  sft metamathqa 1fdb072cdec5bb5d {"registry": "metamathqa"} train 233209 contaminated 0 duplicates 6291
+  sft pyfunc 0e23f84f3d8aa4ee {"filter": "post_filters:python_function", "registry": "smoltalk"} train 42294 contaminated 1 duplicates 0
+  sft tinygsm_all f7253d358440d3ef {"registry": "tinygsm"} train 679132 contaminated 1 duplicates 17197
+  sft tinygsm_change f40c43667686354f {"filter": "post_filters:tinygsm_change", "registry": "tinygsm"} train 316 contaminated 0 duplicates 7
+Package (submission/):
+  10 sources in the lineage; data problems: none
+  data card: 10 sources, how_used missing for: none; C_data 0.0
+  policy files: ['meta_001147.json', 'model_001147.pt', 'tokenizer']
+  evaluation of the package: final score 51.67 (mbpp_easy 7.69, python_math 78.00, arithmetic 62.50, gsm8k_easy 58.50; 638 problems)
+  budget: 97.94% of B (pretraining 74.68%, SFT 19.91%, RL 3.35%), within budget: True, C_data 0.0
