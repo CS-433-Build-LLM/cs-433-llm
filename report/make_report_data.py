@@ -606,6 +606,17 @@ def fresh_run(pick):
     steps = {m.group(1): int(m.group(2)) for m in re.finditer(r"^ +(\w+) [0-9.e+]+ FLOPs .*?'step': (\d+)", facts, re.M)}
     num("freshRlSteps", steps["rl"], "fresh-test-fresh1.txt: RL steps to 6e7 math tokens", "{:,d}")
     num("pickRlSteps", int(re.search(r"-step(\d+)$", pick["run"]).group(1)), pick["run"], "{:,d}")
+    rollout = float(re.search(r"^ +rl [0-9.e+]+ FLOPs .*?'rollout_flops': ([0-9.e+]+)", facts, re.M).group(1))
+    num("freshRollout", rollout / 1e16, "fresh-test-fresh1.txt: rollout FLOPs of its RL, in 1e16", "{:.1f}")
+    num("freshRolloutShare", 100 * rollout / fb["budget_flops"], "fresh-test-fresh1.txt: rollout FLOPs, % of B", "{:.1f}")
+    # scripts/check_flops.py on CPU (results/check_flops.txt): the prefill line at three settings
+    with open(os.path.join(RES, "check_flops.txt"), encoding="utf-8") as f:
+        checks = {m.group(1).strip(): float(m.group(2)) for m in re.finditer(
+            r"^\$ python -m scripts\.check_flops (.*)\n(?:.*\n)*?prefill +\S+ +\S+ +(-?[0-9.]+)%", f.read(), re.M)}
+    for key, args in (("Default", "--depth 14"), ("Long", "--depth 14 --max-seq-len 1024"),
+                      ("Base", "--depth 12 --max-seq-len 1024")):
+        num(f"checkPrefill{key}", abs(checks[args]), f"check_flops.txt, {args}: prefill estimate below measured, %",
+            "{:.1f}")
     prints = {}
     for m in re.finditer(r"^ +data (\{.*\})$", facts, re.M):
         for kind, fps in ast.literal_eval(m.group(1)).items():

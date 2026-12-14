@@ -1,0 +1,23 @@
+# scripts/check_flops.py (CPU; model code = the starter kit's nanochat/gpt.py, unchanged): our architecture at the
+# check's default context, at our training context, and the starter baseline's architecture at its training context.
+
+$ python -m scripts.check_flops --depth 14
+               measured    estimated rel. error
+train        2.6213e+11   2.6213e+11      0.00%
+prefill      8.7376e+10   8.5738e+10     -1.87%
+decode       3.3494e+08   3.3494e+08      0.00%
+OK: estimates match the measured FLOPs
+
+$ python -m scripts.check_flops --depth 14 --max-seq-len 1024
+               measured    estimated rel. error
+train        1.1669e+12   1.1669e+12      0.00%
+prefill      3.8896e+11   3.6268e+11     -6.76%
+decode       3.5421e+08   3.5421e+08      0.00%
+MISMATCH: fix the estimate_* methods in nanochat/gpt.py (tolerance 5%)
+
+$ python -m scripts.check_flops --depth 12 --max-seq-len 1024
+               measured    estimated rel. error
+train        7.9242e+11   7.9242e+11      0.00%
+prefill      2.6414e+11   2.4483e+11     -7.31%
+decode       2.3911e+08   2.3911e+08      0.00%
+MISMATCH: fix the estimate_* methods in nanochat/gpt.py (tolerance 5%)

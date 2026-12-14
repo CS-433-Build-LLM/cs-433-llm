@@ -172,7 +172,18 @@ From the repository root, in the project's environment (`uv sync --extra cpu` is
 python -m unittest tests.test_runner tests.test_post_filters tests.test_soup
 bash tools/check_fixed_files.sh
 python experiments/analysis/recipe_spread.py
+python -m scripts.check_flops --depth 14
 ```
+
+The last one checks the FLOP estimates of our architecture (the starter's model code, unchanged, at depth 14 with full
+attention): training and decode match the measured FLOPs exactly, prefill within 1.9 %
+([results/check_flops.txt](results/check_flops.txt)). At our training context (`--max-seq-len 1024`) the prefill line
+is off by 6.8 %, over the 5 % tolerance, as it is for the starter baseline's depth-12 model at the same context (7.3 %):
+the course's prefill estimate counts causal attention (each token attends to the ones before it), while the check
+computes the whole attention matrix on CPU. The ledger uses that estimate only for the prompts of RL rollouts, and all
+the rollouts of the from-scratch run together are 1.7 × 10¹⁶ FLOPs, 0.6 % of B
+([results/fresh-test-fresh1.txt](results/fresh-test-fresh1.txt), `rollout_flops`); pretraining and fine-tuning are
+counted with the training estimate.
 
 The report's tables, figures and numbers are regenerated from `results/` (needs `matplotlib`), then compiled:
 

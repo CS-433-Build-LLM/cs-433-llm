@@ -25,6 +25,11 @@ freshShareTotal                 97.94   fresh1-rl_final
 pickShareTotalTwo               97.93   tok1-tok1-c3-r1-6e7-step001134
 freshRlSteps                    1,147   fresh-test-fresh1.txt: RL steps to 6e7 math tokens
 pickRlSteps                     1,134   tok1-tok1-c3-r1-6e7-step001134
+freshRollout                      1.7   fresh-test-fresh1.txt: rollout FLOPs of its RL, in 1e16
+freshRolloutShare                 0.6   fresh-test-fresh1.txt: rollout FLOPs, % of B
+checkPrefillDefault               1.9   check_flops.txt, --depth 14: prefill estimate below measured, %
+checkPrefillLong                  6.8   check_flops.txt, --depth 14 --max-seq-len 1024: prefill estimate below measured, %
+checkPrefillBase                  7.3   check_flops.txt, --depth 12 --max-seq-len 1024: prefill estimate below measured, %
 freshPrints                        10   data fingerprints of fresh1's ledger equal to the submitted model's (16 hex digits)
 freshMinutes                      225   fresh1-log.txt: the runner, end to end
 freshMinData                       48   fresh1-log.txt: both data commands
