@@ -11,6 +11,7 @@ Scores are in points (accuracy x 100). "sd" is the standard deviation over repea
 of paired differences. RL draws are counted as experiments/analysis/recipe_spread.py counts them: a finished run's last
 checkpoint, copies of an average as draws of that average, and by default the first draw of each fine-tuning run.
 """
+import ast
 import glob
 import json
 import os
@@ -141,6 +142,7 @@ def main():
                        ("Total", b["total_flops"])):
         num(f"share{key}", 100 * flops / B, pick["run"], "{:.1f}")
     num("baseShareTotal", 100 * base["budget"]["fraction_of_budget"], base["run"], "{:.1f}")
+    fresh_run(pick)
 
     def sci(x):
         m, e = f"{x:.3e}".split("e")
@@ -154,7 +156,8 @@ def main():
     t += [f"{name} & {sci(x) if x else '0'} & {100 * x / B:.1f}\\,\\% \\\\" for name, x in rows]
     t += ["\\midrule", f"\\textbf{{Total}} & {sci(b['total_flops'])} & \\textbf{{{100 * b['total_flops'] / B:.1f}\\,\\%}} \\\\"]
 
-    # exploration compute: every Slurm job of the studies (results/jobs.tsv)
+    # GPU use: every Slurm job (results/jobs.tsv), the studies and the from-scratch run; the hours count every job,
+    # "ran" the jobs that ran and did not fail (two failed within a minute: they are not in experiments/README.md)
     hours, jobs, ran = 0.0, 0, 0
     with open(os.path.join(RES, "jobs.tsv"), encoding="utf-8") as f:
         next(f)
@@ -165,10 +168,11 @@ def main():
             dur = 24 * int(d or 0) + h + m / 60 + s / 3600
             hours += int(gpus) * dur
             jobs += 1
-            ran += dur > 0
+            ran += dur > 0 and state != "FAILED"
+    assert ran == len(TABLE), (ran, len(TABLE))   # every job that ran has its row in experiments/README.md
     num("gpuHours", hours, "results/jobs.tsv", "{:.0f}")
     num("jobsRan", ran, "results/jobs.tsv", "{:d}")
-    t += ["\\midrule", f"All studies: {ran} GPU jobs on L40S & \\multicolumn{{2}}{{r}}{{{hours:.0f} GPU-hours}} \\\\",
+    t += ["\\midrule", f"All jobs: {ran} on L40S GPUs & \\multicolumn{{2}}{{r}}{{{hours:.0f} GPU-hours}} \\\\",
           "\\bottomrule", "\\end{tabular}"]
     write("compute.tex", "\n".join(t) + "\n")
 
@@ -583,6 +587,55 @@ def negatives(plain, recipe):
     LOG.extend(r.replace("$\\pm$", "+-") for r in rows)
 
 
+def fresh_run(pick):
+    """The from-scratch run of runs/experiment.sh (job fresh1): its scores, its ledger and data fingerprints against the
+    submitted model's (results/fresh-test-fresh1.txt, results/submission_data_manifest.json), and its stage times
+    (results/fresh1-log.txt)."""
+    fresh = load("fresh1-rl_final")
+    num("freshScore", fresh["score"], fresh["run"])
+    num("freshSft", load("fresh1-sft_g2p4")["score"], "fresh1-sft_g2p4: its fine-tuned model")
+    num("freshAvg", load("fresh1-sft_g2p4_avg")["score"], "fresh1-sft_g2p4_avg: its W1311 average")
+    num("pickPackage", load("fresh1-pick-package")["score"],
+        "fresh1-pick-package: the submitted model, packaged, on 1 GPU as the graders run it")
+    fb, pb = fresh["budget"], pick["budget"]
+    assert fb["pretrain_flops"] == pb["pretrain_flops"] and fb["sft_flops"] == pb["sft_flops"], "ledgers differ"
+    num("freshShareTotal", 100 * fb["fraction_of_budget"], fresh["run"], "{:.2f}")
+    num("pickShareTotalTwo", 100 * pb["fraction_of_budget"], pick["run"], "{:.2f}")
+    with open(os.path.join(RES, "fresh-test-fresh1.txt"), encoding="utf-8") as f:
+        facts = f.read()
+    steps = {m.group(1): int(m.group(2)) for m in re.finditer(r"^ +(\w+) [0-9.e+]+ FLOPs .*?'step': (\d+)", facts, re.M)}
+    num("freshRlSteps", steps["rl"], "fresh-test-fresh1.txt: RL steps to 6e7 math tokens", "{:,d}")
+    num("pickRlSteps", int(re.search(r"-step(\d+)$", pick["run"]).group(1)), pick["run"], "{:,d}")
+    prints = {}
+    for m in re.finditer(r"^ +data (\{.*\})$", facts, re.M):
+        for kind, fps in ast.literal_eval(m.group(1)).items():
+            prints.update({(kind, name): fp for name, fp in fps.items()})
+    with open(os.path.join(RES, "submission_data_manifest.json"), encoding="utf-8") as f:
+        manifest = {(s["kind"], s["name"]): s["fingerprint"] for s in json.load(f)["sources"]}
+    assert set(prints) == set(manifest), (sorted(prints), sorted(manifest))
+    same = [k for k, fp in prints.items() if manifest[k].startswith(fp)]
+    assert len(same) == len(manifest), "a data fingerprint differs"
+    num("freshPrints", len(same), "data fingerprints of fresh1's ledger equal to the submitted model's (16 hex digits)",
+        "{:d}")
+    # stage times: every command of the runner with its start time (bash -x)
+    with open(os.path.join(RES, "fresh1-log.txt"), encoding="utf-8") as f:
+        log = f.read()
+    marks = [(m.group(1), m.group(2)) for m in re.finditer(r"^(\d\d:\d\d:\d\d) \+ (?:torchrun .*?-m |python -m )"
+                                                          r"scripts\.(\w+)", log, re.M)]
+    end = re.search(r"^(\d\d:\d\d:\d\d) == runner: exit code 0 after (\d+) min", log, re.M)
+    sec = lambda t: (lambda h, m, s_: 3600 * h + 60 * m + s_)(*map(int, t.split(":")))
+    times = [sec(t) for t, _ in marks] + [sec(end.group(1))]
+    minutes = {}
+    for (t, script), t0, t1 in zip(marks, times, times[1:]):
+        minutes[script] = minutes.get(script, 0) + (t1 - t0) / 60
+    num("freshMinutes", int(end.group(2)), "fresh1-log.txt: the runner, end to end", "{:d}")
+    num("freshMinData", minutes["prepare_data"], "fresh1-log.txt: both data commands", "{:.0f}")
+    num("freshMinPre", minutes["base_train"], "fresh1-log.txt: pretraining", "{:.0f}")
+    num("freshMinSft", minutes["chat_sft"], "fresh1-log.txt: fine-tuning", "{:.0f}")
+    num("freshMinRl", minutes["chat_rl"], "fresh1-log.txt: RL", "{:.0f}")
+    LOG.append("fresh1 stage minutes: " + ", ".join(f"{k} {v:.1f}" for k, v in minutes.items()))
+
+
 def jobs_table():
     """Every job of experiments/README.md, in its order: GPU-hours, the fine-tuned or base models it evaluated (by
     variant: mean, sd, n) and its RL runs (by start and tokens: mean, sd, n of the last checkpoints)."""
@@ -598,7 +651,8 @@ def jobs_table():
     owner = {"d12_baseline": "baseline-d12"}
     models = {}
     for stem in STEMS:
-        if "-step" in stem or stem.startswith("start-") or stem == "submission_data_manifest":
+        if "-step" in stem or stem.startswith("start-") or stem == "submission_data_manifest" \
+                or stem in ("fresh1-pick-package", "fresh1-rl_final"):
             continue
         job = owner.get(stem) or next((j for j in names if stem == j or stem.startswith(j + "-")), None)
         if job:
@@ -617,6 +671,7 @@ def jobs_table():
             start = D12_RL_START.get(run)
             label = f"from {start} ({load('start-' + start)['score']:.1f})" if start else run
             rl.setdefault(job, {}).setdefault((label, "RL"), []).append(end)
+    rl.setdefault("fresh1", {})[("sft_g2p4_avg", "6e7")] = [load("fresh1-rl_final")["score"]]   # the runner's RL
     esc = lambda x: x.replace("_", "\\_")
     fmt = lambda xs: f"{st.mean(xs):.1f}" + (f"$\\pm${st.stdev(xs):.1f}" if len(xs) > 1 else "") + f" ({len(xs)})"
     head = ("Job & GPU-h & Fine-tuned or base models: variant, mean$\\pm$sd ($n$) & RL: start, tokens, "

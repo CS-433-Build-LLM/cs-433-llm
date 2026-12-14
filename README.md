@@ -7,8 +7,8 @@ comments that cite "README §N" refer to it); the binding rules are in `project_
 
 ## Result
 
-The submitted model, evaluated on the validation suite (`data/val`) exactly as the graders evaluate (one greedy answer
-per problem; [results/tok1-tok1-c3-r1-6e7-step001134.json](results/tok1-tok1-c3-r1-6e7-step001134.json)):
+The submitted model, evaluated on the validation suite (`data/val`) with the official evaluation on 4 GPUs (one greedy
+answer per problem; [results/tok1-tok1-c3-r1-6e7-step001134.json](results/tok1-tok1-c3-r1-6e7-step001134.json)):
 
 | Subset | Problems | Accuracy |
 |---|---:|---:|
@@ -17,6 +17,11 @@ per problem; [results/tok1-tok1-c3-r1-6e7-step001134.json](results/tok1-tok1-c3-
 | code / python_math | 200 | 78.0 % |
 | code / mbpp_easy | 91 | 13.2 % |
 | **Score** = ½ math (73.65) + ½ code (45.59) | 638 | **59.62** |
+
+Evaluated exactly as the graders run it, from the package on one GPU (`python -m scripts.evaluate --submission
+submission`), the same weights score 59.18
+([results/fresh1-pick-package.json](results/fresh1-pick-package.json)): the GPU count and the batch shape change the
+bf16 numerics, and with them a few answers.
 
 | Compute (the checkpoint's ledger) | FLOPs | Share of B |
 |---|---:|---:|
@@ -38,6 +43,8 @@ score is optimistic. What the recipe gives without that selection, computed from
   recipe gives. We drew again only from averages whose first draw was high, so scoring each run by the mean of its
   draws (53.33 ± 3.55) pulls only high scores down. All 17 start from the same pretrained model; a run from scratch
   also draws a new pretraining.
+- One rebuild from scratch with `runs/experiment.sh` (its own data, pretraining, fine-tuning and RL): **51.67**, inside
+  that spread ([below](#reproduce-the-model-from-scratch)).
 
 ## The checkpoint
 
@@ -74,16 +81,21 @@ with GPUs (the model was trained on 4 NVIDIA L40S), and network access: `uv` ins
 7. **Packaging and evaluation**: `submission/` with the data card, then `results/rl_final.json`, evaluated like the
    graders do.
 
-In the original runs of these stages on 4 L40S, pretraining took 92 minutes, fine-tuning 26 and RL 55; with data,
-evaluation and packaging, expect 3 to 4 hours in all. Other GPU counts work (`NPROC` must divide 16 for RL; pretraining and
+On 4 L40S, from scratch, the runner took 225 minutes: data 48, pretraining 92, fine-tuning 28, RL 55, the rest a few
+minutes ([results/fresh1-log.txt](results/fresh1-log.txt)). Other GPU counts work (`NPROC` must divide 16 for RL; pretraining and
 fine-tuning use the same count, since fine-tuning continues the pretraining optimizer), but every count, like every
 repeat, changes the bf16 numerics: a rebuilt model is expected within the spread above (53.61 ± 3.89), not at 59.62.
 
-What has been checked so far: `tests/test_runner.py` runs the runner with stand-in launchers and checks every command,
-its arguments and their order; the submitted model's ledger names exactly the sources of `configs/data/final.json`
-and the fixed RL problems, with the same specs and fingerprints as its data manifest
-([results/submission_data_manifest.json](results/submission_data_manifest.json)). A full run of `runs/experiment.sh`
-from scratch on 4 L40S is under way; its result will be added here.
+What has been checked: `tests/test_runner.py` runs the runner with stand-in launchers and checks every command, its
+arguments and their order; the submitted model's ledger names exactly the sources of `configs/data/final.json` and the
+fixed RL problems, with the same specs and fingerprints as its data manifest
+([results/submission_data_manifest.json](results/submission_data_manifest.json)). And the runner ran once, from
+scratch, as above: a fresh clone of commit 92c966b, an empty `$NANOCHAT_BASE_DIR`, 4 L40S (job fresh1,
+[results/fresh-test-fresh1.txt](results/fresh-test-fresh1.txt)). No manual step; its ledger has the submitted model's
+pretraining and fine-tuning FLOPs exactly and the same fingerprint for all 10 data sources; RL stopped at its
+6 × 10⁷ sampled tokens after 1,147 steps instead of 1,134 (97.94 % of B in all, against 97.93 %); its package lists the
+10 sources with no data problem and is within budget. It scored 51.67 (fine-tuned 40.78, averaged 42.40): one run of
+the recipe, within its spread.
 
 ## Data
 

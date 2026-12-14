@@ -17,8 +17,23 @@ shareSft                         19.9   tok1-tok1-c3-r1-6e7-step001134
 shareRl                           3.3   tok1-tok1-c3-r1-6e7-step001134
 shareTotal                       97.9   tok1-tok1-c3-r1-6e7-step001134
 baseShareTotal                   35.2   d12_baseline
-gpuHours                          861   results/jobs.tsv
-jobsRan                            91   results/jobs.tsv
+freshScore                      51.67   fresh1-rl_final
+freshSft                        40.78   fresh1-sft_g2p4: its fine-tuned model
+freshAvg                        42.40   fresh1-sft_g2p4_avg: its W1311 average
+pickPackage                     59.18   fresh1-pick-package: the submitted model, packaged, on 1 GPU as the graders run it
+freshShareTotal                 97.94   fresh1-rl_final
+pickShareTotalTwo               97.93   tok1-tok1-c3-r1-6e7-step001134
+freshRlSteps                    1,147   fresh-test-fresh1.txt: RL steps to 6e7 math tokens
+pickRlSteps                     1,134   tok1-tok1-c3-r1-6e7-step001134
+freshPrints                        10   data fingerprints of fresh1's ledger equal to the submitted model's (16 hex digits)
+freshMinutes                      225   fresh1-log.txt: the runner, end to end
+freshMinData                       48   fresh1-log.txt: both data commands
+freshMinPre                        92   fresh1-log.txt: pretraining
+freshMinSft                        28   fresh1-log.txt: fine-tuning
+freshMinRl                         55   fresh1-log.txt: RL
+fresh1 stage minutes: prepare_data 48.2, tok_train 1.4, base_train 91.8, chat_sft 28.4, soup 0.2, chat_rl 55.1, make_submission 0.2, evaluate 0.5
+gpuHours                          890   results/jobs.tsv
+jobsRan                            92   results/jobs.tsv
 noiseSd                           1.8   pooled sd of repeats of a fine-tuning variant
 noiseGroups                       116   variants with repeats
 noiseRuns                         279   their runs
@@ -44,7 +59,7 @@ repSixN                             5   RL draws of the chosen average
 repSixMean                      57.75   RL draws of the chosen average
 repSixSd                         1.28   RL draws of the chosen average
 repSixMax                       59.62   RL draws of the chosen average at 6e7 (the submitted one)
-rlRuns                            139   finished RL runs (an error analysis and step results)
+rlRuns                            142   finished RL runs (an error analysis and step results)
 rlGain                        $+7.75$   plain RL 4e7 first draw minus its G2+P4 start
 rlGainSe                         0.57   same
 ablation Pretraining data: FineWeb 33.99 $\pm$ 1.53 (n 2) -> + FineMath, CodeParrot 32.25 $\pm$ 1.62 (n 2)
