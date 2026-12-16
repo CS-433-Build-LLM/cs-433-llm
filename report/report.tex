@@ -289,7 +289,8 @@ instead of \pickRlSteps{}: \freshShareTotal\,\% of $B$ in all, against \pickShar
 \freshPrints{} sources with no data problem and is within budget. It scored \freshScore{} (fine-tuned \freshSft{}, averaged
 \freshAvg{}): one run of the recipe, within its spread, \recipeMean{} $\pm$ \recipeSd{}, as expected, and not at
 \pickScore{}, the best of many runs. The submitted package itself, evaluated as the graders run it (one process on one
-GPU, batch 256), scores \pickPackage{} on the validation suite, against \pickScore{} on 4 GPUs: the batch shape
+GPU, batch 256; \pickEvalSeconds{} seconds on one L40S), scores \pickPackage{} on the validation suite, against
+\pickScore{} on 4 GPUs: the batch shape
 changes the bf16 numerics, and with them a few answers.
 
 \textbf{FLOP estimates.} \texttt{scripts/check\_flops.py} passes for our architecture, the starter's model code at

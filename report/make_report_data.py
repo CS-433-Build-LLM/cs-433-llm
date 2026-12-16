@@ -640,6 +640,8 @@ def fresh_run(pick):
     for (t, script), t0, t1 in zip(marks, times, times[1:]):
         minutes[script] = minutes.get(script, 0) + (t1 - t0) / 60
     num("freshMinutes", int(end.group(2)), "fresh1-log.txt: the runner, end to end", "{:d}")
+    num("pickEvalSeconds", int(re.search(r"== package evaluated like the graders do \(1 GPU, batch 256\) in (\d+) s", log)
+                               .group(1)), "fresh1-log.txt: the package evaluated as the graders run it", "{:d}")
     num("freshMinData", minutes["prepare_data"], "fresh1-log.txt: both data commands", "{:.0f}")
     num("freshMinPre", minutes["base_train"], "fresh1-log.txt: pretraining", "{:.0f}")
     num("freshMinSft", minutes["chat_sft"], "fresh1-log.txt: fine-tuning", "{:.0f}")

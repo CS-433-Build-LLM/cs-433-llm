@@ -32,6 +32,7 @@ checkPrefillLong                  6.8   check_flops.txt, --depth 14 --max-seq-le
 checkPrefillBase                  7.3   check_flops.txt, --depth 12 --max-seq-len 1024: prefill estimate below measured, %
 freshPrints                        10   data fingerprints of fresh1's ledger equal to the submitted model's (16 hex digits)
 freshMinutes                      225   fresh1-log.txt: the runner, end to end
+pickEvalSeconds                    42   fresh1-log.txt: the package evaluated as the graders run it
 freshMinData                       48   fresh1-log.txt: both data commands
 freshMinPre                        92   fresh1-log.txt: pretraining
 freshMinSft                        28   fresh1-log.txt: fine-tuning

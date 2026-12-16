@@ -1,4 +1,4 @@
-# Job fresh1 (2026-12-14, 4 L40S, times in CET): the log of runs/experiment.sh run from scratch, every command with its start time (bash -x). Checkpoint folder written as $NANOCHAT_BASE_DIR.
+# Job fresh1 (2026-12-14, 4 L40S, times in CET): the log of runs/experiment.sh run from scratch, every command with its start time (bash -x), then the job's checks after the runner: the fine-tuned model and its average evaluated, and the submitted model packaged with this commit's runner and data card and evaluated as the graders run it (one GPU). Checkpoint folder written as $NANOCHAT_BASE_DIR.
 11:27:05 == fresh clone: 92c966b Add the experiment runner (runs/experiment.sh) and the data card, 4 GPU(s), data folder empty
 11:27:10 + python -m scripts.prepare_data --config configs/data/final.json
 12:14:29 + python -m scripts.prepare_data --rl
@@ -34,3 +34,11 @@ RL math: 1147 steps, mean reward 0.549 over the first tenth of them, 0.858 over 
 15:12:31 + torchrun --standalone --nproc_per_node=4 -m scripts.evaluate -- --submission submission --output results/rl_final.json
 15:13:00 Evaluation time: 22s
 15:13:02 == runner: exit code 0 after 225 min
+15:13:02 == diagnostics: the fine-tuned model and the average, evaluated like the final model
+15:13:34 Evaluation time: 23s
+15:14:06 Evaluation time: 23s
+15:14:08 == check_flops on the architecture (d14, context 1024)
+15:14:26 == facts written to results/fresh-test.txt
+15:14:26 == package of the pick rl:tok1-tok1-c3-r1-6e7 (shared data folder; runner and data card of 92c966b)
+15:14:36 == make_submission: no warnings
+15:15:18 == package evaluated like the graders do (1 GPU, batch 256) in 42 s:

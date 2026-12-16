@@ -58,6 +58,9 @@ From the repository root:
 tar -xzf submission.tar.gz && python -m scripts.evaluate --submission submission
 ```
 
+On one L40S this evaluation took 42 s for the 638 validation problems
+([results/fresh1-log.txt](results/fresh1-log.txt), the last line).
+
 ## Reproduce the model from scratch
 
 ```bash
