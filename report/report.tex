@@ -254,6 +254,15 @@ PAL~\cite{gao2022pal} and Toolformer~\cite{schick2023toolformer}, which learn to
 what the model should not learn to write. Weight averaging follows model soups and WiSE-FT~\cite{wortsman2022soups,
 wortsman2022wiseft} and its use before RL~\cite{dang2025weight}; the RL is a simplified GRPO~\cite{shao2024deepseekmath}.
 
+\section{Ethical risk assessment}
+The model is a small research artifact with narrow and unreliable skills (Table~\ref{tab:final}): its answers must be
+checked, and its programs run only in isolation, since the course's executor limits time and memory but is not a
+security sandbox. It learned from public catalog data that we did not filter for personal data, bias or licences beyond
+their creators' processing: web text, GitHub code, and math sets partly written by other language models (TinyGSM,
+MetaMathQA). It can reproduce fragments and errors of these. Its size makes harmful misuse unlikely. Our main costs were
+energy, \gpuHours{} GPU-hours in all, and the risk of overstating our results, which we limit by reporting the recipe's
+spread rather than our best score alone.
+
 \section{Conclusion}
 Within $3 \times 10^{18}$ FLOPs, the levers that mattered were the fine-tuning data and what the fine-tuning loss
 trains: matching the test's formats, masking computed results so that the model calls its calculator, and selecting
