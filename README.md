@@ -195,6 +195,10 @@ python report/make_report_data.py
 latexmk -pdf -cd report/report.tex
 ```
 
+## Use of AI tools
+
+LLM models were used to help debug and review the code.
+
 ## References
 
 1. A. Karpathy. nanochat. 2025. <https://github.com/karpathy/nanochat>
