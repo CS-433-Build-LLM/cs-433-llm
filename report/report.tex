@@ -5,6 +5,7 @@
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{longtable}
+\usepackage{float}
 \usepackage{amsmath}
 
 % Every number below that comes from an experiment is a macro of tables/numbers.tex, and every table and figure is
@@ -358,7 +359,7 @@ Evaluation & one greedy answer per problem, at most 512 tokens, calculator calls
 \end{table}
 
 \section{Data card}
-\begin{table}[h]
+\begin{table}[H]
 \centering
 \caption{The submitted model's data (from its packaged data manifest): training documents after deduplication and
 decontamination, and documents removed for overlapping the validation suite.}
@@ -370,5 +371,8 @@ All sources come from the course catalog and are built by \texttt{scripts/prepar
 rule-based filters in \texttt{post\_filters.py} that keep or drop whole documents; no text is generated, rewritten or
 scored by a model, so the declared data-selection compute is zero. \texttt{configs/data\_card.json} describes how each
 source is used.
+
+\section{Use of AI tools}
+LLM models were used to help debug and review the code.
 
 \end{document}
